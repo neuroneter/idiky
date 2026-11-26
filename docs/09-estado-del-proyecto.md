@@ -113,53 +113,47 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
-### 2026-11-26 · Justo · Dev · Pedido a Daniel: reiniciar Juan Luis para T-166 (sin acceso al servidor)
+### 2026-11-26 · Mary + IA (Claude) · Recordatorios de la asamblea (PN-27)
 
-Justo no puede entrar a la base ni al servidor desde su máquina. Quedó documentado en [`avisos/daniel.md`](./avisos/daniel.md)
-§20 el SQL para dejar a Juan Luis sin primer ingreso (documento Admin CC 19325950, celular `+573104045015`, correo SES
-`sotomadev@gmail.com`) y el plan de prueba de primacía. Aviso espejo en [`avisos/justo.md`](./avisos/justo.md) §14.
+Para llegar al quórum en las ordinarias: con la asamblea convocada, salen solos a cada propietario
+(uno por persona) **8 días antes, el día anterior y el mismo día**, por el canal que eligió. El
+administrador lo parametriza en Asambleas (Sí/No y los días) y en cada asamblea ve lo que salió,
+el próximo y puede mandar uno a mano. A quien no ha dado poder le recuerda que puede darlo; el día
+anterior y el mismo día de la presencial, que lleve su código QR. En *Mis avisos* es el tema
+«Asambleas» y se puede apagar; la citación no. Archivos: `features/admin/RecordatoriosAsamblea.tsx`,
+proceso `enviarRecordatoriosDeAsamblea` en `datos/repositorio.ts`; prueba
+`recordatorios-asamblea.spec.ts`. **Decisión de Mary:** la pantalla para proyectar en el salón
+queda **para después**. **Para Daniel:** el envío real va por el middleware (correo SES, WhatsApp).
 
-### 2026-11-26 · Justo · Middleware + ALICE · T-166 y T-169 (primacía documento + perfiles visitante/familia)
+### 2026-11-26 · Daniel + IA (Claude) · BLOKY y BOB · Al conviviente se le dice «Residente» (T-169, RN-398)
 
-Implementación de la llamada del mismo día:
+Daniel: *no se le dice conviviente sino residente*. Cambia **el nombre que se muestra**, no el identificador.
 
-- **Bloky-Idiky** `feature/T-169-perfiles-visitante-familia`: migración `028` (`relacion_visita`, `patron_visita`,
-  `recurrencia`, `condicion_etaria`, `sale_solo`); reglas RN-398/399; `POST …/invitados` y `…/residentes` (conviviente)
-  guardan y devuelven los campos. Portería / avisos de salida: **después**. `npm run probar` en verde.
-- **App-Idiky** `feature/T-166-T-169-perfiles-y-documento`: aviso de importancia + diálogo de primacía/`corregir: true`
-  (T-166); Mi unidad pide relación, patrón, horas, condición etaria y `saleSolo`.
-- **idiky:** contrato docs/20 §5 actualizado.
+- **Middleware y BLOKY** (Bloky-Idiky `develop` `4739647`, BLOKY Dev `c9f9138.bloky-4739647`): migración común 022 (el
+  catálogo de roles dice «Residente»); textos de Unidades, Portería y el consejo. La API sigue usando `conviviente`.
+- **BOB** (BOB-Idiky `develop` `77af31f`): la ficha de verificación. **Sin desplegar.**
+- **Documentos:** RN-398, glosario, docs/20, avisos a Justo (§13) y a Mary.
+- **Además, a pedido de Justo:** se reinició el primer ingreso a ALICE de Juan Luis Almonacid en BLOKY Dev.
 
-**Sigue:** merge a `develop`, desplegar BLOKY Dev (migración 028), probar con Juan Luis; portería para notificar salidas
-(RN-399).
+**Sigue:** Justo cambia los textos de ALICE («Conviviente» → «Residente»); desplegar BOB cuando Daniel lo pida.
 
-### 2026-11-26 · Justo ↔ Daniel (llamada) · ALICE · Perfiles: visitante (relación + recurrencia) y familia (edad + salida) (RN-398, RN-399)
+### 2026-11-26 · Justo · Middleware + ALICE · Primacía (T-166) y perfiles visitante/familia (RN-399, RN-400)
 
-Segundo acuerdo de la misma llamada, sobre **creación de perfiles** en la unidad:
+Implementación de la llamada del mismo día (nota: Daniel usó **T-169 / RN-398** para el nombre «Residente»; los perfiles
+quedan en **RN-399 / RN-400**):
 
-1. **Habitantes e invitados = mismo tipo de persona** (cuenta ALICE); el visitante es el rol `invitado` (RN-367).
-2. **Visitante:** al crear, preguntar la **relación / subordinación** (lista: trabajador, ayudante, familiar, …); si es
-   **recurrente**; si se toman **horas**; y si entra **una sola vez** o se **repite** (p. ej. una vez a la semana durante
-   algunos meses) para dar el permiso (RN-398; horas ya en RN-392).
-3. **Familia / conviviente:** siempre preguntar **mayor de edad · menor de edad · persona mayor**. Si es persona mayor o
-   menor: si **puede salir solo** del conjunto o hay que **notificar a alguien** si sale sin autorización (seguridad:
-   Alzheimer, niños, etc.) (RN-399).
+- **Bloky-Idiky** `feature/T-169-perfiles-visitante-familia`: migración `028` (relación, patrón, recurrencia, etaria,
+  `sale_solo`); `POST …/invitados` y `…/residentes`. Portería / avisos de salida: **después**.
+- **App-Idiky** `feature/T-166-T-169-perfiles-y-documento`: diálogo de primacía; Mi unidad con relación, días, vigencia,
+  horas, condición etaria y `saleSolo`.
 
-**Documentado** en RN-398/399, avisos y T-169. **Construido** en middleware + ALICE (portería después).
+**Sigue:** alinear textos «Residente» en ALICE; merge/desplegar migración 028; probar Juan Luis (ya reiniciado en Dev).
 
-### 2026-11-26 · Justo ↔ Daniel (llamada) · ALICE · Primacía de los datos personales en el primer ingreso (RN-391)
+### 2026-11-26 · Justo ↔ Daniel (llamada) · ALICE · Perfiles visitante/familia + primacía (RN-391, RN-399, RN-400)
 
-En la llamada acordaron el primer caso del ingreso a **ALICE**:
-
-1. Al **iniciar sesión por primera vez** la app pide los datos personales.
-2. Esos datos **tienen primacía** sobre cualquier otro (p. ej. lo escrito por la Administración): sirven para corregir malas
-   escrituras del nombre o errores en el número de identidad.
-3. Se pueden corregir / fijar **una sola vez**: esa primera vez, **cuando se crean las billeteras**.
-4. Al **aceptar**, hay que **notificar** a la persona que esos datos son importantes y que se cerciore de haberlos puesto bien.
-5. Si más adelante quiere cambiarlos, es un **proceso mayor**: lo **solicita por ALICE**; **no** se aplica solo (RN-395).
-
-**Documentado** en RN-391, docs/20 §0 y §2, avisos `daniel.md` §14 y `justo.md` §12. **Sigue:** T-166 en ALICE (diálogo +
-aviso al aceptar).
+1. Datos del primer ingreso tienen **primacía** y se fijan una vez (RN-391).
+2. **Visitante:** relación, una vez o recurrente (días), vigencia desde–hasta, horas opcionales (RN-399).
+3. **Familia / Residente:** mayor · menor · persona mayor; si aplica, sale solo o notificar (RN-400).
 
 ### 2026-11-25 · Daniel + IA (Claude) · BLOKY y BOB · Sesiones de la app, semana en Reuniones y listas por páginas (T-128, T-168, RN-397)
 

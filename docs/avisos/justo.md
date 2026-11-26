@@ -352,29 +352,37 @@ catálogo.
 
 ---
 
-## 14. Probar primacía del documento con Juan Luis — ⏳ espera a Daniel (2026-11-26)
+## 15. Perfiles de visitante y familia (llamada 2026-11-26) — ✅ decidido; 🟡 código en feature (RN-399, RN-400)
 
-Justo **no tiene acceso al servidor ni a la base**; el reinicio de Juan Luis (SQL) quedó pedido a Daniel en
-[`daniel.md`](./daniel.md) §20. Mientras tanto:
-
-- Corre el app en `feature/T-166-T-169-perfiles-y-documento`.
-- Celular de prueba: **`3104045015`** (`+573104045015`).
-- Documento “de Admin” a contradecir: **CC · 19325950**.
-- Correo SES: **`sotomadev@gmail.com`** (§15 ✅).
-- Cuando Daniel marque §20 ✅, prueba el diálogo de primacía y luego Mi unidad (hace falta también el deploy de T-169).
-
-## 13. Perfiles de visitante y familia (llamada 2026-11-26) — ✅ decidido; 🟡 código en feature (RN-398, RN-399, T-169)
-
-Con Daniel, sobre **creación de perfiles** en Mi unidad:
+Con Daniel, sobre **creación de perfiles** en Mi unidad (nota: **RN-398** lo usó Daniel el mismo día para el nombre
+«Residente»; los perfiles van en **RN-399 / RN-400**):
 
 1. Habitantes e invitados = **mismo tipo de persona** (ALICE); el visitante es `invitado`.
-2. **Visitante:** primero la **relación** (trabajador · ayudante · familiar · …); luego si hay **horas**, y si es **una vez**
-   o **recurrente** (p. ej. semanal durante meses).
-3. **Familia / conviviente:** siempre **mayor · menor · persona mayor**; si menor o persona mayor → ¿sale solo o hay que
-   **notificar** si sale sin autorización? (seguridad).
+2. **Visitante:** relación; una vez o recurrente (días); vigencia desde–hasta; horas opcionales.
+3. **Familia / Residente:** siempre **mayor · menor · persona mayor**; si aplica → ¿sale solo o hay que **notificar**?
 
-Detalle: [`daniel.md`](./daniel.md) §19 · RN-398/399 · T-169 · docs/20 §5. **API y ALICE en ramas feature** (2026-11-26): hay que
-mergear y desplegar BLOKY Dev (migración 028). Portería (avisar si sale quien no puede solo): **después**.
+Detalle: docs/20 §5. **API y ALICE en ramas feature**; falta merge/desplegar migración 028. Portería: **después**.
+
+## 14. Probar primacía del documento con Juan Luis — ✅ reiniciado en Dev (2026-11-26)
+
+Daniel ya reinició el primer ingreso de Juan Luis en BLOKY Dev. Puedes probar:
+
+- App en `feature/T-166-T-169-perfiles-y-documento`.
+- Celular: **`3104045015`** (`+573104045015`).
+- Documento “de Admin” a contradecir: **CC · 19325950**.
+- Correo SES: **`sotomadev@gmail.com`** (§11 ✅).
+- **Sus billeteras siguen creadas.**
+
+## 13. Al conviviente se le dice «Residente» — 🟡 listo en BLOKY, falta ALICE (2026-11-26)
+
+Daniel (2026-11-26): *no se le dice conviviente sino residente*. Regla **RN-398** (T-169 de Daniel).
+
+- **Qué cambia en ALICE:** solo los **textos**. Donde diga «Conviviente» → **«Residente»**. Los cuatro roles:
+  **Propietario · Arrendatario · Residente · Invitado**.
+- **Qué NO cambia:** el contrato. La API sigue con `conviviente`; `"residente"` se acepta al crear como nombre viejo.
+
+---
+
 
 ## 12. Daniel respondió tus cuatro preguntas del documento y del invitado — 🟡 listo en el middleware, falta ALICE (2026-11-25)
 
