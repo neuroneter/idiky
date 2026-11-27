@@ -1,0 +1,245 @@
+# Roles de ALICE — la tabla que manda (Mary, 2026-11-26)
+
+> **Para desarrolladores y agentes de IA: esta tabla es obligatoria.** Define los usuarios de las
+> aplicaciones de IDIKY, quién crea a cada uno y quién lo inactiva. ALICE, BLOKY, BOB y el
+> middleware **se rigen por ella**. **Si necesitas un rol, una marca o un permiso distinto, o si
+> algo de tu código o de otra regla la contradice, no lo cambies: pregúntale a Mary**, que es la
+> dueña de esta tabla. Mientras no responda, se construye lo que dice la tabla.
+>
+> **La fuente original** es el Excel [`roles-de-alice.xlsx`](./roles-de-alice.xlsx) (hoja
+> «Usuarios»). Esta página lo transcribe tal cual para que se pueda buscar y leer en el repositorio.
+> Si los dos no coinciden, manda el Excel; avísale a Mary para corregir la transcripción.
+
+## 1. Los usuarios
+
+| Usuario | Marca de residencia | Quién lo crea | Quién lo inactiva |
+|---|---|---|---|
+| **Administrador Idiky** | No aplica | El **primero** se crea al instalar el sistema (es el dueño); los demás, **otro Administrador Idiky** | **Otro Administrador Idiky**, nunca él mismo; **siempre queda al menos uno activo** |
+| **Administrador Copropiedad** | No aplica | Administrador Idiky | Administrador Idiky |
+| **Delegado** | No aplica | Administrador Idiky | Administrador Idiky, **solo por solicitud directa** a `operaciones@idiky.com`, con el soporte |
+| **Presidente del consejo** | No aplica | Lo elige el consejo entre sus miembros; lo registra el **Administrador Copropiedad** con el acta del consejo | El Administrador Copropiedad con el acta; termina solo con una nueva elección |
+| **Consejero** | No aplica | Lo elige la **asamblea**: queda registrado al cerrar la votación de la elección (PN-28) | Termina solo con la nueva elección; si renuncia, lo registra el Administrador Copropiedad con el acta |
+| **Portería** | No aplica | Administrador Copropiedad | Administrador Copropiedad |
+| **Auxiliar Administrativo** | No aplica | Administrador Copropiedad | Administrador Copropiedad |
+| **Contador** | No aplica | Administrador Copropiedad | Administrador Copropiedad |
+| **Revisor Fiscal** | No aplica | Administrador Copropiedad | Administrador Copropiedad |
+| **Piscinero** | No aplica | Administrador Copropiedad | Administrador Copropiedad |
+| **Aseo** | No aplica | Administrador Copropiedad | Administrador Copropiedad |
+| **Mantenimiento** | No aplica | Administrador Copropiedad | Administrador Copropiedad |
+| **Propietario** | Residente · No Residente ✅ | El Administrador Copropiedad crea **un** propietario; si hay más propietarios, **los crea ese primer propietario** | Igual: el Administrador Copropiedad al primero; los demás, el propietario que creó el Administrador |
+| **Arrendatario** | Residente · Residente Temporal ✅ | Propietario | Propietario |
+| **Inmobiliaria** | No aplica (no vive en la unidad); **solo ve las unidades que le asignan** | Propietario | Propietario |
+| **Operador** | No aplica (no vive en la unidad); **solo ve las unidades que le asignan** | Propietario | Propietario |
+| **Visitante** | Residente Temporal · No Residente (de un día) ✅ | Propietario y arrendatario. **Solo el propietario** puede crear un visitante con marca de **Residente Temporal** | Propietario y arrendatario |
+| **Familiar o acompañante** | Residente · Residente Temporal · No Residente ⏳ · **Residente Recurrente** ✅ (viene ciertos días: empleada, niñera) | **Propietario o arrendatario** | **Quien lo creó, o el perfil superior a quien lo creó** |
+
+## 2. Cómo se lee
+
+- **Usuario** es el papel de la persona en la aplicación. **La marca de residencia** es aparte: dice
+  si esa persona vive en la unidad (**Residente**), si vive por un tiempo (**Residente
+  Temporal**), si no vive ahí (**No Residente**) o, solo para el familiar o acompañante, si
+  viene con frecuencia (**Residente Recurrente**). Un propietario, por ejemplo, puede ser residente o
+  no residente.
+- **El Delegado** (2026-11-26) es el otro perfil raíz de la copropiedad, junto al Administrador
+  Copropiedad, y no es la misma persona que él. Con consejo de administración, es su presidente; sin
+  consejo, lo nombra la asamblea. Lo crea y lo cambia IDIKY desde BOB
+  ([`docs/13`](../13-bob-copropiedades-y-contratos.md) §3).
+- **Los usuarios de la administración** (Portería, Auxiliar Administrativo, Contador, Revisor Fiscal,
+  Piscinero) **los crea y los inactiva el Administrador Copropiedad**, y no llevan marca de
+  residencia.
+- **Nadie se borra: se inactiva**, siempre con quién y cuándo (regla del proyecto).
+
+## 2 bis. Decisiones de Mary sobre la tabla
+
+| # | Fecha | Decisión |
+|---|---|---|
+| 1 | 2026-11-26 | Se incluye al **Delegado** (§1): lo crea el Administrador Idiky y lo inactiva el Administrador Idiky solo por solicitud directa a `operaciones@idiky.com`, con el soporte. **Confirmado por Mary** (*«lo definido para el delegado está okey»*). |
+| 2 | 2026-11-26 | **«Conviviente» no existe** en la legislación ni en la terminología colombiana de propiedad horizontal: *«Conviviente no existe en la legislación o en la terminología colombiana»*. **No se usa** en pantallas, mensajes, documentos ni en el código nuevo. Quien vive en la unidad sin ser propietario ni arrendatario es **Familiar o acompañante** (o Visitante), con su **marca de residencia**. |
+| 3 | 2026-11-26 | **Al familiar o acompañante lo inactiva quien lo creó o el perfil superior a ese** (*«lo inactiva el que lo creó o el perfil superior a este»*). Por ejemplo, si lo creó el arrendatario, lo inactiva el arrendatario o el propietario. **Esta lectura la confirmó Mary** (*«sí, está bien»*). |
+| 6 | 2026-11-26 | **Consolidación con el catálogo de BOB y BLOKY** (§4 ter): queda **Portería** (no «Seguridad»); queda **Auxiliar Administrativo** (no «Secretaría»); se **crea Piscinero**; se **agregan Aseo, Mantenimiento, Presidente del consejo y Consejero**; queda **Arrendatario**, que es el de BLOKY «Arrendatario · solo vivir»; se incluye **Inmobiliaria y operador**, que **reemplaza** a «Arrendatario · operación completa»; queda **Familiar o acompañante** y se **elimina «conviviente»**; queda **Visitante** (no «Invitado»); se **agrega la marca de residencia** como dato. |
+| 7 | 2026-11-26 | **Quién crea e inactiva a los cinco nuevos**: Presidente del consejo, lo elige el consejo y lo registra el Administrador Copropiedad con el acta; Consejero, lo elige la asamblea (queda al cerrar la votación); Aseo y Mantenimiento, el Administrador Copropiedad; Inmobiliaria y operador, el Propietario (no vive en la unidad). Propuesta aceptada por Mary (*«sí, déjalo así»*). |
+| 8 | 2026-11-26 | **Inmobiliaria y Operador son dos roles distintos**, y cada uno **solo ve lo de las unidades que le asignan** (*«son dos roles diferentes y solo ven lo de las unidades asignadas»*). Los dos los crea e inactiva el Propietario (decisión 7). |
+| 9 | 2026-11-26 | **Marcas de residencia: valen las reglas de octubre** (*«tienes razón para la 1, 2 y 3, actualizar la tabla; confirmo lo mencionado en octubre»*): el **propietario** es Residente o No Residente (no hay propietario temporal); el **arrendatario** es Residente o Residente Temporal (arrienda para vivir ahí); el **visitante** es de un día (No Residente) o Residente Temporal, nunca Residente. |
+| 10 | 2026-11-26 | **El visitante frecuente se reemplaza por el familiar o acompañante** (*«visitante frecuente se reemplaza por familiar o acompañante»*): quien viene ciertos días (empleada, niñera) es **familiar o acompañante con marca Residente Recurrente**; escoge los días, entra con código esos días y no necesita la app. |
+| 4 | 2026-11-26 | **Al familiar o acompañante lo crean el propietario o el arrendatario** (*«lo pueden crear el propietario o arrendatario»*). |
+| 5 | 2026-11-26 | **Administrador Idiky**, el rol más alto (el dueño, el equipo de IDIKY): el primero se crea al instalar el sistema; los demás los crea otro Administrador Idiky. Lo inactiva **otro** Administrador Idiky, nunca él mismo, y **siempre queda al menos uno activo**: así IDIKY nunca queda sin dueño y quien se va o pierde su clave se bloquea el mismo día. Propuesta aceptada por Mary (*«sí, déjalo así»*). |
+
+## 3. Lo que la tabla todavía no dice
+
+*(Nada: la tabla quedó completa el 2026-11-26, con los permisos de todos los usuarios. Lo que choca
+con otros sistemas está en la §4 y la §4 ter.)*
+
+## 4. Lo que hoy choca con la tabla — para que Mary y Daniel lo concilien
+
+**No lo resuelvas por tu cuenta.** Hasta que Mary y Daniel lo decidan, no se construye nada nuevo que
+contradiga la tabla.
+
+| Dónde | Qué dice hoy | Qué dice la tabla |
+|---|---|---|
+| RN-366 y RN-398 (`docs/05-modelo-de-datos.md`), BLOKY y BOB | Cuatro roles en la unidad: Propietario · Arrendatario · **Residente** (identificador `conviviente`, que según la decisión 2 **no debe existir**: hay que cambiarlo en la API, la matriz y la base) · **Invitado** | **Propietario · Arrendatario · Visitante · Familiar o acompañante**, y «Residente» es una **marca de residencia**, no un rol |
+| RN-366 | El invitado tiene fechas | El **Visitante** con marca de **Residente Temporal** solo lo crea el propietario |
+| La maqueta `apps/pwa` (`dominio/tipos.ts`, `RolResidencia`) | `propietario` · `arrendatario` · `familiar` · `autorizado` | Falta «Visitante» como usuario de la unidad; «autorizado» no está en la tabla |
+| `docs/03-actores-y-roles.md` | Residente · Propietario no residente · Administrador · Portería · Consejo | Faltan Auxiliar Administrativo, Contador, Revisor Fiscal y Piscinero; el consejo no es un usuario de la tabla |
+| `docs/23-propietario-arrendatario-y-vinculos.md` (Justo) | Propietario · arrendatario · conviviente · invitado | Lo mismo que la primera fila |
+
+## 4 ter. La tabla frente al catálogo de BOB y BLOKY — ✅ consolidada por Mary (decisión 6)
+
+Leído el 2026-11-26 en `Bloky-Idiky`, rama `develop` (`apps/bloky-api/src/permisos/inicial.ts`): es
+el catálogo con el que arranca el middleware y que se edita en BOB (RN-333, ADR-0034).
+
+| Tabla de Mary | Catálogo de BOB y BLOKY (`id`, nombre en pantalla) | Qué hay que decidir |
+|---|---|---|
+| Administrador Idiky | No está en el catálogo: son los usuarios de Strapi en BOB (el equipo de IDIKY, con el rol de soporte para impersonar) | Nada: queda fuera del catálogo |
+| Administrador Copropiedad | `administrador`, Administrador | Coinciden |
+| Delegado | `delegado`, Delegado | Coinciden |
+| Portería | `seguridad`, Seguridad | ✅ Queda **Portería** |
+| Auxiliar Administrativo | `secretaria`, Secretaría | ✅ Queda **Auxiliar Administrativo** |
+| Contador | `contador`, Contador | Coinciden |
+| Revisor Fiscal | `revisor_fiscal`, Revisor fiscal | Coinciden |
+| Piscinero | **No existe** | ✅ **Se crea** |
+| *(no estaba)* | `aseo`, Aseo · `mantenimiento`, Mantenimiento | ✅ **Se agregan** a la tabla |
+| *(no estaba)* | `presidente_consejo`, Presidente del consejo · `consejero`, Consejero | ✅ **Se agregan** a la tabla |
+| Propietario | `propietario`, Propietario | Coinciden |
+| Arrendatario | **Dos**: `arrendatario_operacion` (operación completa) y `arrendatario_solo_vivir` (solo vivir) | ✅ **Arrendatario** = «solo vivir»; «operación completa» lo **reemplazan la Inmobiliaria y el Operador**, dos roles distintos (decisión 8) |
+| Familiar o acompañante | `conviviente`, se muestra «Residente» | ✅ Queda **Familiar o acompañante**; **se elimina `conviviente`** |
+| Visitante | `invitado`, Invitado | ✅ Queda **Visitante** |
+| Marca de residencia | **No existe** como dato | ✅ **Se agrega** |
+
+**La matriz sembrada tampoco coincide con la §4 bis.** Por ejemplo, `conviviente` reserva y radica
+PQRS, y `contador` solo ve pagos y paz y salvo. Se concilia cuando Mary cierre la tabla de arriba.
+
+## 4 bis. Qué puede ver y hacer cada usuario — ✅ CONFIRMADA por Mary (2026-11-26)
+
+> **Es obligatoria desde el 2026-11-26**: Mary respondió las seis dudas (abajo) y confirmó el resto.
+> La aplican la matriz de BOB y el middleware (ADR-0034: Ver · Crear · Editar · Anular, por rol y
+> módulo), ALICE y BLOKY. Un cambio se le pregunta a Mary. **Lo que fija la ley no se configura** (quién vota, quórum,
+> poderes): manda la Ley 675. Las celdas con ✅ ya las confirmó Mary.
+
+**Cómo se lee:** **G** gestiona todo el edificio (ve, crea, edita y anula) · **V** ve todo el
+edificio · **S** lo de su unidad: lo ve y lo pide · **s** solo ve lo de su unidad · **—** no lo ve:
+**no se le muestra** (Mary, 2026-11-20) · **Soporte** ✅ solo con pase de impersonación, que queda
+registrado (ADR-0034; confirmado por Mary).
+
+Columnas: **AI** Administrador Idiky · **AC** Administrador Copropiedad · **Del** Delegado ·
+**Aux** Auxiliar Administrativo · **Cont** Contador · **RF** Revisor Fiscal · **Port** Portería ·
+**Pisc** Piscinero · **Prop** Propietario · **Arr** Arrendatario · **Fam** Familiar o acompañante ·
+**Vis** Visitante.
+
+| Módulo | AI | AC | Del | Aux | Cont | RF | Port | Pisc | Prop | Arr | Fam | Vis |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1. Contrato y alta de la copropiedad (BOB) | G | V | V | — | — | — | — | — | — | — | — | — |
+| 2. Estructura, unidades y parametrización | Soporte | G | G | V | V | V | — | — | — | — | — | — |
+| 3. Usuarios: crear e inactivar (según la §1) | G | G | G | V | — | — | — | — | S | S | — | — |
+| 4. Cartera: cuotas, estado de cuenta, pagos y acuerdos | Soporte | G | G | V ✅ | G | V | — | — | S | S | — | — |
+| 5. Paz y salvo y certificados | Soporte | G | G | Prepara ✅ ⁹ | G | V | — | — | S | S | — | — |
+| 6. Contabilidad (la contable) | — | V | V | — | G | V | — | — | — | — | — | — |
+| 7. Cuentas claras e informes | — | G | G | V | G | V | — | — | V | V | V | — |
+| 8. Asambleas: citación, documentos, asistencia y actas | Soporte | G | G | V | V | V | — | — | S | s ¹ | — | — |
+| 9. Votar y dar poder | — | — | — | — | — | — | — | — | Ley | Con poder ¹ | — | — |
+| 10. Reservas de zonas comunes | Soporte | G | G | G | — | — | V | V ² | S | S | — ✅ | — |
+| 11. PQRS | Soporte | G | G | G | — | — ✅ | — | — | S | S | — ✅ | — |
+| 12. Comunicados, encuestas y calendario | Soporte | G | G | G | V | V | V | V | V ³ | V ³ | V | V ⁴ |
+| 13. Visitantes y accesos | Soporte | V | V | V | — | — | G | — | S | S | s | s ⁵ |
+| 14. Correspondencia y objetos perdidos | Soporte | G | G | G | — | — | G | — | s | s | s | — |
+| 15. Minuta y novedades | Soporte | V | V | V | — | V | G | S ² | — | — | — | — |
+| 16. Trasteos y obras en apartamentos | Soporte | G | G | G | — | — | V ⁶ | — | S | S | — | — |
+| 17. Documentos y proyectos del edificio | Soporte | G | G | G | V | V | — | — | V | V | V | — |
+| 18. Pedir ayuda | — | V | V | V | — | — | G ⁷ | — | S | S | S | S ⁴ |
+| 19. Clasificados entre vecinos | Soporte | G ⁸ | G ⁸ | — | — | — | — | — | S | S | S | — |
+| 20. Vehículos y mascotas | Soporte | G | G | G | — | — | V | — | S | S | s | — |
+
+¹ El arrendatario no vota: la asamblea es de propietarios. Ve la asamblea y vota **solo si tiene
+poder** del propietario (RN-30). ² El piscinero, solo lo de la piscina: sus reservas y las novedades
+que registra. ³ Responde las encuestas de su unidad (una por unidad). ⁴ Solo el visitante con marca
+de **Residente Temporal**. ⁵ Su pase de entrada. ⁶ Marca el trasteo como realizado. ⁷ Atiende el
+pedido de ayuda. ⁸ Modera: retira un aviso que no cumple las normas. ⁹ El Auxiliar Administrativo **prepara** el paz y salvo o el certificado, pero **no sale hasta que lo aprueba el Administrador Copropiedad** (o el Delegado).
+
+**Para que Mary decida:**
+1. ✅ **Respondida (Mary, 2026-11-26):** el **Administrador Idiky entra a los datos de la copropiedad
+   solo como soporte**. Llega a toda la información (*«tiene el poder de la información»*), pero
+   antes **abre un pase con el motivo**, y queda quién entró, a qué edificio, cuándo, por qué y qué
+   hizo (ADR-0034). Así IDIKY responde con pruebas si una copropiedad pregunta quién miró sus datos
+   (Ley 1581).
+2. ✅ **Respondida (Mary, 2026-11-26):** el **Auxiliar Administrativo solo ve la cartera** (*«solo ve la cartera»*): no registra pagos, ni acuerdos, ni ajustes.
+3. ✅ **Respondida (Mary, 2026-11-26):** el Familiar o acompañante **no puede reservar zonas comunes ni radicar PQRS** (*«no puede reservar zonas comunes y radicar PQRS»*).
+4. ✅ **Respondida (Mary, 2026-11-26):** el **Revisor Fiscal no ve las PQRS**; si necesita una para su control, se la pide a la administración (opción A).
+6. ✅ **Respondida (Mary, 2026-11-26):** el **Auxiliar Administrativo sí emite paz y salvos y
+   certificados, pero los debe aprobar el administrador** (*«puede emitir paz y salvos y
+   certificados pero lo debe aprobar el administrador»*).
+5. ✅ **Respondida (Mary, 2026-11-26):** el **Piscinero no necesita nada más** (*«el piscinero no necesita nada más»*): su columna queda como está.
+
+### Los usuarios nuevos (decisión 6) — ✅ CONFIRMADOS por Mary (2026-11-26)
+
+**Mary, 2026-11-26:** *«confirmo los permisos de Presidente del consejo, Consejero, Aseo y
+Mantenimiento»*: esas cuatro columnas son **obligatorias**. Después confirmó las de la **Inmobiliaria y el
+Operador** (*«el resto queda así, confirmo»*). **Toda la tabla es obligatoria.** Mismas letras y mismos módulos de arriba. **Pres** Presidente del consejo · **Cons** Consejero ·
+**Aseo** · **Mant** Mantenimiento · **Inmo** Inmobiliaria · **Oper** Operador. La Inmobiliaria y el
+Operador **solo ven las unidades que les asignan** (decisión 8). El Presidente y el Consejero
+**conservan además lo que tienen como propietarios**.
+
+| Módulo | Pres | Cons | Aseo | Mant | Inmo | Oper |
+|---|---|---|---|---|---|---|
+| 1. Contrato y alta de la copropiedad (BOB) | — | — | — | — | — | — |
+| 2. Estructura, unidades y parametrización | V | V | — | — | — | — |
+| 3. Usuarios: crear e inactivar | — | — | — | — | S ¹³ | S ¹³ |
+| 4. Cartera: cuotas, estado de cuenta, pagos y acuerdos | V | V | — | — | S | — |
+| 5. Paz y salvo y certificados | V | V | — | — | S | — |
+| 6. Contabilidad (la contable) | V | V | — | — | — | — |
+| 7. Cuentas claras e informes | V | V | — | — | s ✅ ¹⁴ | — |
+| 8. Asambleas: citación, documentos, asistencia y actas | V | V | — | — | Con poder ¹ | — |
+| 9. Votar y dar poder | Ley | Ley | — | — | Con poder ¹ | — |
+| 10. Reservas de zonas comunes | V | V | V ¹⁰ | V ¹⁰ | S | S |
+| 11. PQRS | V | V | — | V E ¹¹ | S | S |
+| 12. Comunicados, encuestas y calendario | V | V | V | V | V | V |
+| 13. Visitantes y accesos | — | — | — | — | S | S |
+| 14. Correspondencia y objetos perdidos | — | — | — | — | s | s |
+| 15. Minuta y novedades | V | V | S ¹² | S ¹² | — | — |
+| 16. Trasteos y obras en apartamentos | V | V | — | V | S | — |
+| 17. Documentos y proyectos del edificio | V | V | — | V | V | V |
+| 18. Pedir ayuda | — | — | — | — | — | S |
+| 19. Clasificados entre vecinos | — | — | — | — | — | — |
+| 20. Vehículos y mascotas | — | — | — | — | — | s |
+
+¹⁰ Para alistar o cerrar la zona. ¹¹ Las de daños: las ve y las atiende (registra lo que hizo).
+¹² Registra las novedades de su trabajo. ¹³ Crea y retira a los **visitantes** de las unidades que le asignan.
+¹⁴ **Mary, 2026-11-26:** en las cuentas claras, la Inmobiliaria **solo ve lo de la unidad o las
+unidades a su cargo**, no el informe de todo el edificio.
+
+**La diferencia (confirmada por Mary):** la **Inmobiliaria** maneja el arriendo (paga la administración, pide paz y salvo, trasteos) y el
+**Operador** maneja la estadía de la gente en la unidad (visitantes y huéspedes, reservas, PQRS), sin
+la plata.
+
+## 4 quater. Cómo quedó en la maqueta (`apps/pwa`, 2026-11-26)
+
+- La tabla está, celda por celda, en `apps/pwa/src/dominio/permisos.ts` (PN-29). Una prueba la compara.
+- El demo tiene un perfil por usuario: Delegada, Presidenta del consejo, Consejero, Auxiliar
+  Administrativa, Contador, Revisora Fiscal, Piscinero, Aseo, Mantenimiento (consola) e Inmobiliaria
+  y Operador (ALICE), además de los que ya había.
+- **El piscinero solo ve las reservas de la piscina** (Mary, 2026-11-26): la reserva y el calendario,
+  sin el informe ni las zonas. La copropiedad marca cuál zona es la piscina.
+- **Lo que la maqueta todavía no hace**, y el producto sí debe hacer: que Aseo y Mantenimiento **registren sus
+  novedades** en la minuta (hoy la ven); que el Mantenimiento atienda las PQRS de daños; la
+  contabilidad es la contable de Jeimy, no la consola.
+- **La marca de residencia quedó decidida** (decisiones 9 y 10) y aplicada en la maqueta, donde se
+  llama «condición»: el visitante frecuente pasó a ser familiar o acompañante, **residente recurrente**.
+- ⏳ **Pendiente de Mary:** la tabla le da al familiar o acompañante también **No Residente**; el
+  2026-10-02 Mary había dicho que la familia «vive ahí» (residente o temporal). La maqueta sigue sin
+  No Residente para el familiar hasta que Mary lo confirme.
+
+## 5. Historia
+
+| Fecha | Qué | Quién |
+|---|---|---|
+| 2026-11-26 | Primera versión, desde `roles-de-alice.xlsx` | Mary |
+| 2026-11-26 | Se agrega el **Delegado** (en el Excel y aquí), con lo que dice `docs/13` §3 | Mary |
+| 2026-11-26 | Quién inactiva al **familiar o acompañante** (en el Excel y aquí) | Mary |
+| 2026-11-26 | Quién crea al **familiar o acompañante** (en el Excel y aquí) | Mary |
+| 2026-11-26 | Quién crea e inactiva al **Administrador Idiky** (en el Excel y aquí) | Mary |
+| 2026-11-26 | **Propuesta** de qué puede ver y hacer cada usuario (§4 bis), por confirmar | IA, para Mary |
+| 2026-11-26 | Mary responde las seis dudas y **confirma la tabla de permisos** (§4 bis) | Mary |
+| 2026-11-26 | **Consolida** la tabla con el catálogo de BOB y BLOKY: cinco usuarios nuevos y los nombres que quedan (decisión 6; en el Excel y aquí) | Mary |
+| 2026-11-26 | Quién crea e inactiva a los cinco usuarios nuevos (decisión 7; en el Excel y aquí) | Mary |
+| 2026-11-26 | Inmobiliaria y Operador, dos roles (decisión 8). **Confirma los permisos** de Presidente del consejo, Consejero, Aseo y Mantenimiento | Mary |
+| 2026-11-26 | Confirma los permisos de la Inmobiliaria (cuentas claras solo de sus unidades) y del Operador. **La tabla queda completa** | Mary |
+| 2026-11-26 | **Aplicada en la maqueta** (PN-29, §4 quater) | IA, con Mary |
+| 2026-11-26 | El piscinero solo ve la piscina; marcas de residencia de octubre; el visitante frecuente pasa a familiar o acompañante, residente recurrente (decisiones 9 y 10) | Mary |

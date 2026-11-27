@@ -113,6 +113,76 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-11-26 · Mary + IA (Claude) · La tabla de roles y permisos, en la maqueta (PN-29)
+
+La tabla obligatoria de Mary quedó en `apps/pwa/src/dominio/permisos.ts` (18 usuarios × 20 módulos,
+con una prueba que la compara con `recursos/roles-de-alice.md`). La consola y ALICE **muestran a cada
+perfil solo lo suyo**; en la consola, lo que solo puede ver sale con «puedes ver, no cambiar». Perfiles
+nuevos en el demo (semilla 54): Delegada, Presidenta del consejo, Consejero, Auxiliar, Contador,
+Revisora Fiscal, Piscinero, Aseo, Mantenimiento, Inmobiliaria Habitar (301 y 502) y Estadías Medellín
+(602). El **auxiliar prepara** el paz y salvo y el certificado de pagos y **los aprueba el
+administrador** («Te esperan»). El familiar ya no registra visitas. Pruebas: `permisos.spec.ts`, y se
+ajustaron tres que esperaban lo que la tabla ahora prohíbe al familiar. **Después (Mary):** el **piscinero solo ve las reservas de la piscina**; el demo tiene ahora la zona
+«Piscina» (semilla 55). **Marca de residencia (Mary):** valen sus reglas del 2026-10-02 para propietario, arrendatario y
+visitante, y el **visitante frecuente pasa a ser familiar o acompañante, residente recurrente**
+(`dominio/reglas.ts`, `CONDICIONES` y `saleConCodigo`; se ajustaron cuatro pruebas de `usuarios.spec.ts`
+y una de `reservas.spec.ts` que creaba otra «Piscina»). **Pendiente de Mary:** si el familiar puede ser
+No Residente, como dice la tabla.
+
+### 2026-11-26 · Mary + IA (Claude) · Roles consolidados con BOB y BLOKY (tabla de roles, decisión 6)
+
+Se comparó la tabla de Mary con el catálogo que siembra el middleware (`Bloky-Idiky`, `develop`,
+`apps/bloky-api/src/permisos/inicial.ts`) y Mary decidió (§4 ter): **Portería** (no Seguridad),
+**Auxiliar Administrativo** (no Secretaría), se crea **Piscinero**, se agregan **Aseo, Mantenimiento,
+Presidente del consejo y Consejero**, **Arrendatario** = «solo vivir», **Inmobiliaria y operador**
+reemplaza a «Arrendatario · operación completa», **Familiar o acompañante** y se **elimina
+`conviviente`**, **Visitante** (no Invitado) y se **agrega la marca de residencia**. En el Excel y en
+la página. **Decisión 7:** quién crea e inactiva a los cinco nuevos (Presidente del consejo y Consejero con el acta y la elección; Aseo y Mantenimiento, el Administrador Copropiedad; Inmobiliaria y operador, el Propietario). **Decisión 8:** **Inmobiliaria** y **Operador** son dos roles distintos y solo ven las unidades que les asignan. Mary **confirmó los permisos** del Presidente del consejo, el Consejero, Aseo y Mantenimiento. En las cuentas claras, la **Inmobiliaria solo ve lo de sus unidades**. Mary confirmó también los de la Inmobiliaria y el Operador: **la tabla de roles y permisos quedó completa y obligatoria**. **Sigue:** aplicarla en la maqueta y que Daniel la lleve a BOB y al middleware. **Para Daniel:**
+llevarlo al catálogo de BOB y del middleware (cambia RN-333, RN-366, RN-398).
+
+### 2026-11-26 · Mary + IA (Claude) · Permisos por usuario: propuesta y confirmación (tabla de roles §4 bis)
+
+Se propuso qué ve y hace cada uno de los 12 usuarios en 20 módulos
+([`recursos/roles-de-alice.md`](./recursos/roles-de-alice.md) §4 bis), **por confirmar**. Mary ya
+respondió tres dudas: el **Familiar o acompañante no reserva zonas comunes ni radica PQRS**, el
+**Piscinero no necesita nada más** que lo de la piscina y el **Auxiliar Administrativo solo ve la
+cartera** y el **Revisor Fiscal no ve las PQRS** (las pide a la administración si las necesita). El
+**Administrador Idiky entra a los datos solo como soporte**: con pase, motivo y rastro (ADR-0034).
+El **Auxiliar Administrativo prepara paz y salvos y certificados, y los aprueba el administrador**.
+**La tabla de permisos quedó CONFIRMADA y es obligatoria.** **Sigue:** aplicarla en la maqueta y
+que Daniel la lleve a la matriz de BOB y al middleware. Cuando
+confirme la matriz completa, se aplica en la maqueta (hoy el familiar sí reserva y radica PQRS) y
+pasa a Daniel para la matriz de BOB y el middleware (ADR-0034).
+
+### 2026-11-26 · Mary + IA (Claude) · Quién inactiva al familiar o acompañante (tabla de roles, decisión 3)
+
+Mary: al familiar o acompañante **lo inactiva quien lo creó o el perfil superior a ese** (si lo creó
+el arrendatario, también el propietario). Quedó en el Excel y en
+[`recursos/roles-de-alice.md`](./recursos/roles-de-alice.md). Mary confirmó también lo del Delegado.
+**Actualización (decisión 4):** al familiar o acompañante **lo crean el propietario o el arrendatario**. **Decisión 5:** al **Administrador Idiky** el primero se crea al instalar; los demás los crea e inactiva otro Administrador Idiky, nunca él mismo, y siempre queda al menos uno activo. **Para Daniel:** aplicarlo en BOB. **Falta:** qué puede hacer cada usuario.
+
+### 2026-11-26 · Mary + IA (Claude) · «Conviviente» no existe (tabla de roles, decisión 2)
+
+Mary: *«Conviviente no existe en la legislación o en la terminología colombiana».* Quedó como
+decisión 2 en [`recursos/roles-de-alice.md`](./recursos/roles-de-alice.md) §2 bis: no se usa en
+pantallas, mensajes, documentos ni código nuevo; quien vive en la unidad sin ser propietario ni
+arrendatario es **Familiar o acompañante** (o Visitante), con su marca de residencia. Nota en el
+glosario (`docs/02`). La maqueta `apps/pwa` no usa la palabra. **Para Daniel:** el identificador
+`conviviente` de RN-366/RN-398 (API, matriz de BOB y base de BLOKY) hay que cambiarlo; conciliar con
+Mary junto con el resto de la §4.
+
+### 2026-11-26 · Mary + IA (Claude) · La tabla de roles de ALICE, en `docs/recursos/`
+
+Mary entregó la tabla de usuarios de ALICE (`docs/recursos/roles-de-alice.xlsx`, transcrita en
+[`recursos/roles-de-alice.md`](./recursos/roles-de-alice.md)): once usuarios, su marca de residencia
+(Residente, Residente Temporal, No Residente, Residente Recurrente), quién los crea y quién los
+inactiva. **Es obligatoria para todos los repositorios; un cambio se le pregunta a Mary** (quedó en
+`CLAUDE.md`, en el índice `docs/README.md` y en `docs/03`). **Para Daniel y Justo:** choca con
+RN-366/RN-398 (Residente e Invitado como roles; en la tabla «Residente» es una marca, y los usuarios
+de la unidad son Propietario, Arrendatario, Visitante y Familiar o acompañante) — conciliar con
+Mary antes de seguir construyendo sobre esos roles (§4 de la página). **Para Mary:** completar quién
+crea e inactiva al familiar o acompañante y al Administrador Idiky, y decir si el Delegado sigue (§3). **Actualización:** Mary incluyó al **Delegado** (lo crea y lo cambia el Administrador Idiky desde BOB, por solicitud a `operaciones@idiky.com`; `docs/13` §3), en el Excel y en la página.
+
 ### 2026-11-26 · Mary + IA (Claude) · El acta con los elegidos y los cargos del edificio (PN-28)
 
 Al citar una elección se fijan los puestos (consejo y comité: impar de 3 o más; revisor fiscal: 1).
