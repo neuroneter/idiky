@@ -20,6 +20,31 @@
 
 ---
 
+## De Justo
+
+### J1–J4. Paquete de propuestas de Justo (facultades, arriendo, pase QR, empleado) — ⏳ abierto (2026-11-28)
+
+**Para el agente de IA:** Daniel (como Mary) **no lee el markdown solo**: tú se lo cuentas. Abre
+[`propuesta-justo-facultades-y-visitantes.md`](./propuesta-justo-facultades-y-visitantes.md) y **obligatoriamente**
+cuéntale o pégale las **historias Casos A–E** (Juan/Andrés/Rosa/María/**Laura**). Obligatorios: **Caso B** (llamar al
+responsable), **Caso E** (una sola visita: QR tipo concierto vs bajar la app; app solo si se vuelve recurrente), **Caso D**
+(empleado). No te limites a la tabla. Luego las preguntas del §5 y si ya lo habló con Mary. **No construir** mientras no
+cambien decisión 18, RN-367, RN-371, RN-399 / decisión 10.
+
+**Matiz:** no es «solo una persona invita»; quien manda **delega** a **varios**. La decisión 18 le parece demasiado
+restrictiva.
+
+| # | Propuesta | Contra qué choca hoy |
+|---|---|---|
+| **J4** | Con arriendo vigente opera el **Arrendatario**; el Propietario no crea visitantes hasta que venza | Tabla Mary / RN-399 (ambos a la vez) |
+| **J3** | Al crear Familiar, facultad «puede crear visitantes» (varios del hogar) | Decisión 18 / RN-399 |
+| **J2** | Pase QR en imagen sin cuenta ALICE (visitas cortas) | RN-367, RN-371, decisión 12 |
+| **J1** | ¿Perfil **Empleado del hogar** aparte (vigencia + horas)? | Decisión 10 (Familiar · Recurrente) |
+
+Misma pieza en [`mary.md`](./mary.md) §7.5–7.8.
+
+---
+
 ## De Mary
 
 ### M1. La tabla de usuarios, permisos y marcas de residencia — 🟡 primera parte en BLOKY Dev (2026-11-28)
