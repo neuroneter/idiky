@@ -352,6 +352,22 @@ catálogo.
 
 ---
 
+## 14d–e. Paquete para Mary/Daniel: facultades, arriendo, pase QR, empleado — ⏳ anotado (2026-11-28)
+
+[`propuesta-justo-facultades-y-visitantes.md`](./propuesta-justo-facultades-y-visitantes.md). Los agentes de Mary/Daniel
+tienen orden de **contarles las historias A–E** (incluye Laura / QR sin app para una sola visita). Choca con decisión 18,
+RN-399, RN-367/371; empleado vs decisión 10. **No construyas** hasta que respondan.
+
+---
+
+## 14c. Pregunta abierta: limpieza / niñera / quien trabaja en el apto — ⏳ anotada para Mary y Daniel (2026-11-28)
+
+Dejaste la duda en el arnés: ¿esas personas están bien como **Familiar o acompañante · Residente Recurrente** (tabla de
+Mary, decisión 10), o falta un perfil propio? Misma pregunta en [`mary.md`](./mary.md) §7.5 y [`daniel.md`](./daniel.md)
+(J1). **Mientras no respondan:** no inventes un usuario «Trabajador» en ALICE.
+
+---
+
 ## 14. Cambia el contrato de «Mi unidad»: `conviviente` ahora es `familiar` — 🟡 listo en BLOKY Dev, falta ALICE (2026-11-28)
 
 **Reemplaza el aviso 13.** Mary definió la tabla de usuarios que manda para todos los repositorios

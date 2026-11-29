@@ -419,6 +419,13 @@ texto o configuración.
   queda más de 7 días. La familia del arrendatario y su visitante frecuente entran sin esa
   aprobación. Si la respuesta es sí, cambia RN-60 y `requiereAprobacionPropietario`. → *(Mary
   decide; no se construye nada todavía)*
+- **¿Limpieza, niñera y quien trabaja en el apto son un usuario propio, o el Familiar recurrente
+  basta?** (abierta por Justo el 2026-11-28; avisos [`mary.md`](./avisos/mary.md) §7.5 y
+  [`daniel.md`](./avisos/daniel.md) J1). La tabla de Mary (decisión 10) ya dice que el visitante
+  frecuente pasó a **Familiar o acompañante · Residente Recurrente** (empleada, niñera). Justo
+  no lo ve contemplado como caso claro al construir Mi unidad (solo ve Propietario, Arrendatario,
+  Familiar, Visitante, Inmobiliaria, Operador). → *(Mary confirma o redefine; mientras tanto no se
+  inventa un rol «Trabajador» de unidad)*
 
 ## 5. Técnico
 

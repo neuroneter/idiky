@@ -113,6 +113,29 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-11-28 · Justo + IA (Cursor) · Propuesta unificada: facultades, arriendo, pase QR y empleado (pendiente Mary/Daniel)
+
+Paquete abierto para discutir (avisos `mary.md` §7.5–7.8, `daniel.md` J1–J4). Texto con historias A–E (Juan/Andrés/Rosa/
+María/Laura) y orden a los agentes de **contar las historias**, no solo un resumen:
+[`avisos/propuesta-justo-facultades-y-visitantes.md`](./avisos/propuesta-justo-facultades-y-visitantes.md). Incluye:
+facultades al familiar; arriendo → manda el arrendatario; pase QR sin app para visita única (Caso E); ¿perfil Empleado
+aparte? Choca con decisión 10/12/18, RN-367/371/399. **No se construye** hasta que Mary y Daniel respondan.
+
+### 2026-11-28 · Justo + IA (Cursor) · Propuesta de pase QR sin app (choca con RN-367/371)
+
+Justo propone, para visitas cortas, un pase en imagen/QR compartible (datos básicos, sin cuenta ALICE). **Contradice**
+RN-367, RN-371 y la decisión 12 de Mary (visitante con app; pase rotativo; no reenviar foto). Anotado para reabrir con
+Mary y Daniel: [`mary.md`](./avisos/mary.md) §7.6, [`daniel.md`](./avisos/daniel.md) J2, [`justo.md`](./avisos/justo.md) §14d.
+No se construye encima del contrato vigente.
+
+### 2026-11-28 · Justo + IA (Cursor) · Pregunta abierta: quien trabaja en el apto (limpieza, niñera)
+
+Justo no ve claro, en el diseño de usuarios de la unidad (T-170), dónde quedan las personas que **trabajan en la
+propiedad** (limpieza, niñera, etc.). Dejó la pregunta en el arnés para Mary y Daniel: avisos
+[`mary.md`](./avisos/mary.md) §7.5, [`daniel.md`](./avisos/daniel.md) J1, [`justo.md`](./avisos/justo.md) §14c y
+[`12-levantamiento-pendiente.md`](./12-levantamiento-pendiente.md) §4. Mientras no respondan, ALICE no inventa un perfil
+«Trabajador»; la lectura vigente de la tabla sigue siendo Familiar + marca Residente Recurrente (decisión 10).
+
 ### 2026-11-28 · Daniel + IA (Claude) · Middleware y BLOKY · La Inmobiliaria y el Operador de una unidad (T-170, RN-401)
 
 Tercera entrega de la tabla de Mary.

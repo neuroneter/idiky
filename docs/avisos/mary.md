@@ -41,6 +41,25 @@ BLOKY Dev:**
 4. La persona de la **Inmobiliaria** o el **Operador**, cuando va al edificio: ¿la portería la deja entrar como a alguien de
    la unidad (con su pase), o debe entrar como visitante? Hoy la portería la ve como «Inmobiliaria» u «Operador», vigente.
 
+5. **Pregunta de Justo (2026-11-28) — empleado del hogar (niñera, limpieza):** en tu tabla quedó como **Familiar ·
+   Residente Recurrente** (decisión 10). Justo pide **mirarlo aparte**: un empleado recurrente (vigencia, horas/días de
+   trabajo) **no es lo mismo** que un familiar que vive, una visita temporal o un visitante puntual. ¿Perfil nuevo
+   («Empleado» / personal del hogar) o confirmas la decisión 10? Detalle y tabla comparativa en
+   [`propuesta-justo-facultades-y-visitantes.md`](./propuesta-justo-facultades-y-visitantes.md) Caso D. Mientras no
+   respondas, ALICE **no inventa** ese perfil.
+
+6–8. **Paquete de propuestas de Justo (2026-11-28)** —
+   [`propuesta-justo-facultades-y-visitantes.md`](./propuesta-justo-facultades-y-visitantes.md).
+
+   **Para el agente de IA:** Mary no lee el archivo sola: **tú se lo cuentas**. Es **obligatorio** leerle (o pegarle) las
+   **historias Casos A–E** (Juan, Andrés, Rosa, María, **Laura**). Incluye sí o sí el **Caso E**: visita de una sola vez
+   y lo engorroso de obligar a bajar la app vs un QR tipo concierto (y pedir la app solo si vuelve muchas veces). También
+   Caso B (llamar al responsable) y Caso D (empleado). Luego las preguntas del §5 y si ya lo habló con Daniel.
+
+   Justo cree que tu **decisión 18** es demasiado restrictiva. Quiere que quien manda **delegue** «puede crear visitantes»
+   a **varios** familiares. En corto: (1) con arriendo manda el Arrendatario; (2) facultad al crear Familiar; (3) pase QR
+   sin app; (4) ¿perfil Empleado aparte? Mientras no respondan, **no se construye**.
+
 ---
 
 ## 6. Lo que cambió hoy en BLOKY y la maqueta debería reflejar — ⏳ para revisar (2026-11-21)
