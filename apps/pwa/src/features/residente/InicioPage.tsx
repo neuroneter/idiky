@@ -28,6 +28,8 @@ import { ChipComunicado, ChipReserva } from '../../componentes/Etiquetas'
 import { BarraAvance, ChipProyecto } from '../../componentes/TableroProyecto'
 import { PermanentesPorAceptar, PoderesPorAceptar } from './PoderesPorAceptar'
 import { MisCargosPorAceptar } from '../../componentes/CargosDelEdificio'
+import { PoderEnUnToque } from '../../componentes/PoderEnUnToque'
+import { MiPase } from '../../componentes/MiPase'
 import { veModulo, type ModuloIdiky } from '../../dominio/permisos'
 
 export function InicioPage() {
@@ -103,10 +105,15 @@ export function InicioPage() {
       </Link>
       )}
 
+      {/* RN-367, RN-371 — Si es visitante: su pase, un QR que cambia cada dos minutos. */}
+      <MiPase />
+
       {/* T-46 — Un poder que me dieron y espera mi respuesta (RN-217). */}
       <PoderesPorAceptar />
       {/* PN-28 — Si la asamblea lo eligió, que acepte el cargo. */}
       <MisCargosPorAceptar />
+      {/* PN-31 — Si no puede ir a la asamblea, que dé su poder con un toque. */}
+      {ve('asambleas') && <PoderEnUnToque />}
       <PermanentesPorAceptar />
 
       {/* Accesos directos. Solicitudes se queda aqui (Mary, 2026-08-27): lo que

@@ -352,18 +352,36 @@ catálogo.
 
 ---
 
-## 15. Perfiles de visitante y familia (llamada 2026-11-26) — ✅ decidido; 🟡 código en feature (RN-399, RN-400)
+## 14. Cambia el contrato de «Mi unidad»: `conviviente` ahora es `familiar` — 🟡 listo en BLOKY Dev, falta ALICE (2026-11-28)
 
-Con Daniel, sobre **creación de perfiles** en Mi unidad (nota: **RN-398** lo usó Daniel el mismo día para el nombre
-«Residente»; los perfiles van en **RN-399 / RN-400**):
+**Reemplaza el aviso 13.** Mary definió la tabla de usuarios que manda para todos los repositorios
+([`recursos/roles-de-alice.md`](../recursos/roles-de-alice.md)); Daniel la aprobó y la primera parte ya está en BLOKY Dev
+(T-170, **RN-399**). Léela antes de seguir con «Mi unidad».
 
-1. Habitantes e invitados = **mismo tipo de persona** (ALICE); el visitante es `invitado`.
-2. **Visitante:** relación; una vez o recurrente (días); vigencia desde–hasta; horas opcionales.
-3. **Familia / Residente:** siempre **mayor · menor · persona mayor**; si aplica → ¿sale solo o hay que **notificar**?
+- **El rol de la residencia y el de `permisos` ya no es `conviviente`: es `familiar`** y se muestra **«Familiar o
+  acompañante»**. «Residente» **no** es un usuario: será una marca (segunda parte). Al crear (`POST …/residentes`) la API
+  todavía acepta `conviviente` y `residente`, pero **siempre devuelve `familiar`**. Cambia los tipos y los textos de ALICE.
+- **`invitado` se muestra «Visitante»** (el identificador y las rutas `…/invitados` no cambian).
+- **El familiar o acompañante ya no invita:** en `permisos` tiene `visitantes: ["ver"]`; `POST …/invitados` le responde
+  `403`. Tampoco tiene `reservas`, `pqrs`, `pagos`, `paz_y_salvo` ni `asambleas`: esconde esas entradas.
+- **El Arrendatario** (`arrendatario_solo_vivir`, ahora se muestra «Arrendatario») **gestiona Mi unidad**: crea familiares
+  y visitantes.
+- **La marca de residencia ya está en BLOKY Dev (RN-400):** cada residencia trae `marca` (`residente`, `no_residente`,
+  `temporal`, `recurrente` o `null` = sin definir). Mándala al crear y cámbiala con
+  `PUT …/unidades/:unidadId/residencias/:rid/marca`. Qué admite cada rol y los errores: docs/20 §5. **Al propietario y al
+  familiar o acompañante hay que preguntarles** (nacen sin definir); un visitante «Residente Temporal» solo lo crea el
+  propietario.
+- **La Inmobiliaria y el Operador ya están en BLOKY Dev (RN-401):** el propietario los pone en su unidad con
+  `POST …/unidades/:unidadId/encargados` (`rol: "inmobiliaria" | "operador"`). No viven ahí, no llevan marca y solo ven las
+  unidades donde los pusieron. Contrato en docs/20 §5. Bloquear o finalizar a un **visitante** pide ahora el permiso
+  `visitantes`.
+- **Viene después (avísame antes de tocarlo):** «Arrendatario · operación completa» se va a retirar del catálogo, porque
+  lo reemplazan la Inmobiliaria y el Operador. Hoy `GET /api/app/paquetes-de-arrendatario` todavía lo devuelve; cuando se
+  retire quedará un solo paquete, «Arrendatario».
 
-Detalle: docs/20 §5. **API y ALICE en ramas feature**; falta merge/desplegar migración 028. Portería: **después**.
+---
 
-## 14. Probar primacía del documento con Juan Luis — ✅ reiniciado en Dev (2026-11-26)
+## 14b. Probar primacía del documento con Juan Luis — ✅ reiniciado en Dev (2026-11-26)
 
 Daniel ya reinició el primer ingreso de Juan Luis en BLOKY Dev. Puedes probar:
 
@@ -373,15 +391,15 @@ Daniel ya reinició el primer ingreso de Juan Luis en BLOKY Dev. Puedes probar:
 - Correo SES: **`sotomadev@gmail.com`** (§11 ✅).
 - **Sus billeteras siguen creadas.**
 
-## 13. Al conviviente se le dice «Residente» — 🟡 listo en BLOKY, falta ALICE (2026-11-26)
+---
+
+## 13. Al conviviente se le dice «Residente» — ↩️ reemplazado por el 14 (2026-11-28)
 
 Daniel (2026-11-26): *no se le dice conviviente sino residente*. Regla **RN-398** (T-169 de Daniel).
-
-- **Qué cambia en ALICE:** solo los **textos**. Donde diga «Conviviente» → **«Residente»**. Los cuatro roles:
-  **Propietario · Arrendatario · Residente · Invitado**.
-- **Qué NO cambia:** el contrato. La API sigue con `conviviente`; `"residente"` se acepta al crear como nombre viejo.
+**Superado por T-170 / RN-399:** el identificador es `familiar` («Familiar o acompañante»); «Residente» es marca, no rol.
 
 ---
+
 
 
 ## 12. Daniel respondió tus cuatro preguntas del documento y del invitado — 🟡 listo en el middleware, falta ALICE (2026-11-25)

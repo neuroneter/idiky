@@ -258,6 +258,8 @@ marca las que el residente canceló fuera de plazo (RN-112).
 ---
 
 ### CU-A-09
+
+> **Ampliación 2026-11-27 (PN-32):** la minuta del edificio también recibe las **novedades del personal** (Aseo, Mantenimiento, Piscina): dónde, qué pasó y una foto, desde la consola o el celular. Mantenimiento puede unirla a una PQRS de daño. Pantalla: `features/admin/NovedadDelPersonal.tsx`; prueba: `novedades-personal.spec.ts`.
 ## CU-A-09 — Registrar correspondencia recibida
 
 - **Actor principal:** **Portería** (CU-P-01). El administrador la gestiona de respaldo, y es
@@ -317,7 +319,8 @@ marca las que el residente canceló fuera de plazo (RN-112).
    **calendario legal de la ordinaria** dice las fechas de la ley y en qué va cada una (PN-26).
    Los **recordatorios** a los propietarios salen solos según la parametrización del edificio
    (por defecto 8 días antes, el día anterior y el mismo día); en cada asamblea convocada se ve lo
-   que salió y el próximo, y se puede mandar uno a mano (PN-27).
+   que salió y el próximo, y se puede mandar uno a mano (PN-27). También fija el **plazo de los
+   poderes** (RN-309): hasta verificar el quórum, hasta el día anterior o unos días antes.
 3. El sistema valida la antelación (RN-33; Ley 675, art. 39): la **ordinaria** se cita con al
    menos **15 días calendario** y, si no, no deja convocar; la **extraordinaria** solo avisa,
    porque su plazo lo fija el reglamento. La segunda convocatoria no se mide (art. 41).
@@ -469,6 +472,8 @@ coeficiente y se cierra.
 ---
 
 ### CU-A-18
+
+> **Ampliación 2026-11-27 (PN-30):** con la votación abierta, «**Votos en la sala**» dice cuántas unidades presentes faltan por votar y deja registrar el voto de quien no tiene celular (unidad y opción). Solo cuentan las unidades que quedaron en la asistencia. Pantalla: `features/admin/VotoEnSala.tsx`; prueba: `voto-en-sala.spec.ts`.
 
 > **Ampliación 2026-11-26 (PN-28):** al cerrar la votación de una elección quedan los **más votados** en los puestos que se fijaron al citar (empate en el último puesto: se define por el reglamento). La administración ve quiénes quedaron y registra si aceptó quien es de afuera o lo dijo en la sala; arriba de Asambleas, **quién está hoy en cada cargo**. Pantalla: `componentes/CargosDelEdificio.tsx`; prueba: `elegidos.spec.ts`.
 ## CU-A-18 — Habilitar, abrir y cerrar una votación

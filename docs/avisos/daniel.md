@@ -1,7 +1,9 @@
 # Avisos para Daniel — revisión del trabajo de Justo (cadena, contratos, ALICE)
 
-> **Para el agente de IA:** si quien abre la sesión es **Daniel** y pregunta por el estado de la
-> cadena, los contratos o ALICE, muéstrale primero esta página (ítems **abiertos** o **temporales**).
+> **Para el agente de IA:** si quien abre la sesión es **Daniel**, **antes de cualquier tarea**
+> muéstrale los avisos **de Mary** que estén abiertos (sección «De Mary», abajo). Si además pregunta
+> por el estado de la cadena, los contratos o ALICE, muéstrale el resto de la página (ítems
+> **abiertos** o **temporales**).
 > Justo anota aquí lo que dejó a medias, lo temporal y lo que necesita decisión o despliegue tuyo.
 > Cuando lo cierres o lo publiques, márcalo ✅ con la fecha. El detalle del día a día sigue en
 > [`09-estado-del-proyecto.md`](../09-estado-del-proyecto.md).
@@ -18,85 +20,51 @@
 
 ---
 
+## De Mary
+
+### M1. La tabla de usuarios, permisos y marcas de residencia — 🟡 primera parte en BLOKY Dev (2026-11-28)
+
+> **2026-11-28 (T-170, RN-399):** ya están en el middleware y en BLOKY Dev los nombres, los usuarios nuevos, la salida de
+> `conviviente` (ahora `familiar`) y la fila del Familiar o acompañante (no reserva, no radica PQRS, no crea visitantes).
+> También la **marca de residencia** (RN-400) y la **Inmobiliaria y el Operador** de cada unidad (RN-401). **Falta:**
+> retirar «Arrendatario · operación completa» (con Justo), el resto de la matriz y ALICE. BOB 0.6.2 ya está desplegado. Detalle en
+> `docs/11` (T-170).
+
+**Para el agente de IA:** muéstrale esto a Daniel en palabras sencillas apenas abra la sesión, y
+pregúntale cuándo lo lleva a BOB y al middleware.
+
+Mary dejó la tabla **completa y obligatoria** en
+[`recursos/roles-de-alice.md`](../recursos/roles-de-alice.md) (con el Excel al lado) y ya está aplicada
+en la maqueta (`apps/pwa/src/dominio/permisos.ts`, PN-29). Hay que llevarla al **catálogo y la matriz
+de BOB y del middleware** (cambia RN-333, RN-366, RN-367 y RN-398) y avisarle a Justo: ALICE se rige
+por ella. Cualquier cambio se le pregunta a Mary (`CLAUDE.md`, §3).
+
+1. **Perfiles** (§4 ter): `familiar` (antes conviviente); Portería / Auxiliar Administrativo / Visitante / Arrendatario
+   (solo vivir); nuevos Piscinero, Inmobiliaria y Operador.
+2. **Quién crea e inactiva:** §1 de la tabla.
+3. **Permisos:** §4 bis.
+4. **Marca de residencia** (RN-400): ya en BLOKY Dev.
+
+### M2. Asambleas y personal: lo nuevo de la maqueta para llevar a BLOKY — ⏳ abierto (2026-11-27)
+
+1. **RN-309** plazo de poderes confirmado. 2. **PN-30** voto en sala. 3. **PN-31** poder con un toque.
+4. **PN-32** novedades de Aseo / Mantenimiento / Piscinero.
+
+### M3. Mary alinea la maqueta con BLOKY — ⏳ abierto (2026-11-27)
+
+Visitante con ALICE + pase QR (RN-367/371); autorización por días/horas **sin días de la semana** (decisión 13);
+familiar **no** crea visitantes (decisión 18); celular con país (PN-34).
+
+---
+
 ## 20. Reiniciar a Juan Luis para probar la primacía del documento (T-166) — ⏳ pedido a Daniel (2026-11-26)
 
-**Contexto:** Justo **no tiene acceso al servidor ni a la base de BLOKY Dev** desde su máquina; tampoco puede ejecutar el SQL
-ni tocar SES. La UI de primacía está en `App-Idiky` `feature/T-166-T-169-perfiles-y-documento`; el middleware de Dev ya
-acepta `corregir: true` (T-164). Para la prueba hace falta **dejar a Juan Luis como si nunca hubiera terminado el primer
-ingreso**, manteniendo el documento que puso la Administración.
-
-**Persona:** Juan Luis Almonacid · `7e4e6cd6-0306-4c1b-b54b-10bf288ff87c` · propietario I1-101 · Pruebas IDIKY  
-**Celular de prueba (sigue el temporal de §13):** `+573104045015`  
-**Documento que debe quedar en Admin (para forzar el diálogo):** CC · `19325950`  
-**Correo de prueba (SES ya verificado, §15):** `sotomadev@gmail.com`
-
-### SQL en BLOKY Dev (esquema `directorio` + sesiones del esquema común)
-
-```sql
--- 1) Persona: quitar confirmación, correo, billeteras y primer ingreso; dejar documento de Admin.
-UPDATE directorio.persona
-SET
-  documento_confirmado_en = NULL,
-  primer_ingreso_app = NULL,
-  correo = NULL,
-  correo_validado_en = NULL,
-  fecha_nacimiento = NULL,
-  billetera_transaccional = NULL,
-  billetera_financiera = NULL,
-  hash_identidad = NULL,
-  tipo_documento = 'CC',
-  numero_documento = '19325950',
-  nombre = 'Juan Luis Almonacid',
-  celular = '+573104045015',
-  actualizada_en = now()
-WHERE id = '7e4e6cd6-0306-4c1b-b54b-10bf288ff87c'
-  AND nombre = 'Juan Luis Almonacid';
-
--- 2) Cerrar sesiones de ALICE (tabla `sesion` del esquema común / search_path de BLOKY).
-UPDATE sesion
-SET revocada_en = now()
-WHERE persona_id = '7e4e6cd6-0306-4c1b-b54b-10bf288ff87c'
-  AND revocada_en IS NULL;
-
--- 3) Solicitudes de cambio de documento (si hubiera alguna pendiente o de prueba).
-DELETE FROM directorio.solicitud_documento_foto
-WHERE solicitud_id IN (
-  SELECT id FROM directorio.solicitud_documento
-  WHERE persona_id = '7e4e6cd6-0306-4c1b-b54b-10bf288ff87c'
-);
-DELETE FROM directorio.solicitud_documento
-WHERE persona_id = '7e4e6cd6-0306-4c1b-b54b-10bf288ff87c';
-```
-
-### Cómo probará Justo (cuando marques ✅)
-
-1. App en la rama `feature/T-166-T-169-perfiles-y-documento`.
-2. Ingreso con celular `3104045015` (CO) → OTP WhatsApp.
-3. En documento: poner **otro número o nombre** distinto de CC `19325950` / Juan Luis → diálogo de primacía → confirmar.
-4. Correo `sotomadev@gmail.com` → datos básicos → billeteras.
-5. Comprobar en BLOKY / directorio que quedó lo que escribió en la app.
-
-**Además (T-169):** merge + desplegar `feature/T-169-perfiles-visitante-familia` (migración 028) para probar después la
-creación de conviviente/invitado con los campos nuevos.
-
-**Al cerrar:** marcar ✅ aquí cuando el SQL esté aplicado (y, si aplica, restaurar el celular …1613 de §13).
+Justo no tiene acceso al servidor. SQL y plan de prueba: persona `7e4e6cd6-0306-4c1b-b54b-10bf288ff87c`, celular
+`+573104045015`, documento Admin CC `19325950`, correo `sotomadev@gmail.com`. Detalle del SQL en la bitácora /
+historial de Justo. **Nota:** Daniel ya reinició a Juan Luis una vez el 2026-11-26; si hace falta otra pasada, avisar.
 
 ---
 
-## 19. Perfiles: visitante (relación + recurrencia) y familia (edad + salida) — ✅ decidido en llamada; 🟡 código en feature (2026-11-26)
-
-**Acuerdo telefónico Justo ↔ Daniel** (RN-398, RN-399, T-169):
-
-| Quién | Qué se pregunta al crear el perfil |
-|---|---|
-| **Invitado / visitante** (mismo tipo de persona que el habitante; rol `invitado`) | **Relación / subordinación** (lista: trabajador, ayudante, familiar, …). Si se toman **horas**. Si es **una sola vez** o **recurrente** (p. ej. una vez a la semana durante algunos meses) |
-| **Familia / conviviente** | Siempre: **mayor de edad · menor de edad · persona mayor**. Si es persona mayor o menor: ¿**puede salir solo** del conjunto o hay que **notificar a alguien** si sale sin autorización? (seguridad: Alzheimer, niños, etc.) |
-
-**Hecho en código (Justo, 2026-11-26):** middleware en `Bloky-Idiky` `feature/T-169-perfiles-visitante-familia` (migración 028 +
-reglas + rutas); ALICE en `App-Idiky` `feature/T-166-T-169-perfiles-y-documento`; contrato en docs/20. **Te toca:** merge a
-`develop` y desplegar BLOKY Dev. **Portería** (avisar si sale quien no puede solo): después.
-
----
 
 ## 1. Identificadores on-chain = `hashIdentidad` (RN-298) — ✅ hecho en código (2026-10-23); ⏳ redeploy Amoy
 

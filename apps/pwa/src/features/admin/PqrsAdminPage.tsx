@@ -31,6 +31,7 @@ export function PqrsAdminPage() {
   if (!sesion) return null
 
   const persona = sel.persona(bd, sesion.personaId)
+  // RN-380 — Mantenimiento ve toda la bandeja de PQRS, como en BLOKY (Mary, 2026-11-27).
   const todas = sel.pqrsDeCopropiedad(bd, sesion.copropiedadId)
   const listado = todas.filter((solicitud) => {
     if (filtro === 'abiertas') return pqrsAbierta(solicitud)

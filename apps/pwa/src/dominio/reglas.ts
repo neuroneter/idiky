@@ -7,6 +7,8 @@
  */
 
 import type {
+  AreaNovedad,
+  PlazoPoderes,
   CargoElegido,
   PreguntaAsamblea,
   CargoEleccion,
@@ -2580,9 +2582,12 @@ export function faltaContacto(
 ): boolean {
   // Al menor no se le exige (2026-10-02): muchas veces no tiene celular ni correo.
   if (menorDeEdad) return false
-  // PN-29 — El residente recurrente entra con código los días que viene: no necesita la app.
-  if (condicion === 'frecuente') return false
-  return categoria !== 'visitante' && !telefono.trim() && !email.trim()
+  void condicion
+  void categoria
+  // RN-353, RN-367 (BLOKY, adoptadas por Mary el 2026-11-27): toda persona adulta tiene **celular**,
+  // también el visitante y el residente recurrente: entran con su ALICE y su cuenta de IDIKY.
+  void email
+  return !telefono.trim()
 }
 
 /**
@@ -2668,7 +2673,8 @@ const CONDICIONES: Record<CategoriaRegistro, readonly CondicionRegistro[]> = {
   // La familia o el acompañante vive ahí, siempre o un tiempo (2026-10-02), o viene ciertos días:
   // **residente recurrente** (Mary, 2026-11-26: «visitante frecuente se reemplaza por familiar o
   // acompañante»). En los datos sigue siendo `frecuente`.
-  familiar: ['residente', 'temporal', 'frecuente'],
+  // Y **no residente**: el familiar que no vive ahí y va de visita (Mary, 2026-11-26).
+  familiar: ['residente', 'no_residente', 'temporal', 'frecuente'],
   // PN-29 — Ya no hay visitante frecuente: es de un día o temporal (Mary, 2026-11-26).
   visitante: ['no_residente', 'temporal'],
   // PN-29 — No viven en la unidad (Mary, 2026-11-26).
@@ -4922,6 +4928,32 @@ export function motivoPostulacionInvalida(p: {
   return null
 }
 
+/**
+ * PN-28 — Cargar a mano a quien ya está en un cargo (Mary, 2026-11-27): al empezar el contrato con
+ * una copropiedad, el consejo, el comité y el revisor fiscal ya fueron elegidos antes de IDIKY. Pide lo
+ * mismo que la elección: al consejo, un propietario (art. 53); al comité, propietario o arrendatario
+ * (art. 58); al revisor fiscal, su matrícula (art. 56). Y que no esté ya en ese cargo.
+ */
+export function motivoCargoManualInvalido(p: {
+  cargo: CargoEleccion
+  nombre: string
+  rol?: RolResidencia
+  matricula?: string
+  desde: string
+  hoy: string
+  yaEnElCargo: boolean
+}): string | null {
+  if (!p.nombre.trim()) return 'Escribe o elige a la persona.'
+  if (p.cargo === 'consejo' && p.rol !== 'propietario') return 'Al consejo de administración van los propietarios (Ley 675, art. 53).'
+  if (p.cargo === 'comite_convivencia' && p.rol !== 'propietario' && p.rol !== 'arrendatario') {
+    return 'Al comité de convivencia van propietarios y arrendatarios.'
+  }
+  if (p.cargo === 'revisor_fiscal' && !(p.matricula ?? '').trim()) return 'Escribe la matrícula profesional del contador (art. 56).'
+  if (!p.desde || p.desde > p.hoy) return 'Escribe desde cuándo está en el cargo: una fecha de hoy o de antes.'
+  if (p.yaEnElCargo) return 'Esa persona ya está en ese cargo.'
+  return null
+}
+
 /** PN-23 — Las opciones de la votación de una elección: cada postulación y el voto en blanco. */
 export function opcionesDeEleccion(postulaciones: Postulacion[]): string[] {
   return [...postulaciones.map((p) => p.nombre), 'Voto en blanco']
@@ -5268,4 +5300,220 @@ export function cargosVigentesDe(cargos: CargoElegido[] | undefined, copropiedad
 /** PN-28 — El mensaje al elegido. */
 export function textoEleccionCargo(p: { copropiedad: string; nombre: string; cargo: CargoEleccion }): string {
   return `${p.copropiedad}: ${p.nombre}, la asamblea te eligió para ${CARGOS_ELECCION[p.cargo].nombre.toLowerCase()}. Gracias por ofrecerte. Entra a Idiky para aceptar el cargo.`
+}
+
+// ---------------------------------------------------------------------------
+// Votar en la asamblea — PN-30 · CU-R-21, CU-A-18 (Mary, 2026-11-27)
+// ---------------------------------------------------------------------------
+
+/**
+ * PN-30 — **Solo vota la unidad que está en la asamblea**: la que registró su llegada (presencial,
+ * con su código, o virtual) o está representada por quien llegó con poder. Así se vota desde el
+ * celular en el salón sin que nadie vote desde la casa en una reunión presencial (Ley 675, art. 45:
+ * deciden los presentes y representados).
+ */
+export function motivoNoVotaSinAsistencia(asistencias: Asistencia[], asambleaId: string, unidadId: string): string | null {
+  if (asistenciaDeUnidad(asistencias, asambleaId, unidadId)) return null
+  return 'Primero registra tu llegada a la asamblea: votan las unidades presentes o representadas.'
+}
+
+/** PN-30 — Las unidades que están en la asamblea y todavía no votan este punto. */
+export function presentesSinVotar(asistencias: Asistencia[], asambleaId: string, votos: Voto[], votacionId: string): Asistencia[] {
+  return asistencias.filter((a) => a.asambleaId === asambleaId && !yaVoto(votos, votacionId, a.unidadId))
+}
+
+// ---------------------------------------------------------------------------
+// El plazo de los poderes — RN-309 (Daniel, 2026-11-03; confirmada por Mary, 2026-11-27)
+// ---------------------------------------------------------------------------
+
+/** RN-309 — Sin dato, los poderes se reciben hasta que se verifica el quórum. */
+export const PLAZO_PODERES_POR_DEFECTO: PlazoPoderes = { tipo: 'hasta_quorum' }
+
+/** RN-309 — El plazo en palabras, para quien da el poder y para la consola. */
+export function textoPlazoPoderes(plazo: PlazoPoderes = PLAZO_PODERES_POR_DEFECTO): string {
+  if (plazo.tipo === 'dia_anterior') return 'hasta el día anterior a la asamblea'
+  if (plazo.tipo === 'dias_antes') return `hasta ${plazo.dias} ${plazo.dias === 1 ? 'día' : 'días'} antes de la asamblea`
+  return 'hasta que se verifica el quórum, al instalar la asamblea'
+}
+
+/** RN-309 — Días antes: de 1 a 15 (más que eso es más que la antelación de la citación). */
+export function motivoPlazoPoderesInvalido(plazo: PlazoPoderes): string | null {
+  if (plazo.tipo !== 'dias_antes') return null
+  if (!Number.isInteger(plazo.dias) || plazo.dias < 1 || plazo.dias > 15) return 'Escoge entre 1 y 15 días antes de la asamblea.'
+  return null
+}
+
+/**
+ * RN-309 — **Si todavía se puede dar o revocar un poder.** Nunca con la asamblea instalada (es la
+ * ventana de la reunión): el poder que no se revocó antes queda para esa reunión. Antes de eso,
+ * según el plazo del edificio.
+ */
+export function motivoFueraDePlazoPoder(
+  asamblea: Pick<Asamblea, 'estado' | 'fechaHora'>,
+  plazo: PlazoPoderes = PLAZO_PODERES_POR_DEFECTO,
+  hoy: FechaISO = hoyISO(),
+): string | null {
+  const cerrado = `El plazo de los poderes para esta asamblea ya se cerró (${textoPlazoPoderes(plazo)}).`
+  if (asamblea.estado !== 'convocada') return cerrado
+  const dia = fechaLocalDe(asamblea.fechaHora)
+  if (plazo.tipo === 'dia_anterior' && hoy >= dia) return cerrado
+  if (plazo.tipo === 'dias_antes' && hoy > sumarDias(dia, -plazo.dias)) return cerrado
+  return null
+}
+
+// ---------------------------------------------------------------------------
+// Dar poder con un toque — PN-31 · CU-R-23, CU-A-21 (Mary, 2026-11-27)
+// ---------------------------------------------------------------------------
+
+/**
+ * PN-31 — A quién se le ofrece dar el poder con un toque: **a quien se lo dio la vez pasada** y a
+ * los adultos que viven en la unidad (familiar o acompañante, arrendatario), sin repetir y sin quien
+ * lo otorga. La ley deja que el apoderado sea cualquier persona (RN-30); esto solo ahorra escribir.
+ */
+export function candidatosApoderado(p: {
+  poderes: Poder[]
+  residencias: Array<Pick<Residencia, 'personaId' | 'unidadId' | 'rol'> & { cierre?: unknown }>
+  unidadId: string
+  otorgadoPor: string
+}): Array<{ personaId: string; motivo: 'la_vez_pasada' | 'vive_aqui' }> {
+  const salida: Array<{ personaId: string; motivo: 'la_vez_pasada' | 'vive_aqui' }> = []
+  const ultimo = [...p.poderes]
+    .filter((x) => x.unidadId === p.unidadId && x.otorgadoPor === p.otorgadoPor && !x.permanente)
+    .sort((a, b) => (b.registradoEn ?? '').localeCompare(a.registradoEn ?? ''))[0]
+  if (ultimo && ultimo.apoderadoId !== p.otorgadoPor) salida.push({ personaId: ultimo.apoderadoId, motivo: 'la_vez_pasada' })
+  for (const r of p.residencias) {
+    if (r.unidadId !== p.unidadId || r.cierre || r.personaId === p.otorgadoPor) continue
+    if (r.rol !== 'familiar' && r.rol !== 'arrendatario') continue
+    if (!salida.some((s) => s.personaId === r.personaId)) salida.push({ personaId: r.personaId, motivo: 'vive_aqui' })
+  }
+  return salida.slice(0, 3)
+}
+
+/**
+ * PN-31 — **Lo que ya está asegurado antes de la reunión**: las unidades que dieron poder (en curso,
+ * no revocado). Con eso la administración sabe si el quórum está cerca o si hay que insistir.
+ */
+export function coeficienteConPoder(poderes: Poder[], asambleaId: string, unidades: Array<Pick<Unidad, 'id' | 'coeficiente'>>): { unidades: number; coeficiente: number } {
+  const ids = new Set(poderes.filter((x) => x.asambleaId === asambleaId && poderEnCurso(x)).map((x) => x.unidadId))
+  const coeficiente = unidades.filter((u) => ids.has(u.id)).reduce((s, u) => s + u.coeficiente, 0)
+  return { unidades: ids.size, coeficiente: Number(coeficiente.toFixed(4)) }
+}
+
+// ---------------------------------------------------------------------------
+// Las novedades del personal — PN-32 · CU-P-02 (Mary, 2026-11-27)
+// ---------------------------------------------------------------------------
+
+/** PN-32 — El área de cada cargo que registra novedades. */
+export const AREA_DEL_CARGO: Partial<Record<string, AreaNovedad>> = {
+  aseo: 'aseo',
+  mantenimiento: 'mantenimiento',
+  piscinero: 'piscina',
+}
+
+export const TEXTO_AREA_NOVEDAD: Record<AreaNovedad, string> = {
+  aseo: 'Aseo',
+  mantenimiento: 'Mantenimiento',
+  piscina: 'Piscina',
+}
+
+/**
+ * PN-32 — Lo que pide una novedad del personal: qué pasó (al menos una frase) y dónde. Solo
+ * Mantenimiento la une a una PQRS, y la PQRS tiene que estar abierta.
+ */
+export function motivoNovedadInvalida(p: { area?: AreaNovedad; texto: string; lugar: string; pqrs?: Pick<Pqrs, 'estado'> | null; conPqrs: boolean }): string | null {
+  if (!p.area) return 'Las novedades del personal las registran Aseo, Mantenimiento y el Piscinero.'
+  if (p.texto.trim().length < 10) return 'Cuenta en una frase qué pasó o qué hiciste.'
+  if (p.lugar.trim().length < 3) return 'Escribe dónde fue: torre, piso o zona.'
+  if (p.conPqrs) {
+    if (p.area !== 'mantenimiento') return 'Las PQRS de daños las atiende Mantenimiento.'
+    if (!p.pqrs) return 'Esa PQRS no existe.'
+    if (!pqrsAbierta(p.pqrs as Pqrs)) return 'Esa PQRS ya está resuelta o cerrada.'
+  }
+  return null
+}
+
+// ---------------------------------------------------------------------------
+// El visitante con su app, su pase y su franja — RN-367, RN-371, RN-392 (BLOKY; adoptadas por Mary,
+// 2026-11-27)
+// ---------------------------------------------------------------------------
+
+/** RN-392 — La franja va completa o no va, y la salida es después de la llegada. */
+export function motivoFranjaInvalida(desde?: string, hasta?: string): string | null {
+  if (!desde && !hasta) return null
+  if (!desde || !hasta) return 'La franja de horas va completa: desde y hasta.'
+  if (hasta <= desde) return 'La hora de salida es después de la de llegada.'
+  return null
+}
+
+/**
+ * PN-34 — El país del celular (Mary, 2026-11-27: decisión 14 de roles-de-alice.md). El propietario
+ * que vive afuera o el visitante extranjero registran su número con el indicativo de su país; por
+ * defecto, Colombia. Colombia pide 10 cifras que empiezan por 3; los demás, entre 6 y 12 cifras.
+ */
+export const PAISES_CELULAR: Array<{ codigo: string; nombre: string; indicativo: string }> = [
+  { codigo: 'CO', nombre: 'Colombia', indicativo: '+57' },
+  { codigo: 'US', nombre: 'Estados Unidos', indicativo: '+1' },
+  { codigo: 'CA', nombre: 'Canadá', indicativo: '+1' },
+  { codigo: 'ES', nombre: 'España', indicativo: '+34' },
+  { codigo: 'MX', nombre: 'México', indicativo: '+52' },
+  { codigo: 'PA', nombre: 'Panamá', indicativo: '+507' },
+  { codigo: 'VE', nombre: 'Venezuela', indicativo: '+58' },
+  { codigo: 'EC', nombre: 'Ecuador', indicativo: '+593' },
+  { codigo: 'PE', nombre: 'Perú', indicativo: '+51' },
+  { codigo: 'CL', nombre: 'Chile', indicativo: '+56' },
+  { codigo: 'AR', nombre: 'Argentina', indicativo: '+54' },
+  { codigo: 'BR', nombre: 'Brasil', indicativo: '+55' },
+]
+
+/** PN-34 — Si el celular no sirve para ese país. Vacío no se revisa aquí (lo revisa `faltaContacto`). */
+export function motivoCelularInvalido(pais: string, numero: string): string | null {
+  const cifras = numero.replace(/[\s.-]/g, '')
+  if (!cifras) return null
+  if (!/^\d+$/.test(cifras)) return 'El celular lleva solo números, sin el indicativo del país.'
+  if (pais === 'CO') return /^3\d{9}$/.test(cifras) ? null : 'El celular de Colombia tiene 10 números y empieza por 3.'
+  return cifras.length >= 6 && cifras.length <= 12 ? null : 'Revisa el celular: tiene entre 6 y 12 números.'
+}
+
+/** PN-34 — El celular como se guarda: con el indicativo del país adelante («+57 3001234567»). */
+export function celularConPais(pais: string, numero: string): string {
+  const cifras = numero.replace(/[\s.-]/g, '')
+  if (!cifras) return ''
+  const indicativo = PAISES_CELULAR.find((p) => p.codigo === pais)?.indicativo ?? '+57'
+  return `${indicativo} ${cifras}`
+}
+
+/** RN-392 — Si a esta hora (HH:MM) está fuera de su franja. Sin franja, nunca. */
+export function fueraDeFranja(visitante: Pick<Visitante, 'horaDesde' | 'horaHasta'>, hora: string): boolean {
+  if (!visitante.horaDesde || !visitante.horaHasta) return false
+  return hora < visitante.horaDesde || hora > visitante.horaHasta
+}
+
+/** RN-371 — El pase vence a los dos minutos. */
+export const VIGENCIA_PASE_MS = 2 * 60 * 1000
+
+/** Firma del demo: no es criptografía, es para que el pase no se pueda armar a mano (en el producto firma el middleware). */
+function firmaDemo(texto: string): string {
+  let h = 5381
+  for (let i = 0; i < texto.length; i++) h = ((h << 5) + h + texto.charCodeAt(i)) >>> 0
+  return h.toString(36).toUpperCase()
+}
+
+/**
+ * RN-371 — **El pase de entrada es un QR que cambia**: lleva el visitante y el momento en que se pidió,
+ * firmado; vence a los dos minutos. Lo pide la persona en su ALICE: no se reenvía ni sirve una foto
+ * de después.
+ */
+export function codigoPase(visitanteId: string, emitidoMs: number): string {
+  return `IDIKY|PASE|${visitanteId}|${emitidoMs}|${firmaDemo(`${visitanteId}|${emitidoMs}|demo`)}`
+}
+
+/** RN-371 — Lee un pase: el visitante si la firma cuadra y no ha vencido; si no, el motivo. */
+export function leerPase(texto: string, ahoraMs: number): { visitanteId: string } | { motivo: string } | null {
+  const partes = texto.trim().split('|')
+  if (partes.length !== 5 || partes[0] !== 'IDIKY' || partes[1] !== 'PASE') return null
+  const [, , visitanteId, emitido, firma] = partes
+  if (firmaDemo(`${visitanteId}|${emitido}|demo`) !== firma) return { motivo: 'Ese pase no es válido.' }
+  const edad = ahoraMs - Number(emitido)
+  if (!(edad >= 0) || edad > VIGENCIA_PASE_MS) return { motivo: 'El pase venció: pídele que lo abra de nuevo en su app.' }
+  return { visitanteId }
 }

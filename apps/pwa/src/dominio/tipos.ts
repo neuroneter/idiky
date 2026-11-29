@@ -61,6 +61,12 @@ export interface Copropiedad {
    */
   topePoderes?: number
   /**
+   * RN-309 — Hasta cuándo se dan y se revocan los poderes de una asamblea (Daniel, 2026-11-03;
+   * **confirmada por Mary, 2026-11-27**). La Ley 675 no fija plazo: lo dice el reglamento, y la
+   * administración lo escoge. Sin dato, hasta que se verifica el quórum.
+   */
+  plazoPoderes?: PlazoPoderes
+  /**
    * RN-221 — Si el reglamento no deja votar a las unidades en mora (Mary,
    * 2026-10-13). Ausente o `false` = votan: es la regla general (Ley 675,
    * art. 37); la restriccion solo vale si el reglamento la trae (Corte
@@ -878,8 +884,19 @@ export interface Visitante {
   /** Codigo que presenta el visitante en porteria (RN-16, RN-17). */
   codigo: string
   recurrente: boolean
-  /** El visitante frecuente: los días de la semana en que entra (0 = domingo). */
+  /** El visitante frecuente: los días de la semana en que entra (0 = domingo). Ya no se ofrece (RN-392). */
   dias?: number[]
+  /**
+   * RN-392 (BLOKY, adoptada por Mary el 2026-11-27) — La franja de horas opcional que vale para cada
+   * día de la vigencia; va completa o no va. Fuera de ella no entra.
+   */
+  horaDesde?: string
+  horaHasta?: string
+  /**
+   * RN-367 — El visitante entra con **su ALICE** y una cuenta de IDIKY: la persona del directorio que
+   * es este visitante. En su app ve su pase.
+   */
+  personaVisitanteId?: string
   estado: EstadoVisitante
   creadoEn: FechaHoraISO
   /** Registro que lo origino (CU-R-27). Los de la semilla no tienen. */
@@ -971,6 +988,9 @@ export interface RegistroPersona {
   pedirFotos?: boolean
   /** Días de la semana en que viene el visitante frecuente (0 = domingo). */
   dias?: number[]
+  /** RN-392 — La franja de horas opcional del visitante y del residente recurrente. */
+  horaDesde?: string
+  horaHasta?: string
   /**
    * Menor de edad (2026-10-02): no se le exige celular ni correo, y su documento
    * puede ser tarjeta de identidad o registro civil.
@@ -1272,10 +1292,17 @@ export interface CargoElegido {
   personaId?: string
   unidadId?: string
   matricula?: string
-  asambleaId: string
-  puntoId: string
-  votacionId: string
-  /** El día de la asamblea que lo eligió. */
+  /**
+   * PN-28 — `eleccion`: lo eligió la asamblea (trae asamblea, punto y votación). `manual`: lo cargó
+   * la administración al empezar el contrato con la copropiedad, con los que ya estaban (Mary, 2026-11-27).
+   */
+  origen?: 'eleccion' | 'manual'
+  asambleaId?: string
+  puntoId?: string
+  votacionId?: string
+  /** Quién lo cargó a mano (origen `manual`). */
+  cargadoPor?: string
+  /** El día de la asamblea que lo eligió, o desde cuándo está en el cargo (manual). */
   desde: FechaISO
   aceptacion?: { por: string; en: FechaHoraISO }
   declinacion?: { por: string; en: FechaHoraISO }
@@ -1756,6 +1783,11 @@ export interface Voto {
   /** Copiado al votar: si el coeficiente cambia, la votacion cerrada no (RN-37). */
   coeficiente: number
   fecha: FechaHoraISO
+  /**
+   * PN-30 — Lo votó en el salón quien no tiene celular, y lo registró la administración
+   * (Mary, 2026-11-27). El voto sigue siendo de quien asistió por la unidad (`emitidoPor`).
+   */
+  enSala?: { registradoPor: string }
 }
 
 // ---------------------------------------------------------------------------
@@ -1882,6 +1914,9 @@ export interface PerfilDemo {
   oculto?: boolean
 }
 
+/** RN-309 — El plazo de los poderes: el día anterior, hasta verificar el quórum o N días antes. */
+export type PlazoPoderes = { tipo: 'hasta_quorum' } | { tipo: 'dia_anterior' } | { tipo: 'dias_antes'; dias: number }
+
 /** PN-29 — Los usuarios que entran a la consola (la de la administración). */
 export type CargoConsola =
   | 'administrador'
@@ -1979,11 +2014,25 @@ export interface IngresoVisitante {
 export interface NovedadPorteria {
   id: string
   copropiedadId: string
-  turnoId: string
+  /** El turno de portería. Las del personal (PN-32) no tienen: entran a la minuta por la hora. */
+  turnoId?: string
   texto: string
   registradaEn: FechaHoraISO
   registradaPor: string
+  /**
+   * PN-32 — Si la registró el personal (Mary, 2026-11-27): Aseo, Mantenimiento o el Piscinero, en la
+   * **misma minuta del edificio**, desde la consola o el celular.
+   */
+  area?: AreaNovedad
+  /** Dónde: «Torre 2, piso 5», «cuarto de bombas». */
+  lugar?: string
+  foto?: Soporte
+  /** Mantenimiento: la PQRS de daño que atendió con este trabajo. */
+  pqrsId?: string
 }
+
+/** PN-32 — Las áreas del personal que registra novedades. */
+export type AreaNovedad = 'aseo' | 'mantenimiento' | 'piscina'
 
 /** RN-232 — Los grupos del directorio. Los proveedores no los ven todos (RN-233). */
 export type GrupoContacto = 'edificio' | 'emergencias' | 'servicios' | 'proveedores'

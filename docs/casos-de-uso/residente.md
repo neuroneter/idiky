@@ -336,6 +336,11 @@ a la reserva al crearla, así que si la zona cambia después, la reserva conserv
 - **Actor principal:** Residente
 - **Resultado esperado:** Portería puede validar el ingreso del visitante sin llamar al residente.
 
+> **2026-11-27 (Mary, alineado con BLOKY, PN-33):** el visitante **entra con su ALICE** (RN-367): le llega
+> la invitación al celular y en portería muestra su **pase, un QR que cambia cada dos minutos** (RN-371).
+> El residente ya no comparte un código. Se autoriza **por días y, si se quiere, por una franja de
+> horas**, sin días de la semana (RN-392). El celular es obligatorio. Los pasos 3 y 4 de abajo quedan así.
+
 **Flujo principal**
 1. El residente registra nombre, documento y vigencia (fecha única o rango).
 2. Indica si el visitante ingresa con vehículo (placa) — opcional.
@@ -608,6 +613,8 @@ entrega** la convocatoria en PDF (ADR-0006).
 
 ### CU-R-21
 
+> **Ampliación 2026-11-27 (PN-30):** el propietario vota desde su celular **cuando su llegada quedó registrada** (con su código en la entrada, o al entrar a la reunión virtual); si no, la app le dice que primero registre su llegada.
+
 > **Ampliación 2026-11-26 (PN-28):** si la asamblea lo eligió, le aparece en el inicio para **aceptar o no el cargo**; en *Tu edificio* ve **quién está en el consejo, el comité y la revisoría fiscal** (`componentes/CargosDelEdificio.tsx`).
 ## CU-R-21 — Entrar a la asamblea y marcar mi asistencia
 
@@ -694,6 +701,10 @@ curso es **mixta**, así que se ven las dos formas de asistir.
 ---
 
 ### CU-R-23
+
+> **Ampliación 2026-11-27 (RN-309):** el poder se da y se revoca **dentro del plazo que fija el edificio** (por defecto, hasta que se verifica el quórum); la app lo dice junto al botón y, fuera de plazo, no ofrece darlo ni revocarlo: el poder queda para esa reunión.
+>
+> **Ampliación 2026-11-27 (PN-31):** en el **inicio** sale «¿No puedes ir a la asamblea?» con un toque para darle el poder a quien se lo dio la vez pasada o a quien vive con él, o «A otra persona» (abre el formulario). Pantalla: `componentes/PoderEnUnToque.tsx`; prueba: `poder-en-un-toque.spec.ts`.
 ## ~~CU-R-23 — Recibir y ejercer poderes de otros copropietarios~~ (versión anterior)
 
 > 🔄 **Esta es la primera versión de CU-R-23, reemplazada.** El número quedó para **«Dar poder

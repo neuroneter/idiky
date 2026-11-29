@@ -274,6 +274,11 @@ import {
   motivoProntoPagoInvalido,
   respuestaDeUnidad,
 } from '../dominio/reglas'
+import { motivoFranjaInvalida } from '../dominio/reglas'
+import { AREA_DEL_CARGO, motivoNovedadInvalida, TEXTO_AREA_NOVEDAD } from '../dominio/reglas'
+import { motivoFueraDePlazoPoder, motivoNoVotaSinAsistencia, motivoPlazoPoderesInvalido } from '../dominio/reglas'
+import type { PlazoPoderes, Soporte } from '../dominio/tipos'
+import { cargosVigentesDe, motivoCargoManualInvalido } from '../dominio/reglas'
 import { baseDeVoto, contarVotacion, elegidosDeEleccion, motivoPuestosInvalidos, puestosDe, textoEleccionCargo } from '../dominio/reglas'
 import type { CargoElegido } from '../dominio/tipos'
 import { leerCodigoAsistencia, motivoPostulacionInvalida, motivoRecordatoriosAsambleaInvalidos, poderVigente, recordatorioAsambleaQueToca, recordatoriosAsambleaDe, textoRecordatorioAsamblea, motivoPreguntaAsambleaInvalida, postulacionesVigentes, textoRespuestaAsamblea } from '../dominio/reglas'
@@ -3439,6 +3444,9 @@ function prepararPoder(
   if (asamblea.estado === 'cerrada' || asamblea.estado === 'cancelada') {
     throw new ErrorDeNegocio('Esa asamblea ya terminó: no admite poderes nuevos.')
   }
+  // RN-309 — Dentro del plazo que fijó el edificio (Mary, 2026-11-27).
+  const fueraDePlazo = motivoFueraDePlazoPoder(asamblea, bd.copropiedades.find((c) => c.id === asamblea.copropiedadId)?.plazoPoderes)
+  if (fueraDePlazo) throw new ErrorDeNegocio(fueraDePlazo)
 
   const unidad = bd.unidades.find((u) => u.id === parametros.unidadId)
   if (!unidad) throw new ErrorDeNegocio('Esa unidad no existe.')
@@ -4496,6 +4504,12 @@ export async function revocarPoder(
   const poder = bd.poderes.find((p) => p.id === parametros.poderId)
   if (!poder) throw new ErrorDeNegocio('Ese poder no existe.')
   if (poder.revocadoEn) throw new ErrorDeNegocio('Ese poder ya estaba revocado.')
+  // RN-309 — Tampoco se revoca fuera de plazo: si no se revocó antes, queda para esa reunión.
+  const asambleaDelPoder = bd.asambleas.find((a) => a.id === poder.asambleaId)
+  if (asambleaDelPoder) {
+    const fuera = motivoFueraDePlazoPoder(asambleaDelPoder, bd.copropiedades.find((c) => c.id === asambleaDelPoder.copropiedadId)?.plazoPoderes)
+    if (fuera) throw new ErrorDeNegocio(`${fuera} El poder queda para esta reunión.`)
+  }
 
   poder.revocadoEn = ahoraISO()
   // Si Idiky emitio el documento, se anula con el: un poder revocado cuyo papel
@@ -4697,8 +4711,11 @@ export async function crearRegistroPersona(
     condicion: CondicionRegistro
     /** Solo la visita de un día: si quien registra le pide las fotos (RN-57). */
     pedirFotos?: boolean
-    /** Solo el visitante frecuente: los días de la semana en que viene. */
+    /** Solo el visitante frecuente: los días de la semana en que viene. Ya no se ofrece (RN-392). */
     dias?: number[]
+    /** RN-392 — La franja de horas opcional del visitante o del residente recurrente. */
+    horaDesde?: string
+    horaHasta?: string
     menorDeEdad?: boolean
     tipoIdentificacion?: TipoIdentificacion
     nombres: string
@@ -4747,12 +4764,11 @@ export async function crearRegistroPersona(
   if (parametros.tipoIdentificacion && TIPOS_IDENTIFICACION[parametros.tipoIdentificacion].soloMenores && !parametros.menorDeEdad) {
     throw new ErrorDeNegocio('La tarjeta de identidad y el registro civil son documentos de menores de edad.')
   }
-  // El visitante frecuente dice qué días viene.
-  if (parametros.condicion === 'frecuente' && !(parametros.dias && parametros.dias.length > 0)) {
-    throw new ErrorDeNegocio('Escoge los días de la semana en que viene.')
-  }
+  // RN-392 — Por días y, si se quiere, por horas: la franja va completa.
+  const franja = motivoFranjaInvalida(parametros.horaDesde, parametros.horaHasta)
+  if (franja) throw new ErrorDeNegocio(franja)
   if (faltaContacto(parametros.categoria, parametros.telefono, parametros.email, parametros.menorDeEdad, parametros.condicion)) {
-    throw new ErrorDeNegocio('Escribe el celular o el correo: es a donde le llega el código para entrar a la app.')
+    throw new ErrorDeNegocio('Escribe el celular: es a donde le llega el código para entrar a la app (RN-353).')
   }
 
   // RN-68 — El visitante no es residente: quien vive ahí no es una visita.
@@ -4762,7 +4778,7 @@ export async function crearRegistroPersona(
         visitante: 'Un visitante es de un día o temporal; no puede ser residente. Quien viene ciertos días es familiar o acompañante, residente recurrente.',
         propietario: 'El propietario es residente o no residente: no existe un propietario temporal.',
         arrendatario: 'El arrendatario es residente o temporal: arrienda para vivir ahí.',
-        familiar: 'El familiar o acompañante es residente, temporal o residente recurrente.',
+        familiar: 'El familiar o acompañante es residente, no residente, temporal o residente recurrente.',
         inmobiliaria: 'La inmobiliaria no vive en la unidad.',
         operador: 'El operador no vive en la unidad.',
       }[parametros.categoria],
@@ -4872,6 +4888,25 @@ export async function crearRegistroPersona(
   return persistir(bd, registro)
 }
 
+/**
+ * RN-367 — La persona del directorio que es el visitante: la misma si ya existe con ese documento;
+ * si no, nace con nombre, documento y celular, y con ellos entra a ALICE una sola vez.
+ */
+function personaDelVisitante(bd: BaseDatos, registro: RegistroPersona): string {
+  const existente = bd.personas.find((p) => p.documento && p.documento === registro.documento)
+  if (existente) return existente.id
+  const persona: Persona = {
+    id: nuevoId('per'),
+    nombres: registro.nombres,
+    apellidos: registro.apellidos,
+    documento: registro.documento,
+    email: registro.email ?? '',
+    telefono: registro.telefono ?? '',
+  }
+  bd.personas.push(persona)
+  return persona.id
+}
+
 /** El visitante que sale de un registro. Comparte forma con el que se autoriza. */
 function crearVisitanteDeRegistro(bd: BaseDatos, registro: RegistroPersona): Visitante {
   const visitante: Visitante = {
@@ -4884,9 +4919,11 @@ function crearVisitanteDeRegistro(bd: BaseDatos, registro: RegistroPersona): Vis
     vigenciaDesde: registro.vigenciaDesde ?? hoyISO(),
     vigenciaHasta: registro.vigenciaHasta ?? hoyISO(),
     codigo: generarCodigoVisitante(),
-    // El frecuente entra los días escogidos hasta su fecha (2026-10-02).
+    // RN-392 — Por días y, si se quiere, por horas (ya no por días de la semana).
     recurrente: registro.condicion === 'frecuente',
-    dias: registro.condicion === 'frecuente' ? registro.dias : undefined,
+    ...(registro.horaDesde && registro.horaHasta ? { horaDesde: registro.horaDesde, horaHasta: registro.horaHasta } : {}),
+    // RN-367 — El visitante entra con su ALICE: su persona en el directorio.
+    personaVisitanteId: personaDelVisitante(bd, registro),
     estado: 'activo',
     creadoEn: ahoraISO(),
     registroId: registro.id,
@@ -5383,6 +5420,10 @@ export async function emitirVoto(
     bd.cuotas.filter((c) => c.unidadId === unidad.id),
   )
   if (mora) throw new ErrorDeNegocio(mora)
+
+  // PN-30 — Vota la unidad que está en la asamblea (Mary, 2026-11-27).
+  const sinAsistencia = motivoNoVotaSinAsistencia(bd.asistencias, votacion.asambleaId, unidad.id)
+  if (sinAsistencia) throw new ErrorDeNegocio(sinAsistencia)
 
   // **Quien puede votar por esta unidad: el propietario, o su apoderado.** Si hay
   // poder, vota solo el apoderado: quien lo otorgó ya no vota esa unidad (RN-32).
@@ -6990,6 +7031,7 @@ function registrarElegidos(bd: BaseDatos, votacion: Votacion): void {
       nombre: elegido.nombre,
       ...(elegido.personaId ? { personaId: elegido.personaId, unidadId: elegido.unidadId } : {}),
       ...(elegido.matricula ? { matricula: elegido.matricula } : {}),
+      origen: 'eleccion',
       asambleaId: asamblea.id,
       puntoId: punto.id,
       votacionId: votacion.id,
@@ -7036,6 +7078,68 @@ export async function responderCargo(
   return persistir(bd, cargo)
 }
 
+/**
+ * PN-28 — La administración carga a mano a quien ya está en un cargo (Mary, 2026-11-27): al empezar
+ * el contrato con la copropiedad, los del consejo, el comité y el revisor fiscal que ya venían. Quedan
+ * aceptados (ya están ejerciendo) y la próxima elección de ese cargo los reemplaza como a los demás.
+ */
+export async function cargarCargoManual(
+  bdActual: BaseDatos,
+  parametros: {
+    copropiedadId: string
+    personaId: string
+    cargo: CargoEleccion
+    /** La persona de una unidad (consejo y comité). */
+    miembroId?: string
+    unidadId?: string
+    /** El revisor fiscal, que no vive en el edificio. */
+    nombre?: string
+    matricula?: string
+    desde: string
+  },
+): Promise<Resultado<CargoElegido>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  if (!esAdministracion(bd, parametros.personaId, parametros.copropiedadId)) {
+    throw new ErrorDeNegocio('Los cargos los carga la administración.')
+  }
+  const miembro = parametros.miembroId ? bd.personas.find((p) => p.id === parametros.miembroId) : undefined
+  const nombre = miembro ? `${miembro.nombres} ${miembro.apellidos}` : (parametros.nombre ?? '').trim()
+  const rol =
+    miembro && parametros.unidadId
+      ? bd.residencias.find((r) => r.personaId === miembro.id && r.unidadId === parametros.unidadId && residenciaVigente(r))?.rol
+      : undefined
+  bd.cargosElegidos ??= []
+  const yaEnElCargo = cargosVigentesDe(bd.cargosElegidos, parametros.copropiedadId).some(
+    (c) => c.cargo === parametros.cargo && (miembro ? c.personaId === miembro.id : c.nombre.toLowerCase() === nombre.toLowerCase()),
+  )
+  const motivo = motivoCargoManualInvalido({
+    cargo: parametros.cargo,
+    nombre,
+    rol,
+    matricula: parametros.matricula,
+    desde: parametros.desde,
+    hoy: hoyISO(),
+    yaEnElCargo,
+  })
+  if (motivo) throw new ErrorDeNegocio(motivo)
+  const ahora = ahoraISO()
+  const cargo: CargoElegido = {
+    id: nuevoId('car'),
+    copropiedadId: parametros.copropiedadId,
+    cargo: parametros.cargo,
+    nombre,
+    ...(miembro ? { personaId: miembro.id, unidadId: parametros.unidadId } : {}),
+    ...(parametros.matricula?.trim() ? { matricula: parametros.matricula.trim() } : {}),
+    origen: 'manual',
+    cargadoPor: parametros.personaId,
+    desde: parametros.desde,
+    aceptacion: { por: parametros.personaId, en: ahora },
+  }
+  bd.cargosElegidos.push(cargo)
+  return persistir(bd, cargo)
+}
+
 // ---------------------------------------------------------------------------
 // Lo que prepara el auxiliar y aprueba el administrador — PN-29 (Mary, 2026-11-26)
 // ---------------------------------------------------------------------------
@@ -7078,4 +7182,121 @@ export async function aprobarDocumento(
   documento.emitidoEn = hoyISO()
   documento.preparacion = { ...documento.preparacion!, aprobadoPor: parametros.personaId, aprobadoEn: ahoraISO() }
   return persistir(bd, documento)
+}
+
+// ---------------------------------------------------------------------------
+// El voto en la sala — PN-30 (Mary, 2026-11-27)
+// ---------------------------------------------------------------------------
+
+/**
+ * PN-30 — En el salón, quien no tiene celular vota de viva voz o con la mano, y la administración
+ * lo registra por él. El voto es de quien asistió por la unidad —el propietario o su apoderado—, con
+ * las mismas reglas de siempre (mora, poder, un voto por unidad), y queda marcado «en sala».
+ */
+export async function registrarVotoEnSala(
+  bdActual: BaseDatos,
+  parametros: { votacionId: string; unidadId: string; opcionId: string; personaId: string },
+): Promise<Resultado<Voto>> {
+  const votacion = bdActual.votaciones.find((v) => v.id === parametros.votacionId)
+  if (!votacion) throw new ErrorDeNegocio('La votacion no existe.')
+  const asamblea = bdActual.asambleas.find((a) => a.id === votacion.asambleaId)
+  if (!asamblea || !esAdministracion(bdActual, parametros.personaId, asamblea.copropiedadId)) {
+    throw new ErrorDeNegocio('El voto en la sala lo registra la administración.')
+  }
+  const asistencia = bdActual.asistencias.find((a) => a.asambleaId === asamblea.id && a.unidadId === parametros.unidadId)
+  if (!asistencia) throw new ErrorDeNegocio('Esa unidad no registró su llegada: no puede votar.')
+  const { bd, datos } = await emitirVoto(bdActual, {
+    votacionId: votacion.id,
+    unidadId: parametros.unidadId,
+    personaId: asistencia.personaId,
+    opcionId: parametros.opcionId,
+  })
+  const voto = bd.votos.find((v) => v.id === datos.id)!
+  voto.enSala = { registradoPor: parametros.personaId }
+  return persistir(bd, voto)
+}
+
+/** RN-309 — La administración fija hasta cuándo se dan y se revocan los poderes. */
+export async function configurarPlazoPoderes(
+  bdActual: BaseDatos,
+  parametros: { copropiedadId: string; personaId: string; plazo: PlazoPoderes },
+): Promise<Resultado<Copropiedad>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  exigirAdministracion(bd, parametros.personaId, parametros.copropiedadId, 'Fijar el plazo de los poderes')
+  const copropiedad = bd.copropiedades.find((c) => c.id === parametros.copropiedadId)
+  if (!copropiedad) throw new ErrorDeNegocio('Esa copropiedad no existe.')
+  const motivo = motivoPlazoPoderesInvalido(parametros.plazo)
+  if (motivo) throw new ErrorDeNegocio(motivo)
+  copropiedad.plazoPoderes = parametros.plazo
+  return persistir(bd, copropiedad)
+}
+
+// ---------------------------------------------------------------------------
+// Dar poder con un toque — PN-31 (Mary, 2026-11-27)
+// ---------------------------------------------------------------------------
+
+/** PN-31 — El poder a una persona que ya está en el directorio: sin escribir sus datos otra vez. */
+export async function darPoderEnUnToque(
+  bdActual: BaseDatos,
+  parametros: { asambleaId: string; unidadId: string; otorgadoPor: string; apoderadoId: string },
+): Promise<Resultado<Poder>> {
+  const apoderado = bdActual.personas.find((p) => p.id === parametros.apoderadoId)
+  if (!apoderado) throw new ErrorDeNegocio('Esa persona no está en el directorio.')
+  return otorgarPoder(bdActual, {
+    asambleaId: parametros.asambleaId,
+    unidadId: parametros.unidadId,
+    otorgadoPor: parametros.otorgadoPor,
+    nombresApoderado: apoderado.nombres,
+    apellidosApoderado: apoderado.apellidos,
+    documentoApoderado: apoderado.documento,
+    telefonoApoderado: apoderado.telefono,
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Las novedades del personal — PN-32 (Mary, 2026-11-27)
+// ---------------------------------------------------------------------------
+
+/**
+ * PN-32 — Aseo, Mantenimiento o el Piscinero registran una novedad en la minuta del edificio. Si
+ * Mantenimiento la une a una PQRS de daño, la PQRS recibe el mensaje de lo que se hizo (lo ve quien
+ * la radicó) y pasa a «en gestión»; la cierra la administración.
+ */
+export async function registrarNovedadDelPersonal(
+  bdActual: BaseDatos,
+  parametros: { copropiedadId: string; personaId: string; texto: string; lugar: string; foto?: Soporte; pqrsId?: string },
+): Promise<Resultado<NovedadPorteria>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const perfil = bd.perfilesDemo.find((p) => p.personaId === parametros.personaId && p.copropiedadId === parametros.copropiedadId && p.rol === 'admin')
+  const area = perfil?.cargo ? AREA_DEL_CARGO[perfil.cargo] : undefined
+  const pqrs = parametros.pqrsId ? bd.pqrs.find((p) => p.id === parametros.pqrsId && p.copropiedadId === parametros.copropiedadId) : undefined
+  const motivo = motivoNovedadInvalida({ area, texto: parametros.texto, lugar: parametros.lugar, pqrs: pqrs ?? null, conPqrs: !!parametros.pqrsId })
+  if (motivo) throw new ErrorDeNegocio(motivo)
+  const ahora = ahoraISO()
+  const novedad: NovedadPorteria = {
+    id: nuevoId('nov'),
+    copropiedadId: parametros.copropiedadId,
+    texto: parametros.texto.trim(),
+    registradaEn: ahora,
+    registradaPor: parametros.personaId,
+    area: area!,
+    lugar: parametros.lugar.trim(),
+    ...(parametros.foto ? { foto: parametros.foto } : {}),
+    ...(pqrs ? { pqrsId: pqrs.id } : {}),
+  }
+  bd.novedades = [...(bd.novedades ?? []), novedad]
+  if (pqrs) {
+    const persona = bd.personas.find((p) => p.id === parametros.personaId)
+    pqrs.mensajes.push({
+      id: nuevoId('mpq'),
+      autor: 'administracion',
+      autorNombre: `${TEXTO_AREA_NOVEDAD[area!]} · ${persona ? persona.nombres.split(' ')[0] : ''}`.trim(),
+      texto: `${novedad.texto} (${novedad.lugar})`,
+      fecha: ahora,
+    })
+    if (pqrs.estado === 'abierta') pqrs.estado = 'en_gestion'
+  }
+  return persistir(bd, novedad)
 }

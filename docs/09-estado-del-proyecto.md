@@ -113,6 +113,136 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-11-28 · Daniel + IA (Claude) · Middleware y BLOKY · La Inmobiliaria y el Operador de una unidad (T-170, RN-401)
+
+Tercera entrega de la tabla de Mary.
+
+- **Diseño:** son una residencia más de la unidad, con rol `inmobiliaria` u `operador`. Por eso «solo ven las unidades que
+  les asignan» sale solo: los permisos de ALICE ya se calculan unidad por unidad.
+- **Middleware** (Bloky-Idiky `develop` `90afe66`, BLOKY Dev `cd044ec.bloky-90afe66`; migración común 024, de copropiedad
+  030): `POST …/encargados`, solo el propietario; sin marca; no cuentan como personas de la unidad; permisos de la §4 bis.
+  Retirar o bloquear a un visitante pasa al módulo Visitantes.
+- **BLOKY:** en la ficha de la unidad salen aparte, en «Inmobiliaria y operador».
+
+**Verificado:** `npm run probar` («Todo paso», una prueba nueva), builds; leído en Dev: permisos, regla de roles de la unidad
+y cero arrendatarios activos con «operación completa».
+**No verificado:** crear uno en Dev (haría falta entrar como un propietario real); la pantalla en el navegador; ALICE.
+**Falta de T-170:** retirar «Arrendatario · operación completa» (con Justo); el resto de la matriz §4 bis; quién inactiva al
+familiar. Cuatro preguntas a Mary (avisos §7). **BOB 0.6.2 desplegado** el mismo día (`faaed1c.gestion-b0a67e1`), con los
+nombres de la tabla en la ficha de verificación.
+
+### 2026-11-28 · Daniel + IA (Claude) · Middleware y BLOKY · La marca de residencia (T-170, RN-400)
+
+Segunda entrega de la tabla de Mary: la marca de residencia como dato de cada persona en la unidad.
+
+- **Middleware** (Bloky-Idiky `develop` `979d760`, BLOKY Dev `5e82f55.bloky-979d760`; migración de copropiedad 029):
+  columna `residencia.marca`; qué admite cada rol y con qué nace (`dominio/reglas.ts`); ALICE la manda al crear y la cambia
+  (`PUT …/residencias/:rid/marca`); solo el propietario deja a un visitante como Residente Temporal.
+- **BLOKY:** en la ficha de la unidad, cada persona muestra su marca y la Administración la cambia.
+- **Rango nuevo de reglas:** RN-400 … RN-449 (el anterior se agotó en RN-399).
+
+**Verificado:** `npm run probar` («Todo paso», dos pruebas nuevas), build de BLOKY y del middleware; en «Pruebas IDIKY» por
+la API: marcas que el rol no admite 422, cambio válido 200 y visible en la lista de unidades; se dejó como estaba.
+**No verificado:** las rutas de ALICE con una persona real; la pantalla en el navegador.
+**Falta de T-170:** unidades de la Inmobiliaria y el Operador; el resto de la matriz §4 bis; quién inactiva al familiar;
+desplegar BOB; ALICE. Tres preguntas a Mary en su página de avisos (§7).
+
+### 2026-11-28 · Daniel + IA (Claude) · Middleware, BLOKY y BOB · La tabla de roles de Mary, primera parte (T-170, RN-399)
+
+Daniel aprobó llevar la tabla de Mary (`docs/recursos/roles-de-alice.md`, aviso M1) a BOB y al middleware.
+
+- **Catálogo** (migración común 023): `conviviente` se retira y nace `familiar` (Familiar o acompañante); Seguridad →
+  Portería, Secretaría → Auxiliar Administrativo, Invitado → Visitante, «Arrendatario · solo vivir» → Arrendatario; nuevos
+  Piscinero, Inmobiliaria y Operador.
+- **Matriz:** el familiar o acompañante solo ve (no reserva, no radica PQRS, no crea visitantes: decisión 18); el
+  Arrendatario gestiona Mi unidad; el Piscinero ve reservas y cartelera.
+- **Residencias** (migración de copropiedad 028): el rol `conviviente` pasa a `familiar`.
+- **Reemplaza RN-398 y T-169** (del 26: «al conviviente se le dice Residente»): «Residente» es una marca, no un usuario.
+
+Bloky-Idiky `develop` `ab973aa`; BLOKY Dev `c75876c.bloky-ab973aa`; BOB-Idiky `develop` `183bbda`, sin desplegar.
+
+**Verificado:** `npm run probar` («Todo paso»), build de BLOKY, del middleware y del panel de BOB; leído en la base de Dev
+el catálogo, la fila del familiar y que no queda ninguna residencia con el rol viejo.
+**No verificado:** las pantallas en el navegador; ALICE (le cambia el contrato de «Mi unidad»: aviso 14 a Justo).
+**Falta (segunda parte):** la marca de residencia; unidades de la Inmobiliaria y el Operador; el resto de la matriz §4 bis;
+quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
+avisos (§7).
+
+### 2026-11-27 · Mary + IA (Claude) · El país del celular (PN-34) y el Excel de roles al día
+
+- **El celular se registra con su país**, Colombia por defecto (`componentes/Registro.tsx`, `dominio/reglas.ts`):
+  Colombia pide 10 números que empiezan por 3; se guarda con el indicativo («+1 3055551234»). Los textos del
+  registro ya no hablan del «código» del visitante sino del pase de su app.
+- **El Excel `docs/recursos/roles-de-alice.xlsx` quedó al día**: filas de Consejero, Revisor Fiscal, Visitante
+  y Familiar, y una hoja nueva «Decisiones» con las 12 a 18.
+
+153 pruebas pasan.
+
+### 2026-11-27 · Mary + IA (Claude) · La maqueta se alinea con BLOKY (PN-33, PN-28, decisiones 12 a 17)
+
+Mary comparó la maqueta con lo que Daniel mostró de BLOKY y decidió (`docs/recursos/roles-de-alice.md` §2 bis):
+
+- **El visitante entra con su ALICE** y muestra un **pase que cambia cada dos minutos** (RN-367, RN-371). Quien lo
+  invita ya no comparte código. En el demo: Juan Sebastian Restrepo, visitante de la 402 (`componentes/MiPase.tsx`).
+  La portería lee el pase o, de respaldo, el documento (`features/porteria/ValidarVisitantePage.tsx`).
+- **Por días y una franja de horas opcional**, sin días de la semana (RN-392), también para el residente recurrente.
+- **Celular obligatorio** para todo adulto (con nombre y documento).
+- **Mantenimiento ve toda la bandeja de PQRS** (RN-380), no solo las de daños.
+- **Los cargos se cargan a mano** al empezar con una copropiedad, además de salir de la elección (PN-28,
+  `cargarCargoManual`).
+- **«Residente» es una marca, no un usuario.** **El familiar o acompañante no crea visitantes** (decisión 18):
+  solo el propietario y el arrendatario. BLOKY (RN-370) lo debe ajustar; quedó en el aviso M3 de Daniel.
+
+Semilla v56. 152 pruebas pasan.
+
+### 2026-11-27 · Mary + IA (Claude) · Las novedades del personal, desde el celular (PN-32)
+
+Mary escogió la opción A: **la misma minuta del edificio**. Aseo, Mantenimiento y el Piscinero
+registran qué pasó o qué hicieron, dónde y una foto, desde la consola o **el celular** (el inicio de su
+perfil abre con el formulario). Las novedades entran al turno de portería en que pasaron, y la
+administración las ve todas. **Mantenimiento solo ve las PQRS de daños** y puede unir su novedad a una:
+quien la radicó ve lo que se hizo y la PQRS pasa a «en gestión». Archivos:
+`features/admin/NovedadDelPersonal.tsx`, `registrarNovedadDelPersonal` en `datos/repositorio.ts`;
+prueba `novedades-personal.spec.ts`. A Daniel se le dejó el aviso **M2** (RN-309 confirmada, PN-30 a
+PN-32) en `avisos/daniel.md`.
+
+### 2026-11-27 · Mary + IA (Claude) · Dar poder con un toque (PN-31)
+
+Para llegar al quórum en las ordinarias: en el inicio de ALICE, al propietario que no ha dado poder ni
+llegado le sale «¿No puedes ir a la asamblea?» con un toque para dárselo a quien se lo dio la vez
+pasada o a quien vive con él, o a otra persona; respeta el plazo de RN-309. En la consola, antes de la
+reunión, se ve cuánto coeficiente viene asegurado con poderes frente al quórum. Archivos:
+`componentes/PoderEnUnToque.tsx`, `darPoderEnUnToque` en `datos/repositorio.ts`; prueba
+`poder-en-un-toque.spec.ts`.
+
+### 2026-11-27 · Mary + IA (Claude) · El plazo de los poderes (RN-309, confirmada)
+
+Mary preguntó si por norma se puede dar poder el mismo día. La Ley 675 no fija plazo (art. 37): lo dice
+el reglamento. Mary **confirmó RN-309 de Daniel** con un parámetro del edificio: hasta verificar el
+quórum (por defecto), hasta el día anterior o de 1 a 15 días antes; con la asamblea instalada, nunca.
+Vale para dar el poder (app, foto y papel) y para revocarlo. Archivos:
+`features/admin/PlazoPoderesTarjeta.tsx`, `motivoFueraDePlazoPoder` en `dominio/reglas.ts`; prueba
+`plazo-poderes.spec.ts`. **Para Daniel:** RN-309 ya no está «por confirmar» (T-106). **Para el abogado:**
+confirmar que la ley no fija plazo.
+
+### 2026-11-27 · Mary + IA (Claude) · Votar en la asamblea: la unidad presente, desde el celular o en la sala (PN-30)
+
+El propietario ya votaba desde la app, pero **la app dejaba votar a cualquiera aunque no estuviera en la
+asistencia**. Mary: *«una de las primeras cosas que se hace al iniciar la asamblea es verificar el
+quórum»*; ahora la app sigue ese orden: **vota la unidad que quedó en la asistencia** (por sí o por
+su apoderado); quien llega tarde registra su llegada y vota. **Quien no tiene celular vota en la
+sala** y la administración registra su voto («Votos en la sala», con las unidades presentes que faltan).
+Archivos: `features/admin/VotoEnSala.tsx`, `registrarVotoEnSala` en `datos/repositorio.ts`,
+`motivoNoVotaSinAsistencia` en `dominio/reglas.ts`; prueba `voto-en-sala.spec.ts` (se ajustó
+`configuracion-asamblea.spec.ts`, que votaba sin registrar la llegada).
+
+### 2026-11-27 · Mary + IA (Claude) · Aviso a Daniel: la tabla de roles, a BOB y al middleware
+
+Mary pidió que a Daniel se lo muestren apenas entre: quedó como aviso **M1** en
+[`avisos/daniel.md`](./avisos/daniel.md) (sección nueva «De Mary») y el `CLAUDE.md` (§2, paso 0c) ahora
+dice que a Daniel se le muestran los avisos de Mary **en toda sesión**, no solo cuando la tarea toca la
+cadena o ALICE.
+
 ### 2026-11-26 · Mary + IA (Claude) · La tabla de roles y permisos, en la maqueta (PN-29)
 
 La tabla obligatoria de Mary quedó en `apps/pwa/src/dominio/permisos.ts` (18 usuarios × 20 módulos,
@@ -126,8 +256,8 @@ ajustaron tres que esperaban lo que la tabla ahora prohíbe al familiar. **Despu
 «Piscina» (semilla 55). **Marca de residencia (Mary):** valen sus reglas del 2026-10-02 para propietario, arrendatario y
 visitante, y el **visitante frecuente pasa a ser familiar o acompañante, residente recurrente**
 (`dominio/reglas.ts`, `CONDICIONES` y `saleConCodigo`; se ajustaron cuatro pruebas de `usuarios.spec.ts`
-y una de `reservas.spec.ts` que creaba otra «Piscina»). **Pendiente de Mary:** si el familiar puede ser
-No Residente, como dice la tabla.
+y una de `reservas.spec.ts` que creaba otra «Piscina»). **Decisión 11 (Mary):** el familiar o acompañante también puede ser
+**No Residente**, el que va de visita: tiene la app y no sale en la lista de residentes de portería.
 
 ### 2026-11-26 · Mary + IA (Claude) · Roles consolidados con BOB y BLOKY (tabla de roles, decisión 6)
 

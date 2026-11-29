@@ -30,7 +30,10 @@ import {
   esperaAlPropietario,
   faltaContacto,
   admiteMenor,
-  NOMBRES_DIAS,
+  motivoFranjaInvalida,
+  celularConPais,
+  motivoCelularInvalido,
+  PAISES_CELULAR,
   TIPOS_IDENTIFICACION,
   requiereAprobacionPropietario,
   etiquetaUnidad,
@@ -168,7 +171,9 @@ export function FormularioRegistro({
   const [condicion, setCondicion] = useState<CondicionRegistro>(soloDeUnDia ? 'no_residente' : condicionesPosibles(categoria)[0])
   const [pedirFotos, setPedirFotos] = useState(false)
   /** El visitante frecuente: qué días viene (0 = domingo). */
-  const [dias, setDias] = useState<number[]>([1, 2, 3, 4, 5])
+  // RN-392 — La franja de horas opcional (BLOKY): una visita de un rato o el horario de la empleada.
+  const [horaDesde, setHoraDesde] = useState('')
+  const [horaHasta, setHoraHasta] = useState('')
   const [menor, setMenor] = useState(false)
   const [tipoIdentificacion, setTipoIdentificacion] = useState<TipoIdentificacion>('cc')
   const [nombres, setNombres] = useState('')
@@ -176,6 +181,8 @@ export function FormularioRegistro({
   const [documento, setDocumento] = useState('')
   const [email, setEmail] = useState('')
   const [telefono, setTelefono] = useState('')
+  // PN-34 — El país del celular; por defecto, Colombia.
+  const [paisCelular, setPaisCelular] = useState('CO')
   const [desde, setDesde] = useState(hoyISO())
   const [hasta, setHasta] = useState(sumarDias(hoyISO(), 30))
   const [placa, setPlaca] = useState('')
@@ -229,8 +236,9 @@ export function FormularioRegistro({
       return
     }
     // RN-60 — Sin celular ni correo no hay a dónde mandarle el código de entrada.
-    if (condicion === 'frecuente' && dias.length === 0) {
-      setError('Escoge los días de la semana en que viene.')
+    const franjaMal = motivoFranjaInvalida(horaDesde || undefined, horaHasta || undefined)
+    if (franjaMal) {
+      setError(franjaMal)
       return
     }
     if (TIPOS_IDENTIFICACION[tipoIdentificacion].soloMenores && !menor) {
@@ -238,7 +246,12 @@ export function FormularioRegistro({
       return
     }
     if (faltaContacto(categoria, telefono, email, menor, condicion)) {
-      setError('Escribe el celular o el correo: es a donde le llega el código para entrar a la app.')
+      setError('Escribe el celular: es a donde le llega el código para entrar a la app.')
+      return
+    }
+    const celularMal = motivoCelularInvalido(paisCelular, telefono)
+    if (celularMal) {
+      setError(celularMal)
       return
     }
     if (unidades && !unidadId) {
@@ -249,14 +262,14 @@ export function FormularioRegistro({
       categoria,
       condicion,
       pedirFotos: unDia ? pedirFotos : undefined,
-      dias: condicion === 'frecuente' ? dias : undefined,
+      ...(horaDesde && horaHasta ? { horaDesde, horaHasta } : {}),
       menorDeEdad: menor || undefined,
       tipoIdentificacion,
       nombres: nombres.trim(),
       apellidos: apellidos.trim(),
       documento: documento.trim(),
       email: email.trim(),
-      telefono: telefono.trim(),
+      telefono: celularConPais(paisCelular, telefono),
       vigenciaDesde: desde,
       // La visita entra y sale el mismo dia (RN-62).
       vigenciaHasta: unDia ? desde : conVigencia ? hasta : undefined,
@@ -340,7 +353,9 @@ export function FormularioRegistro({
                 : condicion === 'frecuente'
                   ? 'Viene ciertos días de la semana hasta una fecha. Sube sus fotos y entra con su código esos días.'
                   : categoria === 'visitante'
-                  ? 'Viene un solo día y entra con un código para la portería.'
+                  ? 'Viene un solo día: le llega la invitación al celular y entra con el pase de su app.'
+                  : categoria === 'familiar'
+                  ? 'Es de la familia pero no vive aquí: va de visita. Tiene la app, pero no aparece en la lista de residentes de la portería.'
                   : 'Tiene la unidad arrendada o vacía. Sigue siendo propietario —vota, recibe la cuota y registra gente—, pero no aparece en la lista de la portería.'}
           </span>
         </div>
@@ -400,20 +415,36 @@ export function FormularioRegistro({
           <span className="ayuda-campo">
             {conSoportes
               ? 'Con este número y el código que sale al terminar, la persona abre su registro para adjuntar las fotos.'
-              : 'Es lo que la portería le pide en la entrada, junto con su código.'}
+              : 'Si el pase de su app no abre, la portería lo busca con este documento.'}
           </span>
         </div>
 
-        <div className="fila-campos">
-          <div className="campo">
+        <div className="campo">
             <label htmlFor="telefono">Celular</label>
-            <input
-              id="telefono"
-              inputMode="tel"
-              value={telefono}
-              onChange={(e) => setTelefono(e.target.value)}
-            />
+            <div style={{ display: 'flex', gap: 'var(--e2)' }}>
+              <select
+                id="pais-celular"
+                aria-label="País del celular"
+                value={paisCelular}
+                onChange={(e) => setPaisCelular(e.target.value)}
+                style={{ flex: '0 0 9rem', minWidth: 0 }}
+              >
+                {PAISES_CELULAR.map((p) => (
+                  <option key={p.codigo} value={p.codigo}>
+                    {p.nombre} {p.indicativo}
+                  </option>
+                ))}
+              </select>
+              <input
+                id="telefono"
+                inputMode="tel"
+                value={telefono}
+                onChange={(e) => setTelefono(e.target.value)}
+                style={{ flex: 1, minWidth: 0 }}
+              />
+            </div>
           </div>
+        <div className="fila-campos">
           <div className="campo">
             <label htmlFor="email">Correo</label>
             <input
@@ -468,24 +499,17 @@ export function FormularioRegistro({
           </div>
         )}
 
-        {/* El visitante frecuente: los días en que entra (2026-10-02). */}
-        {condicion === 'frecuente' && (
-          <div className="campo">
-            <label>¿Qué días viene?</label>
-            <div className="segmentos" style={{ flexWrap: 'wrap' }}>
-              {NOMBRES_DIAS.map((nombre, dia) => (
-                <button
-                  key={nombre}
-                  type="button"
-                  className="segmento"
-                  aria-current={dias.includes(dia) ? 'page' : undefined}
-                  onClick={() => setDias((antes) => (antes.includes(dia) ? antes.filter((d) => d !== dia) : [...antes, dia].sort()))}
-                >
-                  {nombre}
-                </button>
-              ))}
+        {/* RN-392 — Por días y, si se quiere, por horas: la franja vale para cada día. */}
+        {(categoria === 'visitante' || condicion === 'frecuente') && (
+          <div className="fila-campos">
+            <div className="campo">
+              <label htmlFor="franja-desde">Desde la hora (opcional)</label>
+              <input id="franja-desde" type="time" value={horaDesde} onChange={(e) => setHoraDesde(e.target.value)} />
             </div>
-            <span className="ayuda-campo">Entra con su código solo esos días, hasta la fecha de fin.</span>
+            <div className="campo">
+              <label htmlFor="franja-hasta">Hasta la hora</label>
+              <input id="franja-hasta" type="time" value={horaHasta} onChange={(e) => setHoraHasta(e.target.value)} />
+            </div>
           </div>
         )}
 
