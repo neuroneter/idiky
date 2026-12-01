@@ -191,6 +191,20 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-01 · Mary + IA (Claude) · La portería del demo, mejorada (PN-35, PN-36)
+
+Mary acordó con Jeimy que la pantalla de portería le toca a ella. Se mejoró la del demo:
+
+1. **El turno, en el orden en que se usa** (`features/porteria/TurnoPage.tsx`, `GestionTurno.tsx`): arriba
+   «Llegó un visitante» y «Llegó un paquete», con lo pendiente adentro del botón, y la placa; luego quién está
+   adentro, lo de hoy, lo sin entregar y las reservas; la minuta y el cierre, al final.
+2. **Los trabajadores de obra entran y salen** (PN-35, `HoyEnElEdificio.tsx`): quedan en «Adentro ahora» y en la minuta.
+3. **En el celular**, las tablas de visitantes y correspondencia se vuelven tarjetas (`estilos/base.css`, `.tabla--apilable`).
+4. **Al entregar un paquete se escoge quién se lo lleva** (PN-36, `CorrespondenciaPage.tsx`).
+
+No se tocó qué hacer con un visitante sin pase: espera la respuesta de Daniel y Justo a la propuesta de Justo.
+157 pruebas pasan.
+
 ### 2026-12-01 · Mary + IA (Claude) · Revisión por perfiles y datos de prueba para BLOKY
 
 - **Revisión del demo con cada perfil** (los 20 del acceso del demo, contra `dominio/permisos.ts`): cada pantalla

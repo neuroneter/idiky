@@ -9,9 +9,9 @@
  *  - **Lo pendiente primero.** Los paquetes sin entregar y los visitantes
  *    autorizados de hoy son lo que un turno hereda del anterior. Si hay que
  *    buscarlos, se pierden.
- *  - **Dos acciones, no un menú.** Validar un visitante y registrar un paquete
- *    son el 90 % del día, y van en botones grandes: la otra mano sostiene el
- *    paquete.
+ *  - **Dos acciones, no un menú.** Llegó un visitante y llegó un paquete son el
+ *    90 % del día, y van en botones grandes **arriba**, con la placa debajo: la
+ *    otra mano sostiene el paquete (Mary, 2026-12-01).
  *  - **Todo queda a nombre de quien está en el turno** (RN-52). Por eso el
  *    nombre encabeza la pantalla: no es un saludo, es de quién es la
  *    responsabilidad de lo que se registre en la próxima hora.
@@ -48,42 +48,36 @@ export function TurnoPage() {
     <div className="pila">
       {/* CU-R-43 — Un pedido de ayuda va antes que todo lo demás. */}
       <AlertasAyuda />
-      <HoyEnElEdificio />
-      <div className="tarjeta tarjeta--marca">
-        <span className="subtitulo">Turno de {nombreCompleto(persona)}</span>
-        <div className="fila" style={{ marginTop: 'var(--e3)', gap: 'var(--e4)' }}>
-          <div className="columna">
-            <span className="dato-grande numerico">{pendientes.length}</span>
-            <span className="subtitulo">
-              {pendientes.length === 1 ? 'paquete sin entregar' : 'paquetes sin entregar'}
-            </span>
-          </div>
-          <div className="columna">
-            <span className="dato-grande numerico">{autorizados.length}</span>
-            <span className="subtitulo">
-              {autorizados.length === 1 ? 'visitante autorizado hoy' : 'visitantes autorizados hoy'}
-            </span>
-          </div>
-        </div>
-      </div>
+      {/* Mary, 2026-12-01 — En el orden en que se usa: abrir el turno, lo que más se hace, quién está adentro,
+          lo de hoy y lo pendiente; la minuta y el cierre, al final. */}
+      {sel.turnoAbierto(bd, sesion.copropiedadId) && <span className="subtitulo">Turno de {nombreCompleto(persona)}</span>}
+      <GestionTurno parte="abrir" />
 
-      {/* CU-P-01, CU-P-02 — El turno, quién está adentro, las novedades y la minuta (RN-234 a RN-237). */}
-      <GestionTurno parte="arriba" />
-
-      {/* Las dos acciones del día, grandes y antes que cualquier lista. */}
+      {/* Lo que más se hace: grande y arriba, la otra mano sostiene el paquete. */}
       <div className="acciones-turno">
         <Link to="/porteria/visitantes" className="boton boton--primario accion-turno">
           <Icono nombre="visitantes" tamano={22} />
-          Validar visitante
+          Llegó un visitante
+          <span className="accion-turno__dato">
+            {autorizados.length === 1 ? '1 autorizado hoy' : `${autorizados.length} autorizados hoy`}
+          </span>
         </Link>
         <Link to="/porteria/correspondencia" className="boton accion-turno">
           <Icono nombre="correspondencia" tamano={22} />
-          Registrar paquete
+          Llegó un paquete
+          <span className="accion-turno__dato">
+            {pendientes.length === 1 ? '1 sin entregar' : `${pendientes.length} sin entregar`}
+          </span>
         </Link>
       </div>
+      <GestionTurno parte="placa" />
+
+      {/* RN-235 — Quién está adentro, visitantes y trabajadores de obra. */}
+      <GestionTurno parte="adentro" />
+      <HoyEnElEdificio />
 
       <div className="pila">
-        <span className="titulo-seccion">Sin entregar</span>
+        <span className="titulo-seccion">Sin entregar{pendientes.length > 0 ? ` (${pendientes.length})` : ''}</span>
         {pendientes.length === 0 ? (
           <p className="subtitulo">No queda nada por entregar. El turno arranca limpio.</p>
         ) : (
@@ -170,7 +164,7 @@ export function TurnoPage() {
         )}
       </div>
 
-      {/* CU-P-01, CU-P-02 — Placa, novedades, minuta y cierre del turno (RN-234 a RN-237). */}
+      {/* CU-P-01, CU-P-02 — Novedades, minuta y cierre del turno (RN-234, RN-236). */}
       <GestionTurno parte="abajo" />
     </div>
   )

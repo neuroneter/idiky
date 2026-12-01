@@ -16,8 +16,12 @@ import { etiquetaUnidad } from '../../dominio/reglas'
 import { formatearFechaHora } from '../../utilidades/formato'
 import { MinutaTurno } from '../../componentes/MinutaTurno'
 
-/** `arriba`: abrir el turno o quién está adentro. `abajo`: placa, novedades, minuta y cierre. */
-export function GestionTurno({ parte }: { parte: 'arriba' | 'abajo' }) {
+/**
+ * Las partes, en el orden en que el portero las usa (Mary, 2026-12-01): `abrir` (si no hay turno, abrirlo y
+ * ver lo que dejó el anterior), `placa` (¿de quién es esta placa?, con o sin turno), `adentro` (quién está
+ * adentro) y `abajo` (novedades, minuta y cierre).
+ */
+export function GestionTurno({ parte }: { parte: 'abrir' | 'placa' | 'adentro' | 'abajo' }) {
   const { bd, ejecutar, cargando } = useDatos()
   const { sesion } = useSesion()
   const [novedad, setNovedad] = useState('')
@@ -32,8 +36,37 @@ export function GestionTurno({ parte }: { parte: 'arriba' | 'abajo' }) {
   const placaEncontrada = placa ? sel.quienEsLaPlaca(bd, sesion.copropiedadId, placa) : undefined
   const base = { copropiedadId: sesion.copropiedadId, personaId: sesion.personaId }
 
+  // RN-237 — ¿De quién es esta placa? Sirve con o sin turno: solo consulta.
+  if (parte === 'placa') {
+    return (
+      <div className="tarjeta tarjeta--plana placa-turno">
+        <div className="campo" style={{ marginBottom: 0 }}>
+          <label htmlFor="buscar-placa">¿De quién es esta placa?</label>
+          <input
+            id="buscar-placa"
+            value={placa}
+            onChange={(e) => setPlaca(e.target.value)}
+            placeholder="ABC123"
+            style={{ textTransform: 'uppercase' }}
+          />
+        </div>
+        {placaEncontrada && (
+          <p className="subtitulo" role="status" style={{ marginTop: 'var(--e2)' }}>
+            {placaEncontrada.tipo === 'residente'
+              ? `Es de un residente: ${etiquetaUnidad(sel.unidad(bd, placaEncontrada.unidadId)!)}${placaEncontrada.vehiculo.parqueadero ? `, parqueadero ${placaEncontrada.vehiculo.parqueadero}` : ''}.`
+              : placaEncontrada.tipo === 'visitante'
+                ? `Es de un visitante autorizado hoy: ${placaEncontrada.visitante.nombre}, para ${etiquetaUnidad(sel.unidad(bd, placaEncontrada.unidadId)!)}.`
+                : placaEncontrada.tipo === 'parqueadero'
+                  ? `Tiene parqueadero de visitantes hoy, de ${placaEncontrada.reserva.horaInicio} a ${placaEncontrada.reserva.horaFin}, para ${etiquetaUnidad(sel.unidad(bd, placaEncontrada.unidadId)!)}${placaEncontrada.reserva.visitanteEsperado ? ` (${placaEncontrada.reserva.visitanteEsperado})` : ''}.`
+                  : `La placa ${placaEncontrada.placa} no está registrada. Llama a la unidad antes de dejarla entrar.`}
+          </p>
+        )}
+      </div>
+    )
+  }
+
   if (!turno) {
-    if (parte === 'abajo') return null
+    if (parte !== 'abrir') return null
     return (
       <div className="pila">
         <div className="tarjeta">
@@ -61,12 +94,14 @@ export function GestionTurno({ parte }: { parte: 'arriba' | 'abajo' }) {
     )
   }
 
-  if (parte === 'arriba') {
+  if (parte === 'abrir') return null
+
+  if (parte === 'adentro') {
     return (
       <div className="pila">
         {/* RN-235 — Quién está adentro: lo que el turno tiene que poder cerrar. */}
       <div className="pila">
-        <span className="titulo-seccion">Adentro ahora</span>
+        <span className="titulo-seccion">Adentro ahora{adentro.length > 0 ? ` (${adentro.length})` : ''}</span>
         {adentro.length === 0 ? (
           <p className="subtitulo">No hay visitantes adentro.</p>
         ) : (
@@ -78,7 +113,7 @@ export function GestionTurno({ parte }: { parte: 'arriba' | 'abajo' }) {
                   <div className="columna">
                     <strong>{i.nombre}</strong>
                     <span className="subtitulo">
-                      {unidad ? etiquetaUnidad(unidad) : '—'} · {i.forma === 'vehicular' ? `en vehículo ${i.placa}` : 'a pie'} · entró{' '}
+                      {unidad ? etiquetaUnidad(unidad) : '—'} · {i.permisoObraId ? 'trabajador de la obra' : i.forma === 'vehicular' ? `en vehículo ${i.placa}` : 'a pie'} · entró{' '}
                       {formatearFechaHora(i.entradaEn)}
                     </span>
                   </div>
@@ -101,31 +136,6 @@ export function GestionTurno({ parte }: { parte: 'arriba' | 'abajo' }) {
 
   return (
     <div className="pila">
-      {/* RN-237 — ¿De quién es esta placa? */}
-      <div className="tarjeta tarjeta--plana">
-        <div className="campo" style={{ marginBottom: 0 }}>
-          <label htmlFor="buscar-placa">¿De quién es esta placa?</label>
-          <input
-            id="buscar-placa"
-            value={placa}
-            onChange={(e) => setPlaca(e.target.value)}
-            placeholder="ABC123"
-            style={{ textTransform: 'uppercase' }}
-          />
-        </div>
-        {placaEncontrada && (
-          <p className="subtitulo" role="status" style={{ marginTop: 'var(--e2)' }}>
-            {placaEncontrada.tipo === 'residente'
-              ? `Es de un residente: ${etiquetaUnidad(sel.unidad(bd, placaEncontrada.unidadId)!)}${placaEncontrada.vehiculo.parqueadero ? `, parqueadero ${placaEncontrada.vehiculo.parqueadero}` : ''}.`
-              : placaEncontrada.tipo === 'visitante'
-                ? `Es de un visitante autorizado hoy: ${placaEncontrada.visitante.nombre}, para ${etiquetaUnidad(sel.unidad(bd, placaEncontrada.unidadId)!)}.`
-                : placaEncontrada.tipo === 'parqueadero'
-                  ? `Tiene parqueadero de visitantes hoy, de ${placaEncontrada.reserva.horaInicio} a ${placaEncontrada.reserva.horaFin}, para ${etiquetaUnidad(sel.unidad(bd, placaEncontrada.unidadId)!)}${placaEncontrada.reserva.visitanteEsperado ? ` (${placaEncontrada.reserva.visitanteEsperado})` : ''}.`
-                  : `La placa ${placaEncontrada.placa} no está registrada. Llama a la unidad antes de dejarla entrar.`}
-          </p>
-        )}
-      </div>
-
       {/* RN-236 — Las novedades del turno. */}
       <div className="tarjeta tarjeta--plana">
         <div className="campo">

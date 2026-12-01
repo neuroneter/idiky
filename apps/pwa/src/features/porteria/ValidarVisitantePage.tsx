@@ -105,7 +105,7 @@ export function ValidarVisitantePage() {
             style={{ textTransform: 'uppercase', letterSpacing: '0.1em' }}
             value={codigo}
             onChange={(evento) => setCodigo(evento.target.value)}
-            placeholder="Escanea su pase o escribe su documento"
+            placeholder="Pase o documento"
             autoComplete="off"
           />
           <span className="ayuda-campo">
@@ -212,7 +212,7 @@ function VigentesHoy() {
   return (
     <div className="tarjeta" style={{ padding: 0 }}>
       <div className="contenedor-tabla">
-        <table className="tabla">
+        <table className="tabla tabla--apilable">
           <thead>
             <tr>
               <th>Visitante</th>
@@ -230,9 +230,9 @@ function VigentesHoy() {
                     <strong>{visitante.nombre}</strong>
                     {visitante.placa && <div className="subtitulo">{visitante.placa}</div>}
                   </td>
-                  <td className="suave numerico">{visitante.documento}</td>
-                  <td className="suave">{unidad ? etiquetaUnidad(unidad) : '—'}</td>
-                  <td className="numerico">{visitante.horaDesde ? `${visitante.horaDesde} a ${visitante.horaHasta}` : 'Todo el día'}</td>
+                  <td className="suave numerico" data-etiqueta="Documento">{visitante.documento}</td>
+                  <td className="suave" data-etiqueta="Unidad">{unidad ? etiquetaUnidad(unidad) : '—'}</td>
+                  <td className="numerico" data-etiqueta="Horario">{visitante.horaDesde ? `${visitante.horaDesde} a ${visitante.horaHasta}` : 'Todo el día'}</td>
                 </tr>
               )
             })}

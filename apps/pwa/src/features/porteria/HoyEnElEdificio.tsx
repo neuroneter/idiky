@@ -1,13 +1,15 @@
 /**
- * CU-P-01 · PN-10, PN-11 — Lo que portería debe saber hoy: los trasteos
- * aprobados y las obras que trabajan, con los trabajadores autorizados.
+ * CU-P-01 · PN-10, PN-11, PN-35 — Lo que portería debe saber hoy: los trasteos
+ * aprobados y las obras que trabajan, con los trabajadores autorizados. De cada
+ * trabajador, la portería registra a qué hora entró y salió (PN-35, Mary 2026-12-01).
  */
 
 import { AccionesDeposito, TextoDeposito } from '../../componentes/DepositoTrasteo'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
-import { marcarTrasteoRealizado } from '../../datos/repositorio'
+import { marcarTrasteoRealizado, registrarEntradaTrabajador, registrarSalida } from '../../datos/repositorio'
+import { formatearHora } from '../../utilidades/formato'
 import { TEXTO_TIPO_EVENTO, etiquetaUnidad, hoyISO, obraTrabajaHoy } from '../../dominio/reglas'
 
 export function HoyEnElEdificio() {
@@ -25,6 +27,7 @@ export function HoyEnElEdificio() {
     return zona?.copropiedadId === sesion.copropiedadId && zona.parqueaderoVisitantes && r.fecha === hoy && r.estado === 'confirmada'
   })
   if (trasteos.length === 0 && obras.length === 0 && eventos.length === 0 && parqueaderos.length === 0) return null
+  const turno = sel.turnoAbierto(bd, sesion.copropiedadId)
   const ascensor = (id?: string) =>
     sel.copropiedad(bd, sesion.copropiedadId)?.reglasTrasteo?.ascensores?.find((a) => a.id === id)?.nombre
 
@@ -82,9 +85,38 @@ export function HoyEnElEdificio() {
             <span>
               <strong>Obra</strong> · {unidad ? etiquetaUnidad(unidad) : ''} · {o.descripcion}
             </span>
-            <span className="subtitulo">
-              Pueden entrar: {o.trabajadores.map((t) => `${t.nombre} (${t.documento})`).join(', ')}
-            </span>
+            <span className="subtitulo">Pueden entrar{turno ? '. Marca cuando entra y cuando sale cada uno' : ''}:</span>
+            <div className="lista lista--compacta">
+              {o.trabajadores.map((t) => {
+                const adentro = (bd.ingresos ?? []).find((i) => i.permisoObraId === o.id && i.documento === t.documento && !i.salidaEn)
+                return (
+                  <div key={t.documento} className="fila" style={{ gap: 'var(--e2)', alignItems: 'center' }}>
+                    <span>
+                      {t.nombre} <span className="tenue">({t.documento})</span>
+                      {adentro && <span className="chip chip--marca" style={{ marginLeft: 'var(--e2)' }}>Adentro desde las {formatearHora(adentro.entradaEn)}</span>}
+                    </span>
+                    {turno &&
+                      (adentro ? (
+                        <button
+                          className="boton boton--pequeno"
+                          disabled={cargando}
+                          onClick={() => void ejecutar((base) => registrarSalida(base, { copropiedadId: sesion.copropiedadId, personaId: sesion.personaId, ingresoId: adentro.id }), `Salida de ${t.nombre} registrada.`)}
+                        >
+                          Salió
+                        </button>
+                      ) : (
+                        <button
+                          className="boton boton--pequeno"
+                          disabled={cargando}
+                          onClick={() => void ejecutar((base) => registrarEntradaTrabajador(base, { copropiedadId: sesion.copropiedadId, personaId: sesion.personaId, permisoObraId: o.id, documento: t.documento }), `Entrada de ${t.nombre} registrada.`)}
+                        >
+                          Entró
+                        </button>
+                      ))}
+                  </div>
+                )
+              })}
+            </div>
           </div>
         )
       })}

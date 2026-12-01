@@ -475,7 +475,9 @@ export function minutaDeTurno(bd: BaseDatos, turno: { id: string; copropiedadId:
   for (const i of bd.ingresos ?? []) {
     if (i.copropiedadId !== turno.copropiedadId) continue
     const como = i.forma === 'vehicular' ? `en vehículo ${i.placa}` : 'a pie'
-    if (enTurno(i.entradaEn, turno)) lineas.push({ en: i.entradaEn, tipo: 'entrada', texto: `Entró ${i.nombre} (${i.documento}), ${como}, a ${unidadTexto(i.unidadId)}` })
+    // PN-35 — El trabajador de una obra queda dicho como tal.
+    const quien = i.permisoObraId ? 'trabajador de la obra' : como
+    if (enTurno(i.entradaEn, turno)) lineas.push({ en: i.entradaEn, tipo: 'entrada', texto: `Entró ${i.nombre} (${i.documento}), ${quien}, a ${unidadTexto(i.unidadId)}` })
     if (i.salidaEn && enTurno(i.salidaEn, turno)) lineas.push({ en: i.salidaEn, tipo: 'salida', texto: `Salió ${i.nombre}, de ${unidadTexto(i.unidadId)}` })
   }
   const deLaCopropiedad = new Set(unidadesDe(bd, turno.copropiedadId).map((u) => u.id))

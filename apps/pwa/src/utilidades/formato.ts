@@ -62,6 +62,11 @@ export function formatearFechaCorta(iso: string): string {
 }
 
 /** `2026-08-27T01:30:00.000Z` -> `26 ago, 20:30` en Bogota. */
+/** La hora local de un instante: `2026-10-09T15:05:00Z` -> `10:05` en Bogotá. */
+export function formatearHora(iso: string): string {
+  return aLocal(iso).hora
+}
+
 export function formatearFechaHora(iso: string): string {
   const { hora } = aLocal(iso)
   const fecha = formatearFechaCorta(iso)
