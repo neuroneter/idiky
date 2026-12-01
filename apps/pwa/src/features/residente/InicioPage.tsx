@@ -356,7 +356,7 @@ export function InicioPage() {
       )}
 
       {/* Correspondencia — CU-R-11 */}
-      {correspondenciaPendiente.length > 0 && (
+      {ve('correspondencia') && correspondenciaPendiente.length > 0 && (
         <div className="pila">
           <div className="encabezado-seccion">
             <h2>Te espera en portería</h2>
