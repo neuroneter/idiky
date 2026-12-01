@@ -118,7 +118,7 @@ por vencer, vencidas, resuelta y cerradas con calificación), con su conversaci�
 - Toma las 6 primeras unidades y quien vive en ellas; a la zona reservable sin reglas le pone unas de prueba.
 - Las fechas son relativas a hoy y se puede correr dos veces sin duplicar. Lo creado lleva «datos-de-prueba».
 - Se probó contra las migraciones de `copropiedad/` de `develop` (2026-11-28) en un PostgreSQL 16 local.
-- **Pide a Daniel o a Justo:** correrlo en la copropiedad de prueba y decirle a Mary en cuál quedó.
+- **Mary pide cargarlos en la copropiedad «Edificio Cocora»** de BLOKY Dev (Daniel o Justo), y avisarle cuando estén.
 
 ### M3. Mary alinea la maqueta con BLOKY — ⏳ abierto (2026-11-27)
 

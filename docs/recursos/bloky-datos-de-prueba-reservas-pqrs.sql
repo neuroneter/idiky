@@ -4,7 +4,8 @@
 -- crearlos uno por uno: reservas confirmadas, por aprobar, canceladas, rechazadas, vencidas y terminadas;
 -- PQRS abiertas, en gestión, por vencer, vencidas, resueltas y cerradas con calificación.
 --
--- Quién lo corre: el responsable de integración (Daniel) o Justo, en la base de UNA copropiedad de BLOKY Dev
+-- Quién lo corre: el responsable de integración (Daniel) o Justo, en la base de la copropiedad «Edificio Cocora»
+-- de BLOKY Dev (Mary, 2026-12-01). Sirve para cualquier otra copropiedad de prueba
 -- (las tablas de `apps/bloky-api/src/datos/migraciones/copropiedad/`: unidad, residencia, elemento,
 -- zona_reglas, reserva, pqrs, pqrs_mensaje, pqrs_estado). Nunca en producción.
 --
