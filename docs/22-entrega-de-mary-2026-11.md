@@ -175,6 +175,6 @@ especificación ejecutable que hay que llevar al middleware. **Los datos** pasan
 `apps/pwa/src/datos/repositorio.ts`: cada función exportada es, en la práctica, un servicio del
 middleware por construir (quién puede, qué valida, qué guarda y a quién avisa).
 
-**Lo que todavía no está en la maqueta y entra en la primera versión:** el **chat entre residentes**
-(espera rango de casos de uso, T-55) y la **facturación electrónica** (T-58). Quedan en la
+**Lo que todavía no está en la maqueta y entra en la primera versión:** la **facturación electrónica** (T-58).
+El **chat entre residentes** se retiró (Mary, 2026-12-01: *«no quiero el chat»*). Quedan en la
 contable: el **cálculo del interés de mora** (CU-S-02, CU-A-25) y el **presupuesto** (CU-A-11).

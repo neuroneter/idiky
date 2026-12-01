@@ -24,7 +24,7 @@ Daniel te asignó los rangos que pediste (están en `docs/11-tablero-de-trabajo.
 - Las reglas provisionales **PN-01 … PN-39** pasan, en orden, a **RN-450 … RN-488**; te quedan libres RN-489 … RN-519.
 - Antes de renumerar, trae `main` a tu rama. Renumera en los documentos y en el código de la maqueta el mismo día,
   y deja una tabla «PN → RN» en la bitácora para que Justo y Daniel encuentren cada regla.
-- Con esto ya puedes abrir el caso de uso del **chat entre residentes**.
+- ~~Con esto ya puedes abrir el caso de uso del chat entre residentes.~~ Mary retiró el chat el 2026-12-01.
 
 ## 7. Tu tabla de roles ya empezó a llegar a BLOKY — ⏳ dos preguntas para ti (2026-11-28)
 
