@@ -432,6 +432,44 @@ RN-399, RN-367/371; empleado vs decisión 10. **No construyas** hasta que respon
 
 ---
 
+## 17. De Mary: lo nuevo del 1 y 2 de diciembre, para ALICE — ⏳ para enterarte (2026-12-02)
+
+Todo está en `main` y en la maqueta publicada (`apps/pwa`). Las reglas, en `docs/05-modelo-de-datos.md`.
+
+**0. Renumeración (T-55).** Las reglas provisionales de Mary **PN-01 … PN-39 son ahora RN-450 … RN-488**
+(PN-NN = RN-(449 + NN)); la tabla de equivalencias está en `docs/09-estado-del-proyecto.md` (2026-12-01). El código de
+BLOKY y de ALICE que cite una PN se lee con esa tabla.
+
+**1. Reglas nuevas del rango de Mary (RN-489 a RN-492):**
+- **RN-489 — Todos los familiares invitan** (decisión 19): el familiar mayor de edad crea visitas de un día.
+- **RN-490 — Con arriendo vigente, el propietario no ve ni crea visitantes** (decisión 21); los maneja el arrendatario.
+- **RN-491 — Pase QR sin app** para la visita ocasional (decisión 22): quien invita le comparte un QR fijo
+  (`IDIKY|VISITA|…`); **desde la entrada 10** la portería le pide su cuenta de ALICE.
+- **RN-492 — Empleado del hogar** (decisión 20): perfil aparte (rol `empleado`, usuario `empleado_hogar`), lo crean
+  propietario o arrendatario, Residente Recurrente, fechas opcionales y franja; en la app ve su pase, paquetes, pedir
+  ayuda, teléfonos, cartelera y calendario.
+
+**2. En la maqueta, para llevar a BLOKY y ALICE:**
+- **RN-486 — Proyectar la asamblea en el salón**: quórum en vivo, la votación de lo último que pasó (sin cómo va cada
+  opción mientras se vota) y el orden del día; se actualiza sola.
+- **Portería:** turno ordenado por lo que más se hace; entrada y salida de trabajadores de obra (**RN-484**); quién de
+  la unidad se lleva el paquete (**RN-485**); objeto perdido entregado a quien lo reclama en persona (**RN-487**);
+  Residentes con su tipo y marca, carro y mascota, y búsqueda por placa (**RN-488**); tablas como tarjetas y menú de
+  cinco secciones en el celular.
+- **App del residente en el celular:** «Ahora se vota» justo después de registrar la llegada, la explicación legal
+  plegada en «¿Por qué?» y botones de al menos 40 px.
+- **Sin códigos internos en pantalla** (convención nueva, `docs/08-convenciones.md` §6 bis): nada de «(RN-60)» en lo
+  que lee una persona, también en los mensajes de error; los códigos van en los comentarios.
+
+**3. Decisiones de la tabla de roles (20 a 28):** ya están en el aviso M6 de Daniel y en el 16 de Justo.
+
+**4. Se retira el chat entre residentes** (Mary, 2026-12-01: *«no quiero el chat… son incontrolables»*): no se construye.
+
+**5. Datos de prueba:** las reservas y PQRS de ejemplo para **Edificio Cocora** siguen pendientes de cargar (aviso M4 de Daniel).
+
+**Para ALICE, lo más tuyo:** RN-489 a RN-492, «Ahora se vota» y la explicación legal plegada, y nada de códigos en
+pantalla. Coordina con Daniel el orden.
+
 ## 16. Mary respondió todo lo de la propuesta y la tabla de roles — ✅ ya puedes construir en ALICE (2026-12-02)
 
 Decisiones 20 a 28 en `docs/recursos/roles-de-alice.md` (y el Excel). Lo que toca a ALICE:
