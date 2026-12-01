@@ -230,7 +230,7 @@ export function VisitantesPage() {
       {visitanteEnDetalle && (
         <Modal
           titulo={visitanteEnDetalle.nombre}
-          descripcion="Entra con su propia app de IDIKY (RN-367)."
+          descripcion="Entra con su propia app de IDIKY."
           onCerrar={() => setVerCodigo(null)}
         >
           <div style={{ textAlign: 'center' }}>

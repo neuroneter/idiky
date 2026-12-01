@@ -701,10 +701,9 @@ function DetalleAsamblea({
                 </strong>
               )
             })()}
-            La asamblea es de propietarios; el poder es lo que deja entrar a quien no lo es
-            (RN-30). Aquí se registran los que llegan <strong>en papel</strong>; los que el
+            La asamblea es de propietarios; el poder es lo que deja entrar a quien no lo es. Aquí se registran los que llegan <strong>en papel</strong>; los que el
             propietario otorga desde su app aparecen solos, y los que <strong>envía en foto</strong>{' '}
-            esperan aquí a que alguien los mire (RN-96).
+            esperan aquí a que alguien los mire.
           </p>
           {/* CU-R-31 — Lo que espera, arriba y con número: un poder por validar
               el día de la asamblea es una unidad que no sabe quién la vota. */}
@@ -839,7 +838,7 @@ function DetalleAsamblea({
               {copropiedad?.topePoderes ? (
                 <>
                   El reglamento de este edificio permite <strong>{copropiedad.topePoderes}</strong>{' '}
-                  {copropiedad.topePoderes === 1 ? 'poder' : 'poderes'} por persona (RN-220): Idiky
+                  {copropiedad.topePoderes === 1 ? 'poder' : 'poderes'} por persona: Idiky
                   no deja otorgar ni registrar uno más a quien ya llegó.
                 </>
               ) : (
@@ -1039,7 +1038,7 @@ function DetalleAsamblea({
         <p className="ayuda-campo">
           {admiteAsistencia(asamblea)
             ? noSeInstala
-            : 'Se instala el día de la asamblea, con la asistencia registrada ese día (RN-215).'}
+            : 'Se instala el día de la asamblea, con la asistencia registrada ese día.'}
         </p>
       )}
 
@@ -1622,7 +1621,7 @@ function VistaPoder({
       {poder.revocadoEn && (
         <p className="acceso__nota" style={{ marginBottom: 'var(--e3)' }}>
           Este poder está <strong>{poder.validacion ? 'retirado' : 'revocado'}</strong>. Se
-          conserva porque, si votó antes de revocarse, hay que poder explicarlo (RN-61).
+          conserva porque, si votó antes de revocarse, hay que poder explicarlo.
         </p>
       )}
 
@@ -1684,7 +1683,7 @@ function VistaPoder({
           {poder.validacion.decididoEn
             ? ` el ${formatearFecha(poder.validacion.decididoEn.slice(0, 10))}`
             : ''}
-          : «{poder.validacion.motivo}». Se conserva con su motivo (RN-61).
+          : «{poder.validacion.motivo}». Se conserva con su motivo.
         </p>
       )}
 
@@ -2087,7 +2086,7 @@ function VistaActa({
       {congelada && (
         <>
           <p className="acceso__nota">
-            Esta acta está <strong>aprobada y no se edita</strong> (RN-35). Para corregirla se
+            Esta acta está <strong>aprobada y no se edita</strong>. Para corregirla se
             emite un acta aclaratoria que la referencia; la original no se toca.
           </p>
           <button className="boton" disabled={cargando} onClick={() => void alAclarar()}>

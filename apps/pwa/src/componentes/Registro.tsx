@@ -532,7 +532,7 @@ export function FormularioRegistro({
         {necesitaAlPropietario && (
           <p className="ayuda-campo" style={{ color: "var(--color-alerta)" }}>
             Son más de {DIAS_SIN_APROBACION_DEL_PROPIETARIO} días: el propietario tiene que aprobar la
-            estadía antes de que la autorices (RN-60). Le llega un aviso.
+            estadía antes de que la autorices. Le llega un aviso.
           </p>
         )}
 
@@ -563,7 +563,7 @@ export function FormularioRegistro({
             </label>
             <span className="ayuda-campo">
               El registro pasa directo a autorizar y la persona entra como todos, con un código a su
-              celular o correo. Queda escrito que lo eximió la administración (RN-97).
+              celular o correo. Queda escrito que lo eximió la administración.
             </span>
           </div>
         )}

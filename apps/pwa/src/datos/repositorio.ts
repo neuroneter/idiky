@@ -721,7 +721,7 @@ export async function generarCuotas(
   // condicion para que el cobro sea legitimo, no una comodidad de la pantalla.
   if (!respaldoDeCuotaCompleto(parametros)) {
     throw new ErrorDeNegocio(
-      'Una cuota extraordinaria exige el acta que la aprobó y para qué se aprobó. Sin eso el cobro no se puede comprobar (RN-46, RN-47).',
+      'Una cuota extraordinaria exige el acta que la aprobó y para qué se aprobó. Sin eso el cobro no se puede comprobar.',
     )
   }
 
@@ -884,7 +884,7 @@ export async function configurarRecordatorioPago(
   await esperar()
   const bd = clonar(bdActual)
   if (!esAdministracion(bd, parametros.personaId, parametros.copropiedadId)) {
-    throw new ErrorDeNegocio('Los recordatorios de pago los configura la administración (RN-226).')
+    throw new ErrorDeNegocio('Los recordatorios de pago los configura la administración.')
   }
   const copropiedad = bd.copropiedades.find((c) => c.id === parametros.copropiedadId)
   if (!copropiedad) throw new ErrorDeNegocio('Esa copropiedad no existe.')
@@ -915,7 +915,7 @@ export async function configurarCuotaAutomatica(
   await esperar()
   const bd = clonar(bdActual)
   if (!esAdministracion(bd, parametros.personaId, parametros.copropiedadId)) {
-    throw new ErrorDeNegocio('La cuota automática la configura la administración (RN-49).')
+    throw new ErrorDeNegocio('La cuota automática la configura la administración.')
   }
   const copropiedad = bd.copropiedades.find((c) => c.id === parametros.copropiedadId)
   if (!copropiedad) throw new ErrorDeNegocio('Esa copropiedad no existe.')
@@ -2071,7 +2071,7 @@ export async function revocarVisitante(
   const unidad = bd.unidades.find((u) => u.id === visitante.unidadId)
   const rol = unidad && esAdministracion(bd, parametros.personaId, unidad.copropiedadId) ? 'admin' : 'residente'
   if (!puedeInhabilitar({ ...responsablesDeVisita(bd, visitante), personaId: parametros.personaId, rol })) {
-    throw new ErrorDeNegocio('A esta visita la revoca quien la autorizó, el propietario o la administración (RN-65).')
+    throw new ErrorDeNegocio('A esta visita la revoca quien la autorizó, el propietario o la administración.')
   }
   visitante.estado = 'revocado'
   return persistir(bd, visitante)
@@ -2169,7 +2169,7 @@ export async function cambiarEstadia(
     throw new ErrorDeNegocio(
       residencia.rol === 'autorizado'
         ? 'A un visitante temporal solo se le cambia la fecha de salida.'
-        : 'Esa condición no aplica a esta persona (RN-68).',
+        : 'Esa condición no aplica a esta persona.',
     )
   }
   const hasta = parametros.condicion === 'temporal' ? parametros.hasta : undefined
@@ -2297,7 +2297,7 @@ export async function desvincularResidente(
   }
   const { creadoPor, heredadoPor } = responsablesDelVinculo(bd, residencia)
   if (!puedeInhabilitar({ creadoPor, heredadoPor, personaId: parametros.personaId, rol })) {
-    throw new ErrorDeNegocio('A esta persona la inhabilita quien la registró o la administración (RN-65).')
+    throw new ErrorDeNegocio('A esta persona la inhabilita quien la registró o la administración.')
   }
   const motivo = parametros.motivo ?? 'otro'
   if (motivo === 'cambio_propietario' && residencia.rol !== 'propietario') {
@@ -2675,7 +2675,7 @@ export async function darFirmezaSancion(
     sancion,
     'administracion',
     'Se cargó a la cartera de la unidad',
-    `Cuota de ${formatearDinero(cuota.valor)} con vencimiento el ${formatearFecha(cuota.fechaVencimiento)}. Cuenta como cualquier otra: vencida, es mora (RN-70).`,
+    `Cuota de ${formatearDinero(cuota.valor)} con vencimiento el ${formatearFecha(cuota.fechaVencimiento)}. Cuenta como cualquier otra: vencida, es mora.`,
     parametros.personaId,
   )
   return persistir(bd, sancion)
@@ -2983,7 +2983,7 @@ function votacionDeLaAdministracion(bd: BaseDatos, votacionId: string, personaId
   const asamblea = bd.asambleas.find((a) => a.id === votacion.asambleaId)
   if (!asamblea) throw new ErrorDeNegocio('Esa asamblea no existe.')
   if (!esAdministracion(bd, personaId, asamblea.copropiedadId)) {
-    throw new ErrorDeNegocio('Las votaciones las maneja la administración (CU-A-18).')
+    throw new ErrorDeNegocio('Las votaciones las maneja la administración.')
   }
   return { votacion, asamblea }
 }
@@ -3005,7 +3005,7 @@ export async function prepararVotacion(
   const asamblea = bd.asambleas.find((a) => a.id === parametros.asambleaId)
   if (!asamblea) throw new ErrorDeNegocio('Esa asamblea no existe.')
   if (!esAdministracion(bd, parametros.personaId, asamblea.copropiedadId)) {
-    throw new ErrorDeNegocio('Las votaciones las maneja la administración (CU-A-18).')
+    throw new ErrorDeNegocio('Las votaciones las maneja la administración.')
   }
   if (asamblea.estado === 'cerrada' || asamblea.estado === 'cancelada') {
     throw new ErrorDeNegocio('La asamblea ya terminó: no se preparan votaciones.')
@@ -4325,7 +4325,7 @@ export async function guardarContacto(
   await esperar()
   const bd = clonar(bdActual)
   if (!esAdministracion(bd, parametros.personaId, parametros.copropiedadId)) {
-    throw new ErrorDeNegocio('El directorio lo arma la administración (RN-232).')
+    throw new ErrorDeNegocio('El directorio lo arma la administración.')
   }
   if (parametros.nombre.trim().length < 2) throw new ErrorDeNegocio('Escribe el nombre del contacto.')
   const telefono = parametros.telefono.trim()
@@ -4353,7 +4353,7 @@ export async function cambiarActivoContacto(
   const contacto = (bd.contactos ?? []).find((c) => c.id === parametros.contactoId)
   if (!contacto) throw new ErrorDeNegocio('Ese contacto no existe.')
   if (!esAdministracion(bd, parametros.personaId, contacto.copropiedadId)) {
-    throw new ErrorDeNegocio('El directorio lo arma la administración (RN-232).')
+    throw new ErrorDeNegocio('El directorio lo arma la administración.')
   }
   if (parametros.activo) delete contacto.desactivadoEn
   else contacto.desactivadoEn = ahoraISO()
@@ -4583,7 +4583,7 @@ export async function marcarAsistencia(
   if (!asamblea) throw new ErrorDeNegocio('Esa asamblea no existe.')
   if (!admiteAsistencia(asamblea)) {
     throw new ErrorDeNegocio(
-      'La asistencia se registra el día de la asamblea, antes o después de instalarla (RN-215).',
+      'La asistencia se registra el día de la asamblea, antes o después de instalarla.',
     )
   }
   // La forma tiene que caber en la modalidad: no se «asiste presencialmente» a
@@ -4795,7 +4795,7 @@ export async function crearRegistroPersona(
     rolEnLaUnidad = suVinculo?.rol
     const esMenor = !!bd.registros.find((r) => r.id === suVinculo?.registroId)?.menorDeEdad
     if (!puedeRegistrar(rolEnLaUnidad, parametros.categoria, esMenor, parametros.condicion, suVinculo?.reside !== false)) {
-      throw new ErrorDeNegocio('Tu papel en esta unidad no te permite registrar a esa clase de persona (RN-60).')
+      throw new ErrorDeNegocio('Tu papel en esta unidad no te permite registrar a esa clase de persona.')
     }
   }
 
@@ -4812,7 +4812,7 @@ export async function crearRegistroPersona(
   const franja = motivoFranjaInvalida(parametros.horaDesde, parametros.horaHasta)
   if (franja) throw new ErrorDeNegocio(franja)
   if (faltaContacto(parametros.categoria, parametros.telefono, parametros.email, parametros.menorDeEdad, parametros.condicion)) {
-    throw new ErrorDeNegocio('Escribe el celular: es a donde le llega el código para entrar a la app (RN-353).')
+    throw new ErrorDeNegocio('Escribe el celular: es a donde le llega el código para entrar a la app.')
   }
 
   // RN-68 — El visitante no es residente: quien vive ahí no es una visita.
@@ -5067,7 +5067,7 @@ export async function autorizarRegistro(
   const registro = bd.registros.find((r) => r.id === parametros.registroId)
   if (!registro) throw new ErrorDeNegocio('Ese registro no existe.')
   if (esperaAlPropietario(registro)) {
-    throw new ErrorDeNegocio('Falta que el propietario apruebe esta estadía de más de una semana (RN-60).')
+    throw new ErrorDeNegocio('Falta que el propietario apruebe esta estadía de más de una semana.')
   }
   if (!puedeAutorizar(registro, parametros.personaId)) {
     throw new ErrorDeNegocio('Solo quien creó el registro puede autorizarlo.')
@@ -5173,7 +5173,7 @@ export async function configurarVotoNoEconomico(
   await esperar()
   const bd = clonar(bdActual)
   if (!esAdministracion(bd, parametros.personaId, parametros.copropiedadId)) {
-    throw new ErrorDeNegocio('Esta opción la cambia la administración del edificio (RN-211).')
+    throw new ErrorDeNegocio('Esta opción la cambia la administración del edificio.')
   }
   const copropiedad = bd.copropiedades.find((c) => c.id === parametros.copropiedadId)
   if (!copropiedad) throw new ErrorDeNegocio('Esa copropiedad no existe.')
@@ -5205,7 +5205,7 @@ export async function corregirCoeficientes(
   await esperar()
   const bd = clonar(bdActual)
   if (!esAdministracion(bd, parametros.personaId, parametros.copropiedadId)) {
-    throw new ErrorDeNegocio('Los coeficientes los corrige la administración (RN-222).')
+    throw new ErrorDeNegocio('Los coeficientes los corrige la administración.')
   }
   const bloqueo = motivoNoCorrigeCoeficientes(bd.asambleas, parametros.copropiedadId)
   if (bloqueo) throw new ErrorDeNegocio(bloqueo)
@@ -5225,7 +5225,7 @@ export async function corregirCoeficientes(
   const diferencia = diferenciaCoeficientes(nuevos)
   if (diferencia !== 0) {
     throw new ErrorDeNegocio(
-      `Los coeficientes tienen que sumar 100 % (RN-19). Así ${diferencia > 0 ? 'sobra' : 'falta'} ${Math.abs(diferencia)} %.`,
+      `Los coeficientes tienen que sumar 100 %. Así ${diferencia > 0 ? 'sobra' : 'falta'} ${Math.abs(diferencia)} %.`,
     )
   }
   const en = ahoraISO()
@@ -5252,7 +5252,7 @@ export async function configurarInteresMora(
   await esperar()
   const bd = clonar(bdActual)
   if (!esAdministracion(bd, parametros.personaId, parametros.copropiedadId)) {
-    throw new ErrorDeNegocio('Esta opción la cambia la administración del edificio (RN-42).')
+    throw new ErrorDeNegocio('Esta opción la cambia la administración del edificio.')
   }
   const copropiedad = bd.copropiedades.find((c) => c.id === parametros.copropiedadId)
   if (!copropiedad) throw new ErrorDeNegocio('Esa copropiedad no existe.')
@@ -5272,7 +5272,7 @@ export async function configurarVotoMorosos(
   await esperar()
   const bd = clonar(bdActual)
   if (!esAdministracion(bd, parametros.personaId, parametros.copropiedadId)) {
-    throw new ErrorDeNegocio('Esta opción la cambia la administración del edificio (RN-221).')
+    throw new ErrorDeNegocio('Esta opción la cambia la administración del edificio.')
   }
   const copropiedad = bd.copropiedades.find((c) => c.id === parametros.copropiedadId)
   if (!copropiedad) throw new ErrorDeNegocio('Esa copropiedad no existe.')
@@ -5292,7 +5292,7 @@ export async function configurarTopePoderes(
   await esperar()
   const bd = clonar(bdActual)
   if (!esAdministracion(bd, parametros.personaId, parametros.copropiedadId)) {
-    throw new ErrorDeNegocio('Esta opción la cambia la administración del edificio (RN-220).')
+    throw new ErrorDeNegocio('Esta opción la cambia la administración del edificio.')
   }
   const copropiedad = bd.copropiedades.find((c) => c.id === parametros.copropiedadId)
   if (!copropiedad) throw new ErrorDeNegocio('Esa copropiedad no existe.')
@@ -5319,7 +5319,7 @@ export async function configurarAprobacionPropietario(
   await esperar()
   const bd = clonar(bdActual)
   if (!esAdministracion(bd, parametros.personaId, parametros.copropiedadId)) {
-    throw new ErrorDeNegocio('Esta opción la cambia la administración del edificio (RN-210).')
+    throw new ErrorDeNegocio('Esta opción la cambia la administración del edificio.')
   }
   const copropiedad = bd.copropiedades.find((c) => c.id === parametros.copropiedadId)
   if (!copropiedad) throw new ErrorDeNegocio('Esa copropiedad no existe.')

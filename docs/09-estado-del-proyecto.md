@@ -265,6 +265,12 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-01 · Mary + IA (Claude) · Sin códigos internos en pantalla
+
+Se quitaron los códigos de regla y de caso de uso («(RN-60)», «(CU-A-18)»…) de **59 textos que se ven** en la consola,
+la portería y la app —incluidos los mensajes de error—, con una herramienta que lee el código y deja intactos los
+comentarios. Queda como convención (`08-convenciones.md` §6 bis). 165 pruebas pasan.
+
 ### 2026-12-01 · Mary · Se retira el chat entre residentes
 
 Mary: *«no quiero el chat… son incontrolables»*. El chat entre residentes, que había entrado a la primera versión el 2026-11-23

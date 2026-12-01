@@ -122,7 +122,7 @@ export function TableroPage() {
           </div>
           <span className="subtitulo" style={{ display: 'block', marginTop: 'var(--e2)' }}>
             Más de {DIAS_SIN_AVANCE_ALERTA} días sin novedades. Los propietarios no saben si la obra
-            sigue: registra un avance aunque sea «sigue igual» (RN-102).
+            sigue: registra un avance aunque sea «sigue igual».
           </span>
         </div>
       )}
@@ -152,7 +152,7 @@ export function TableroPage() {
           </div>
           <span className="subtitulo" style={{ display: 'block', marginTop: 'var(--e2)' }}>
             Si llega la hora sin respuesta, la solicitud vence, el turno se libera y al residente se le
-            avisa (RN-122). Menos de {HORAS_ALERTA_SOLICITUD} horas.
+            avisa. Menos de {HORAS_ALERTA_SOLICITUD} horas.
           </span>
         </div>
       )}

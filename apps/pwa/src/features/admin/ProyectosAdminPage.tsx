@@ -52,7 +52,7 @@ export function ProyectosAdminPage() {
       <div className="fila">
         <span className="subtitulo">
           Las obras de la copropiedad y en qué van. Cada avance que registres se publica en la
-          cartelera y le llega por mensaje a cada propietario (RN-101).
+          cartelera y le llega por mensaje a cada propietario.
         </span>
         <button className="boton boton--primario" onClick={() => setCreando(true)}>
           <Icono nombre="mas" tamano={16} />
@@ -375,7 +375,7 @@ function DetalleProyecto({
       {terminado ? (
         <p className="acceso__nota">
           El proyecto llegó al 100 % y quedó <strong>terminado</strong>. Si hay algo más que hacer,
-          es otro proyecto (RN-100).
+          es otro proyecto.
         </p>
       ) : !registrando ? (
         <button className="boton boton--primario boton--bloque" onClick={() => setRegistrando(true)}>
@@ -420,7 +420,7 @@ function DetalleProyecto({
             <span className="ayuda-campo">
               Lo pagado de toda la obra, acumulado, en pesos sin puntos
               {pagadoAntes !== undefined ? ` (hoy: ${pagadoAntes.toLocaleString('es-CO')})` : ''}. Si lo
-              dejas vacío, sigue lo último que se dijo (RN-238).
+              dejas vacío, sigue lo último que se dijo.
             </span>
           </div>
           <CapturaFoto
@@ -442,8 +442,7 @@ function DetalleProyecto({
           )}
           {motivo && <p className="acceso__nota">{motivo}</p>}
           <p className="subtitulo">
-            Al registrarlo se publica en la cartelera y le llega un mensaje a cada propietario
-            (RN-101). No se edita después: si algo quedó mal, se corrige con otro avance (RN-100).
+            Al registrarlo se publica en la cartelera y le llega un mensaje a cada propietario. No se edita después: si algo quedó mal, se corrige con otro avance.
           </p>
           <div className="grupo-botones">
             <button

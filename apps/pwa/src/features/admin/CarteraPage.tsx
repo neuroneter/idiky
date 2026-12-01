@@ -446,7 +446,7 @@ export function CarteraPage() {
             <span className="ayuda-campo">
               {generacion.tipo === 'ordinaria'
                 ? 'El valor de cada unidad es su coeficiente multiplicado por este número.'
-                : 'Se reparte entre las unidades según su coeficiente (RN-05).'}
+                : 'Se reparte entre las unidades según su coeficiente.'}
             </span>
           </div>
 
@@ -468,7 +468,7 @@ export function CarteraPage() {
                 />
                 <span className="ayuda-campo">
                   Siempre un acta, nunca el reglamento: el reglamento dice que pueden existir
-                  extraordinarias, no que esta se cobre (RN-46).
+                  extraordinarias, no que esta se cobre.
                 </span>
               </div>
 
@@ -484,7 +484,7 @@ export function CarteraPage() {
                 />
                 <span className="ayuda-campo">
                   Es lo que el copropietario va a leer en su estado de cuenta cuando le aparezca
-                  el cobro (RN-47), y la destinación a la que se compromete el recaudo (RN-48).
+                  el cobro, y la destinación a la que se compromete el recaudo.
                 </span>
               </div>
             </>
@@ -518,7 +518,7 @@ export function CarteraPage() {
             <p className="acceso__nota" style={{ marginBottom: 'var(--e3)' }}>
               Falta decir <strong>qué acta la aprobó</strong> y <strong>para qué</strong>. Una
               extraordinaria sin eso no se puede comprobar, y es lo que el copropietario va a
-              pedir cuando le llegue el cobro (RN-46, RN-47).
+              pedir cuando le llegue el cobro.
             </p>
           )}
 

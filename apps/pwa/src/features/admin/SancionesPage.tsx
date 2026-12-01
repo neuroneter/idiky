@@ -64,7 +64,7 @@ export function SancionesPage() {
         <div className="columna">
           <span className="subtitulo">
             Ninguna multa llega a la cartera sin haber sido notificada, oída e impugnable (Ley 675
-            de 2001). La cuota nace solo al quedar en firme (RN-39).
+            de 2001). La cuota nace solo al quedar en firme.
           </span>
         </div>
         <button className="boton boton--primario" onClick={() => setImponiendo(true)}>
@@ -276,7 +276,7 @@ function FormularioSancion({
     return (
       <Modal titulo="No hay multas en el catálogo" onCerrar={alCerrar}>
         <p className="subtitulo">
-          Antes de abrir un proceso hay que tener en el catálogo la multa que lo respalda (RN-38).
+          Antes de abrir un proceso hay que tener en el catálogo la multa que lo respalda.
           Agrégala en <strong>Multas</strong>.
         </p>
       </Modal>

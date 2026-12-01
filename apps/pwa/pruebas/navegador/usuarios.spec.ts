@@ -30,7 +30,7 @@ test("quién registra a quién y quién ve los soportes (RN-60, RN-63, RN-67)", 
     for (const k of Object.keys(out)) if (out[k] && out[k].bd) delete out[k].bd
     return out
   })
-  check(!r.arrendatarioResidente.ok && /RN-60/.test(r.arrendatarioResidente.msg), 'RN-60: el arrendatario no registra un residente')
+  check(!r.arrendatarioResidente.ok && /no te permite registrar/.test(r.arrendatarioResidente.msg), 'RN-60: el arrendatario no registra un residente')
   check(r.arrendatarioVisitante.ok, 'RN-60: el arrendatario sí registra un visitante')
   check(r.propietarioResidente.ok, 'RN-60: el propietario registra un residente')
   check(!r.ajenoResidente.ok, 'RN-60: nadie registra en una unidad que no es suya')

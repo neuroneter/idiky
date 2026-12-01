@@ -157,8 +157,7 @@ export function ResidentesPage() {
               persona la adjunta al registrarse; quienes ya vivían aquí antes no tienen.
             </span>
             <span className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>
-              Aquí solo se ve la cara. La foto del documento de identidad no es de la portería
-              (RN-67).
+              Aquí solo se ve la cara. La foto del documento de identidad no es de la portería.
             </span>
           </div>
         </div>
