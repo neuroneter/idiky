@@ -5540,3 +5540,25 @@ export function puntoEnPantalla<T extends Pick<Votacion, 'asambleaId' | 'puntoId
     .sort((a, b) => cuando(b).localeCompare(cuando(a)))[0]
 }
 
+// ---------------------------------------------------------------------------
+// Con arriendo vigente, manda el arrendatario — RN-490 (Mary, 2026-12-02; decisión 21)
+// ---------------------------------------------------------------------------
+
+/** RN-490 — Si la unidad tiene hoy un arrendatario vigente. */
+export function unidadArrendada(residencias: Array<Pick<Residencia, 'unidadId' | 'rol' | 'desde' | 'hasta' | 'cierre'>>, unidadId?: string): boolean {
+  if (!unidadId) return false
+  return residencias.some((r) => r.unidadId === unidadId && r.rol === 'arrendatario' && residenciaVigente(r as Residencia))
+}
+
+/**
+ * RN-490 — **Con arriendo vigente, los visitantes son del arrendatario.** El propietario no los crea ni los
+ * ve mientras dure el arriendo; los crea, ve y retira el arrendatario (y su familia, RN-489). Al terminar el
+ * arriendo, el propietario lo recupera. Sigue siendo el dueño: vota, ve su cartera y crea o termina el arriendo.
+ */
+export function propietarioCedeVisitantes(rol: RolResidencia | undefined, arrendada: boolean): boolean {
+  return rol === 'propietario' && arrendada
+}
+
+export const TEXTO_VISITANTES_DEL_ARRENDATARIO =
+  'Tu unidad está arrendada: mientras dure el arriendo, los visitantes los maneja quien vive ahí.'
+

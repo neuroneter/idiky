@@ -4,7 +4,7 @@
  */
 
 import { PedirAyuda } from './PedirAyuda'
-import { encuestaAbierta, respuestaDeUnidad } from '../../dominio/reglas'
+import { encuestaAbierta, respuestaDeUnidad, propietarioCedeVisitantes, unidadArrendada } from '../../dominio/reglas'
 import { Link } from 'react-router-dom'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
@@ -131,7 +131,7 @@ export function InicioPage() {
           Pagar
         </Link>
         )}
-        {ve('visitantes') && (
+        {ve('visitantes') && !propietarioCedeVisitantes(sel.rolEnUnidad(bd, sesion.personaId, sesion.unidadActivaId), unidadArrendada(bd.residencias, sesion.unidadActivaId)) && (
         <Link to="/app/visitantes" className="acceso-directo">
           <span className="acceso-directo__icono">
             <Icono nombre="visitantes" />

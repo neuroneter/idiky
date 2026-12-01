@@ -12,7 +12,7 @@ import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
 import { crearRegistroPersona, crearVisitante, revocarVisitante } from '../../datos/repositorio'
 import { FormularioRegistro } from '../../componentes/Registro'
-import { NOMBRES_DIAS, estadoRealVisitante, hoyISO, puedeInhabilitar, sumarDias } from '../../dominio/reglas'
+import { NOMBRES_DIAS, TEXTO_VISITANTES_DEL_ARRENDATARIO, estadoRealVisitante, hoyISO, propietarioCedeVisitantes, puedeInhabilitar, sumarDias, unidadArrendada } from '../../dominio/reglas'
 import { formatearFecha } from '../../utilidades/formato'
 import { Modal } from '../../componentes/Modal'
 import { Icono } from '../../componentes/Icono'
@@ -37,7 +37,19 @@ export function VisitantesPage() {
   if (!sesion) return null
 
   const visitantes = sel.visitantesDeUnidad(bd, sesion.unidadActivaId)
-  const esFamiliar = sel.rolEnUnidad(bd, sesion.personaId, sesion.unidadActivaId) === 'familiar'
+  const miRol = sel.rolEnUnidad(bd, sesion.personaId, sesion.unidadActivaId)
+  const esFamiliar = miRol === 'familiar'
+  // RN-490 — Con arriendo vigente, el propietario no crea ni ve los visitantes.
+  if (propietarioCedeVisitantes(miRol, unidadArrendada(bd.residencias, sesion.unidadActivaId))) {
+    return (
+      <>
+        <div className="encabezado-pagina">
+          <BotonVolver />
+        </div>
+        <EstadoVacio titulo="Los visitantes los maneja quien vive ahí" detalle={TEXTO_VISITANTES_DEL_ARRENDATARIO} />
+      </>
+    )
+  }
   const visitanteEnDetalle = visitantes.find((visitante) => visitante.id === verCodigo)
 
   async function autorizar() {

@@ -1,6 +1,6 @@
 import type { UsuarioIdiky } from '../dominio/permisos'
 import type { Sesion } from '../dominio/tipos'
-import { TEXTO_AREA_NOVEDAD } from '../dominio/reglas'
+import { TEXTO_AREA_NOVEDAD, unidadArrendada } from '../dominio/reglas'
 /**
  * Selectores: consultas puras sobre la base de datos en memoria.
  *
@@ -123,6 +123,11 @@ export function responsablesDeRegistro(
 
 /** Lo mismo para una visita de un día: la creó quien la autorizó (RN-65). */
 export function responsablesDeVisita(bd: BaseDatos, visitante: Visitante): { creadoPor?: string; heredadoPor: string[] } {
+  // RN-490 — Con arriendo vigente, la visita la retiran quien la creó o el arrendatario; el propietario no la ve.
+  if (unidadArrendada(bd.residencias, visitante.unidadId)) {
+    const arrendatarios = residenciasDeUnidad(bd, visitante.unidadId).filter((r) => r.rol === 'arrendatario').map((r) => r.personaId)
+    return { creadoPor: visitante.personaId, heredadoPor: arrendatarios.filter((p) => p !== visitante.personaId) }
+  }
   return responsablesPorCreador(bd, visitante.unidadId, visitante.personaId)
 }
 

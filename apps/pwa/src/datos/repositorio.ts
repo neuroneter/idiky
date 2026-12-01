@@ -274,7 +274,7 @@ import {
   motivoProntoPagoInvalido,
   respuestaDeUnidad,
 } from '../dominio/reglas'
-import { motivoFranjaInvalida, obraTrabajaHoy } from '../dominio/reglas'
+import { motivoFranjaInvalida, obraTrabajaHoy, propietarioCedeVisitantes, TEXTO_VISITANTES_DEL_ARRENDATARIO, unidadArrendada } from '../dominio/reglas'
 import { AREA_DEL_CARGO, motivoNovedadInvalida, TEXTO_AREA_NOVEDAD } from '../dominio/reglas'
 import { motivoFueraDePlazoPoder, motivoNoVotaSinAsistencia, motivoPlazoPoderesInvalido } from '../dominio/reglas'
 import type { PlazoPoderes, Soporte } from '../dominio/tipos'
@@ -4796,6 +4796,10 @@ export async function crearRegistroPersona(
     const esMenor = !!bd.registros.find((r) => r.id === suVinculo?.registroId)?.menorDeEdad
     if (!puedeRegistrar(rolEnLaUnidad, parametros.categoria, esMenor, parametros.condicion, suVinculo?.reside !== false)) {
       throw new ErrorDeNegocio('Tu papel en esta unidad no te permite registrar a esa clase de persona.')
+    }
+    // RN-490 — Con arriendo vigente, los visitantes son del arrendatario.
+    if (parametros.categoria === 'visitante' && propietarioCedeVisitantes(rolEnLaUnidad, unidadArrendada(bd.residencias, parametros.unidadId))) {
+      throw new ErrorDeNegocio(TEXTO_VISITANTES_DEL_ARRENDATARIO)
     }
   }
 
