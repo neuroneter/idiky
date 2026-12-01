@@ -76,7 +76,7 @@ import { hoyISO, numeroRecibo, sumarDias, vencimientoDelPeriodo } from '../domin
 // 36 — vehículos y mascotas de las unidades (CU-R-15, RN-230, RN-231).
 // 37 — el directorio de teléfonos útiles y el consejo de administración (CU-R-17, RN-232, RN-233).
 // 38 — portería: turnos, ingresos y novedades; un turno de ayer cerrado con su entrega (RN-234 a RN-237).
-export const VERSION_ESQUEMA = 56
+export const VERSION_ESQUEMA = 57
 
 const COPROPIEDAD_ID = 'cop-1'
 
@@ -216,6 +216,16 @@ const residencias: Residencia[] = [
     principal: false,
     reside: false,
   },
+  // RN-492 — La empleada del hogar de la 402 (decisión 20): Residente Recurrente, sin fecha de fin.
+  {
+    id: 'res-empleada-402',
+    personaId: 'per-empleada',
+    unidadId: 'uni-torre1-402',
+    rol: 'empleado' as const,
+    desde: `${new Date().getFullYear()}-02-01`,
+    principal: false,
+    reside: true,
+  },
   // RN-478 — La inmobiliaria maneja dos unidades arrendadas y el operador, una (Mary, 2026-11-26):
   // cada uno solo ve las unidades que le asignan.
   ...([
@@ -248,6 +258,8 @@ const PERSONAL: Persona[] = ([
   ['per-operador', 'Estadías', 'Medellín S.A.S.', '901234567', 'reservas@estadiasmedellin.co', '+57 320 555 9191'],
   // RN-367 — El visitante de la 402 tiene su cuenta de IDIKY: con ella ve su pase en ALICE.
   ['per-visitante', 'Juan Sebastian', 'Restrepo', '1023456789', '', '+57 311 555 4545'],
+  // RN-492 — La empleada del hogar de la 402, interna: sin fecha de fin (Mary, 2026-12-02).
+  ['per-empleada', 'Rosa Elena', 'Quintero', '43123987', '', '+57 315 555 7070'],
 ] as const).map(([id, nombres, apellidos, documento, email, telefono]) => ({ id, nombres, apellidos, documento, email, telefono }))
 
 /**
@@ -1103,6 +1115,23 @@ function construirCorrespondencia(): Correspondencia[] {
 function construirVisitantes(): Visitante[] {
   const hoy = hoyISO()
   return [
+    // RN-492 — El pase de la empleada del hogar: de 7 a. m. a 6 p. m., sin fecha de fin.
+    {
+      id: 'vis-empleada',
+      unidadId: 'uni-torre1-402',
+      personaId: 'per-1',
+      nombre: 'Rosa Elena Quintero',
+      documento: '43123987',
+      vigenciaDesde: sumarDias(hoy, -60),
+      vigenciaHasta: sumarDias(hoy, 3650),
+      codigo: 'IDK-7R2QE',
+      recurrente: true,
+      horaDesde: '07:00',
+      horaHasta: '18:00',
+      personaVisitanteId: 'per-empleada',
+      estado: 'activo',
+      creadoEn: `${sumarDias(hoy, -60)}T14:00:00.000Z`,
+    },
     {
       id: 'vis-1',
       unidadId: 'uni-torre1-402',
@@ -1875,6 +1904,15 @@ export function crearSemilla(): BaseDatos {
         personaId: 'per-inmobiliaria',
         copropiedadId: COPROPIEDAD_ID,
         unidadId: 'uni-torre2-502',
+      },
+      {
+        id: 'perfil-empleada',
+        etiqueta: 'Rosa Elena Quintero',
+        descripcion: 'Empleada del hogar de la 402 · su pase y los paquetes',
+        rol: 'residente',
+        personaId: 'per-empleada',
+        copropiedadId: COPROPIEDAD_ID,
+        unidadId: 'uni-torre1-402',
       },
       {
         id: 'perfil-visitante',

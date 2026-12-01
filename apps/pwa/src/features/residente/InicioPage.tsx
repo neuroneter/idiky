@@ -42,6 +42,8 @@ export function InicioPage() {
   // RN-478 — Cada perfil ve solo lo que le toca (tabla de Mary, 2026-11-26).
   const usuario = sel.usuarioDeSesion(bd, sesion)
   const ve = (modulo: ModuloIdiky) => veModulo(usuario, modulo)
+  // RN-492 — El empleado del hogar ve su pase, los paquetes, la ayuda, los teléfonos, la cartelera y el calendario.
+  const esEmpleado = usuario === 'empleado_hogar'
   const cuotas = sel.cuotasDeUnidad(bd, unidadId)
   const saldo = calcularSaldo(cuotas)
   const vencido = calcularSaldoVencido(cuotas)
@@ -193,7 +195,21 @@ export function InicioPage() {
         </Link>
       )}
 
+      {/* RN-492 — Al empleado del hogar, solo el calendario del edificio. */}
+      {esEmpleado && (
+        <Link to="/app/edificio/calendario" className="tarjeta tarjeta--accion tarjeta--plana">
+          <div className="fila">
+            <div className="columna">
+              <strong>Calendario del edificio</strong>
+              <span className="subtitulo">Mantenimientos, cortes y lo que pasa en el edificio</span>
+            </div>
+            <Icono nombre="chevron" tamano={16} className="tenue" />
+          </div>
+        </Link>
+      )}
+
       {/* Tu edificio: cuentas claras, calendario, encuestas, documentos y clasificados. */}
+      {!esEmpleado && (
       <Link to="/app/edificio" className="tarjeta tarjeta--accion tarjeta--plana">
         <div className="fila">
           <div className="columna">
@@ -208,6 +224,7 @@ export function InicioPage() {
           <Icono nombre="chevron" tamano={16} className="tenue" />
         </div>
       </Link>
+      )}
 
       {/* Comunicado destacado — CU-R-09, RN-15 */}
       {destacado && (
@@ -260,8 +277,8 @@ export function InicioPage() {
         </div>
       )}
 
-      {/* Mi unidad y su coeficiente — CU-R-24 */}
-      {unidad && (
+      {/* Mi unidad y su coeficiente — CU-R-24 (no es del empleado del hogar, RN-492) */}
+      {unidad && !esEmpleado && (
         <div className="pila">
           <div className="encabezado-seccion">
             <h2>Tu unidad</h2>

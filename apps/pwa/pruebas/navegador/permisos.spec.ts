@@ -5,7 +5,7 @@
 
 import { entrarComo, expect, test } from './base'
 
-test('la tabla de permisos tiene a los 18 usuarios en los 20 módulos (RN-478)', async ({ page }) => {
+test('la tabla de permisos tiene a los 19 usuarios en los 20 módulos (RN-478, RN-492)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const p = await import('/src/dominio/permisos.ts')
@@ -28,7 +28,7 @@ test('la tabla de permisos tiene a los 18 usuarios en los 20 módulos (RN-478)',
       piscineroMinutaCambia: p.cambiaEnModulo('piscinero', 'minuta'),
     }
   })
-  expect(r.usuarios).toBe(18)
+  expect(r.usuarios).toBe(19)
   expect(r.modulos).toBe(20)
   expect(r.completos).toBe(true)
   expect(r.familiarReserva).toBe(false)

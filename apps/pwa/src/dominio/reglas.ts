@@ -2412,9 +2412,9 @@ export const CADENA_DE_REGISTRO: ReadonlyArray<{
  * cadena sin dueno.
  */
 const CATEGORIAS_POR_ROL: Record<RolResidencia, readonly CategoriaRegistro[]> = {
-  propietario: ['propietario', 'arrendatario', 'familiar', 'visitante'],
-  // El arrendatario registra a su familia y a sus visitas (2026-10-02).
-  arrendatario: ['familiar', 'visitante'],
+  propietario: ['propietario', 'arrendatario', 'familiar', 'visitante', 'empleado'],
+  // El arrendatario registra a su familia y a sus visitas (2026-10-02), y al empleado del hogar (RN-492).
+  arrendatario: ['familiar', 'visitante', 'empleado'],
   // El familiar mayor de edad registra visitas de un día, y nada más (Mary,
   // 2026-10-02). El menor, a nadie.
   // RN-489 (Mary, 2026-12-01; propuesta de Justo, casos A y B; completó Daniel): **todos los familiares
@@ -2422,6 +2422,8 @@ const CATEGORIAS_POR_ROL: Record<RolResidencia, readonly CategoriaRegistro[]> = 
   // manda en la unidad. Reemplaza la decisión 18 (2026-11-27), que no lo dejaba. El menor, a nadie.
   familiar: ['visitante'],
   autorizado: [],
+  // RN-492 — El empleado del hogar no registra a nadie.
+  empleado: [],
   // RN-478 — La inmobiliaria y el operador crean y retiran visitantes de las unidades que les asignan.
   inmobiliaria: ['visitante'],
   operador: ['visitante'],
@@ -2550,6 +2552,8 @@ export function categoriaDeResidencia(residencia: Pick<Residencia, 'rol'>): Cate
 export function saleConCodigo(clase: Pick<RegistroPersona, 'categoria' | 'condicion'>): boolean {
   // RN-478 — El residente recurrente (el familiar o acompañante que viene ciertos días) entra con
   // código esos días, como antes el visitante frecuente.
+  // RN-492 — El empleado del hogar no: queda vinculado a la unidad (tiene su ALICE) y además lleva su pase.
+  if (clase.categoria === 'empleado') return false
   return (clase.categoria === 'visitante' && clase.condicion === 'no_residente') || clase.condicion === 'frecuente'
 }
 
@@ -2678,6 +2682,8 @@ const CONDICIONES: Record<CategoriaRegistro, readonly CondicionRegistro[]> = {
   familiar: ['residente', 'no_residente', 'temporal', 'frecuente'],
   // RN-478 — Ya no hay visitante frecuente: es de un día o temporal (Mary, 2026-11-26).
   visitante: ['no_residente', 'temporal'],
+  // RN-492 — El empleado del hogar es Residente Recurrente (Mary, 2026-12-02; decisión 20).
+  empleado: ['frecuente'],
   // RN-478 — No viven en la unidad (Mary, 2026-11-26).
   inmobiliaria: ['no_residente'],
   operador: ['no_residente'],
@@ -2733,6 +2739,8 @@ export function soportesCompletos(registro: RegistroPersona): boolean {
  * visita de un día también (es su único día).
  */
 export function exigeVigencia(clase: ClaseRegistro): boolean {
+  // RN-492 — Al empleado del hogar, las fechas son opcionales: el interno puede no tener fecha de fin.
+  if (clase.categoria === 'empleado') return false
   return clase.condicion === 'temporal' || clase.condicion === 'frecuente' || esVisitaDeUnDia(clase)
 }
 

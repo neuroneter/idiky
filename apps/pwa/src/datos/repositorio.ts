@@ -4833,6 +4833,7 @@ export async function crearRegistroPersona(
         arrendatario: 'El arrendatario es residente o temporal: arrienda para vivir ahí.',
         familiar: 'El familiar o acompañante es residente, no residente, temporal o residente recurrente.',
         inmobiliaria: 'La inmobiliaria no vive en la unidad.',
+        empleado: 'El empleado del hogar es residente recurrente.',
         operador: 'El operador no vive en la unidad.',
       }[parametros.categoria],
     )
@@ -4970,7 +4971,8 @@ function crearVisitanteDeRegistro(bd: BaseDatos, registro: RegistroPersona): Vis
     documento: registro.documento,
     placa: registro.placa,
     vigenciaDesde: registro.vigenciaDesde ?? hoyISO(),
-    vigenciaHasta: registro.vigenciaHasta ?? hoyISO(),
+    // RN-492 — El empleado sin fecha de fin (el interno): su pase vale mientras siga vinculado.
+    vigenciaHasta: registro.vigenciaHasta ?? (registro.categoria === 'empleado' ? sumarDias(hoyISO(), 3650) : hoyISO()),
     codigo: generarCodigoVisitante(),
     // RN-392 — Por días y, si se quiere, por horas (ya no por días de la semana).
     recurrente: registro.condicion === 'frecuente',
@@ -5123,7 +5125,8 @@ export async function autorizarRegistro(
       // registra a nadie (RN-60).
       rol: rolDeRegistro(registro) ?? 'autorizado',
       desde: registro.vigenciaDesde ?? hoyISO(),
-      hasta: registro.condicion === 'temporal' ? registro.vigenciaHasta : undefined,
+      // RN-492 — El empleado del hogar puede tener fecha de fin, o no (el interno).
+      hasta: registro.condicion === 'temporal' || registro.categoria === 'empleado' ? registro.vigenciaHasta : undefined,
       principal: false,
       // RN-68 — La marca de residente sale de la condición escogida al registrar.
       reside: marcaResidente(registro),
@@ -5131,6 +5134,8 @@ export async function autorizarRegistro(
     }
     bd.residencias.push(residencia)
     registro.residenciaId = residencia.id
+    // RN-492 — Y su pase para entrar, con sus fechas y su horario: lo ve en su app (RN-371).
+    if (registro.categoria === 'empleado') registro.visitanteId = crearVisitanteDeRegistro(bd, registro).id
   }
 
   registro.estado = 'autorizado'

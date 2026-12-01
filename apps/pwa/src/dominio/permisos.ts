@@ -29,6 +29,7 @@ export type UsuarioIdiky =
   | 'operador'
   | 'visitante'
   | 'familiar'
+  | 'empleado_hogar'
 
 export type ModuloIdiky =
   | 'contrato'
@@ -91,6 +92,9 @@ const FILAS: Record<UsuarioIdiky, string> = {
   operador:              '-   -   S   -   -   -   -   -   -   S   S   V   S   s   -   -   V   S   -   s',
   visitante:             '-   -   -   -   -   -   -   -   -   -   -   Par s   -   -   -   -   Par -   -',
   familiar:              '-   -   -   -   -   -   V   -   -   -   -   V   S   s   -   -   V   S   S   s',
+  // RN-492 — Empleado del hogar (decisión 20): su pase (en el inicio), los paquetes por recoger, pedir ayuda,
+  // y la cartelera y el calendario para leer. Los teléfonos útiles no son un módulo: los ve todos.
+  empleado_hogar:        '-   -   -   -   -   -   -   -   -   -   -   V   -   s   -   -   -   S   -   -',
 }
 
 const MATRIZ: Record<UsuarioIdiky, Record<ModuloIdiky, Nivel>> = Object.fromEntries(
@@ -173,6 +177,7 @@ export const NOMBRE_USUARIO: Record<UsuarioIdiky, string> = {
   operador: 'Operador',
   visitante: 'Visitante',
   familiar: 'Familiar o acompañante',
+  empleado_hogar: 'Empleado del hogar',
 }
 
 /** RN-478 — Cada pantalla de ALICE y el módulo de la tabla que la gobierna. */

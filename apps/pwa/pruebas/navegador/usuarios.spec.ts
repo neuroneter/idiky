@@ -430,7 +430,7 @@ test("el formulario con familiar, menores y visitante frecuente (RN-60, RN-62)",
   await p.goto(URL+'#/app/unidad/personas'); await p.waitForTimeout(400)
   await p.getByRole('button', { name: 'Registrar' }).first().click(); await p.waitForTimeout(200)
   const opciones = (await p.locator('.opcion-categoria strong').allTextContents()).join('|')
-  check(opciones==='Propietario|Arrendatario|Familiar o acompañante|Visitante', 'propietario ve cuatro tipos: '+opciones)
+  check(opciones==='Propietario|Arrendatario|Familiar o acompañante|Visitante|Empleado del hogar', 'propietario ve cinco tipos: '+opciones)
   check(await p.getByText('Es menor de edad').count()===0, 'al propietario no se le ofrece «menor de edad»')
   await p.locator('.opcion-categoria', { hasText: 'Familiar' }).click(); await p.waitForTimeout(100)
   // RN-478 — El familiar que va de visita es No residente (Mary, 2026-11-26).
@@ -456,7 +456,7 @@ test("el formulario con familiar, menores y visitante frecuente (RN-60, RN-62)",
   await p.goto(URL+'#/app/unidad/personas'); await p.waitForTimeout(400)
   await p.getByRole('button', { name: 'Registrar' }).first().click(); await p.waitForTimeout(200)
   const opcS = (await p.locator('.opcion-categoria strong').allTextContents()).join('|')
-  check(opcS==='Familiar o acompañante|Visitante', 'la arrendataria registra familia y visitas: '+opcS)
+  check(opcS==='Familiar o acompañante|Visitante|Empleado del hogar', 'la arrendataria registra familia, visitas y empleado del hogar: '+opcS)
   check(errores.length===0, 'sin errores de página ' + errores.join(';'))
   
 })

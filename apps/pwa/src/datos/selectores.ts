@@ -1,5 +1,5 @@
 import type { UsuarioIdiky } from '../dominio/permisos'
-import type { Sesion } from '../dominio/tipos'
+import type { RolResidencia, Sesion } from '../dominio/tipos'
 import { TEXTO_AREA_NOVEDAD, unidadArrendada } from '../dominio/reglas'
 /**
  * Selectores: consultas puras sobre la base de datos en memoria.
@@ -733,7 +733,14 @@ export function usuarioDeSesion(bd: BaseDatos, sesion: Pick<Sesion, 'rol' | 'car
   if (sesion.rol === 'admin') return sesion.cargo ?? 'administrador'
   const rol = rolEnUnidad(bd, sesion.personaId, sesion.unidadActivaId)
   if (rol === 'autorizado') return 'visitante'
+  // RN-492 — El empleado del hogar.
+  if (rol === 'empleado') return 'empleado_hogar'
   return rol ?? 'visitante'
+}
+
+/** El usuario de la tabla de roles que corresponde a cada rol en la unidad. */
+export function usuarioDeRol(rol: RolResidencia): UsuarioIdiky {
+  return rol === 'autorizado' ? 'visitante' : rol === 'empleado' ? 'empleado_hogar' : rol
 }
 
 /** RN-481 — Las novedades del personal (Aseo, Mantenimiento, Piscina), las más nuevas primero. */

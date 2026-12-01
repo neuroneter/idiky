@@ -294,6 +294,16 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-02 · Mary + IA (Claude) · Las decisiones 20 a 22, en el demo (RN-490 a RN-492)
+
+- **RN-490 — Con arriendo vigente, el propietario no ve ni crea visitantes** (`VisitantesPage`, `PersonasPage`, `InicioPage`,
+  `crearRegistroPersona`, `responsablesDeVisita`). Gustavo (propietario de la 301, arrendada a Sandra) lo muestra.
+- **RN-491 — Pase QR sin app para la visita ocasional** (`componentes/PaseSinApp.tsx`): «Compartir el pase» manda la imagen
+  del QR; la portería lo lee y, desde la entrada 10, le pide la app (`registrarEntrada`, `ValidarVisitantePage`).
+- **RN-492 — El empleado del hogar**: categoría y rol nuevos, usuario `empleado_hogar` en la tabla de permisos; queda
+  vinculado y con su pase. Perfil del demo: **Rosa Elena Quintero**, empleada interna de la 402. Semilla v57.
+- 167 pruebas pasan.
+
 ### 2026-12-02 · Mary + IA (Claude) · Respuestas a Daniel: arriendo, pase QR y dúplex (decisiones 21 y 22, aviso M6)
 
 - **Decisión 21:** con arriendo vigente, el propietario no crea ni ve los visitantes de esa unidad.
