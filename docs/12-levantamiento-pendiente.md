@@ -109,7 +109,7 @@ hay que responderlo explícitamente, no asumirlo.
 | Presupuesto y contabilidad | ⬜ Con la contable | Mary, 2026-11-23: la contabilidad es de Jeimy; el presupuesto (CU-A-11) se define con ella |
 | Proveedores y mantenimientos | 🟡 v1 parcial | Mary, 2026-11-23: proveedores en el directorio y mantenimientos en el calendario (CU-A-14) |
 | Encuestas a residentes | ✅ v1 | Mary, 2026-11-23: no son votaciones de asamblea (RN-454) |
-| Chat entre residentes | ✅ v1 | **Mary, 2026-11-23**. Necesita caso de uso nuevo: espera el rango de Mary (T-55). Reglas de convivencia y moderación por definir |
+| ~~Chat entre residentes~~ | ⛔ | **Retirado por Mary el 2026-12-01** (*«no quiero el chat»*). Lo había incluido en la v1 el 2026-11-23; no se construye |
 | Reserva de parqueaderos de visitantes | ✅ v1 | **Mary, 2026-11-23**. Se construye como una zona común reservable más (CU-R-05), sin caso de uso nuevo |
 | Control de mascotas | ✅ v1 | Mary, 2026-11-23: vehículos y mascotas de la unidad (CU-R-15) |
 | **Multas y sanciones por convivencia** | ✅ v1 | Pedido el 2026-08-27. **CU-A-23 desbloqueado el 2026-09-09**: el debido proceso lo fija el reglamento y la app lo parametriza (§3 quater, RN-69) |
