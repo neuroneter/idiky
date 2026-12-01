@@ -17,6 +17,8 @@
  * puerta.
  */
 
+import { NOMBRE_USUARIO } from '../../dominio/permisos'
+import { condicionDeResidencia } from '../../dominio/reglas'
 import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
@@ -55,6 +57,10 @@ export function ResidentesPage() {
         apellidos: persona?.apellidos ?? '',
         unidad: porUnidad.get(residencia.unidadId),
         rol: residencia.rol,
+        // Quién es y su marca de residencia (roles-de-alice.md): «Familiar o acompañante · Residente».
+        etiqueta: `${NOMBRE_USUARIO[residencia.rol === 'autorizado' ? 'visitante' : residencia.rol]} · ${
+          condicionDeResidencia(residencia) === 'temporal' ? 'Residente temporal' : 'Residente'
+        }`,
         // Solo el rostro. La foto del documento no se pasa a esta pantalla ni
         // por descuido: lo que no llega aquí no se puede mostrar aquí.
         rostro: registro?.fotoPersona?.imagen,
@@ -107,11 +113,7 @@ export function ResidentesPage() {
                   {fila.unidad ? etiquetaUnidad(fila.unidad) : 'Sin unidad'}
                 </span>
                 <span className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>
-                  {fila.rol === 'propietario'
-                    ? 'Propietario'
-                    : fila.rol === 'arrendatario'
-                      ? 'Arrendatario'
-                      : 'Residente temporal'}
+                  {fila.etiqueta}
                 </span>
               </div>
             </div>
