@@ -37,7 +37,7 @@ Para probarlo: el demo trae a **María Camila** (propietaria al día), **Andrés
 vencidas: acuerdos), **Gustavo** (dos propiedades), **Tomás** (familiar), **Jairo** (portería) y
 **Olga** (administración).
 
-**Calidad:** compila, ortografía sin hallazgos, **160 pruebas de navegador pasan**. Ninguna
+**Calidad:** compila, ortografía sin hallazgos, **163 pruebas de navegador pasan**. Ninguna
 dependencia nueva.
 
 ## 3. Lo que le toca a cada uno
@@ -132,6 +132,7 @@ Las fechas las ponen Daniel y Justo según su avance.
 | CU-A-17, CU-R-21 Entrada con QR | `/admin/asambleas`, `/app/asambleas/:id` | `componentes/EntradaConQr.tsx` | `entrada-qr.spec.ts` |
 | Visitante con su app y pase que cambia (PN-33) | `/app` con Juan Sebastian Restrepo, `/porteria/visitantes` | `componentes/MiPase.tsx`, `features/porteria/ValidarVisitantePage.tsx` | `permisos-qr.spec.ts`, `porteria.spec.ts` |
 | CU-A-18 Proyectar la asamblea en el salón (PN-37) | `/admin/asambleas` → Abrir → «Proyectar en el salón», `/proyectar/:id` | `features/admin/ProyectarAsamblea.tsx` | `proyectar-asamblea.spec.ts` |
+| Portería: objetos entregados en persona (PN-38), Residentes con carro y mascota y menú de celular (PN-39) | `/porteria/objetos`, `/porteria/residentes` | `componentes/GestionObjetos.tsx`, `features/porteria/ResidentesPage.tsx` | `porteria-mejoras.spec.ts` |
 | Portería mejorada: turno ordenado, trabajadores de obra (PN-35), entrega de paquetes (PN-36), celular | `/porteria`, `/porteria/correspondencia` | `features/porteria/TurnoPage.tsx`, `HoyEnElEdificio.tsx`, `CorrespondenciaPage.tsx` | `porteria-mejoras.spec.ts` |
 | País del celular (PN-34) | `/app/unidad/personas` → Registrar | `componentes/Registro.tsx` | `usuarios.spec.ts` |
 | Cargos cargados a mano (PN-28) | `/admin/asambleas` | `componentes/CargosDelEdificio.tsx` | `elegidos.spec.ts` |

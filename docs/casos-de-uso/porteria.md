@@ -119,6 +119,9 @@ Archivos: `src/features/porteria/GestionTurno.tsx`, `src/componentes/MinutaTurno
 
 ## CU-P-03 — Reconocer a quien vive aquí
 
+> **2026-12-01 (Mary, PN-39):** cada tarjeta dice quién es la persona y su marca de residencia («Familiar o
+> acompañante · Residente»), y los vehículos y las mascotas de su unidad; se busca también por placa.
+
 - **Actor principal:** Portería.
 - **Precondiciones:** Turno abierto.
 - **Disparador:** Alguien llega a la entrada y dice que vive ahí.

@@ -87,3 +87,50 @@ test('en el celular, las tablas de la portería se vuelven tarjetas (Mary, 2026-
   const ancho = await page.evaluate(() => document.documentElement.scrollWidth)
   expect(ancho).toBeLessThanOrEqual(390)
 })
+
+test('el objeto perdido se entrega a quien lo reclama en persona (PN-38)', async ({ page }) => {
+  await entrarComo(page, /Jairo Alberto Pineda/)
+  await page.goto('/#/porteria/objetos')
+  const tarjeta = page.locator('.tarjeta', { hasText: 'Llaves con llavero de Totoro' })
+  await tarjeta.getByRole('button', { name: 'Lo reclaman en persona' }).click()
+  await tarjeta.getByLabel('¿A quién se lo entregas?').selectOption({ label: 'Otra persona (no vive aquí)' })
+  await tarjeta.getByLabel('Nombre').fill('Pedro Gómez')
+  await tarjeta.getByLabel('Documento').fill('80123456')
+  await tarjeta.getByRole('button', { name: 'Entregar' }).click()
+  await expect(page.getByText('Objeto entregado. Queda en la minuta.')).toBeVisible()
+  await expect(page.getByText(/Entregado a Pedro Gómez \(80123456\)/)).toBeVisible()
+
+  const r = await page.evaluate(async () => {
+    const repo = await import('/src/datos/repositorio.ts')
+    const bd = await repo.cargar()
+    const objeto = bd.objetosEncontrados.find((o) => o.descripcion.startsWith('Chaqueta'))!
+    const sinDocumento = await repo.entregarObjeto(bd, { objetoId: objeto.id, personaId: 'per-porteria', otraPersona: { nombre: 'Ana', documento: '' } }).then(() => 'ok', (e) => e.message)
+    const aVecina = await repo.entregarObjeto(bd, { objetoId: objeto.id, personaId: 'per-porteria', entregadoA: 'per-1' }).then((x) => x.datos.entrega?.personaId, (e) => e.message)
+    return { sinDocumento, aVecina }
+  })
+  expect(r.sinDocumento).toMatch(/nombre y el documento/)
+  expect(r.aVecina).toBe('per-1')
+})
+
+test('en Residentes se ve quién es cada uno, su carro y su mascota, y se busca por placa (PN-39)', async ({ page }) => {
+  await entrarComo(page, /Jairo Alberto Pineda/)
+  await page.goto('/#/porteria/residentes')
+  const tomas = page.locator('.tarjeta', { hasText: 'Tomas Restrepo Ossa' })
+  await expect(tomas).toContainText('Familiar o acompañante · Residente')
+  await expect(tomas).toContainText('Carro KHT482')
+  await expect(tomas).toContainText('Perro Lupe')
+  await page.getByLabel('Busca por nombre, unidad o placa').fill('kht 482')
+  await expect(page.locator('.rejilla-rostros .tarjeta')).toHaveCount(2)
+})
+
+test('en el celular, el menú de la portería muestra las cinco secciones (PN-39)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 })
+  await entrarComo(page, /Jairo Alberto Pineda/)
+  await page.goto('/#/porteria')
+  // Las cinco caben a lo ancho: ninguna queda escondida a la derecha.
+  for (const nombre of ['Turno', 'Visitantes', 'Residentes', 'Paquetes', 'Objetos']) {
+    const caja = await page.locator('.lateral__nav').getByRole('link', { name: nombre }).boundingBox()
+    expect(caja!.x).toBeGreaterThanOrEqual(0)
+    expect(caja!.x + caja!.width).toBeLessThanOrEqual(390)
+  }
+})

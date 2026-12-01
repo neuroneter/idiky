@@ -6599,7 +6599,14 @@ export async function reclamarObjeto(
 /** CU-R-49 · PN-17 — Portería entrega el objeto a quien lo reclamó (o a quien lo pida en persona). */
 export async function entregarObjeto(
   bdActual: BaseDatos,
-  parametros: { objetoId: string; personaId: string; entregadoA: string },
+  parametros: {
+    objetoId: string
+    personaId: string
+    /** Alguien del edificio: quien lo reclamó en la app o lo pide en la portería. */
+    entregadoA?: string
+    /** PN-38 — Alguien de afuera que lo reclama en persona: nombre y documento. */
+    otraPersona?: { nombre: string; documento: string }
+  },
 ): Promise<Resultado<ObjetoEncontrado>> {
   await esperar()
   const bd = clonar(bdActual)
@@ -6607,8 +6614,16 @@ export async function entregarObjeto(
   if (!objeto) throw new ErrorDeNegocio('Ese objeto no existe.')
   if (!atiendePorteria(bd, parametros.personaId, objeto.copropiedadId)) throw new ErrorDeNegocio('Lo entrega portería o la administración.')
   if (!objetoPendiente(objeto)) throw new ErrorDeNegocio('Ese objeto ya se cerró.')
-  if (!bd.personas.some((p) => p.id === parametros.entregadoA)) throw new ErrorDeNegocio('Elige a quién se entrega.')
-  objeto.entrega = { personaId: parametros.entregadoA, por: parametros.personaId, en: ahoraISO() }
+  const ahora = ahoraISO()
+  if (parametros.otraPersona) {
+    const nombre = parametros.otraPersona.nombre.trim()
+    const documento = parametros.otraPersona.documento.trim()
+    if (nombre.length < 3 || documento.length < 4) throw new ErrorDeNegocio('Escribe el nombre y el documento de quien se lo lleva.')
+    objeto.entrega = { nombre, documento, por: parametros.personaId, en: ahora }
+    return persistir(bd, objeto)
+  }
+  if (!parametros.entregadoA || !bd.personas.some((p) => p.id === parametros.entregadoA)) throw new ErrorDeNegocio('Elige a quién se entrega.')
+  objeto.entrega = { personaId: parametros.entregadoA, por: parametros.personaId, en: ahora }
   return persistir(bd, objeto)
 }
 
