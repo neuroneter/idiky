@@ -133,7 +133,8 @@ Lo que pediste en su página de avisos, ya en su tabla (`docs/recursos/roles-de-
   (2) la **inmobiliaria ve la asamblea** como el propietario que representa y vota con su poder (decisión 23); (3) el
   **visitante de varios días es Residente Temporal** y lo crea el propietario, o el arrendatario si la unidad está
   arrendada (decisión 24); (4) la **inmobiliaria o el
-  operador entran como visitantes** si la unidad está arrendada o alquilada (decisión 25).
+  operador entran como visitantes** si la unidad está arrendada o alquilada, y **con su propio pase** si está
+  desocupada (decisión 25).
 
 ### M5. La portería mejorada en la maqueta (RN-484, RN-485) — ⏳ abierto (2026-12-01)
 
