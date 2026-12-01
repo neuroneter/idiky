@@ -10,6 +10,15 @@
 ---
 
 
+## La inmobiliaria ve la asamblea; inmobiliaria y operador en la portería — ⏳ para mostrar en ALICE (2026-12-02)
+
+T-176, RN-406 (decisiones 23 y 25 de Mary), en BLOKY Dev:
+
+- La `inmobiliaria` trae `asambleas: ver`: muéstrale la asamblea como al propietario (sin votar, salvo con poder).
+- Con la unidad ocupada, el pase de la inmobiliaria o del operador responde `403 unidad_ocupada`: muestra el mensaje. En
+  la app de portería aparece un veredicto nuevo, **`como_visitante`**: trátalo como «no entra por su cuenta».
+- Contrato en `docs/20` §5.
+
 ## El empleado del hogar ya existe en el middleware — ⏳ para construir en ALICE (2026-12-02)
 
 Tercera parte de tu propuesta (T-175, RN-405; decisión 20 de Mary). En BLOKY Dev:

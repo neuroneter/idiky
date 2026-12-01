@@ -456,6 +456,13 @@ mantenimiento y jardinería → Mantenimiento; administración y secretaría →
 > el propietario** (`403 solo_propietario`). Para cambiarla: **`PUT …/unidades/:unidadId/residencias/:rid/marca`**
 > `{ marca }` → `{ residencias }` (pide `mi_unidad: editar`; a un propietario o a un arrendatario, solo el propietario).
 >
+> **RN-406 (2026-12-02), la Inmobiliaria y el Operador.** (1) La `inmobiliaria` trae ahora `asambleas: ["ver"]`: ve lo
+> que ve el propietario; para votar necesita su poder. (2) En la portería: si la unidad está **ocupada** (arrendatario o
+> huésped de varios días vigente), `…/pase` de la inmobiliaria o del operador responde **`403 unidad_ocupada`** con el
+> `mensaje`, y al validarlos la portería recibe el veredicto nuevo **`como_visitante`** (no se registra la entrada: entran
+> con la invitación de quien vive ahí). `POST …/invitados` ya deja invitar a esa persona aunque sea la encargada de la
+> unidad. Con la unidad desocupada, su pase sale como siempre.
+>
 > **RN-405 (2026-12-02), el empleado del hogar.** Rol nuevo de la unidad: `empleado_hogar`.
 > - **Crearlo:** `POST …/unidades/:unidadId/empleados` con los datos de persona de siempre (nombre, celular, documento) y,
 >   todos opcionales, `desde`, `hasta` (fechas), `dias` (`[1,3,5]`: 1 lunes … 7 domingo; sin `dias` o `[]`, todos) y

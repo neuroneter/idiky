@@ -113,6 +113,18 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · La Inmobiliaria en asambleas y en la portería (T-176, RN-406); el comunicado a un piso queda por definir (T-177)
+
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `5f39c17`; BLOKY Dev `f2947ff.bloky-5f39c17`; migración común 027): la
+  Inmobiliaria ve la asamblea (permiso); con la unidad ocupada, la Inmobiliaria y el Operador entran como visitantes y,
+  desocupada, con su pase (decisiones 23 y 25 de Mary).
+- **Comprobado:** pruebas del middleware en verde, con un caso nuevo; el permiso quedó en la base de Dev. **No se probó
+  de punta a punta** por la app.
+- **Lectura que se hizo de «arrendada o alquilada»:** ocupada = arrendatario vigente o visitante de varios días vigente.
+  Si el propietario vive en la unidad y tiene inmobiliaria, hoy cuenta como desocupada.
+- **El aviso por piso no existe:** la casilla de dúplex que Mary definió no tenía dónde ir; los comunicados van a toda la
+  copropiedad. Daniel pidió incluirlo: queda como T-177, por definir.
+
 ### 2026-12-02 · Daniel + IA · El empleado del hogar (T-175, RN-405)
 
 - **Qué se hizo** (`Bloky-Idiky`, `develop` `41d3fe6`; BLOKY Dev `46a3955.bloky-41d3fe6`; migración común 026 y de
