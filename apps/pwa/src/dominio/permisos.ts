@@ -87,7 +87,7 @@ const FILAS: Record<UsuarioIdiky, string> = {
   mantenimiento:         '-   -   -   -   -   -   -   -   -   V   Atn V   -   -   S   V   V   -   -   -',
   propietario:           '-   -   S   S   S   -   V   S   Ley S   S   V   S   s   -   S   V   S   S   S',
   arrendatario:          '-   -   S   S   S   -   V   Pod Pod S   S   V   S   s   -   S   V   S   S   S',
-  inmobiliaria:          '-   -   S   S   S   -   s   Pod Pod S   S   V   S   s   -   S   V   -   -   -',
+  inmobiliaria:          '-   -   S   S   S   -   s   s   Pod S   S   V   S   s   -   S   V   -   -   -',
   operador:              '-   -   S   -   -   -   -   -   -   S   S   V   S   s   -   -   V   S   -   s',
   visitante:             '-   -   -   -   -   -   -   -   -   -   -   Par s   -   -   -   -   Par -   -',
   familiar:              '-   -   -   -   -   -   V   -   -   -   -   V   S   s   -   -   V   S   S   s',
