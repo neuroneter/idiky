@@ -113,6 +113,17 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-01 · Daniel + IA · BOB 0.6.3 desplegado (T-171)
+
+- **Qué se hizo:** BOB **0.6.3** (`main` `52c8b9d`, etiqueta `v0.6.3`; BOB Dev `66eab4d.gestion-52c8b9d`). Solo cambia un
+  texto del panel de administración: en la ficha de la copropiedad, «Contratos y trámites» ahora dice que **los servicios
+  se agregan dentro del contrato** y el enlace se llama «+ Nuevo contrato». Mary los buscaba en la ficha (pruebas del
+  2026-11-30). Sin cambios de modelo: 58 tablas, igual que antes, y sin errores al arrancar. Visto en BOB Dev.
+- **Lo que se encontró al revisar sus dos reportes de BOB:** (1) Torres del Parque y Cocora **no tienen contrato**, y por
+  eso BLOKY no les deja programar reuniones; (2) Mary está **dos veces** en el directorio de Dev («Mary Bermudez» y
+  «Mary», con el mismo correo y documentos distintos), y por eso no pudo ponerle a uno el celular del otro.
+- **Qué sigue:** crearles contrato a esas dos copropiedades y que Daniel diga qué hacer con el segundo registro de Mary.
+
 ### 2026-12-01 · Daniel + IA · Los dúplex: una unidad en varios pisos (T-172, RN-403)
 
 - **Por qué:** Mary reportó un caso que no estaba previsto: apartamentos dúplex, que ocupan dos o más pisos, en pisos
