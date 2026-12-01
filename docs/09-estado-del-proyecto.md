@@ -122,7 +122,9 @@ coeficiente y un acta que resista revisión.
   ventana Construye; (4) en Construye, un selector «Los N pisos iguales / Solo piso N» deja cambiar un solo piso; (5) en
   Ubicación, con la ubicación guardada el pin queda clavado y se mueve solo con «Mover el pin»; (6) **RN-402**: «Otro
   cargo» lleva el nombre del oficio (`cargoNombre`, hasta 40 letras; sigue sin rol).
-- **Qué sigue** (T-171): tope de caracteres de los comunicados, Recepción en Construye, varias zonas por piso, calendario
+  (7) los **comunicados van hasta 1000 letras** en vez de 5000 (RN-374; `develop` `fd3c50d`); los ya publicados más
+  largos se siguen viendo, pero al corregirlos hay que acortarlos.
+- **Qué sigue** (T-171): Recepción en Construye, varias zonas por piso, calendario
   con avisos, y en BOB los servicios del edificio y el celular repetido. Mary respondió la propuesta de Justo (de acuerdo
   con los casos A a E) y Daniel completó: invitan **todos** los familiares y el umbral es de **10 entradas**; falta que
   Daniel aclare el pase QR sin app antes de registrarlo como regla.
