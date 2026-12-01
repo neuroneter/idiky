@@ -125,7 +125,7 @@ Lo que pediste en su página de avisos, ya en su tabla (`docs/recursos/roles-de-
   unidad; lo recupera al terminar el arriendo.
 - **Dúplex (RN-403):** *«los dúplex llevan siempre el número del piso por donde se entra»*. Falta su respuesta sobre
   los avisos «por piso».
-- **Falta:** que Mary confirme el pase QR sin app en su tabla.
+- **Pase QR sin app** (decisión 22): confirmado por Mary; desde la entrada 10 se le pide ALICE.
 
 ### M5. La portería mejorada en la maqueta (RN-484, RN-485) — ⏳ abierto (2026-12-01)
 
