@@ -5517,3 +5517,25 @@ export function leerPase(texto: string, ahoraMs: number): { visitanteId: string 
   if (!(edad >= 0) || edad > VIGENCIA_PASE_MS) return { motivo: 'El pase venció: pídele que lo abra de nuevo en su app.' }
   return { visitanteId }
 }
+
+// ---------------------------------------------------------------------------
+// Pantalla para proyectar la asamblea — PN-37 · CU-A-18 (Mary, 2026-12-01)
+// ---------------------------------------------------------------------------
+
+/**
+ * PN-37 — **Qué votación se proyecta en el salón: la de lo último que pasó.** Si se acaba de abrir, esa
+ * (cuántos han votado); si se acaba de cerrar, esa (su resultado), aunque haya otra abierta desde antes:
+ * así el salón alcanza a ver cada resultado. Si todavía no se ha votado nada, ninguna. Mientras está
+ * abierta se muestra cuántos han votado, **nunca cómo va cada opción**: el resultado se ve al cerrar,
+ * igual que en la consola (CU-A-18, paso 4).
+ */
+export function puntoEnPantalla<T extends Pick<Votacion, 'asambleaId' | 'puntoId' | 'estado' | 'abiertaEn' | 'cerradaEn'>>(
+  votaciones: T[],
+  asambleaId: string,
+): T | undefined {
+  const cuando = (v: T) => (v.estado === 'cerrada' ? (v.cerradaEn ?? '') : (v.abiertaEn ?? ''))
+  return votaciones
+    .filter((v) => v.asambleaId === asambleaId && (v.estado === 'abierta' || v.estado === 'cerrada'))
+    .sort((a, b) => cuando(b).localeCompare(cuando(a)))[0]
+}
+

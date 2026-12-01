@@ -541,6 +541,18 @@ function DetalleAsamblea({
 
   return (
     <Modal titulo={asamblea.titulo} descripcion={asamblea.citacion} onCerrar={alCerrar}>
+      {/* PN-37 — Para el video beam del salón: se abre en otra ventana y se actualiza sola. */}
+      {(asamblea.estado === 'convocada' || asamblea.estado === 'instalada') && (
+        <a
+          href={`#/proyectar/${asamblea.id}`}
+          target="_blank"
+          rel="noopener"
+          className="boton boton--secundario boton--pequeno"
+          style={{ alignSelf: 'flex-start', marginBottom: 'var(--e3)' }}
+        >
+          Proyectar en el salón
+        </a>
+      )}
       <div className="lista lista--compacta">
         <div className="fila">
           <span className="subtitulo">Cuándo</span>

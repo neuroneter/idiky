@@ -473,6 +473,10 @@ coeficiente y se cierra.
 
 ### CU-A-18
 
+> **2026-12-01 (Mary, PN-37):** la asamblea se **proyecta en el salón**. «Proyectar en el salón» abre en otra
+> ventana el quórum en vivo, la votación de lo último que pasó (cuántos han votado o el resultado al cerrar) y el
+> orden del día. Mientras se vota no se ve cómo va cada opción. Se actualiza sola.
+
 > **Ampliación 2026-11-27 (PN-30):** con la votación abierta, «**Votos en la sala**» dice cuántas unidades presentes faltan por votar y deja registrar el voto de quien no tiene celular (unidad y opción). Solo cuentan las unidades que quedaron en la asistencia. Pantalla: `features/admin/VotoEnSala.tsx`; prueba: `voto-en-sala.spec.ts`.
 
 > **Ampliación 2026-11-26 (PN-28):** al cerrar la votación de una elección quedan los **más votados** en los puestos que se fijaron al citar (empate en el último puesto: se define por el reglamento). La administración ve quiénes quedaron y registra si aceptó quien es de afuera o lo dijo en la sala; arriba de Asambleas, **quién está hoy en cada cargo**. Pantalla: `componentes/CargosDelEdificio.tsx`; prueba: `elegidos.spec.ts`.

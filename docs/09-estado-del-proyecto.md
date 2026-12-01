@@ -191,6 +191,15 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-01 · Mary + IA (Claude) · Proyectar la asamblea en el salón (PN-37)
+
+- **«Proyectar en el salón»**, en el detalle de la asamblea, abre en otra ventana la pantalla para el video beam
+  (`features/admin/ProyectarAsamblea.tsx`, ruta `/proyectar/:asambleaId`): el quórum en vivo con la marca del
+  mínimo, la votación de lo último que pasó (cuántos han votado o, al cerrar, el resultado y si se aprobó o
+  quiénes quedaron elegidos) y el orden del día. Mientras se vota no se ve cómo va cada opción.
+- **Se actualiza sola**: `estado/DatosContext.tsx` toma los cambios que otra ventana del demo guarda.
+- 160 pruebas pasan.
+
 ### 2026-12-01 · Mary + IA (Claude) · La portería del demo, mejorada (PN-35, PN-36)
 
 Mary acordó con Jeimy que la pantalla de portería le toca a ella. Se mejoró la del demo:

@@ -1109,3 +1109,150 @@
 .tarjeta--seleccionada strong {
   color: var(--color-acento);
 }
+
+/* ------------------------------------------------ PN-37 · Proyectar la asamblea */
+/* Se ve en el video beam del salón: fondo de la marca, letra grande, alto contraste, sin menú. */
+.proyeccion {
+  min-height: 100vh;
+  background: var(--degradado-marca);
+  color: var(--color-texto-inverso);
+  padding: var(--e4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e4);
+}
+.proyeccion--vacia {
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+.proyeccion__encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--e3);
+  flex-wrap: wrap;
+}
+.proyeccion__encabezado h1 {
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  margin: var(--e1) 0;
+  color: inherit;
+}
+.proyeccion__edificio,
+.proyeccion__etiqueta {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: clamp(0.85rem, 1.2vw, 1.1rem);
+  opacity: 0.85;
+  font-weight: 600;
+}
+.proyeccion__tenue {
+  opacity: 0.85;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+}
+.proyeccion__salir {
+  color: inherit;
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+.proyeccion__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 2fr);
+  gap: var(--e4);
+}
+@media (max-width: 800px) {
+  .proyeccion__cuerpo {
+    grid-template-columns: 1fr;
+  }
+}
+.proyeccion__bloque {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: var(--e4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+}
+.proyeccion__bloque--ancho:last-child {
+  grid-column: 1 / -1;
+}
+.proyeccion__cifra {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.proyeccion__cifra-de {
+  font-size: 0.45em;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.proyeccion__pregunta {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  margin: 0;
+}
+.proyeccion__barra {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+.proyeccion__barra > span {
+  display: block;
+  height: 100%;
+  background: #ffffff;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+.proyeccion__barra--opcion {
+  height: 10px;
+}
+.proyeccion__veredicto {
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-weight: 700;
+  padding: var(--e2) var(--e3);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  align-self: flex-start;
+}
+.proyeccion__veredicto--si {
+  background: var(--color-exito);
+}
+.proyeccion__opciones {
+  list-style: none;
+  padding: 0;
+  margin: var(--e2) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e3);
+}
+.proyeccion__opcion {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  margin-bottom: var(--e1);
+}
+.proyeccion__orden {
+  margin: 0;
+  padding-left: 1.5em;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  display: grid;
+  gap: var(--e1);
+}
+.proyeccion__orden-actual {
+  font-weight: 700;
+}
+.proyeccion__barra--quorum {
+  position: relative;
+  overflow: visible;
+}
+.proyeccion__marca {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  background: #ffd166;
+  border-radius: 2px;
+}
