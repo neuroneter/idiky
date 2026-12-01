@@ -335,8 +335,14 @@ textarea {
 }
 .fila-campos {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, …): sin esto, un campo de mes o de fecha empuja la columna y se sale del celular. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--e3);
+}
+.fila-campos > *,
+.fila-campos input,
+.fila-campos select {
+  min-width: 0;
 }
 
 /* ------------------------------------------------------------------- Listas */
@@ -910,5 +916,21 @@ textarea {
   }
   .tabla--apilable td:empty {
     display: none;
+  }
+}
+
+/* Mary, 2026-12-01 — En el celular, todo lo que se toca mide al menos 40 px de alto: los botones
+   pequeños, los filtros y los «Ver…» de cada sección eran difíciles de atinar con el dedo. */
+@media (max-width: 640px) {
+  .boton--pequeno,
+  .filtro,
+  .encabezado-seccion a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .filtro {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }

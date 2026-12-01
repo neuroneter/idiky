@@ -1045,7 +1045,7 @@ export const MODALIDADES: ReadonlyArray<{
     // Ya se puede decir que suman al mismo quorum: lo respondio Mary el
     // 2026-09-10 y ademas lo dice la ley (RN-92). Se siguen contando por
     // separado porque el acta necesita el reparto, no porque pesen distinto.
-    detalle: 'Unos en el salón y otros conectados. Las dos formas pesan igual (RN-92).',
+    detalle: 'Unos en el salón y otros conectados. Las dos formas pesan igual.',
     exigeLugar: true,
     exigeEnlace: true,
   },

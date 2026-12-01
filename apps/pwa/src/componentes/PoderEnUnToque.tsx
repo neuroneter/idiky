@@ -56,11 +56,14 @@ export function PoderEnUnToque() {
                 )
               }
             >
-              <div className="fila">
+              {/* Mary, 2026-12-01 — El porqué debajo del nombre: al lado quedaba partido en el celular. */}
+              <div className="columna" style={{ gap: 2, textAlign: 'left' }}>
                 <span>
                   Dárselo a <strong>{persona.nombres} {persona.apellidos}</strong>
                 </span>
-                <span className="tenue">{c.motivo === 'la_vez_pasada' ? 'la vez pasada' : 'vive contigo'}</span>
+                <span className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>
+                  {c.motivo === 'la_vez_pasada' ? 'Se lo diste la vez pasada' : 'Vive contigo'}
+                </span>
               </div>
             </button>
           )

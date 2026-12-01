@@ -1292,3 +1292,26 @@
   gap: var(--e1);
   margin-top: var(--e1);
 }
+
+/* Mary, 2026-12-01 — «Ahora se vota», de primero en la asamblea del residente. */
+.tarjeta--ahora-se-vota {
+  border: 2px solid var(--color-acento);
+}
+/* La explicación legal plegada: «¿Por qué?». */
+.por-que > summary {
+  cursor: pointer;
+  color: var(--color-acento);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.ahora-se-vota__titulo {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  color: var(--color-acento);
+}
