@@ -138,10 +138,17 @@ function responsablesPorCreador(
   const creadoPorArrendatario = bd.residencias.some(
     (r) => r.unidadId === unidadId && r.personaId === creadoPor && r.rol === 'arrendatario',
   )
+  // RN-489 — La visita que invitó un familiar la puede retirar también quien manda en la unidad
+  // (el propietario o el arrendatario): «la inactiva quien la creó o el perfil superior» (decisión 3).
+  const creadoPorFamiliar = bd.residencias.some(
+    (r) => r.unidadId === unidadId && r.personaId === creadoPor && r.rol === 'familiar',
+  )
   const heredadoPor =
-    creadoPor && !creadorEsAdministracion && (!creadorSigue || creadoPorArrendatario)
-      ? vigentes.filter((r) => r.rol === 'propietario' && r.id !== excluirResidenciaId).map((r) => r.personaId)
-      : []
+    creadoPor && creadoPorFamiliar
+      ? vigentes.filter((r) => (r.rol === 'propietario' || r.rol === 'arrendatario') && r.id !== excluirResidenciaId).map((r) => r.personaId)
+      : creadoPor && !creadorEsAdministracion && (!creadorSigue || creadoPorArrendatario)
+        ? vigentes.filter((r) => r.rol === 'propietario' && r.id !== excluirResidenciaId).map((r) => r.personaId)
+        : []
   return { creadoPor, heredadoPor }
 }
 

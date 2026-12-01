@@ -2417,9 +2417,10 @@ const CATEGORIAS_POR_ROL: Record<RolResidencia, readonly CategoriaRegistro[]> = 
   arrendatario: ['familiar', 'visitante'],
   // El familiar mayor de edad registra visitas de un día, y nada más (Mary,
   // 2026-10-02). El menor, a nadie.
-  // RN-478 (tabla de Mary, 2026-11-26): al visitante lo crean el propietario y el arrendatario; el
-  // familiar o acompañante ya no registra a nadie (antes, visitas de un día).
-  familiar: [],
+  // RN-489 (Mary, 2026-12-01; propuesta de Justo, casos A y B; completó Daniel): **todos los familiares
+  // invitan**: el familiar o acompañante mayor de edad registra visitas de un día, sin pedírselo a quien
+  // manda en la unidad. Reemplaza la decisión 18 (2026-11-27), que no lo dejaba. El menor, a nadie.
+  familiar: ['visitante'],
   autorizado: [],
   // RN-478 — La inmobiliaria y el operador crean y retiran visitantes de las unidades que les asignan.
   inmobiliaria: ['visitante'],

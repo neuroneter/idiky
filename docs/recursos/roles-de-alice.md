@@ -30,7 +30,7 @@
 | **Arrendatario** | Residente · Residente Temporal ✅ | Propietario | Propietario |
 | **Inmobiliaria** | No aplica (no vive en la unidad); **solo ve las unidades que le asignan** | Propietario | Propietario |
 | **Operador** | No aplica (no vive en la unidad); **solo ve las unidades que le asignan** | Propietario | Propietario |
-| **Visitante** | Residente Temporal · No Residente (de un día) ✅ | Propietario y arrendatario. **Solo el propietario** puede crear un visitante con marca de **Residente Temporal** | Propietario y arrendatario |
+| **Visitante** | Residente Temporal · No Residente (de un día) ✅ | Propietario y arrendatario, y **el familiar o acompañante mayor de edad, solo de un día** (decisión 19). **Solo el propietario** puede crear un visitante con marca de **Residente Temporal** | Quien lo creó; si lo creó un familiar, también el propietario o el arrendatario |
 | **Familiar o acompañante** | Residente · Residente Temporal · No Residente ✅ (va de visita) · **Residente Recurrente** ✅ (viene ciertos días: empleada, niñera) | **Propietario o arrendatario** | **Quien lo creó, o el perfil superior a quien lo creó** |
 
 ## 2. Cómo se lee
@@ -68,7 +68,8 @@
 | 15 | 2026-11-27 | **Mantenimiento ve toda la bandeja de PQRS** (RN-380), como en BLOKY; antes solo las de daños (nota ¹¹). |
 | 16 | 2026-11-27 | **Los cargos del edificio se cargan a mano o salen de la elección** (*«al iniciar un contrato con una copropiedad, los del consejo se deben cargar manual»*): la administración agrega a los que ya estaban (consejo, comité, revisor fiscal); la siguiente elección los reemplaza. |
 | 17 | 2026-11-27 | **«Residente» es una marca, no un usuario** (*«tú tienes un perfil con el nombre residente y eso es una marca»*): en IDIKY los usuarios son los de §1 y «Residente» es la marca de residencia de cada uno. Lo que BLOKY llama usuario «Residente» es el **Familiar o acompañante** de esta tabla. |
-| 18 | 2026-11-27 | **El familiar o acompañante no crea visitantes** (*«no, el familiar no puede crear visitantes»*): al Visitante lo crean solo el Propietario y el Arrendatario. Aquí la tabla se aparta de BLOKY (RN-370), que deja a su «Residente» crear invitados. |
+| 18 | 2026-11-27 | ~~**El familiar o acompañante no crea visitantes**~~ (reemplazada por la 19) (*«no, el familiar no puede crear visitantes»*): al Visitante lo crean solo el Propietario y el Arrendatario. Aquí la tabla se aparta de BLOKY (RN-370), que deja a su «Residente» crear invitados. |
+| 19 | 2026-12-01 | **Todos los familiares invitan: reemplaza la decisión 18** (Mary, de acuerdo con los casos A a E de la propuesta de Justo; completó Daniel: *«invitan todos los familiares»*). El familiar o acompañante **mayor de edad** crea visitantes **de un día**, sin pedírselo al propietario o al arrendatario; el menor no. Retiran esa invitación quien la creó, el propietario o el arrendatario. **Umbral de 10 entradas:** a la visita que entra muchas veces se le pide su cuenta de ALICE; queda por registrar cuando Daniel aclare el pase QR sin app (caso E). (RN-489) |
 | 4 | 2026-11-26 | **Al familiar o acompañante lo crean el propietario o el arrendatario** (*«lo pueden crear el propietario o arrendatario»*). |
 | 5 | 2026-11-26 | **Administrador Idiky**, el rol más alto (el dueño, el equipo de IDIKY): el primero se crea al instalar el sistema; los demás los crea otro Administrador Idiky. Lo inactiva **otro** Administrador Idiky, nunca él mismo, y **siempre queda al menos uno activo**: así IDIKY nunca queda sin dueño y quien se va o pierde su clave se bloquea el mismo día. Propuesta aceptada por Mary (*«sí, déjalo así»*). |
 
@@ -239,9 +240,9 @@ la plata.
 
 ## 4 quinquies. Lo que BLOKY debe ajustar (2026-11-27)
 
-- **El familiar o acompañante no invita visitantes** (decisión 18). En BLOKY (RN-370) su «Residente»,
-  que es el familiar o acompañante de esta tabla (decisión 17), sí crea invitados: **eso cambia en
-  BLOKY**. Al Visitante lo crean solo el Propietario y el Arrendatario.
+- ~~El familiar o acompañante no invita visitantes (decisión 18)~~. **Desde el 2026-12-01 (decisión 19), el
+  familiar mayor de edad sí invita, de un día**, como el «Residente» de BLOKY (RN-370): BLOKY ya no tiene
+  que cambiar en eso. Falta el pase QR sin app y el umbral de 10 entradas (caso E), que aclara Daniel.
 
 ## 5. Historia
 
@@ -265,3 +266,4 @@ la plata.
 | 2026-11-27 | El familiar o acompañante no crea visitantes (decisión 18) | Mary |
 | 2026-11-27 | **Excel al día**: filas de Consejero, Revisor Fiscal, Visitante y Familiar, y hoja nueva «Decisiones» (12 a 18) | Mary + IA |
 | 2026-11-27 | El celular se registra con su **país** (Colombia por defecto; decisión 14, RN-483) | Mary |
+| 2026-12-01 | Todos los familiares mayores invitan visitas de un día; reemplaza la 18 (decisión 19; en el Excel y aquí) | Mary |

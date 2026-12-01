@@ -458,7 +458,7 @@ test("el formulario con familiar, menores y visitante frecuente (RN-60, RN-62)",
   
 })
 
-test("la familia sale con el propietario y el familiar ya no registra a nadie (RN-60, RN-65, RN-478)", async ({ page }) => {
+test("la familia sale con el propietario y el familiar mayor invita visitas de un día (RN-60, RN-65, RN-489)", async ({ page }) => {
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 420, height: 900 })
   const p = page
@@ -478,7 +478,7 @@ test("la familia sale con el propietario y el familiar ya no registra a nadie (R
     reg = await intento(()=>repo.crearRegistroPersona(bd, { ...b402, telefono:'', creadoPor: maria, categoria:'familiar', condicion:'residente', menorDeEdad:true, tipoIdentificacion:'ti', documento:'4002' }))
     reg = await autorizar(reg, maria); const famMenor = bd.residencias.find(x=>x.id===reg.residenciaId)
     // 4
-    const v = await intento(()=>repo.crearRegistroPersona(bd, { ...b402, telefono:'', creadoPor: famAdulta.personaId, categoria:'visitante', condicion:'no_residente', documento:'4003', vigenciaDesde: hoy, vigenciaHasta: hoy }))
+    const v = await intento(()=>repo.crearRegistroPersona(bd, { ...b402, telefono:'3104', creadoPor: famAdulta.personaId, categoria:'visitante', condicion:'no_residente', documento:'4003', vigenciaDesde: hoy, vigenciaHasta: hoy }))
     out.adultaRegistraVisita = typeof v === 'string' ? v : v.estado
     out.adultaVisitaTemporal = await intento(()=>repo.crearRegistroPersona(bd, { ...b402, telefono:'', creadoPor: famAdulta.personaId, categoria:'visitante', condicion:'temporal', documento:'4004', vigenciaDesde: hoy, vigenciaHasta: en(3) }))
     out.adultaFrecuente = await intento(()=>repo.crearRegistroPersona(bd, { ...b402, telefono:'', creadoPor: famAdulta.personaId, categoria:'familiar', condicion:'frecuente', dias:[1], documento:'4005', vigenciaDesde: hoy, vigenciaHasta: en(30) }))
@@ -493,8 +493,8 @@ test("la familia sale con el propietario y el familiar ya no registra a nadie (R
     out.arrendatarioSigue = residenciaVigente(bd.residencias.find(x=>x.id===arr.id))
     return { out, famAdulta: famAdulta.personaId }
   })
-  // RN-478 (tabla de Mary, 2026-11-26): al visitante lo crean el propietario y el arrendatario; el familiar, a nadie.
-  const esp = { adultaRegistraVisita:/^ERR/, adultaVisitaTemporal:/^ERR/, adultaFrecuente:/^ERR/, adultaArrendatario:/^ERR/, menorRegistra:/^ERR/, familiaSale:true, arrendatarioSigue:true }
+  // RN-489 (Mary, 2026-12-01): el familiar mayor de edad invita visitas de un día; nada más. El menor, a nadie.
+  const esp = { adultaRegistraVisita:/^(esperando_soportes|autorizado)$/, adultaVisitaTemporal:/^ERR/, adultaFrecuente:/^ERR/, adultaArrendatario:/^ERR/, menorRegistra:/^ERR/, familiaSale:true, arrendatarioSigue:true }
   for (const [k,v] of Object.entries(esp)) { const ok = v instanceof RegExp ? v.test(String(r.out[k])) : r.out[k]===v; expect.soft(ok, k).toBeTruthy() }
   // UI: la hija mayor entra y registra
   await p.goto(URL); await p.evaluate(async () => { localStorage.clear() }); await p.goto(URL); await p.waitForTimeout(400)
@@ -509,6 +509,14 @@ test("la familia sale con el propietario y el familiar ya no registra a nadie (R
   await p.goto(URL); await p.reload(); await p.goto(URL+'#/app/unidad/personas'); await p.waitForTimeout(600)
   // RN-478 — Las personas de la unidad no son de su perfil: no se le muestran.
   await expect(p.getByText('Esto no es para tu perfil')).toBeVisible()
+  // RN-489 — Pero invita a sus visitas desde «Visitantes», solo de un día.
+  await p.goto(URL+'#/app/visitantes'); await p.waitForTimeout(400)
+  await p.getByRole('button', { name: 'Autorizar visitante' }).click()
+  const tipos = (await p.locator('.opcion-categoria strong').allTextContents()).join('|')
+  expect.soft(tipos, 'solo visitante').toBe('Visitante')
+  await p.locator('#nombres').fill('Amiga'); await p.locator('#apellidos').fill('De Visita'); await p.locator('#documento').fill('40110011'); await p.locator('#telefono').fill('3105556600')
+  await p.getByRole('button', { name: 'Autorizar la visita' }).click()
+  await expect(p.getByText('Listo: le llegó la invitación al celular.')).toBeVisible()
   expect.soft(errores, 'sin errores de página').toEqual([])
 })
 
