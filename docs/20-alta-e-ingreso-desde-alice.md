@@ -456,6 +456,21 @@ mantenimiento y jardinería → Mantenimiento; administración y secretaría →
 > el propietario** (`403 solo_propietario`). Para cambiarla: **`PUT …/unidades/:unidadId/residencias/:rid/marca`**
 > `{ marca }` → `{ residencias }` (pide `mi_unidad: editar`; a un propietario o a un arrendatario, solo el propietario).
 >
+> **RN-405 (2026-12-02), el empleado del hogar.** Rol nuevo de la unidad: `empleado_hogar`.
+> - **Crearlo:** `POST …/unidades/:unidadId/empleados` con los datos de persona de siempre (nombre, celular, documento) y,
+>   todos opcionales, `desde`, `hasta` (fechas), `dias` (`[1,3,5]`: 1 lunes … 7 domingo; sin `dias` o `[]`, todos) y
+>   `horaDesde` + `horaHasta` (`"08:00"`; sin horas, todo el día). Lo crean el propietario o el arrendatario; a los demás,
+>   `403 sin_permiso`. La marca la pone el middleware (`recurrente`).
+> - **Cambiarle fechas, días y horas:** `PUT …/residencias/:rid/horario` con los mismos campos (lo que no venga queda vacío).
+> - **Inactivarlo:** las rutas de siempre (`…/residencias/:rid/bloquear`, `desbloquear`, `finalizar`). Si quien llama no lo
+>   creó y no es el propietario: **`403 solo_quien_lo_creo`**.
+> - **En la lista de la unidad** cada residencia trae ahora `dias` (además de `desde`, `hasta`, `horaDesde`, `horaHasta`).
+> - **Lo que ve el empleado:** en «mis unidades» su unidad llega con `rol: "empleado_hogar"` y `desde`, `hasta`, `dias`,
+>   `horaDesde`, `horaHasta`. Sus permisos: `correspondencia`, `cartelera` y `directorio`, solo `ver`. **No** tiene
+>   `mi_unidad` ni `visitantes`: no le muestres la unidad, sus personas ni «Invitar». Su pase (`…/pase`) sale solo en sus
+>   días y horas; fuera de eso, **`403 fuera_de_horario`** con el `mensaje`, `dias`, `horaDesde` y `horaHasta`.
+> - «Pedir ayuda a la portería» todavía no existe en el middleware.
+>
 > **RN-404 (2026-12-02), con arriendo vigente manda el arrendatario.** `GET …/residencias` trae además
 > **`visitantesDelArrendatario`**: si es `true`, la unidad está arrendada y a quien pregunta (el propietario, o el familiar
 > que él creó) no le tocan los visitantes: **la lista ya viene sin ellos** y ALICE le oculta «Invitar». Si aun así llama

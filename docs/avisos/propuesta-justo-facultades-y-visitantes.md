@@ -33,8 +33,8 @@ tiene cuenta) y la decisión 10 de Mary (el empleado del hogar sale del Familiar
 - **Arriendo:** si el Propietario sigue **viendo** los visitantes de su unidad arrendada, y qué pasa con los visitantes
   que él creó antes de arrendar.
 
-**Estado (2026-12-02):** la **1** ya está en el middleware y en BLOKY Dev (T-174, RN-404): con arriendo vigente el
-propietario no crea ni ve visitantes. Lo de abajo, del 2026-12-01, se actualiza así: faltan la 3, la 4 y la 5.
+**Estado (2026-12-02):** la **1** (T-174, RN-404: con arriendo vigente el propietario no crea ni ve visitantes) y la **5**
+(T-175, RN-405: el empleado del hogar) ya están en el middleware y en BLOKY Dev. Faltan la 3 y la 4 (el pase QR sin app).
 
 **Estado (2026-12-01):** la **2** ya está en el middleware y en BLOKY Dev (T-173, RN-489): el familiar mayor de edad
 invita por un día. La 1, la 3, la 4 y la 5 **no están construidas**: se hacen cuando Daniel lo pida y esté definido lo de

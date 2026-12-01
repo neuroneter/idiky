@@ -113,6 +113,19 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · El empleado del hogar (T-175, RN-405)
+
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `41d3fe6`; BLOKY Dev `46a3955.bloky-41d3fe6`; migración común 026 y de
+  copropiedad 033): el rol `empleado_hogar` de la unidad, como lo definió Mary en su decisión 20. Lo crean el propietario o
+  el arrendatario con fechas opcionales, días de la semana y franja de horas; lo inactiva o le cambia el horario quien lo
+  creó o el propietario; la portería y el pase respetan fechas, días y horas; en la app ve paquetes, cartelera y teléfonos.
+- **Comprobado:** pruebas del middleware en verde, con un caso nuevo; en la base de Dev quedaron el rol y sus tres
+  permisos, y corrió la migración 033. **No se probó de punta a punta**: ALICE aún no tiene la pantalla y no se crean
+  personas con celulares reales.
+- **Lo que no se hizo:** «pedir ayuda a la portería» (está en la tabla de Mary, pero es una función que el middleware no
+  tiene); que BLOKY muestre los días y el horario del empleado en la ficha de la unidad (hoy muestra su nombre y su marca).
+- **Qué sigue:** ALICE (aviso a Justo, contrato en `docs/20` §5).
+
 ### 2026-12-02 · Daniel + IA · Con arriendo vigente manda el arrendatario (T-174, RN-404)
 
 - **Por qué:** Mary respondió la propuesta de Justo en su tabla (decisiones 20 a 28, aviso M6 de Daniel). Se empezó por

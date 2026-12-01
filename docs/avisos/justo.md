@@ -10,6 +10,17 @@
 ---
 
 
+## El empleado del hogar ya existe en el middleware — ⏳ para construir en ALICE (2026-12-02)
+
+Tercera parte de tu propuesta (T-175, RN-405; decisión 20 de Mary). En BLOKY Dev:
+
+- **Rol nuevo de la unidad: `empleado_hogar`.** Lo crean el propietario o el arrendatario con `POST …/empleados`: los datos
+  de persona y, opcionales, fechas, días de la semana y franja de horas. `PUT …/residencias/:rid/horario` para cambiarlos.
+- **Lo inactiva quien lo creó o el propietario** (`403 solo_quien_lo_creo`).
+- **La vista del empleado:** su pase (solo en sus días y horas: `403 fuera_de_horario`), los paquetes por recoger, la
+  cartelera y el calendario para leer, y los teléfonos útiles. Nada más.
+- «Pedir ayuda a la portería» **no está todavía** en el middleware: no lo construyas contra nada. Contrato en `docs/20` §5.
+
 ## Con la unidad arrendada, los visitantes son del arrendatario — ⏳ para mostrar en ALICE (2026-12-02)
 
 Segunda parte de tu propuesta, ya en el middleware y en BLOKY Dev (T-174, RN-404; decisiones 21 y 24 de Mary):
