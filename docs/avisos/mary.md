@@ -290,6 +290,8 @@ Daniel decidió (2026-11-23, sobre el docs/23 de Justo) cosas que tocan tu maque
 unidad (RN-365). ¿Cómo se define el **propietario principal** (quien vota y crea al arrendatario): lo marca la
 Administración al cargarlo, o lo eligen los propietarios entre ellos?
 
+**Mary, 2026-12-02:** no hay principal: vota cualquiera y cuenta el primer voto de la unidad (decisión 28).
+
 **Para ti:** revisa con Daniel cómo ajustar CU-R-10 y CU-P-02 en la maqueta, y el nombre «propietario» donde hoy dice
 administrador de la unidad.
 
