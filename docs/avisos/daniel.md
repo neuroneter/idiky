@@ -107,6 +107,27 @@ El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
 
 ---
 
+### M5. La portería mejorada en la maqueta (PN-35, PN-36) — ⏳ abierto (2026-12-01)
+
+**Qué hizo Mary en la maqueta** (`apps/pwa`, 2026-12-01; acordó con Jeimy que la portería le toca a ella).
+Para que ALICE (Justo) y BLOKY / el middleware (Daniel) lo tengan en cuenta:
+
+1. **El turno, en el orden en que trabaja el portero** (`features/porteria/TurnoPage.tsx`): arriba «Llegó un
+   visitante» y «Llegó un paquete», con lo pendiente adentro del botón, y «¿De quién es esta placa?»; luego quién
+   está adentro, lo de hoy, lo sin entregar y las reservas; la minuta y el cierre, al final.
+2. **PN-35 — Los trabajadores de una obra entran y salen por la portería** (`HoyEnElEdificio.tsx`): «Entró» y
+   «Salió» por cada trabajador del permiso de obra; quedan en «Adentro ahora» y en la minuta del turno (T-150 ya
+   tiene el turno y la minuta en el middleware: falta el ingreso del trabajador).
+3. **PN-36 — Al entregar un paquete se escoge quién de la unidad se lo lleva**, u «Otra persona» con nombre y
+   documento (`CorrespondenciaPage.tsx`; nuevo `Correspondencia.recibidoPorPersonaId`).
+4. **En el celular, las tablas de la portería se vuelven tarjetas** (`.tabla--apilable` en `estilos/base.css`).
+
+Detalle de las reglas en `docs/05-modelo-de-datos.md` (PN-35, PN-36; número provisional hasta que Daniel le
+asigne a Mary su rango, T-55). **No se tocó** qué hace la portería con un visitante sin pase: espera la respuesta
+a la propuesta de Justo (`propuesta-justo-facultades-y-visitantes.md`).
+
+**Para Daniel:** llevar PN-35 y PN-36 al middleware y a la portería de BLOKY cuando toque.
+
 ### M4. Datos de prueba de reservas y PQRS para BLOKY Dev — ⏳ abierto (2026-12-01)
 
 Mary pide reservas y PQRS de ejemplo para probar BLOKY. Quedaron en
