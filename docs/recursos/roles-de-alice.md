@@ -77,6 +77,7 @@
 | 23 | 2026-12-02 | **La inmobiliaria ve de la asamblea lo que ve el propietario** (*«ve lo que debe ver el propietario: es quien lo representa»*): la citación, los documentos, el orden del día y las actas de las unidades que le asignaron. **Votar** sigue siendo con el poder del propietario (Ley 675, art. 37). |
 | 24 | 2026-12-02 | **El visitante de varios días es Residente Temporal** (*«es correcto: si reside varios, pasa a ser residente temporal»*). El de **un día** es No Residente; desde **dos días**, **Residente Temporal**, y por eso lo crea **solo el propietario** (decisión 9). Se deduce de las fechas, no de lo que escoja quien lo crea. **Por confirmar:** con arriendo vigente (decisión 21), ¿quién crea al visitante de varios días? |
 | 25 | 2026-12-02 | **La inmobiliaria o el operador en la portería** (*«si está arrendada la unidad o alquilada, entra como visitante»*): con la unidad **arrendada o alquilada** (hay alguien viviendo), su persona entra **como visitante**, invitada por quien vive ahí. **Por confirmar:** con la unidad desocupada, ¿entra con su propio pase, como alguien de la unidad? |
+| 26 | 2026-12-02 | **Los nombres por dentro, como deben ser** (*«deberían quedar como debe ser»*): también en el sistema, no solo en pantalla, se usan los nombres de esta tabla. En BLOKY y el middleware: `invitado` → `visitante`, `seguridad` → `porteria`, `secretaria` → `auxiliar_administrativo` (como ya se hizo con `conviviente` → `familiar`). |
 | 4 | 2026-11-26 | **Al familiar o acompañante lo crean el propietario o el arrendatario** (*«lo pueden crear el propietario o arrendatario»*). |
 | 5 | 2026-11-26 | **Administrador Idiky**, el rol más alto (el dueño, el equipo de IDIKY): el primero se crea al instalar el sistema; los demás los crea otro Administrador Idiky. Lo inactiva **otro** Administrador Idiky, nunca él mismo, y **siempre queda al menos uno activo**: así IDIKY nunca queda sin dueño y quien se va o pierde su clave se bloquea el mismo día. Propuesta aceptada por Mary (*«sí, déjalo así»*). |
 
@@ -293,3 +294,4 @@ la plata.
 | 2026-12-02 | La inmobiliaria ve la asamblea como el propietario; vota con su poder (decisión 23) | Mary |
 | 2026-12-02 | El visitante de varios días es Residente Temporal (decisión 24) | Mary |
 | 2026-12-02 | La inmobiliaria o el operador entran como visitantes si la unidad está arrendada o alquilada (decisión 25) | Mary |
+| 2026-12-02 | Los nombres por dentro, como los de la tabla (decisión 26) | Mary |
