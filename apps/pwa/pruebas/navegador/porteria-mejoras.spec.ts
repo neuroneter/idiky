@@ -13,7 +13,8 @@ test('el turno empieza por lo que más se hace: visitante, paquete y placa (Mary
   await expect(page.getByText('Turno de Jairo Alberto Pineda Cortes').first()).toBeVisible()
   const visitante = page.getByRole('link', { name: /Llegó un visitante/ })
   const paquete = page.getByRole('link', { name: /Llegó un paquete/ })
-  await expect(visitante).toContainText('1 autorizado hoy')
+  // Juan Sebastian (visitante) y Rosa Elena (la empleada del hogar, RN-492).
+  await expect(visitante).toContainText('2 autorizados hoy')
   await expect(paquete).toContainText('3 sin entregar')
   // Los botones van antes que la minuta y que lo pendiente.
   const yBotones = (await visitante.boundingBox())!.y
@@ -120,7 +121,8 @@ test('en Residentes se ve quién es cada uno, su carro y su mascota, y se busca 
   await expect(tomas).toContainText('Carro KHT482')
   await expect(tomas).toContainText('Perro Lupe')
   await page.getByLabel('Busca por nombre, unidad o placa').fill('kht 482')
-  await expect(page.locator('.rejilla-rostros .tarjeta')).toHaveCount(2)
+  // Maria Camila, Tomás y Rosa Elena (la empleada del hogar) viven en la 402.
+  await expect(page.locator('.rejilla-rostros .tarjeta')).toHaveCount(3)
 })
 
 test('en el celular, el menú de la portería muestra las cinco secciones (RN-488)', async ({ page }) => {

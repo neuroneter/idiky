@@ -17,7 +17,7 @@ import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import * as sel from '../../datos/selectores'
 import { nombreCompleto } from '../../datos/selectores'
-import { estadoRealVisitante, etiquetaUnidad, fueraDeFranja, hoyISO, leerPase } from '../../dominio/reglas'
+import { estadoRealVisitante, etiquetaUnidad, fueraDeFranja, hoyISO, leerPase, motivoPideApp } from '../../dominio/reglas'
 import { formatearFecha, formatearFechaHora } from '../../utilidades/formato'
 import { Icono } from '../../componentes/Icono'
 import { ChipVisitante } from '../../componentes/Etiquetas'
@@ -74,8 +74,15 @@ export function ValidarVisitantePage() {
   // RN-392 — Fuera de su franja de horas no entra.
   const horaActual = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Bogota' })
   const fuera = !!visitante && estado === 'activo' && fueraDeFranja(visitante, horaActual)
+  // RN-491 — Sin app entra hasta la novena vez; desde la décima, con su cuenta de ALICE.
+  const pideApp =
+    visitante && estado === 'activo' && !sel.visitanteTieneApp(bd, visitante)
+      ? motivoPideApp(sel.entradasDeDocumento(bd, visitante ? (sel.unidad(bd, visitante.unidadId)?.copropiedadId ?? '') : '', visitante.documento))
+      : null
   const veredicto = estado
-    ? fuera
+    ? pideApp
+      ? { pasa: false, titulo: 'Desde ahora, con su app', razon: pideApp }
+      : fuera
       ? { pasa: false, titulo: 'Fuera de horario', razon: `Su autorización es de ${visitante!.horaDesde} a ${visitante!.horaHasta}. No registres la entrada.` }
       : VEREDICTO[estado]
     : undefined
@@ -109,7 +116,7 @@ export function ValidarVisitantePage() {
             autoComplete="off"
           />
           <span className="ayuda-campo">
-            El pase es el QR de su app y cambia cada dos minutos. Si no puede abrirlo, escribe su documento.
+            El pase es el QR de su app, que cambia cada dos minutos, o el que le compartieron si viene sin app. Si no puede abrirlo, escribe su documento.
           </span>
         </div>
         <button className="boton boton--primario boton--bloque" type="submit">

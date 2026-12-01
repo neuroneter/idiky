@@ -267,6 +267,13 @@ la plata.
   familiar mayor de edad sí invita, de un día**, como el «Residente» de BLOKY (RN-370): BLOKY ya no tiene
   que cambiar en eso. Falta el pase QR sin app y el umbral de 10 entradas (caso E), que aclara Daniel.
 
+## 4 sexies. Cómo quedó en la maqueta (`apps/pwa`, 2026-12-02)
+
+- **Decisión 21 → RN-490:** con arriendo vigente, el propietario no ve ni crea visitantes (en el demo, Gustavo en la 301).
+- **Decisión 22 → RN-491:** la visita sin cuenta de ALICE entra con un QR que se le comparte («Compartir el pase»);
+  desde la entrada 10, la portería le pide la app.
+- **Decisión 20 → RN-492:** el empleado del hogar, con su perfil y su pase (en el demo, Rosa Elena Quintero, de la 402).
+
 ## 5. Historia
 
 | Fecha | Qué | Quién |

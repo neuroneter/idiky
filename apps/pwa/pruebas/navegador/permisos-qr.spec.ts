@@ -225,3 +225,57 @@ test('sin ascensores en el edificio, no se preguntan ni se eligen (RN-459)', asy
   await expect(page.getByText(/Este edificio no tiene ascensores/)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Agregar ascensor' })).toHaveCount(0)
 })
+
+test('la visita ocasional entra con un pase sin app; desde la entrada 10, con su app (RN-491)', async ({ page }) => {
+  await page.goto('/')
+  const r = await page.evaluate(async () => {
+    const reglas = await import('/src/dominio/reglas.ts')
+    const pase = reglas.codigoPaseSinApp('vis-2')
+    return {
+      lee: reglas.leerPase(pase, Date.now()),
+      // No vence: vale mientras la autorización esté vigente.
+      despues: reglas.leerPase(pase, Date.now() + 10 * 864e5),
+      alterado: reglas.leerPase(pase.replace('vis-2', 'vis-1'), Date.now()),
+      nueve: reglas.motivoPideApp(8),
+      diez: reglas.motivoPideApp(9),
+    }
+  })
+  expect(r.lee).toEqual({ visitanteId: 'vis-2', sinApp: true })
+  expect(r.despues).toEqual({ visitanteId: 'vis-2', sinApp: true })
+  expect(r.alterado).toEqual({ motivo: expect.any(String) })
+  expect(r.nueve).toBeNull()
+  expect(r.diez).toMatch(/entrada 10/)
+
+  // Quien invita ve el QR para compartir de la visita que no tiene app.
+  await entrarComo(page, /Maria Camila Restrepo/)
+  const id = await page.evaluate(async () => {
+    const repo = await import('/src/datos/repositorio.ts')
+    let bd = await repo.cargar()
+    const hoy = new Date().toISOString().slice(0, 10)
+    const res = await repo.crearRegistroPersona(bd, {
+      copropiedadId: 'cop-1', unidadId: 'uni-torre1-402', creadoPor: 'per-1', nombres: 'Laura', apellidos: 'De Visita', email: '', telefono: '3001112233',
+      categoria: 'visitante', condicion: 'no_residente', documento: '52525252', vigenciaDesde: hoy, vigenciaHasta: hoy,
+    } as never)
+    bd = res.bd
+    return res.datos.visitanteId as string
+  })
+  await page.reload()
+  await page.goto('/#/app/visitantes')
+  await page.locator('.tarjeta', { hasText: 'Laura De Visita' }).getByRole('button', { name: 'Ver' }).click()
+  await expect(page.getByRole('dialog').locator('svg[data-qr]')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Compartir el pase' })).toBeVisible()
+
+  // La portería: con 9 entradas previas, ya no entra sin app.
+  const motivo = await page.evaluate(async (visitanteId) => {
+    const repo = await import('/src/datos/repositorio.ts')
+    let bd = await repo.cargar()
+    bd = (await repo.abrirTurno(bd, { copropiedadId: 'cop-1', personaId: 'per-porteria' })).bd
+    for (let i = 0; i < 9; i++) {
+      bd = (await repo.registrarEntrada(bd, { copropiedadId: 'cop-1', personaId: 'per-porteria', visitanteId, forma: 'peatonal' })).bd
+      const ing = bd.ingresos!.find((x) => x.visitanteId === visitanteId && !x.salidaEn)!
+      bd = (await repo.registrarSalida(bd, { copropiedadId: 'cop-1', personaId: 'per-porteria', ingresoId: ing.id })).bd
+    }
+    return repo.registrarEntrada(bd, { copropiedadId: 'cop-1', personaId: 'per-porteria', visitanteId, forma: 'peatonal' }).then(() => 'ok', (e) => e.message)
+  }, id)
+  expect(motivo).toMatch(/desde la entrada 10/)
+})

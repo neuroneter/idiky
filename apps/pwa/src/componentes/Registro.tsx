@@ -71,6 +71,11 @@ export const CATEGORIAS: Record<CategoriaRegistro, { texto: string; ayuda: strin
     texto: 'Inmobiliaria',
     ayuda: 'Maneja el arriendo de la unidad: paga la administración, pide el paz y salvo y los trasteos.',
   },
+  // RN-492 — Perfil aparte (Mary, 2026-12-02; decisión 20).
+  empleado: {
+    texto: 'Empleado del hogar',
+    ayuda: 'Trabaja en la unidad (niñera, aseo; también el interno): viene en sus días y horario. Ve su pase y los paquetes.',
+  },
   operador: {
     texto: 'Operador',
     ayuda: 'Maneja la estadía de la gente en la unidad (huéspedes, visitantes, reservas), sin la plata.',
@@ -186,6 +191,8 @@ export function FormularioRegistro({
   const [desde, setDesde] = useState(hoyISO())
   const [hasta, setHasta] = useState(sumarDias(hoyISO(), 30))
   const [placa, setPlaca] = useState('')
+  // RN-492 — El empleado interno puede no tener fecha de fin.
+  const [sinFechaFin, setSinFechaFin] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const posibles: readonly CondicionRegistro[] = soloDeUnDia
@@ -272,7 +279,7 @@ export function FormularioRegistro({
       telefono: celularConPais(paisCelular, telefono),
       vigenciaDesde: desde,
       // La visita entra y sale el mismo dia (RN-62).
-      vigenciaHasta: unDia ? desde : conVigencia ? hasta : undefined,
+      vigenciaHasta: unDia ? desde : conVigencia ? hasta : categoria === 'empleado' && !sinFechaFin ? hasta : undefined,
       placa: categoria === 'visitante' ? placa.trim() || undefined : undefined,
       ...(unidades ? { unidadId } : {}),
       ...(permitirNoObligatorio && conSoportes ? { soportesNoObligatorios: noObligatorio } : {}),
@@ -285,7 +292,7 @@ export function FormularioRegistro({
       descripcion={
         conSoportes
           ? 'Después de crearlo, la persona adjunta sus fotos desde su teléfono y tú autorizas.'
-          : 'Queda autorizado de una vez: le llega la invitación al celular y entra con el pase de su app.'
+          : 'Queda autorizado de una vez: en «Visitantes» le compartes su pase QR, y entra sin bajar la app.'
       }
       onCerrar={alCerrar}
     >
@@ -353,7 +360,7 @@ export function FormularioRegistro({
                 : condicion === 'frecuente'
                   ? 'Viene ciertos días de la semana hasta una fecha. Sube sus fotos y entra con su código esos días.'
                   : categoria === 'visitante'
-                  ? 'Viene un solo día: le llega la invitación al celular y entra con el pase de su app.'
+                  ? 'Viene un solo día: le compartes su pase QR y entra sin bajar la app.'
                   : categoria === 'familiar'
                   ? 'Es de la familia pero no vive aquí: va de visita. Tiene la app, pero no aparece en la lista de residentes de la portería.'
                   : 'Tiene la unidad arrendada o vacía. Sigue siendo propietario —vota, recibe la cuota y registra gente—, pero no aparece en la lista de la portería.'}
@@ -485,9 +492,9 @@ export function FormularioRegistro({
                 onChange={(e) => setDesde(e.target.value)}
               />
             </div>
-            {conVigencia && (
+            {(conVigencia || (categoria === 'empleado' && !sinFechaFin)) && (
               <div className="campo">
-                <label htmlFor="hasta">Sale el</label>
+                <label htmlFor="hasta">{categoria === 'empleado' ? 'Hasta (opcional)' : 'Sale el'}</label>
                 <input
                   id="hasta"
                   type="date"
@@ -495,6 +502,12 @@ export function FormularioRegistro({
                   onChange={(e) => setHasta(e.target.value)}
                 />
               </div>
+            )}
+            {categoria === 'empleado' && (
+              <label className="fila" style={{ gridColumn: '1 / -1', gap: 'var(--e2)', cursor: 'pointer', justifyContent: 'flex-start' }}>
+                <input type="checkbox" checked={sinFechaFin} onChange={(e) => setSinFechaFin(e.target.checked)} />
+                <span>Sin fecha de fin (por ejemplo, un empleado interno)</span>
+              </label>
             )}
           </div>
         )}
@@ -524,7 +537,7 @@ export function FormularioRegistro({
             <span className="ayuda-campo">
               {pedirFotos
                 ? 'La persona las sube desde su teléfono y tú autorizas; ahí recibe su código.'
-                : 'Sin fotos, queda autorizado de una vez y le llega la invitación al celular.'}
+                : 'Sin fotos, queda autorizado de una vez y le compartes su pase QR.'}
             </span>
           </div>
         )}

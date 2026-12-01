@@ -2412,9 +2412,9 @@ export const CADENA_DE_REGISTRO: ReadonlyArray<{
  * cadena sin dueno.
  */
 const CATEGORIAS_POR_ROL: Record<RolResidencia, readonly CategoriaRegistro[]> = {
-  propietario: ['propietario', 'arrendatario', 'familiar', 'visitante'],
-  // El arrendatario registra a su familia y a sus visitas (2026-10-02).
-  arrendatario: ['familiar', 'visitante'],
+  propietario: ['propietario', 'arrendatario', 'familiar', 'visitante', 'empleado'],
+  // El arrendatario registra a su familia y a sus visitas (2026-10-02), y al empleado del hogar (RN-492).
+  arrendatario: ['familiar', 'visitante', 'empleado'],
   // El familiar mayor de edad registra visitas de un día, y nada más (Mary,
   // 2026-10-02). El menor, a nadie.
   // RN-489 (Mary, 2026-12-01; propuesta de Justo, casos A y B; completó Daniel): **todos los familiares
@@ -2422,6 +2422,8 @@ const CATEGORIAS_POR_ROL: Record<RolResidencia, readonly CategoriaRegistro[]> = 
   // manda en la unidad. Reemplaza la decisión 18 (2026-11-27), que no lo dejaba. El menor, a nadie.
   familiar: ['visitante'],
   autorizado: [],
+  // RN-492 — El empleado del hogar no registra a nadie.
+  empleado: [],
   // RN-478 — La inmobiliaria y el operador crean y retiran visitantes de las unidades que les asignan.
   inmobiliaria: ['visitante'],
   operador: ['visitante'],
@@ -2550,6 +2552,8 @@ export function categoriaDeResidencia(residencia: Pick<Residencia, 'rol'>): Cate
 export function saleConCodigo(clase: Pick<RegistroPersona, 'categoria' | 'condicion'>): boolean {
   // RN-478 — El residente recurrente (el familiar o acompañante que viene ciertos días) entra con
   // código esos días, como antes el visitante frecuente.
+  // RN-492 — El empleado del hogar no: queda vinculado a la unidad (tiene su ALICE) y además lleva su pase.
+  if (clase.categoria === 'empleado') return false
   return (clase.categoria === 'visitante' && clase.condicion === 'no_residente') || clase.condicion === 'frecuente'
 }
 
@@ -2678,6 +2682,8 @@ const CONDICIONES: Record<CategoriaRegistro, readonly CondicionRegistro[]> = {
   familiar: ['residente', 'no_residente', 'temporal', 'frecuente'],
   // RN-478 — Ya no hay visitante frecuente: es de un día o temporal (Mary, 2026-11-26).
   visitante: ['no_residente', 'temporal'],
+  // RN-492 — El empleado del hogar es Residente Recurrente (Mary, 2026-12-02; decisión 20).
+  empleado: ['frecuente'],
   // RN-478 — No viven en la unidad (Mary, 2026-11-26).
   inmobiliaria: ['no_residente'],
   operador: ['no_residente'],
@@ -2733,6 +2739,8 @@ export function soportesCompletos(registro: RegistroPersona): boolean {
  * visita de un día también (es su único día).
  */
 export function exigeVigencia(clase: ClaseRegistro): boolean {
+  // RN-492 — Al empleado del hogar, las fechas son opcionales: el interno puede no tener fecha de fin.
+  if (clase.categoria === 'empleado') return false
   return clase.condicion === 'temporal' || clase.condicion === 'frecuente' || esVisitaDeUnDia(clase)
 }
 
@@ -5508,9 +5516,32 @@ export function codigoPase(visitanteId: string, emitidoMs: number): string {
   return `IDIKY|PASE|${visitanteId}|${emitidoMs}|${firmaDemo(`${visitanteId}|${emitidoMs}|demo`)}`
 }
 
-/** RN-371 — Lee un pase: el visitante si la firma cuadra y no ha vencido; si no, el motivo. */
-export function leerPase(texto: string, ahoraMs: number): { visitanteId: string } | { motivo: string } | null {
+/**
+ * RN-491 — **El pase sin app de la visita ocasional** (Mary, 2026-12-02; decisión 22; propuesta de Justo, caso E).
+ * Quien invita le comparte un QR, como la entrada a un concierto: no cambia y vale mientras la autorización esté
+ * vigente. En el producto lo firma el middleware; la firma del demo no es criptografía.
+ */
+export function codigoPaseSinApp(visitanteId: string): string {
+  return `IDIKY|VISITA|${visitanteId}|${firmaDemo(`${visitanteId}|visita|demo`)}`
+}
+
+/** RN-491 — Desde la entrada número 10, la visita entra con su cuenta de ALICE. */
+export const ENTRADAS_SIN_APP = 10
+
+/** RN-491 — Si ya no puede entrar sin app: con 9 entradas, la siguiente sería la 10. */
+export function motivoPideApp(entradasPrevias: number): string | null {
+  if (entradasPrevias < ENTRADAS_SIN_APP - 1) return null
+  return `Ya entró ${entradasPrevias} veces con el pase sin app: desde la entrada ${ENTRADAS_SIN_APP} entra con su app de IDIKY. Pídele que se registre.`
+}
+
+/** RN-371, RN-491 — Lee un pase: el visitante si la firma cuadra y no ha vencido; si no, el motivo. */
+export function leerPase(texto: string, ahoraMs: number): { visitanteId: string; sinApp?: boolean } | { motivo: string } | null {
   const partes = texto.trim().split('|')
+  if (partes.length === 4 && partes[0] === 'IDIKY' && partes[1] === 'VISITA') {
+    const [, , visitanteId, firma] = partes
+    if (firmaDemo(`${visitanteId}|visita|demo`) !== firma) return { motivo: 'Ese pase no es válido.' }
+    return { visitanteId, sinApp: true }
+  }
   if (partes.length !== 5 || partes[0] !== 'IDIKY' || partes[1] !== 'PASE') return null
   const [, , visitanteId, emitido, firma] = partes
   if (firmaDemo(`${visitanteId}|${emitido}|demo`) !== firma) return { motivo: 'Ese pase no es válido.' }
@@ -5539,4 +5570,26 @@ export function puntoEnPantalla<T extends Pick<Votacion, 'asambleaId' | 'puntoId
     .filter((v) => v.asambleaId === asambleaId && (v.estado === 'abierta' || v.estado === 'cerrada'))
     .sort((a, b) => cuando(b).localeCompare(cuando(a)))[0]
 }
+
+// ---------------------------------------------------------------------------
+// Con arriendo vigente, manda el arrendatario — RN-490 (Mary, 2026-12-02; decisión 21)
+// ---------------------------------------------------------------------------
+
+/** RN-490 — Si la unidad tiene hoy un arrendatario vigente. */
+export function unidadArrendada(residencias: Array<Pick<Residencia, 'unidadId' | 'rol' | 'desde' | 'hasta' | 'cierre'>>, unidadId?: string): boolean {
+  if (!unidadId) return false
+  return residencias.some((r) => r.unidadId === unidadId && r.rol === 'arrendatario' && residenciaVigente(r as Residencia))
+}
+
+/**
+ * RN-490 — **Con arriendo vigente, los visitantes son del arrendatario.** El propietario no los crea ni los
+ * ve mientras dure el arriendo; los crea, ve y retira el arrendatario (y su familia, RN-489). Al terminar el
+ * arriendo, el propietario lo recupera. Sigue siendo el dueño: vota, ve su cartera y crea o termina el arriendo.
+ */
+export function propietarioCedeVisitantes(rol: RolResidencia | undefined, arrendada: boolean): boolean {
+  return rol === 'propietario' && arrendada
+}
+
+export const TEXTO_VISITANTES_DEL_ARRENDATARIO =
+  'Tu unidad está arrendada: mientras dure el arriendo, los visitantes los maneja quien vive ahí.'
 

@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react'
 import { useDatos } from '../estado/DatosContext'
 import { useSesion } from '../estado/SesionContext'
 import * as sel from '../datos/selectores'
-import { VIGENCIA_PASE_MS, codigoPase, estadoRealVisitante, etiquetaUnidad, fueraDeFranja } from '../dominio/reglas'
+import { VIGENCIA_PASE_MS, codigoPase, estadoRealVisitante, etiquetaUnidad, fueraDeFranja, hoyISO, sumarDias } from '../dominio/reglas'
 import { CodigoVisual } from './CodigoVisual'
 import { formatearFecha } from '../utilidades/formato'
 
@@ -46,7 +46,7 @@ export function MiPase() {
           <div key={v.id} className="tarjeta" style={{ textAlign: 'center' }}>
             <strong>Tu pase para entrar</strong>
             <p className="subtitulo">
-              {unidad ? etiquetaUnidad(unidad) : ''} · hasta el {formatearFecha(v.vigenciaHasta)}
+              {unidad ? etiquetaUnidad(unidad) : ''} · {v.vigenciaHasta > sumarDias(hoyISO(), 3000) ? 'sin fecha de fin' : `hasta el ${formatearFecha(v.vigenciaHasta)}`}
               {v.horaDesde ? `, de ${v.horaDesde} a ${v.horaHasta}` : ''}
             </p>
             {!activo ? (

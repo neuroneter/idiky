@@ -336,6 +336,10 @@ a la reserva al crearla, así que si la zona cambia después, la reserva conserv
 - **Actor principal:** Residente
 - **Resultado esperado:** Portería puede validar el ingreso del visitante sin llamar al residente.
 
+> **2026-12-02 (Mary, RN-491):** la **visita ocasional** que no tiene cuenta de ALICE entra con un **QR que le
+> comparte quien la invita** («Compartir el pase»), sin bajar la app; desde su entrada 10 se le pide la app.
+> Con arriendo vigente, los visitantes son del arrendatario (RN-490).
+
 > **2026-11-27 (Mary, alineado con BLOKY, RN-482):** el visitante **entra con su ALICE** (RN-367): le llega
 > la invitación al celular y en portería muestra su **pase, un QR que cambia cada dos minutos** (RN-371).
 > El residente ya no comparte un código. Se autoriza **por días y, si se quiere, por una franja de

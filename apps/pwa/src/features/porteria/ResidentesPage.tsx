@@ -61,7 +61,7 @@ export function ResidentesPage() {
         unidad: porUnidad.get(residencia.unidadId),
         rol: residencia.rol,
         // Quién es y su marca de residencia (roles-de-alice.md): «Familiar o acompañante · Residente».
-        etiqueta: `${NOMBRE_USUARIO[residencia.rol === 'autorizado' ? 'visitante' : residencia.rol]} · ${
+        etiqueta: `${NOMBRE_USUARIO[sel.usuarioDeRol(residencia.rol)]} · ${
           condicionDeResidencia(residencia) === 'temporal' ? 'Residente temporal' : 'Residente'
         }`,
         // Solo el rostro. La foto del documento no se pasa a esta pantalla ni

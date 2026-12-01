@@ -1,6 +1,6 @@
 import type { UsuarioIdiky } from '../dominio/permisos'
-import type { Sesion } from '../dominio/tipos'
-import { TEXTO_AREA_NOVEDAD } from '../dominio/reglas'
+import type { RolResidencia, Sesion } from '../dominio/tipos'
+import { TEXTO_AREA_NOVEDAD, unidadArrendada } from '../dominio/reglas'
 /**
  * Selectores: consultas puras sobre la base de datos en memoria.
  *
@@ -123,6 +123,11 @@ export function responsablesDeRegistro(
 
 /** Lo mismo para una visita de un día: la creó quien la autorizó (RN-65). */
 export function responsablesDeVisita(bd: BaseDatos, visitante: Visitante): { creadoPor?: string; heredadoPor: string[] } {
+  // RN-490 — Con arriendo vigente, la visita la retiran quien la creó o el arrendatario; el propietario no la ve.
+  if (unidadArrendada(bd.residencias, visitante.unidadId)) {
+    const arrendatarios = residenciasDeUnidad(bd, visitante.unidadId).filter((r) => r.rol === 'arrendatario').map((r) => r.personaId)
+    return { creadoPor: visitante.personaId, heredadoPor: arrendatarios.filter((p) => p !== visitante.personaId) }
+  }
   return responsablesPorCreador(bd, visitante.unidadId, visitante.personaId)
 }
 
@@ -728,7 +733,14 @@ export function usuarioDeSesion(bd: BaseDatos, sesion: Pick<Sesion, 'rol' | 'car
   if (sesion.rol === 'admin') return sesion.cargo ?? 'administrador'
   const rol = rolEnUnidad(bd, sesion.personaId, sesion.unidadActivaId)
   if (rol === 'autorizado') return 'visitante'
+  // RN-492 — El empleado del hogar.
+  if (rol === 'empleado') return 'empleado_hogar'
   return rol ?? 'visitante'
+}
+
+/** El usuario de la tabla de roles que corresponde a cada rol en la unidad. */
+export function usuarioDeRol(rol: RolResidencia): UsuarioIdiky {
+  return rol === 'autorizado' ? 'visitante' : rol === 'empleado' ? 'empleado_hogar' : rol
 }
 
 /** RN-481 — Las novedades del personal (Aseo, Mantenimiento, Piscina), las más nuevas primero. */
@@ -746,3 +758,15 @@ export function visitantePorDocumento(bd: BaseDatos, documento: string): Visitan
     .filter((v) => v.documento.replace(/[.\s]/g, '') === limpio)
     .sort((a, b) => b.creadoEn.localeCompare(a.creadoEn))[0]
 }
+
+/** RN-491 — Si la visita tiene su cuenta de ALICE (en el demo, un perfil); si no, entra con el pase sin app. */
+export function visitanteTieneApp(bd: BaseDatos, visitante: Pick<Visitante, 'personaVisitanteId'>): boolean {
+  return !!visitante.personaVisitanteId && bd.perfilesDemo.some((p) => p.personaId === visitante.personaVisitanteId)
+}
+
+/** RN-491 — Cuántas veces ha entrado esta persona (por su documento) al edificio. */
+export function entradasDeDocumento(bd: BaseDatos, copropiedadId: string, documento: string): number {
+  const limpio = documento.replace(/[.\s]/g, '')
+  return (bd.ingresos ?? []).filter((i) => i.copropiedadId === copropiedadId && i.documento.replace(/[.\s]/g, '') === limpio).length
+}
+

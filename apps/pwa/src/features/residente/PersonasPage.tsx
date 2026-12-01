@@ -44,6 +44,8 @@ import {
 } from '../../datos/repositorio'
 import {
   categoriasQuePuedeRegistrar,
+  propietarioCedeVisitantes,
+  unidadArrendada,
   puedeAutorizar,
   aprobacionPropietarioActiva,
   DIAS_AVISO_FIN_DE_ESTADIA,
@@ -95,7 +97,9 @@ export function PersonasPage() {
     .find((residencia) => residencia.unidadId === unidadId)
   const miRol = miVinculo?.rol
   const soyMenor = !!sel.registro(bd, miVinculo?.registroId)?.menorDeEdad
-  const categorias = categoriasQuePuedeRegistrar(miRol, soyMenor)
+  // RN-490 — Con arriendo vigente, el propietario no crea visitantes.
+  const cedeVisitantes = propietarioCedeVisitantes(miRol, unidadArrendada(bd.residencias, unidadId))
+  const categorias = categoriasQuePuedeRegistrar(miRol, soyMenor).filter((c) => !(cedeVisitantes && c === 'visitante'))
   /** RN-210 — Si este edificio pide la aprobación del propietario. */
   const aprobacionActiva = aprobacionPropietarioActiva(sel.copropiedad(bd, sesion.copropiedadId))
 

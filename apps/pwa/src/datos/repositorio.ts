@@ -274,7 +274,7 @@ import {
   motivoProntoPagoInvalido,
   respuestaDeUnidad,
 } from '../dominio/reglas'
-import { motivoFranjaInvalida, obraTrabajaHoy } from '../dominio/reglas'
+import { motivoPideApp, motivoFranjaInvalida, obraTrabajaHoy, propietarioCedeVisitantes, TEXTO_VISITANTES_DEL_ARRENDATARIO, unidadArrendada } from '../dominio/reglas'
 import { AREA_DEL_CARGO, motivoNovedadInvalida, TEXTO_AREA_NOVEDAD } from '../dominio/reglas'
 import { motivoFueraDePlazoPoder, motivoNoVotaSinAsistencia, motivoPlazoPoderesInvalido } from '../dominio/reglas'
 import type { PlazoPoderes, Soporte } from '../dominio/tipos'
@@ -283,7 +283,7 @@ import { baseDeVoto, contarVotacion, elegidosDeEleccion, motivoPuestosInvalidos,
 import type { CargoElegido } from '../dominio/tipos'
 import { leerCodigoAsistencia, motivoPostulacionInvalida, motivoRecordatoriosAsambleaInvalidos, poderVigente, recordatorioAsambleaQueToca, recordatoriosAsambleaDe, textoRecordatorioAsamblea, motivoPreguntaAsambleaInvalida, postulacionesVigentes, textoRespuestaAsamblea } from '../dominio/reglas'
 import type { CargoEleccion, Postulacion, PreguntaAsamblea } from '../dominio/tipos'
-import { responsablesDeRegistro, responsablesDeVisita, responsablesDelVinculo, unidadTienePropietario } from './selectores'
+import { entradasDeDocumento, responsablesDeRegistro, responsablesDeVisita, responsablesDelVinculo, unidadTienePropietario, visitanteTieneApp } from './selectores'
 
 /** Resultado de una operacion: base de datos actualizada + lo que se creo. */
 export interface Resultado<T> {
@@ -4446,6 +4446,11 @@ export async function registrarEntrada(
   }
   const adentro = (bd.ingresos ?? []).find((i) => i.visitanteId === visitante.id && !i.salidaEn)
   if (adentro) throw new ErrorDeNegocio(`${visitante.nombre} ya está adentro: marca su salida antes de una nueva entrada.`)
+  // RN-491 — Sin app, hasta la entrada 9; desde la 10, con su cuenta de ALICE.
+  if (!visitanteTieneApp(bd, visitante)) {
+    const motivo = motivoPideApp(entradasDeDocumento(bd, parametros.copropiedadId, visitante.documento))
+    if (motivo) throw new ErrorDeNegocio(motivo)
+  }
   const placa = parametros.forma === 'vehicular' ? normalizarPlaca(parametros.placa ?? visitante.placa ?? '') : undefined
   if (parametros.forma === 'vehicular' && (!placa || placa.length < 5)) {
     throw new ErrorDeNegocio('Si entra en vehículo, escribe la placa.')
@@ -4797,6 +4802,10 @@ export async function crearRegistroPersona(
     if (!puedeRegistrar(rolEnLaUnidad, parametros.categoria, esMenor, parametros.condicion, suVinculo?.reside !== false)) {
       throw new ErrorDeNegocio('Tu papel en esta unidad no te permite registrar a esa clase de persona.')
     }
+    // RN-490 — Con arriendo vigente, los visitantes son del arrendatario.
+    if (parametros.categoria === 'visitante' && propietarioCedeVisitantes(rolEnLaUnidad, unidadArrendada(bd.residencias, parametros.unidadId))) {
+      throw new ErrorDeNegocio(TEXTO_VISITANTES_DEL_ARRENDATARIO)
+    }
   }
 
   // RN-60 — Sin celular ni correo no hay a dónde mandarle el código de entrada.
@@ -4824,6 +4833,7 @@ export async function crearRegistroPersona(
         arrendatario: 'El arrendatario es residente o temporal: arrienda para vivir ahí.',
         familiar: 'El familiar o acompañante es residente, no residente, temporal o residente recurrente.',
         inmobiliaria: 'La inmobiliaria no vive en la unidad.',
+        empleado: 'El empleado del hogar es residente recurrente.',
         operador: 'El operador no vive en la unidad.',
       }[parametros.categoria],
     )
@@ -4961,7 +4971,8 @@ function crearVisitanteDeRegistro(bd: BaseDatos, registro: RegistroPersona): Vis
     documento: registro.documento,
     placa: registro.placa,
     vigenciaDesde: registro.vigenciaDesde ?? hoyISO(),
-    vigenciaHasta: registro.vigenciaHasta ?? hoyISO(),
+    // RN-492 — El empleado sin fecha de fin (el interno): su pase vale mientras siga vinculado.
+    vigenciaHasta: registro.vigenciaHasta ?? (registro.categoria === 'empleado' ? sumarDias(hoyISO(), 3650) : hoyISO()),
     codigo: generarCodigoVisitante(),
     // RN-392 — Por días y, si se quiere, por horas (ya no por días de la semana).
     recurrente: registro.condicion === 'frecuente',
@@ -5114,7 +5125,8 @@ export async function autorizarRegistro(
       // registra a nadie (RN-60).
       rol: rolDeRegistro(registro) ?? 'autorizado',
       desde: registro.vigenciaDesde ?? hoyISO(),
-      hasta: registro.condicion === 'temporal' ? registro.vigenciaHasta : undefined,
+      // RN-492 — El empleado del hogar puede tener fecha de fin, o no (el interno).
+      hasta: registro.condicion === 'temporal' || registro.categoria === 'empleado' ? registro.vigenciaHasta : undefined,
       principal: false,
       // RN-68 — La marca de residente sale de la condición escogida al registrar.
       reside: marcaResidente(registro),
@@ -5122,6 +5134,8 @@ export async function autorizarRegistro(
     }
     bd.residencias.push(residencia)
     registro.residenciaId = residencia.id
+    // RN-492 — Y su pase para entrar, con sus fechas y su horario: lo ve en su app (RN-371).
+    if (registro.categoria === 'empleado') registro.visitanteId = crearVisitanteDeRegistro(bd, registro).id
   }
 
   registro.estado = 'autorizado'

@@ -113,7 +113,8 @@ test("cambio de propietario: el arrendatario sigue y lo hereda el nuevo dueño (
     res = await repo.adjuntarSoportes(bd, { registroId: res.datos.id, fotoDocumento:'x', fotoPersona:'x', consentimiento:'v1' }); bd=res.bd
     res = await repo.autorizarRegistro(bd, { registroId: res.datos.id, personaId: maria.personaId }); bd=res.bd
     const arre = bd.residencias.find(x=>x.id===res.datos.residenciaId)
-    res = await repo.crearRegistroPersona(bd, { ...base, creadoPor: maria.personaId, categoria:'visitante', condicion:'temporal', nombres:'A', apellidos:'Medias', documento:'50505050', vigenciaDesde: new Date().toISOString().slice(0,10), vigenciaHasta: new Date(Date.now()+5*864e5).toISOString().slice(0,10) }); bd=res.bd
+    // RN-490 — Con arriendo vigente, el propietario ya no crea visitantes: el registro a medias es de un familiar.
+    res = await repo.crearRegistroPersona(bd, { ...base, creadoPor: maria.personaId, categoria:'familiar', condicion:'temporal', nombres:'A', apellidos:'Medias', documento:'50505050', vigenciaDesde: new Date().toISOString().slice(0,10), vigenciaHasta: new Date(Date.now()+5*864e5).toISOString().slice(0,10) }); bd=res.bd
     const pendiente = res.datos.id
     const duenos = bd.residencias.filter(x=>x.unidadId===maria.unidadId && x.rol==='propietario' && residenciaVigente(x))
     for (const d of duenos) { res = await repo.desvincularResidente(bd, { residenciaId: d.id, personaId: admin.personaId, motivo:'cambio_propietario' }); bd=res.bd }
@@ -296,7 +297,9 @@ test("cambiar condición y fecha, inhabilitar en cadena y contacto obligatorio (
     reg = await intento(()=>repo.crearRegistroPersona(bd, { ...b301, telefono:'3011', creadoPor: sandra, categoria:'visitante', condicion:'no_residente', documento:'2006', vigenciaDesde: en(1), vigenciaHasta: en(1) }))
     const visita = bd.visitantes.find(v=>v.id===reg.visitanteId)
     out.jorgeRevoca = await intento(()=>repo.revocarVisitante(bd, { visitanteId: visita.id, personaId: jorge }))
-    out.gustavoRevoca = (await intento(()=>repo.revocarVisitante(bd, { visitanteId: visita.id, personaId: gustavo }))).estado
+    // RN-490 — Con la 301 arrendada, el propietario (Gustavo) no ve ni retira las visitas de Sandra.
+    out.gustavoRevoca = await intento(()=>repo.revocarVisitante(bd, { visitanteId: visita.id, personaId: gustavo }))
+    out.sandraRevoca = (await intento(()=>repo.revocarVisitante(bd, { visitanteId: visita.id, personaId: sandra }))).estado
     // 1: sale Sandra y salen sus visitantes
     reg = await intento(()=>repo.crearRegistroPersona(bd, { ...b301, telefono:'3012', creadoPor: sandra, categoria:'visitante', condicion:'no_residente', documento:'2007', vigenciaDesde: en(2), vigenciaHasta: en(2) }))
     const visita2 = reg.visitanteId
@@ -306,7 +309,7 @@ test("cambiar condición y fecha, inhabilitar en cadena y contacto obligatorio (
     out.visitaRevocada = bd.visitantes.find(v=>v.id===visita2).estado
     return out
   })
-  const esp = { propietarioTemporal:/^ERR/, sinContacto:/^ERR/, visitaSinContacto:/^ERR/, mariaNoResidente:true, mariaTemporal:/^ERR/, arrendatarioATemporal:true, arrendatarioNoResidente:/^ERR/, ajenoCambia:/^ERR/, alargarPide:true, avisoDueno:true, aprobado:true, avisoSandra:true, noAprobado:true, visitanteDeUnDia:/^ERR/, jorgeRevoca:/^ERR/, gustavoRevoca:'revocado', temporalSale:true, visitaRevocada:'revocado' }
+  const esp = { propietarioTemporal:/^ERR/, sinContacto:/^ERR/, visitaSinContacto:/^ERR/, mariaNoResidente:true, mariaTemporal:/^ERR/, arrendatarioATemporal:true, arrendatarioNoResidente:/^ERR/, ajenoCambia:/^ERR/, alargarPide:true, avisoDueno:true, aprobado:true, avisoSandra:true, noAprobado:true, visitanteDeUnDia:/^ERR/, jorgeRevoca:/^ERR/, gustavoRevoca:/^ERR/, sandraRevoca:'revocado', temporalSale:true, visitaRevocada:'revocado' }
   for (const [k,v] of Object.entries(esp)) { const ok = v instanceof RegExp ? v.test(String(r[k])) : r[k]===v; expect.soft(ok, k).toBeTruthy() }
 })
 
@@ -427,7 +430,7 @@ test("el formulario con familiar, menores y visitante frecuente (RN-60, RN-62)",
   await p.goto(URL+'#/app/unidad/personas'); await p.waitForTimeout(400)
   await p.getByRole('button', { name: 'Registrar' }).first().click(); await p.waitForTimeout(200)
   const opciones = (await p.locator('.opcion-categoria strong').allTextContents()).join('|')
-  check(opciones==='Propietario|Arrendatario|Familiar o acompañante|Visitante', 'propietario ve cuatro tipos: '+opciones)
+  check(opciones==='Propietario|Arrendatario|Familiar o acompañante|Visitante|Empleado del hogar', 'propietario ve cinco tipos: '+opciones)
   check(await p.getByText('Es menor de edad').count()===0, 'al propietario no se le ofrece «menor de edad»')
   await p.locator('.opcion-categoria', { hasText: 'Familiar' }).click(); await p.waitForTimeout(100)
   // RN-478 — El familiar que va de visita es No residente (Mary, 2026-11-26).
@@ -453,7 +456,7 @@ test("el formulario con familiar, menores y visitante frecuente (RN-60, RN-62)",
   await p.goto(URL+'#/app/unidad/personas'); await p.waitForTimeout(400)
   await p.getByRole('button', { name: 'Registrar' }).first().click(); await p.waitForTimeout(200)
   const opcS = (await p.locator('.opcion-categoria strong').allTextContents()).join('|')
-  check(opcS==='Familiar o acompañante|Visitante', 'la arrendataria registra familia y visitas: '+opcS)
+  check(opcS==='Familiar o acompañante|Visitante|Empleado del hogar', 'la arrendataria registra familia, visitas y empleado del hogar: '+opcS)
   check(errores.length===0, 'sin errores de página ' + errores.join(';'))
   
 })
@@ -516,7 +519,7 @@ test("la familia sale con el propietario y el familiar mayor invita visitas de u
   expect.soft(tipos, 'solo visitante').toBe('Visitante')
   await p.locator('#nombres').fill('Amiga'); await p.locator('#apellidos').fill('De Visita'); await p.locator('#documento').fill('40110011'); await p.locator('#telefono').fill('3105556600')
   await p.getByRole('button', { name: 'Autorizar la visita' }).click()
-  await expect(p.getByText('Listo: le llegó la invitación al celular.')).toBeVisible()
+  await expect(p.getByText('Listo: ábrela en la lista y compártele su pase.')).toBeVisible()
   expect.soft(errores, 'sin errores de página').toEqual([])
 })
 
@@ -627,4 +630,25 @@ test('el celular se registra con el país, Colombia por defecto (RN-483)', async
   await expect(page.getByText('Kevin Smith').first()).toBeVisible()
   const guardado = await page.evaluate(() => localStorage.getItem('idiky.demo.bd') ?? '')
   expect(guardado).toContain('+1 3055551234')
+})
+
+test('con arriendo vigente, el propietario no crea ni ve los visitantes (RN-490)', async ({ page }) => {
+  await page.goto('/')
+  const r = await page.evaluate(async () => {
+    const repo = await import('/src/datos/repositorio.ts')
+    const bd = await repo.cargar()
+    const hoy = new Date().toISOString().slice(0, 10)
+    const visita = (creadoPor: string) => repo.crearRegistroPersona(bd, {
+      copropiedadId: 'cop-1', unidadId: 'uni-torre1-301', creadoPor, nombres: 'Visita', apellidos: 'Prueba', email: '', telefono: '3001234567',
+      categoria: 'visitante', condicion: 'no_residente', documento: '88990011', vigenciaDesde: hoy, vigenciaHasta: hoy,
+    } as never).then(() => 'ok', (e) => e.message)
+    return { propietario: await visita('per-13'), arrendataria: await visita('per-5') }
+  })
+  expect(r.propietario).toMatch(/arrendada/)
+  expect(r.arrendataria).toBe('ok')
+
+  await page.getByText('¿Estás viendo el demo?').click()
+  await page.getByText('Gustavo Adolfo Mejia', { exact: true }).click()
+  await page.goto('/#/app/visitantes')
+  await expect(page.getByText('Los visitantes los maneja quien vive ahí', { exact: true })).toBeVisible()
 })

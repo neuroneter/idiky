@@ -192,7 +192,8 @@ export interface Persona {
  * queda unos días); `inmobiliaria` y `operador` (RN-478, Mary 2026-11-26) no viven en la unidad y solo
  * ven las unidades que les asignan.
  */
-export type RolResidencia = 'propietario' | 'arrendatario' | 'familiar' | 'autorizado' | 'inmobiliaria' | 'operador'
+/** RN-492 — `empleado`: el empleado del hogar (Mary, 2026-12-02; decisión 20). */
+export type RolResidencia = 'propietario' | 'arrendatario' | 'familiar' | 'autorizado' | 'inmobiliaria' | 'operador' | 'empleado'
 
 /** Vinculo entre una persona y una unidad. Define el rol efectivo (RN-02). */
 /** Por qué se inhabilita a alguien en una unidad. */
@@ -925,7 +926,7 @@ export interface Visitante {
 /** El documento con que se identifica la persona. */
 export type TipoIdentificacion = 'cc' | 'ti' | 'rc' | 'ce' | 'pasaporte'
 
-export type CategoriaRegistro = 'propietario' | 'arrendatario' | 'familiar' | 'visitante' | 'inmobiliaria' | 'operador'
+export type CategoriaRegistro = 'propietario' | 'arrendatario' | 'familiar' | 'visitante' | 'inmobiliaria' | 'operador' | 'empleado'
 
 /**
  * **Cómo se queda** en la unidad (RN-62, RN-68). Se escoge siempre, al crear a
