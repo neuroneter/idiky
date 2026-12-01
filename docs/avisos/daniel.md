@@ -123,8 +123,10 @@ Lo que pediste en su página de avisos, ya en su tabla (`docs/recursos/roles-de-
   teléfonos útiles, y la cartelera y el calendario (solo leer).
 - **Con arriendo vigente manda el arrendatario** (decisión 21): el propietario **no crea ni ve** los visitantes de esa
   unidad; lo recupera al terminar el arriendo.
-- **Dúplex (RN-403):** *«los dúplex llevan siempre el número del piso por donde se entra»*. Falta su respuesta sobre
-  los avisos «por piso».
+- **Dúplex (RN-403):** *«los dúplex llevan siempre el número del piso por donde se entra»*. **Avisos «por piso»:**
+  *«depende, porque si es un tema de inundación puede ser que afecte el dúplex»*. Lo que acordó: al mandar un aviso a
+  un piso, una casilla **«Incluir los dúplex que también ocupan este piso»**, **marcada de entrada**; quien lo envía la
+  desmarca si el aviso es solo para los que entran por ese piso (una puerta, un pasillo).
 - **Pase QR sin app** (decisión 22): confirmado por Mary; desde la entrada 10 se le pide ALICE.
 
 ### M5. La portería mejorada en la maqueta (RN-484, RN-485) — ⏳ abierto (2026-12-01)

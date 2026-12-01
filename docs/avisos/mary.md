@@ -43,7 +43,8 @@ dúplex a todo el piso.
   ocupa, si sube o baja, y si tiene otra entrada.
 - No cambia el coeficiente, la cartera ni el voto: es para entender la unidad, y también lo verá el propietario en la app.
 
-**Respondido (2026-12-02):** sí, *«los dúplex llevan siempre el número del piso por donde se entra»*. **Falta:**
+**Respondido (2026-12-02):** sí, *«los dúplex llevan siempre el número del piso por donde se entra»*; y en los avisos por
+piso, una casilla «Incluir los dúplex que también ocupan este piso», marcada de entrada (aviso M6 de Daniel).
 **Preguntas para ti:** ~~¿el dúplex siempre lleva el número del piso por donde entra?~~ Y cuando se filtra o se avisa «por
 piso», ¿debe salir en los dos pisos o solo en el de la entrada? La maqueta todavía no lo tiene.
 
