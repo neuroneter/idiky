@@ -265,6 +265,15 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-02 · Mary + IA (Claude) · Respuestas a Daniel: arriendo, pase QR y dúplex (decisiones 21 y 22, aviso M6)
+
+- **Decisión 21:** con arriendo vigente, el propietario no crea ni ve los visitantes de esa unidad.
+- **Decisión 22:** la visita ocasional entra con un QR sin app; desde la entrada 10 se le pide ALICE.
+- **Dúplex (RN-403):** lleva el número del piso por donde se entra; en los avisos por piso, una casilla «Incluir los
+  dúplex que también ocupan este piso», marcada de entrada.
+Todo en `docs/recursos/roles-de-alice.*` y en el aviso M6 de `docs/avisos/daniel.md`. La maqueta todavía no tiene las
+decisiones 21 y 22.
+
 ### 2026-12-02 · Mary + IA (Claude) · El empleado del hogar, en la tabla de roles (decisión 20)
 
 Respuesta a lo que pidió Daniel (propuesta de Justo, caso D): el **empleado del hogar** es un perfil aparte. Lo crean el
