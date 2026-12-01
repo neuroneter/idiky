@@ -335,8 +335,14 @@ textarea {
 }
 .fila-campos {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, …): sin esto, un campo de mes o de fecha empuja la columna y se sale del celular. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--e3);
+}
+.fila-campos > *,
+.fila-campos input,
+.fila-campos select {
+  min-width: 0;
 }
 
 /* ------------------------------------------------------------------- Listas */
