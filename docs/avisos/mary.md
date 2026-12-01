@@ -10,7 +10,7 @@
 
 
 
-## La propuesta de Justo quedó respondida — ⏳ faltan tres cosas en tu tabla (2026-12-01)
+## La propuesta de Justo quedó respondida — ✅ las tres ya están en tu tabla: decisiones 20, 21 y 22 (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas.
 
