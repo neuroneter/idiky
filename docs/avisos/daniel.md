@@ -113,6 +113,20 @@ El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
 
 ---
 
+### M6. Respuestas de Mary a la propuesta de Justo y a los dúplex — ⏳ abierto (2026-12-02)
+
+Lo que pediste en su página de avisos, ya en su tabla (`docs/recursos/roles-de-alice.md` y el Excel):
+
+- **Empleado del hogar** (decisión 20): lo crean el propietario o el arrendatario; lo inactiva quien lo creó o el
+  perfil superior; marca **Residente Recurrente**; fechas opcionales (el interno puede no tener fecha de fin) y días y
+  horario que fija quien lo crea. En la app ve su pase, los paquetes por recoger, pedir ayuda a la portería, los
+  teléfonos útiles, y la cartelera y el calendario (solo leer).
+- **Con arriendo vigente manda el arrendatario** (decisión 21): el propietario **no crea ni ve** los visitantes de esa
+  unidad; lo recupera al terminar el arriendo.
+- **Dúplex (RN-403):** *«los dúplex llevan siempre el número del piso por donde se entra»*. Falta su respuesta sobre
+  los avisos «por piso».
+- **Falta:** que Mary confirme el pase QR sin app en su tabla.
+
 ### M5. La portería mejorada en la maqueta (RN-484, RN-485) — ⏳ abierto (2026-12-01)
 
 **Qué hizo Mary en la maqueta** (`apps/pwa`, 2026-12-01; acordó con Jeimy que la portería le toca a ella).
