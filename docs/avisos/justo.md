@@ -411,11 +411,30 @@ RN-399, RN-367/371; empleado vs decisión 10. **No construyas** hasta que respon
 
 ---
 
-## 14c. Pregunta abierta: limpieza / niñera / quien trabaja en el apto — ⏳ anotada para Mary y Daniel (2026-11-28)
+## 16. Mary respondió todo lo de la propuesta y la tabla de roles — ✅ ya puedes construir en ALICE (2026-12-02)
+
+Decisiones 20 a 28 en `docs/recursos/roles-de-alice.md` (y el Excel). Lo que toca a ALICE:
+
+- **Empleado del hogar** (20): perfil aparte; lo crean el propietario o el arrendatario y lo inactiva quien lo creó o el
+  perfil superior; marca Residente Recurrente; fechas opcionales (el interno puede no tener fecha de fin), días y horario
+  que fija quien lo crea. **En ALICE ve:** su pase, los paquetes por recoger, pedir ayuda a la portería, los teléfonos
+  útiles y la cartelera y el calendario (solo leer).
+- **Con arriendo vigente manda el arrendatario** (21): el propietario no crea ni ve los visitantes de esa unidad.
+- **Pase QR sin app** (22) para la visita ocasional; desde la entrada 10 se le pide ALICE.
+- **La inmobiliaria ve la asamblea** como el propietario que representa; vota con su poder (23).
+- **El visitante de varios días es Residente Temporal** (24): lo crea el propietario, o el arrendatario si está arrendada.
+- **Inmobiliaria u operador en la portería** (25): con la unidad arrendada entran como visitantes; desocupada, con su pase.
+- **Nombres por dentro como los de la tabla** (26), **apoderado residente o no** (27) y **varios propietarios: vota
+  cualquiera, cuenta el primer voto** (28).
+
+BLOKY y el middleware los lleva Daniel (aviso M6 de su página).
+
+## 14c. Pregunta abierta: limpieza / niñera / quien trabaja en el apto — ✅ respondida: perfil aparte (decisión 20, 2026-12-02)
 
 Dejaste la duda en el arnés: ¿esas personas están bien como **Familiar o acompañante · Residente Recurrente** (tabla de
 Mary, decisión 10), o falta un perfil propio? Misma pregunta en [`mary.md`](./mary.md) §7.5 y [`daniel.md`](./daniel.md)
-(J1). **Mientras no respondan:** no inventes un usuario «Trabajador» en ALICE.
+(J1). ~~Mientras no respondan: no inventes un usuario «Trabajador» en ALICE.~~ **Respondida:** «Empleado del hogar»,
+perfil aparte (aviso 16).
 
 ---
 
