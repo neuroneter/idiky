@@ -66,7 +66,7 @@ Daniel te asignó los rangos que pediste (están en `docs/11-tablero-de-trabajo.
   y deja una tabla «PN → RN» en la bitácora para que Justo y Daniel encuentren cada regla.
 - ~~Con esto ya puedes abrir el caso de uso del chat entre residentes.~~ Mary retiró el chat el 2026-12-01.
 
-## 7. Tu tabla de roles ya empezó a llegar a BLOKY — ⏳ dos preguntas para ti (2026-11-28)
+## 7. Tu tabla de roles ya empezó a llegar a BLOKY — ✅ respondidas las cuatro (decisiones 23 a 26, 2026-12-02)
 
 Daniel aprobó llevar tu tabla (`docs/recursos/roles-de-alice.md`) a BOB y al middleware. **La primera parte ya está en
 BLOKY Dev:**
