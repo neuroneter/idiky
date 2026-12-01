@@ -239,6 +239,8 @@ Daniel decidió cómo se crean los residentes en BLOKY y ALICE
   **externo**, y tu RN-217 que sea de **otra copropiedad**; Daniel habla de *otro residente del mismo edificio*. ¿Se
   restringe a residentes de la misma copropiedad, o se mantienen el externo y el de otra copropiedad?
 
+  **Mary, 2026-12-02:** *«pueden ser apoderados residentes y no residentes»*: se mantienen (decisión 27).
+
 ## 4. Quién vota y con qué peso: lo que propone Daniel choca con reglas tuyas — 🟡 en parte respondido (2026-11-23)
 
 **Tu respuesta (2026-11-23), sobre el punto 1:** *«depende por lo que se vote y eso lo define el administrador en la
