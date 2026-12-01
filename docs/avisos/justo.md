@@ -10,6 +10,16 @@
 ---
 
 
+## Con la unidad arrendada, los visitantes son del arrendatario — ⏳ para mostrar en ALICE (2026-12-02)
+
+Segunda parte de tu propuesta, ya en el middleware y en BLOKY Dev (T-174, RN-404; decisiones 21 y 24 de Mary):
+
+- `GET …/residencias` trae `visitantesDelArrendatario`. Si es `true`, **oculta «Invitar» y la sección de visitantes**: la
+  lista ya llega sin ellos. Si se llama igual, `403 arriendo_vigente` con el mensaje.
+- **La marca del visitante sale de las fechas:** quita el selector de marca al invitar; un día es No Residente y varios
+  días, Residente Temporal. `PUT …/marca` de un visitante responde `422`.
+- El arrendatario ya crea visitantes de varios días. Contrato en `docs/20` §5.
+
 ## Los dúplex: un dato nuevo en «mis unidades» — ⏳ para mostrar en ALICE (2026-12-01)
 
 Mary reportó los apartamentos dúplex (ocupan dos o más pisos) y Daniel lo definió como **RN-403**. Ya está en el

@@ -456,6 +456,14 @@ mantenimiento y jardinería → Mantenimiento; administración y secretaría →
 > el propietario** (`403 solo_propietario`). Para cambiarla: **`PUT …/unidades/:unidadId/residencias/:rid/marca`**
 > `{ marca }` → `{ residencias }` (pide `mi_unidad: editar`; a un propietario o a un arrendatario, solo el propietario).
 >
+> **RN-404 (2026-12-02), con arriendo vigente manda el arrendatario.** `GET …/residencias` trae además
+> **`visitantesDelArrendatario`**: si es `true`, la unidad está arrendada y a quien pregunta (el propietario, o el familiar
+> que él creó) no le tocan los visitantes: **la lista ya viene sin ellos** y ALICE le oculta «Invitar». Si aun así llama
+> `POST …/invitados` o bloquea o retira a un visitante, recibe **`403 arriendo_vigente`** con el `mensaje`. Vuelve a `false`
+> cuando el arriendo vence o se finaliza. **La marca del visitante ya no se envía ni se cambia:** el middleware la pone por
+> las fechas (`desde` = `hasta` → `no_residente`; si no, `temporal`), ignora la `marca` que llegue al invitar, y
+> `PUT …/residencias/:rid/marca` de un visitante responde `422`. El arrendatario ya puede invitar por varios días.
+>
 > **RN-489 (2026-12-01), todos los familiares invitan.** El `familiar` trae ahora `visitantes: ["ver","crear","eliminar"]`
 > en sus permisos: ALICE le muestra «Invitar» igual que al propietario. Si en esa unidad es **solo** familiar, el
 > middleware le pone dos límites en `POST …/invitados` y responde **`403 familiar_no_invita`** con el `mensaje` listo para

@@ -113,6 +113,22 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · Con arriendo vigente manda el arrendatario (T-174, RN-404)
+
+- **Por qué:** Mary respondió la propuesta de Justo en su tabla (decisiones 20 a 28, aviso M6 de Daniel). Se empezó por
+  el arriendo (decisión 21) y, con él, el visitante de varios días (decisión 24).
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `1629290`; BLOKY Dev `ca5aac8.bloky-1629290`; migración de copropiedad 032):
+  con un arrendatario vigente, el propietario y el familiar que él creó no crean, no ven ni retiran visitantes
+  (`403 arriendo_vigente`; la lista de la unidad llega sin ellos). La marca del visitante sale de sus fechas y no se cambia
+  a mano, ni en ALICE ni en BLOKY (en Unidades se muestra como texto).
+- **Comprobado:** pruebas del middleware en verde, con un caso nuevo; la migración 032 corrió en Dev. **No se probó de
+  punta a punta** con un propietario y un arrendatario reales por ALICE.
+- **Por definir (no se inventó):** los visitantes que el propietario creó antes de arrendar siguen vigentes y él ya no
+  los ve; la Inmobiliaria y el Operador siguen pudiendo crear visitantes de varios días.
+- **Qué sigue:** ALICE (aviso a Justo). De las decisiones de Mary faltan: empleado del hogar (20), pase QR (22),
+  inmobiliaria en asambleas (23) y en portería (25), nombres por dentro (26), apoderado (27, contradice RN-365), varios
+  propietarios (28) y la casilla de dúplex en los avisos por piso.
+
 ### 2026-12-01 · Daniel + IA · Todos los familiares invitan, en el middleware (T-173, RN-489)
 
 - **Qué se hizo** (`Bloky-Idiky`, `develop` `da1f41c`; BLOKY Dev `9778473.bloky-da1f41c`; migración común 025): el Familiar
