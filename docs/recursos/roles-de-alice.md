@@ -71,7 +71,7 @@
 | 17 | 2026-11-27 | **«Residente» es una marca, no un usuario** (*«tú tienes un perfil con el nombre residente y eso es una marca»*): en IDIKY los usuarios son los de §1 y «Residente» es la marca de residencia de cada uno. Lo que BLOKY llama usuario «Residente» es el **Familiar o acompañante** de esta tabla. |
 | 18 | 2026-11-27 | ~~**El familiar o acompañante no crea visitantes**~~ (reemplazada por la 19) (*«no, el familiar no puede crear visitantes»*): al Visitante lo crean solo el Propietario y el Arrendatario. Aquí la tabla se aparta de BLOKY (RN-370), que deja a su «Residente» crear invitados. |
 | 19 | 2026-12-01 | **Todos los familiares invitan: reemplaza la decisión 18** (Mary, de acuerdo con los casos A a E de la propuesta de Justo; completó Daniel: *«invitan todos los familiares»*). El familiar o acompañante **mayor de edad** crea visitantes **de un día**, sin pedírselo al propietario o al arrendatario; el menor no. Retiran esa invitación quien la creó, el propietario o el arrendatario. **Umbral de 10 entradas:** a la visita que entra muchas veces se le pide su cuenta de ALICE; queda por registrar cuando Daniel aclare el pase QR sin app (caso E). (RN-489) |
-| 20 | 2026-12-02 | **Empleado del hogar, perfil aparte** (propuesta de Justo, caso D; aceptado por Daniel). *«Lo puede crear el propietario o arrendatario, residente recurrente, puede tener o no fechas: a veces los empleados son internos y solo salen los domingos; lo parametriza quien lo crea.»* Lo crean el **Propietario o el Arrendatario**; marca **Residente Recurrente**; **fechas opcionales** y días y horario que fija quien lo crea (el interno, sin fecha de fin). Lo inactiva **quien lo creó o el perfil superior** (Mary, 2026-12-02). **Por definir:** qué ve en la app (por ahora: su pase y los paquetes por recoger). |
+| 20 | 2026-12-02 | **Empleado del hogar, perfil aparte** (propuesta de Justo, caso D; aceptado por Daniel). *«Lo puede crear el propietario o arrendatario, residente recurrente, puede tener o no fechas: a veces los empleados son internos y solo salen los domingos; lo parametriza quien lo crea.»* Lo crean el **Propietario o el Arrendatario**; marca **Residente Recurrente**; **fechas opcionales** y días y horario que fija quien lo crea (el interno, sin fecha de fin). Lo inactiva **quien lo creó o el perfil superior** (Mary, 2026-12-02). **Qué ve en la app** (Mary, 2026-12-02: *«agrégalos todos»*): su **pase** para entrar, los **paquetes por recoger** de la unidad, **pedir ayuda a la portería**, los **teléfonos útiles y emergencias**, y la **cartelera** y el **calendario** del edificio, solo para leer. Nada más. |
 | 4 | 2026-11-26 | **Al familiar o acompañante lo crean el propietario o el arrendatario** (*«lo pueden crear el propietario o arrendatario»*). |
 | 5 | 2026-11-26 | **Administrador Idiky**, el rol más alto (el dueño, el equipo de IDIKY): el primero se crea al instalar el sistema; los demás los crea otro Administrador Idiky. Lo inactiva **otro** Administrador Idiky, nunca él mismo, y **siempre queda al menos uno activo**: así IDIKY nunca queda sin dueño y quien se va o pierde su clave se bloquea el mismo día. Propuesta aceptada por Mary (*«sí, déjalo así»*). |
 
@@ -178,6 +178,17 @@ pedido de ayuda. ⁸ Modera: retira un aviso que no cumple las normas. ⁹ El Au
    certificados, pero los debe aprobar el administrador** (*«puede emitir paz y salvos y
    certificados pero lo debe aprobar el administrador»*).
 5. ✅ **Respondida (Mary, 2026-11-26):** el **Piscinero no necesita nada más** (*«el piscinero no necesita nada más»*): su columna queda como está.
+
+### El empleado del hogar (decisión 20) — ✅ Mary, 2026-12-02
+
+| Módulo | Empleado del hogar |
+|---|---|
+| Visitantes | Solo **su propio pase** para entrar (no invita) |
+| Correspondencia | **s**: los paquetes por recoger de su unidad |
+| Pedir ayuda a la portería | **S**: lo pide |
+| Comunicados (cartelera y calendario) | **V**: solo leer |
+| Directorio: teléfonos útiles y emergencias | **V** |
+| Todo lo demás (cuenta, asambleas, PQRS, reservas, personas, clasificados, cuentas claras…) | **—** no se le muestra |
 
 ### Los usuarios nuevos (decisión 6) — ✅ CONFIRMADOS por Mary (2026-11-26)
 

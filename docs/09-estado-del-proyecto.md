@@ -265,6 +265,15 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-02 · Mary + IA (Claude) · El empleado del hogar, en la tabla de roles (decisión 20)
+
+Respuesta a lo que pidió Daniel (propuesta de Justo, caso D): el **empleado del hogar** es un perfil aparte. Lo crean el
+propietario o el arrendatario; lo inactiva quien lo creó o el perfil superior; marca **Residente Recurrente**; fechas
+opcionales (el interno puede no tener fecha de fin) y días y horario que fija quien lo crea. En la app ve su pase, los
+paquetes por recoger, pedir ayuda a la portería, los teléfonos útiles y la cartelera y el calendario (solo leer).
+`docs/recursos/roles-de-alice.md` (decisión 20 y su tabla) y el Excel. **Faltan** de lo que pidió Daniel: con arriendo
+vigente, qué hace el propietario con los visitantes; el pase QR sin app; y las dos preguntas de los dúplex.
+
 ### 2026-12-01 · Mary + IA (Claude) · Sin códigos internos en pantalla
 
 Se quitaron los códigos de regla y de caso de uso («(RN-60)», «(CU-A-18)»…) de **59 textos que se ven** en la consola,
