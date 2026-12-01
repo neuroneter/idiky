@@ -124,7 +124,9 @@ coeficiente y un acta que resista revisión.
   cargo» lleva el nombre del oficio (`cargoNombre`, hasta 40 letras; sigue sin rol).
   (7) los **comunicados van hasta 1000 letras** en vez de 5000 (RN-374; `develop` `fd3c50d`); los ya publicados más
   largos se siguen viendo, pero al corregirlos hay que acortarlos.
-- **Qué sigue** (T-171): Recepción en Construye, varias zonas por piso, calendario
+  (8) en Construye, al tocar un piso hay **«+ Crear aquí: recepción, gimnasio, cuarto técnico…»**: el espacio nace dentro
+  del edificio y en ese piso (RN-246; antes había que arrastrarlo desde la pestaña «Espacios»; `develop` `d1f5538`).
+- **Qué sigue** (T-171): varias zonas por piso, calendario
   con avisos, y en BOB los servicios del edificio y el celular repetido. Mary respondió la propuesta de Justo (de acuerdo
   con los casos A a E) y Daniel completó: invitan **todos** los familiares y el umbral es de **10 entradas**; falta que
   Daniel aclare el pase QR sin app antes de registrarlo como regla.
