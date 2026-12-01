@@ -386,7 +386,14 @@ a la propuesta de Justo (`propuesta-justo-facultades-y-visitantes.md`).
 **Para Justo:** si ALICE muestra al residente la correspondencia, ahora puede decir **quién de la unidad**
 se llevó el paquete (`recibidoPorPersonaId`). Coordina con Daniel cuándo llega al middleware.
 
-## 14d–e. Paquete para Mary/Daniel: facultades, arriendo, pase QR, empleado — ⏳ anotado (2026-11-28)
+## 14d–e. Paquete para Mary/Daniel: facultades, arriendo, pase QR, empleado — ✅ respondido (2026-12-01)
+
+> **Respuesta (2026-12-01):** aceptadas las cinco, con un ajuste. **(1)** Con arriendo vigente opera el arrendatario.
+> **(2)** Invitan **todos** los familiares mayores de edad, visitas de un día: lo da el rol, **no hay casilla «puede crear
+> visitantes» por persona** (no la construyas). **(3)** Se acepta el **pase QR sin app** para la visita ocasional.
+> **(4)** Nombre y documento; a las **10 entradas** se le pide cuenta de ALICE. **(5)** «Empleado del hogar» es perfil
+> aparte. Está en la propuesta, sección «Respuesta de Mary y Daniel», con lo que falta definir. **El middleware todavía no
+> lo tiene:** espera el contrato en `docs/20` antes de construirlo en ALICE; hoy siguen RN-367, RN-371 y RN-399.
 
 [`propuesta-justo-facultades-y-visitantes.md`](./propuesta-justo-facultades-y-visitantes.md). Los agentes de Mary/Daniel
 tienen orden de **contarles las historias A–E** (incluye Laura / QR sin app para una sola visita). Choca con decisión 18,

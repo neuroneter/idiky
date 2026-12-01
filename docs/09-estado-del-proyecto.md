@@ -113,6 +113,16 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-01 · Mary + Daniel · Respondida la propuesta de Justo (facultades, arriendo, pase QR, empleado)
+
+- **Qué se decidió** (detalle en `docs/avisos/propuesta-justo-facultades-y-visitantes.md`): con arriendo vigente opera el
+  arrendatario; **invitan todos los familiares** mayores de edad, sin facultad por persona (decisión 19 de Mary, RN-489);
+  **se acepta el pase QR sin app** para la visita ocasional, con nombre y documento, y a las **10 entradas** se le pide
+  cuenta de ALICE; el **empleado del hogar** es perfil aparte.
+- **Qué sigue:** nada de esto está en el middleware ni en BLOKY (siguen RN-367, RN-371 y RN-399). Mary lleva a su tabla el
+  empleado del hogar, el arriendo y el pase QR; al construir hay que definir la duración del QR, cómo se cuentan las 10
+  entradas y qué ve el propietario de su unidad arrendada.
+
 ### 2026-12-01 · Daniel + IA · BOB 0.6.3 desplegado (T-171)
 
 - **Qué se hizo:** BOB **0.6.3** (`main` `52c8b9d`, etiqueta `v0.6.3`; BOB Dev `66eab4d.gestion-52c8b9d`). Solo cambia un

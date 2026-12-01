@@ -9,6 +9,27 @@
 
 
 
+
+## La propuesta de Justo quedó respondida — ⏳ faltan tres cosas en tu tabla (2026-12-01)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas.
+
+Daniel completó tus respuestas del 30 de noviembre (están en
+[`propuesta-justo-facultades-y-visitantes.md`](./propuesta-justo-facultades-y-visitantes.md), arriba):
+
+- **Invitan todos los familiares** (ya lo tienes como decisión 19).
+- **Se acepta el pase QR sin app** para la visita ocasional, con nombre y documento; a las **10 entradas** se le pide su
+  cuenta de ALICE. Preguntaste qué se necesitaba de ti para esa regla: nada, era de Daniel y él la aceptó.
+- **Con arriendo vigente manda el arrendatario**, y el **empleado del hogar** es un perfil aparte, como dijiste.
+
+**Lo que falta en tu tabla** (`recursos/roles-de-alice.md`), porque la tabla es tuya:
+
+1. El **Empleado del hogar**: quién lo crea y lo inactiva, su marca de residencia, su vigencia y horario, y qué ve.
+2. Que **con arriendo vigente el Propietario no crea visitantes** en esa unidad (y si los sigue viendo).
+3. El **pase QR sin app**: el visitante ocasional ya no necesita ALICE; desde la entrada 10, sí.
+
+BLOKY y el middleware todavía no lo tienen: se construye cuando esté en tu tabla y Daniel lo pida.
+
 ## Los dúplex que reportaste ya están en BLOKY — ⏳ para que los pruebes (2026-12-01)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pregúntale si así le sirve.

@@ -1,8 +1,40 @@
 # Propuesta de Justo — facultades al crear, arriendo y pases (2026-11-28)
 
-> **Para Mary y Daniel.** Borrador de Justo para **discutir**; no es regla todavía.
-> Mientras no respondan, siguen vigentes la decisión 18, RN-367, RN-371 y RN-399.
+> **Respondida el 2026-12-01** (ver «Respuesta de Mary y Daniel», abajo). Lo que sigue es el borrador original de
+> Justo, que se conserva como contexto. Hasta que se construya, el middleware sigue con RN-367, RN-371 y RN-399.
 > Resumen corto en [`mary.md`](./mary.md) §7.5–7.8 y [`daniel.md`](./daniel.md) J1–J4.
+
+---
+
+## Respuesta de Mary y Daniel (2026-12-01) — ✅ respondida; falta construir
+
+Mary respondió el 2026-11-30 (documento «Respuesta Solicitud 30Nov2026») y Daniel completó el 2026-12-01.
+
+| # | Pregunta | Decisión |
+|---|---|---|
+| 1 | Con arriendo vigente, ¿opera el Arrendatario y el Propietario recupera al vencer? (Caso C) | **Sí** (Mary: «de acuerdo»). Mientras dure el arriendo, el Arrendatario maneja visitantes y familiares, y el Propietario no crea visitantes ahí; sigue siendo dueño (voto, cartera, finalizar el arriendo). |
+| 2 | ¿«Puede crear visitantes» a varios familiares? (Casos A y B) | **Invitan todos los familiares** (Daniel: «sí, invitan todos los familiares»). **No hay facultad persona por persona**: lo da el rol. Mary ya lo anotó como su decisión 19 (RN-489): el familiar **mayor de edad** crea visitantes **de un día**. Reemplaza la decisión 18. |
+| 3 | ¿Pase QR sin app para una sola visita? (Caso E) | **Se acepta** (Mary: «de acuerdo»; Daniel, dueño de RN-367 y RN-371: «se acepta el QR»). La visita ocasional entra con un QR en imagen, sin cuenta ni app. |
+| 4 | Datos mínimos y umbral | Nombre y documento, como en el Caso E (Mary). **Umbral: 10 entradas** (Daniel): desde ahí se le pide su cuenta de ALICE. |
+| 5 | ¿«Empleado del hogar» como perfil aparte? (Caso D) | **Sí, perfil aparte** (Mary: «queda empleado del hogar»). Deja de ser «Familiar o acompañante · Residente Recurrente». |
+
+**Lo que esto cambia en las reglas** (se escribe con número cuando se construya, del rango de integración):
+RN-399 (el familiar pasa de ver a crear visitantes de un día; con arriendo vigente el propietario no crea visitantes),
+RN-367 y RN-371 (aparece el pase QR sin app para la visita ocasional; el pase de ALICE que rota sigue igual para quien
+tiene cuenta) y la decisión 10 de Mary (el empleado del hogar sale del Familiar recurrente).
+
+**Lo que falta definir al construir** (no lo inventes: pregúntalo):
+
+- **Pase QR sin app:** cuánto dura y si sirve para una sola entrada o para el día; qué queda en portería (quién lo creó,
+  nombre y documento de la visita); cómo se cuentan las 10 entradas (¿por documento, por unidad o en toda la
+  copropiedad?) y qué pasa en la entrada 11 (¿se le niega o se le avisa?).
+- **Empleado del hogar:** quién lo crea y lo inactiva, su marca de residencia, su vigencia y franja de horas, y qué ve en
+  la app. Va a la tabla de Mary (`recursos/roles-de-alice.md`).
+- **Arriendo:** si el Propietario sigue **viendo** los visitantes de su unidad arrendada, y qué pasa con los visitantes
+  que él creó antes de arrendar.
+
+**Estado:** nada de esto está construido en el middleware ni en BLOKY. Lo único hecho es la maqueta de Mary para la
+decisión 19. Se construye cuando Daniel lo pida.
 
 ---
 

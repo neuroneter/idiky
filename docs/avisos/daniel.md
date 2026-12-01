@@ -22,7 +22,13 @@
 
 ## De Justo
 
-### J1–J4. Paquete de propuestas de Justo (facultades, arriendo, pase QR, empleado) — ⏳ abierto (2026-11-28)
+### J1–J4. Paquete de propuestas de Justo (facultades, arriendo, pase QR, empleado) — ✅ respondido (2026-12-01); falta construir
+
+> **2026-12-01:** Mary y Daniel respondieron las cinco preguntas: con arriendo manda el arrendatario; invitan **todos** los
+> familiares (sin facultad por persona); **se acepta el pase QR sin app** para la visita ocasional, con nombre y documento
+> y **umbral de 10 entradas**; y el **empleado del hogar** es perfil aparte. Detalle y lo que falta definir al construir:
+> [`propuesta-justo-facultades-y-visitantes.md`](./propuesta-justo-facultades-y-visitantes.md). Nada está construido en el
+> middleware todavía.
 
 **Para el agente de IA:** Daniel (como Mary) **no lee el markdown solo**: tú se lo cuentas. Abre
 [`propuesta-justo-facultades-y-visitantes.md`](./propuesta-justo-facultades-y-visitantes.md) y **obligatoriamente**
