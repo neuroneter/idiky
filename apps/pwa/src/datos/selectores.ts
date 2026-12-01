@@ -751,3 +751,15 @@ export function visitantePorDocumento(bd: BaseDatos, documento: string): Visitan
     .filter((v) => v.documento.replace(/[.\s]/g, '') === limpio)
     .sort((a, b) => b.creadoEn.localeCompare(a.creadoEn))[0]
 }
+
+/** RN-491 — Si la visita tiene su cuenta de ALICE (en el demo, un perfil); si no, entra con el pase sin app. */
+export function visitanteTieneApp(bd: BaseDatos, visitante: Pick<Visitante, 'personaVisitanteId'>): boolean {
+  return !!visitante.personaVisitanteId && bd.perfilesDemo.some((p) => p.personaId === visitante.personaVisitanteId)
+}
+
+/** RN-491 — Cuántas veces ha entrado esta persona (por su documento) al edificio. */
+export function entradasDeDocumento(bd: BaseDatos, copropiedadId: string, documento: string): number {
+  const limpio = documento.replace(/[.\s]/g, '')
+  return (bd.ingresos ?? []).filter((i) => i.copropiedadId === copropiedadId && i.documento.replace(/[.\s]/g, '') === limpio).length
+}
+

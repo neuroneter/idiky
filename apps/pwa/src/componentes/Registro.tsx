@@ -285,7 +285,7 @@ export function FormularioRegistro({
       descripcion={
         conSoportes
           ? 'Después de crearlo, la persona adjunta sus fotos desde su teléfono y tú autorizas.'
-          : 'Queda autorizado de una vez: le llega la invitación al celular y entra con el pase de su app.'
+          : 'Queda autorizado de una vez: en «Visitantes» le compartes su pase QR, y entra sin bajar la app.'
       }
       onCerrar={alCerrar}
     >
@@ -353,7 +353,7 @@ export function FormularioRegistro({
                 : condicion === 'frecuente'
                   ? 'Viene ciertos días de la semana hasta una fecha. Sube sus fotos y entra con su código esos días.'
                   : categoria === 'visitante'
-                  ? 'Viene un solo día: le llega la invitación al celular y entra con el pase de su app.'
+                  ? 'Viene un solo día: le compartes su pase QR y entra sin bajar la app.'
                   : categoria === 'familiar'
                   ? 'Es de la familia pero no vive aquí: va de visita. Tiene la app, pero no aparece en la lista de residentes de la portería.'
                   : 'Tiene la unidad arrendada o vacía. Sigue siendo propietario —vota, recibe la cuota y registra gente—, pero no aparece en la lista de la portería.'}
@@ -524,7 +524,7 @@ export function FormularioRegistro({
             <span className="ayuda-campo">
               {pedirFotos
                 ? 'La persona las sube desde su teléfono y tú autorizas; ahí recibe su código.'
-                : 'Sin fotos, queda autorizado de una vez y le llega la invitación al celular.'}
+                : 'Sin fotos, queda autorizado de una vez y le compartes su pase QR.'}
             </span>
           </div>
         )}

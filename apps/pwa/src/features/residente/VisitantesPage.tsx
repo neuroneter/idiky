@@ -12,6 +12,7 @@ import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
 import { crearRegistroPersona, crearVisitante, revocarVisitante } from '../../datos/repositorio'
 import { FormularioRegistro } from '../../componentes/Registro'
+import { PaseSinApp } from '../../componentes/PaseSinApp'
 import { NOMBRES_DIAS, TEXTO_VISITANTES_DEL_ARRENDATARIO, estadoRealVisitante, hoyISO, propietarioCedeVisitantes, puedeInhabilitar, sumarDias, unidadArrendada } from '../../dominio/reglas'
 import { formatearFecha } from '../../utilidades/formato'
 import { Modal } from '../../componentes/Modal'
@@ -125,7 +126,7 @@ export function VisitantesPage() {
                   unidadId: sesion.unidadActivaId!,
                   creadoPor: sesion.personaId,
                 }),
-              'Listo: le llegó la invitación al celular.',
+              'Listo: ábrela en la lista y compártele su pase.',
             )
             if (creado) setInvitando(false)
           }}
@@ -242,16 +243,21 @@ export function VisitantesPage() {
       {visitanteEnDetalle && (
         <Modal
           titulo={visitanteEnDetalle.nombre}
-          descripcion="Entra con su propia app de IDIKY."
+          descripcion={sel.visitanteTieneApp(bd, visitanteEnDetalle) ? 'Entra con su propia app de IDIKY.' : 'Entra con el pase que le compartas.'}
           onCerrar={() => setVerCodigo(null)}
         >
           <div style={{ textAlign: 'center' }}>
-            {/* RN-367, RN-371 — Ya no hay código que compartir: le llega la invitación a su celular, entra
-                a su ALICE y muestra su pase, un QR que cambia cada dos minutos. */}
-            <p className="subtitulo">
-              Le llegó la invitación a su celular. Entra a su app de IDIKY y muestra en portería su pase: un QR
-              que cambia cada dos minutos.
-            </p>
+            {sel.visitanteTieneApp(bd, visitanteEnDetalle) ? (
+              /* RN-367, RN-371 — Con su cuenta: le llega la invitación al celular, entra a su ALICE y muestra
+                 su pase, un QR que cambia cada dos minutos. */
+              <p className="subtitulo">
+                Le llegó la invitación a su celular. Entra a su app de IDIKY y muestra en portería su pase: un QR
+                que cambia cada dos minutos.
+              </p>
+            ) : (
+              /* RN-491 — La visita ocasional: un QR para compartir, sin bajar la app. */
+              ['activo', 'programado'].includes(estadoRealVisitante(visitanteEnDetalle)) && <PaseSinApp visitante={visitanteEnDetalle} />
+            )}
             <p className="subtitulo" style={{ marginTop: 'var(--e2)' }}>
               Válido hasta el {formatearFecha(visitanteEnDetalle.vigenciaHasta)}
               {visitanteEnDetalle.horaDesde ? `, de ${visitanteEnDetalle.horaDesde} a ${visitanteEnDetalle.horaHasta}` : ''}

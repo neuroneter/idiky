@@ -61,6 +61,9 @@ consola, de respaldo (CU-A-09). Lo recibido y lo entregado queda en **la minuta 
 - **Precondiciones:** El residente generó el código (CU-R-10).
 - **Disparador:** El visitante llega a la entrada.
 
+> **2026-12-02 (Mary, RN-491):** también lee el **pase sin app** de la visita ocasional; desde la entrada 10 le
+> dice al portero que ya debe entrar con su app.
+
 > **2026-11-27 (Mary, alineado con BLOKY, RN-482):** la portería lee el **pase** de la ALICE del visitante
 > (vence a los dos minutos: si venció, le pide abrirlo de nuevo) o, de respaldo, **busca su documento**.
 > Si llega fuera de su franja de horas, ve «Fuera de horario» y no registra la entrada.

@@ -274,7 +274,7 @@ import {
   motivoProntoPagoInvalido,
   respuestaDeUnidad,
 } from '../dominio/reglas'
-import { motivoFranjaInvalida, obraTrabajaHoy, propietarioCedeVisitantes, TEXTO_VISITANTES_DEL_ARRENDATARIO, unidadArrendada } from '../dominio/reglas'
+import { motivoPideApp, motivoFranjaInvalida, obraTrabajaHoy, propietarioCedeVisitantes, TEXTO_VISITANTES_DEL_ARRENDATARIO, unidadArrendada } from '../dominio/reglas'
 import { AREA_DEL_CARGO, motivoNovedadInvalida, TEXTO_AREA_NOVEDAD } from '../dominio/reglas'
 import { motivoFueraDePlazoPoder, motivoNoVotaSinAsistencia, motivoPlazoPoderesInvalido } from '../dominio/reglas'
 import type { PlazoPoderes, Soporte } from '../dominio/tipos'
@@ -283,7 +283,7 @@ import { baseDeVoto, contarVotacion, elegidosDeEleccion, motivoPuestosInvalidos,
 import type { CargoElegido } from '../dominio/tipos'
 import { leerCodigoAsistencia, motivoPostulacionInvalida, motivoRecordatoriosAsambleaInvalidos, poderVigente, recordatorioAsambleaQueToca, recordatoriosAsambleaDe, textoRecordatorioAsamblea, motivoPreguntaAsambleaInvalida, postulacionesVigentes, textoRespuestaAsamblea } from '../dominio/reglas'
 import type { CargoEleccion, Postulacion, PreguntaAsamblea } from '../dominio/tipos'
-import { responsablesDeRegistro, responsablesDeVisita, responsablesDelVinculo, unidadTienePropietario } from './selectores'
+import { entradasDeDocumento, responsablesDeRegistro, responsablesDeVisita, responsablesDelVinculo, unidadTienePropietario, visitanteTieneApp } from './selectores'
 
 /** Resultado de una operacion: base de datos actualizada + lo que se creo. */
 export interface Resultado<T> {
@@ -4446,6 +4446,11 @@ export async function registrarEntrada(
   }
   const adentro = (bd.ingresos ?? []).find((i) => i.visitanteId === visitante.id && !i.salidaEn)
   if (adentro) throw new ErrorDeNegocio(`${visitante.nombre} ya está adentro: marca su salida antes de una nueva entrada.`)
+  // RN-491 — Sin app, hasta la entrada 9; desde la 10, con su cuenta de ALICE.
+  if (!visitanteTieneApp(bd, visitante)) {
+    const motivo = motivoPideApp(entradasDeDocumento(bd, parametros.copropiedadId, visitante.documento))
+    if (motivo) throw new ErrorDeNegocio(motivo)
+  }
   const placa = parametros.forma === 'vehicular' ? normalizarPlaca(parametros.placa ?? visitante.placa ?? '') : undefined
   if (parametros.forma === 'vehicular' && (!placa || placa.length < 5)) {
     throw new ErrorDeNegocio('Si entra en vehículo, escribe la placa.')

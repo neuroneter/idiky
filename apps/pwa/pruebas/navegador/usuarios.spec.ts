@@ -519,7 +519,7 @@ test("la familia sale con el propietario y el familiar mayor invita visitas de u
   expect.soft(tipos, 'solo visitante').toBe('Visitante')
   await p.locator('#nombres').fill('Amiga'); await p.locator('#apellidos').fill('De Visita'); await p.locator('#documento').fill('40110011'); await p.locator('#telefono').fill('3105556600')
   await p.getByRole('button', { name: 'Autorizar la visita' }).click()
-  await expect(p.getByText('Listo: le llegó la invitación al celular.')).toBeVisible()
+  await expect(p.getByText('Listo: ábrela en la lista y compártele su pase.')).toBeVisible()
   expect.soft(errores, 'sin errores de página').toEqual([])
 })
 
