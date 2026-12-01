@@ -113,6 +113,20 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-01 · Daniel + IA · Las pruebas de Mary en BLOKY, primera tanda (T-171, RN-402)
+
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `61c4182`; BLOKY Dev `751576f.bloky-61c4182`), una por una y vistas en el
+  navegador en «Pruebas IDIKY»: (1) el resumen del horario del colaborador muestra las **horas de cada día** —mostraba la
+  hora de entrada y se leía como horas trabajadas—; (2) en el panel del colaborador, celular y documento se reparten el
+  ancho y el personaje es más pequeño; (3) las capas del mapa quedan encerradas en el mapa (`isolation`) y no tapan la
+  ventana Construye; (4) en Construye, un selector «Los N pisos iguales / Solo piso N» deja cambiar un solo piso; (5) en
+  Ubicación, con la ubicación guardada el pin queda clavado y se mueve solo con «Mover el pin»; (6) **RN-402**: «Otro
+  cargo» lleva el nombre del oficio (`cargoNombre`, hasta 40 letras; sigue sin rol).
+- **Qué sigue** (T-171): tope de caracteres de los comunicados, Recepción en Construye, varias zonas por piso, calendario
+  con avisos, y en BOB los servicios del edificio y el celular repetido. Mary respondió la propuesta de Justo (de acuerdo
+  con los casos A a E) y Daniel completó: invitan **todos** los familiares y el umbral es de **10 entradas**; falta que
+  Daniel aclare el pase QR sin app antes de registrarlo como regla.
+
 ### 2026-12-01 · Daniel + IA · Rangos nuevos para Mary (T-55)
 
 - **Qué se hizo:** Mary pidió números porque los suyos se agotaron (RN-239, CU-R-49, CU-A-39, T-59) y tiene 39 reglas
