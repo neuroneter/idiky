@@ -162,6 +162,9 @@ export function AsambleaDetallePage() {
     )
   }
 
+  // Los puntos con la votación abierta: van de primero, en «Ahora se vota».
+  const enVotacion = asamblea.ordenDelDia.filter((p) => p.seVota && sel.votacionDePunto(bd, p.id)?.estado === 'abierta')
+
   async function votar(votacion: Votacion, opcionId: string) {
     if (!unidad) return
     await ejecutar(
@@ -235,7 +238,22 @@ export function AsambleaDetallePage() {
             punto necesita el 70 % del edificio cambia cómo se lee la papeleta:
             es la diferencia entre «opino» y «esto no va a pasar sin más gente».
             La Ley 675 se verificó el 2026-09-10 (arts. 45 y 46). */}
-        <div className="fila fila-inicio" style={{ marginBottom: 'var(--e3)' }}>
+        {/* Mary, 2026-12-01 — Lo esencial en una línea; la explicación legal, plegada en «¿Por qué?»:
+            en el celular, los párrafos de la ley tapaban el botón de votar. */}
+        <p className="subtitulo" style={{ margin: '0 0 var(--e2)' }}>
+          Se aprueba con{' '}
+          <strong>
+            {mayoria === 'simple'
+              ? 'más de la mitad de lo presente en la asamblea'
+              : mayoria === 'calificada'
+                ? 'el 70 % de todo el edificio'
+                : 'todo el edificio a favor'}
+          </strong>
+          . {porUnidad ? 'Cada unidad vale un voto.' : 'Cada voto pesa el coeficiente de la unidad.'}
+        </p>
+        <details className="por-que" style={{ marginBottom: 'var(--e3)' }}>
+          <summary>¿Por qué?</summary>
+        <div className="fila fila-inicio" style={{ margin: 'var(--e2) 0' }}>
           <span className="subtitulo">
             {definicionMayoria(mayoria).nombre}
           </span>
@@ -260,6 +278,7 @@ export function AsambleaDetallePage() {
               ? 'Decisión económica: el voto de cada unidad pesa su coeficiente (Ley 675 de 2001, art. 37).'
               : 'Decisión no económica en un edificio que, por su reglamento, vota por coeficiente.'}
         </p>
+        </details>
 
         {/* RN-94 — **Antes que cualquier otra cosa.** Que la decisión no quepa
             en esta reunión no es un detalle del reglamento: lo que se votara
@@ -610,6 +629,16 @@ export function AsambleaDetallePage() {
         </div>
       )}
 
+      {/* Mary, 2026-12-01 — **Ahora se vota**, justo después de registrar la llegada (sin ella no se vota,
+          PN-30): en el celular, el punto abierto quedaba cuatro pantallas más abajo. Aquí va la votación completa; en el orden del día, ese punto lo remite aquí. */}
+      {enVotacion.map((punto) => (
+        <div key={punto.id} className="tarjeta tarjeta--ahora-se-vota" aria-label="Ahora se vota">
+          <span className="ahora-se-vota__titulo">Ahora se vota · punto {punto.orden}</span>
+          <strong style={{ display: 'block', margin: 'var(--e1) 0 var(--e2)' }}>{punto.titulo}</strong>
+          {bloqueVotacion(punto)}
+        </div>
+      ))}
+
       {/* CU-R-23 — Dar poder desde la app. Aparece antes del orden del día
           porque es una decisión sobre **si vas o no vas**: quien la toma, la
           toma antes de leer los puntos, no después. */}
@@ -913,7 +942,11 @@ export function AsambleaDetallePage() {
             {punto.seVota && (
               <>
                 <div className="separador" />
-                {bloqueVotacion(punto)}
+                {enVotacion.some((p) => p.id === punto.id) ? (
+                  <p className="subtitulo">Se está votando: está arriba, en «Ahora se vota».</p>
+                ) : (
+                  bloqueVotacion(punto)
+                )}
                 {/* PN-28 — Si fue una elección: quiénes quedaron. */}
                 <ElegidosDelPunto asamblea={asamblea} punto={punto} modo="residente" />
               </>

@@ -109,6 +109,8 @@ test('la propietaria ve cómo se cuenta cada punto y los votos por unidad (RN-21
   await page.reload()
   await entrarComo(page, /Maria Camila Restrepo/)
   await page.goto(`/#/app/asambleas/${ASAMBLEA}`)
+  // La explicación legal está plegada en «¿Por qué?» (Mary, 2026-12-01).
+  for (const resumen of await page.getByText('¿Por qué?').all()) await resumen.click()
   await expect(page.getByText(/Decisión no económica: cada unidad vale un voto/)).toBeVisible()
   await expect(page.getByText(/Decisión económica: el voto de cada unidad pesa su coeficiente/).first()).toBeVisible()
   await expect(page.getByText('3 votos', { exact: true })).toBeVisible()

@@ -191,6 +191,20 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-01 · Mary + IA (Claude) · La app del residente, revisada en el celular
+
+Se recorrieron las 30 pantallas de ALICE (maqueta) como Maria Camila, a 390 px de ancho.
+
+- **Corregido:** el campo «Hasta» del estado de cuenta se salía de la pantalla (`.fila-campos` con
+  `minmax(0, 1fr)` en `estilos/base.css`), y la asamblea le mostraba al propietario un código interno, «(RN-92)».
+- **«Ahora se vota»** (`features/residente/AsambleaDetallePage.tsx`): el punto con la votación abierta va justo
+  después de registrar la llegada, con la votación completa; en el orden del día, ese punto remite allá.
+- **La explicación legal, plegada**: cada punto dice en una línea con qué se aprueba y cómo se cuenta; los
+  artículos de la ley, en «¿Por qué?».
+- **Lo que se toca mide al menos 40 px** en el celular (botones pequeños, filtros, «Ver…» de cada sección).
+- **Dar poder desde el inicio**: «Vive contigo» o «Se lo diste la vez pasada», debajo del nombre.
+- 165 pruebas pasan.
+
 ### 2026-12-01 · Mary + IA (Claude) · Portería: Residentes y Objetos perdidos (PN-38, PN-39)
 
 - **Corregido:** en «Residentes», quien no era propietario ni arrendatario salía como «Residente temporal»
