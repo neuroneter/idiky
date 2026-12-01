@@ -456,6 +456,11 @@ mantenimiento y jardinería → Mantenimiento; administración y secretaría →
 > el propietario** (`403 solo_propietario`). Para cambiarla: **`PUT …/unidades/:unidadId/residencias/:rid/marca`**
 > `{ marca }` → `{ residencias }` (pide `mi_unidad: editar`; a un propietario o a un arrendatario, solo el propietario).
 >
+> **RN-403 (2026-12-01), los dúplex.** Cada entrada de `unidades` trae además **`piso`** (el de la entrada principal),
+> **`otrosPisos`** (`[]` si es de un solo piso; `[6]` en un dúplex del piso 5) y **`otraEntrada`** (`null`, o el piso de su
+> segunda puerta). Es para mostrarle al propietario su unidad —«Dúplex · pisos 5 y 6 · también entra por el piso 6»—: no
+> cambia nada de cartera, coeficiente ni voto, y la app no lo edita (lo corrige la administración en BLOKY).
+>
 > **RN-401 (2026-11-28), la Inmobiliaria y el Operador.** **`POST …/unidades/:unidadId/encargados`**
 > `{ rol: "inmobiliaria" | "operador", nombre, celular, paisCelular?, tipoDocumento, numeroDocumento, paisDocumento?, aceptarCelularRegistrado? }`
 > → `201 { residencias, yaExistia }`. **Solo el propietario** (`403 solo_propietario`); mismos errores que al agregar a

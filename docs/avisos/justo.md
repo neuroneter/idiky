@@ -9,6 +9,18 @@
 
 ---
 
+
+## Los dúplex: un dato nuevo en «mis unidades» — ⏳ para mostrar en ALICE (2026-12-01)
+
+Mary reportó los apartamentos dúplex (ocupan dos o más pisos) y Daniel lo definió como **RN-403**. Ya está en el
+middleware y en BLOKY Dev. Para ALICE:
+
+- Cada unidad de «mis unidades» trae ahora `piso`, `otrosPisos` y `otraEntrada` (`docs/20` §5). Los campos son nuevos:
+  **nada de lo que ya usas cambia**.
+- Daniel pide que **el propietario lo entienda**: si `otrosPisos` no está vacío, muestra algo como «Dúplex · pisos 5 y 6»
+  y, si `otraEntrada` viene, «también entra por el piso 6».
+- Es solo información: no afecta cartera, coeficiente ni voto, y ALICE no lo edita.
+
 ## 1. Las personas ya no viven en BOB — ✅ hecho (2026-10-21)
 
 **Qué se decidió:** [ADR-0025](../adr/0025-directorio-unico-y-mapa-de-ubicaciones.md). Todas las

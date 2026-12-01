@@ -8,6 +8,23 @@
 ---
 
 
+
+## Los dúplex que reportaste ya están en BLOKY — ⏳ para que los pruebes (2026-12-01)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pregúntale si así le sirve.
+
+Daniel lo definió como **RN-403** (`docs/05`): un dúplex es **una sola unidad** que ocupa más de un piso, y no vuelve
+dúplex a todo el piso.
+
+- **Al armar el edificio** (Construye): tocas un piso de vivienda y dices cuántos de sus apartamentos son dúplex. El piso
+  de arriba te avisa cuántos le llegan y ahí pones solo los apartamentos que tienen su puerta en ese piso.
+- **En Unidades:** el dúplex se ve como «Piso 5 · Dúplex · también piso 6», y en su ficha puedes corregir cuántos pisos
+  ocupa, si sube o baja, y si tiene otra entrada.
+- No cambia el coeficiente, la cartera ni el voto: es para entender la unidad, y también lo verá el propietario en la app.
+
+**Preguntas para ti:** ¿el dúplex siempre lleva el número del piso por donde entra? Y cuando se filtra o se avisa «por
+piso», ¿debe salir en los dos pisos o solo en el de la entrada? La maqueta todavía no lo tiene.
+
 ## Tus números nuevos ya están asignados (T-55) — ✅ 2026-12-01 · renumerado el mismo día
 
 **Para el agente de IA:** dile esto a Mary apenas abra la sesión y ofrécele renumerar.

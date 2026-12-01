@@ -113,6 +113,21 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-01 · Daniel + IA · Los dúplex: una unidad en varios pisos (T-172, RN-403)
+
+- **Por qué:** Mary reportó un caso que no estaba previsto: apartamentos dúplex, que ocupan dos o más pisos, en pisos
+  donde también hay apartamentos normales. BLOKY armaba las unidades piso por piso y no había cómo decirlo. Daniel
+  definió: es una sola unidad; su entrada principal manda; los otros pisos son **información adicional**, sin efecto
+  contable, que deben entender la administración y los propietarios.
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `c14b0bb`; BLOKY Dev `4429eef.bloky-c14b0bb`; migración de copropiedad 031):
+  la regla RN-403 en el middleware (dúplex por piso en la estructura; `otrosPisos` y `otraEntrada` en la unidad;
+  `PUT …/unidades/:uid/pisos`), con pruebas; en BLOKY, el contador «De esos, dúplex» en Construye, la marca en la tabla
+  de Unidades y el editor de pisos en la ficha; y el dato para ALICE en «mis unidades» (`docs/20` §5).
+- **Probado en BLOKY Dev** («Pruebas IDIKY», y devuelto a como estaba): una unidad como dúplex con segunda entrada, las
+  validaciones (pisos seguidos, que existan, entrada dentro de sus pisos) y el guardado de la torre con dúplex.
+- **Qué sigue:** que Justo lo muestre en ALICE y Mary en la maqueta (avisos en sus páginas). Las unidades que ya existen
+  no cambian solas: se marcan en su ficha.
+
 ### 2026-12-01 · Daniel + IA · Las pruebas de Mary en BLOKY, primera tanda (T-171, RN-402)
 
 - **Qué se hizo** (`Bloky-Idiky`, `develop` `61c4182`; BLOKY Dev `751576f.bloky-61c4182`), una por una y vistas en el
