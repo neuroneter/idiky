@@ -218,7 +218,7 @@ avisos (§7).
 
 ### 2026-12-01 · Mary · Se retira el chat entre residentes
 
-Mary: *«no quiero el chat»*. El chat entre residentes, que había entrado a la primera versión el 2026-11-23
+Mary: *«no quiero el chat… son incontrolables»*. El chat entre residentes, que había entrado a la primera versión el 2026-11-23
 (`docs/12` §2), **no se construye**. Actualizados `docs/12`, `docs/22`, el tablero y su página de avisos.
 
 ### 2026-12-01 · Mary + IA (Claude) · Todos los familiares invitan (RN-489, decisión 19)
