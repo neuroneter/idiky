@@ -134,7 +134,8 @@ Lo que pediste en su página de avisos, ya en su tabla (`docs/recursos/roles-de-
   **visitante de varios días es Residente Temporal** y lo crea el propietario, o el arrendatario si la unidad está
   arrendada (decisión 24); **Apoderado** (aviso 3 de Mary, sobre tu RN-365): *«pueden ser apoderados
   residentes y no residentes»* — no se restringe a residentes del mismo edificio; se mantienen el externo (RN-30) y el
-  de otra copropiedad (RN-217) (decisión 27). (4) la **inmobiliaria o el
+  de otra copropiedad (RN-217) (decisión 27). **Varios propietarios** (aviso 5 de Mary): vota **cualquiera** de ellos y cuenta
+  **el primer voto** de la unidad; no hay propietario principal (decisión 28). (4) la **inmobiliaria o el
   operador entran como visitantes** si la unidad está arrendada o alquilada, y **con su propio pase** si está
   desocupada (decisión 25).
 
