@@ -33,8 +33,9 @@ tiene cuenta) y la decisión 10 de Mary (el empleado del hogar sale del Familiar
 - **Arriendo:** si el Propietario sigue **viendo** los visitantes de su unidad arrendada, y qué pasa con los visitantes
   que él creó antes de arrendar.
 
-**Estado:** nada de esto está construido en el middleware ni en BLOKY. Lo único hecho es la maqueta de Mary para la
-decisión 19. Se construye cuando Daniel lo pida.
+**Estado (2026-12-01):** la **2** ya está en el middleware y en BLOKY Dev (T-173, RN-489): el familiar mayor de edad
+invita por un día. La 1, la 3, la 4 y la 5 **no están construidas**: se hacen cuando Daniel lo pida y esté definido lo de
+arriba.
 
 ---
 

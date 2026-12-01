@@ -456,6 +456,13 @@ mantenimiento y jardinería → Mantenimiento; administración y secretaría →
 > el propietario** (`403 solo_propietario`). Para cambiarla: **`PUT …/unidades/:unidadId/residencias/:rid/marca`**
 > `{ marca }` → `{ residencias }` (pide `mi_unidad: editar`; a un propietario o a un arrendatario, solo el propietario).
 >
+> **RN-489 (2026-12-01), todos los familiares invitan.** El `familiar` trae ahora `visitantes: ["ver","crear","eliminar"]`
+> en sus permisos: ALICE le muestra «Invitar» igual que al propietario. Si en esa unidad es **solo** familiar, el
+> middleware le pone dos límites en `POST …/invitados` y responde **`403 familiar_no_invita`** con el `mensaje` listo para
+> mostrar: debe ser **mayor de edad** (según la fecha de nacimiento de su perfil; sin fecha tampoco invita) y la visita es
+> de **un día** (`desde` = `hasta`). Retirar (`…/residencias/:rid/finalizar`) solo la invitación que él creó: la de otro
+> responde **`403 solo_quien_invito`**. No bloquea ni desbloquea (`403 sin_permiso`). **No hay facultad por persona.**
+>
 > **RN-403 (2026-12-01), los dúplex.** Cada entrada de `unidades` trae además **`piso`** (el de la entrada principal),
 > **`otrosPisos`** (`[]` si es de un solo piso; `[6]` en un dúplex del piso 5) y **`otraEntrada`** (`null`, o el piso de su
 > segunda puerta). Es para mostrarle al propietario su unidad —«Dúplex · pisos 5 y 6 · también entra por el piso 6»—: no

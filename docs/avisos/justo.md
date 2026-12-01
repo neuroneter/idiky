@@ -386,6 +386,16 @@ a la propuesta de Justo (`propuesta-justo-facultades-y-visitantes.md`).
 **Para Justo:** si ALICE muestra al residente la correspondencia, ahora puede decir **quién de la unidad**
 se llevó el paquete (`recibidoPorPersonaId`). Coordina con Daniel cuándo llega al middleware.
 
+## Los familiares ya invitan en el middleware — ⏳ para mostrar en ALICE (2026-12-01)
+
+De tu propuesta, lo primero que quedó construido (T-173, RN-489; BLOKY Dev):
+
+- El `familiar` recibe `visitantes: ver, crear, eliminar`: muéstrale «Invitar».
+- Límites que pone el middleware cuando en la unidad es solo familiar: **mayor de edad** y visita de **un día**. Si no,
+  `403 familiar_no_invita` con el mensaje para mostrar. Retira solo la invitación que él creó (`403 solo_quien_invito`).
+- Contrato en `docs/20` §5. Lo demás de la propuesta (arriendo, pase QR sin app, empleado del hogar) **sigue sin
+  construir**.
+
 ## 14d–e. Paquete para Mary/Daniel: facultades, arriendo, pase QR, empleado — ✅ respondido (2026-12-01)
 
 > **Respuesta (2026-12-01):** aceptadas las cinco, con un ajuste. **(1)** Con arriendo vigente opera el arrendatario.

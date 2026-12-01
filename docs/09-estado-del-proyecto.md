@@ -113,6 +113,17 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-01 · Daniel + IA · Todos los familiares invitan, en el middleware (T-173, RN-489)
+
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `da1f41c`; BLOKY Dev `9778473.bloky-da1f41c`; migración común 025): el Familiar
+  o acompañante pasa de solo ver los visitantes a **crearlos y retirar los suyos**. Quien en la unidad es solo familiar
+  invita si es **mayor de edad** (fecha de nacimiento de su perfil) y por **un día**; retira solo lo que él creó. Reemplaza
+  esa parte de RN-399 (decisión 18). Sin facultad por persona: lo da el rol.
+- **Comprobado:** pruebas del middleware en verde, con un caso nuevo; en la base de Dev el familiar quedó con
+  `visitantes: ver, crear, eliminar`. **No se probó de punta a punta** con un familiar real entrando por ALICE: en Dev no
+  hay uno de pruebas y no se crean personas con celulares reales.
+- **Qué sigue:** que ALICE le muestre «Invitar» al familiar (aviso a Justo, contrato en `docs/20` §5).
+
 ### 2026-12-01 · Mary + Daniel · Respondida la propuesta de Justo (facultades, arriendo, pase QR, empleado)
 
 - **Qué se decidió** (detalle en `docs/avisos/propuesta-justo-facultades-y-visitantes.md`): con arriendo vigente opera el
