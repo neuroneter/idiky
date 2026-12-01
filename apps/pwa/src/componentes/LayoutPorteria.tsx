@@ -28,31 +28,36 @@ import { AvisoGlobal } from './Aviso'
 const SECCIONES: Array<{
   ruta: string
   texto: string
+  /** PN-39 — El nombre corto, para que en el celular quepan las cinco (Mary, 2026-12-01). */
+  corto: string
   icono: NombreIcono
   permiso: string
   exacta?: boolean
 }> = [
-  { ruta: '/porteria', texto: 'El turno', icono: 'tablero', permiso: 'correspondencia', exacta: true },
+  { ruta: '/porteria', texto: 'El turno', corto: 'Turno', icono: 'tablero', permiso: 'correspondencia', exacta: true },
   {
     ruta: '/porteria/visitantes',
     texto: 'Visitantes',
+    corto: 'Visitantes',
     icono: 'visitantes',
     permiso: 'visitantes:validar',
   },
   {
     ruta: '/porteria/residentes',
     texto: 'Residentes',
+    corto: 'Residentes',
     icono: 'personas',
     permiso: 'residentes:reconocer',
   },
   {
     ruta: '/porteria/correspondencia',
     texto: 'Correspondencia',
+    corto: 'Paquetes',
     icono: 'correspondencia',
     permiso: 'correspondencia',
   },
   // CU-R-49 — Los objetos encontrados, con el mismo permiso que la correspondencia.
-  { ruta: '/porteria/objetos', texto: 'Objetos perdidos', icono: 'buscar', permiso: 'correspondencia' },
+  { ruta: '/porteria/objetos', texto: 'Objetos perdidos', corto: 'Objetos', icono: 'buscar', permiso: 'correspondencia' },
 ]
 
 const TITULOS: Record<string, string> = {
@@ -82,7 +87,7 @@ export function LayoutPorteria() {
           <span className="lateral__marca-sub">{copropiedad?.nombre}</span>
         </div>
 
-        <nav className="lateral__nav">
+        <nav className="lateral__nav lateral__nav--porteria">
           {secciones.map((seccion) => (
             <NavLink
               key={seccion.ruta}
@@ -91,7 +96,8 @@ export function LayoutPorteria() {
               className={({ isActive }) => `lateral__enlace${isActive ? ' activo' : ''}`}
             >
               <Icono nombre={seccion.icono} />
-              <span>{seccion.texto}</span>
+              <span className="lateral__texto-largo">{seccion.texto}</span>
+              <span className="lateral__texto-corto">{seccion.corto}</span>
             </NavLink>
           ))}
         </nav>

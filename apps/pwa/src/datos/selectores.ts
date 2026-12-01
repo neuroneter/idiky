@@ -513,8 +513,8 @@ export function minutaDeTurno(bd: BaseDatos, turno: { id: string; copropiedadId:
     if (o.copropiedadId !== turno.copropiedadId) continue
     if (enTurno(o.encontradoEn, turno)) lineas.push({ en: o.encontradoEn, tipo: 'objeto', texto: `Se recibió: ${o.descripcion} (en ${o.lugar.toLowerCase()})` })
     if (o.entrega && enTurno(o.entrega.en, turno)) {
-      const quien = persona(bd, o.entrega.personaId)
-      lineas.push({ en: o.entrega.en, tipo: 'objeto', texto: `Se entregó ${o.descripcion} a ${quien ? nombreCompleto(quien) : 'su dueño'}` })
+      const quien = o.entrega.personaId ? persona(bd, o.entrega.personaId) : undefined
+      lineas.push({ en: o.entrega.en, tipo: 'objeto', texto: `Se entregó ${o.descripcion} a ${quien ? nombreCompleto(quien) : o.entrega.nombre ? `${o.entrega.nombre} (${o.entrega.documento})` : 'su dueño'}` })
     }
     if (o.baja && enTurno(o.baja.en, turno)) lineas.push({ en: o.baja.en, tipo: 'objeto', texto: `Se dio de baja ${o.descripcion}: ${o.baja.motivo}` })
   }

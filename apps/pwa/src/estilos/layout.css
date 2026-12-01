@@ -342,6 +342,34 @@
   }
 }
 
+/* PN-39 — En el celular, el menú de la portería muestra las cinco secciones a la vez, con el ícono
+   encima de un nombre corto: nada queda escondido a la derecha (Mary, 2026-12-01). */
+.lateral__texto-corto {
+  display: none;
+}
+@media (max-width: 860px) {
+  .lateral__nav--porteria {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    overflow-x: visible;
+    gap: var(--e1);
+  }
+  .lateral__nav--porteria .lateral__enlace {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: var(--e2) 2px;
+    font-size: var(--texto-xs);
+    text-align: center;
+  }
+  .lateral__nav--porteria .lateral__texto-largo {
+    display: none;
+  }
+  .lateral__nav--porteria .lateral__texto-corto {
+    display: inline;
+  }
+}
+
 /* ==================================================== Pantalla de acceso */
 /* La puerta lleva el degradado de la marca, igual que la app por dentro: es la
    primera pantalla que ve alguien y la unica oportunidad de que la marca se vea
@@ -1255,4 +1283,12 @@
   width: 3px;
   background: #ffd166;
   border-radius: 2px;
+}
+
+/* PN-39 — Los vehículos y las mascotas de la unidad, en la tarjeta del residente de la portería. */
+.rostro__extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1);
+  margin-top: var(--e1);
 }

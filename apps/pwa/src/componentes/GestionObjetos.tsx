@@ -32,12 +32,29 @@ export function GestionObjetos() {
   const [foto, setFoto] = useState<string | null>(null)
   const [dandoDeBaja, setDandoDeBaja] = useState<string | null>(null)
   const [motivo, setMotivo] = useState('')
+  // PN-38 — Entregar a quien lo reclama en persona: alguien del edificio u otra persona.
+  const [entregando, setEntregando] = useState<string | null>(null)
+  const [quien, setQuien] = useState('')
+  const [otroNombre, setOtroNombre] = useState('')
+  const [otroDocumento, setOtroDocumento] = useState('')
   if (!sesion) return null
   const hoy = hoyISO()
   const objetos = (bd.objetosEncontrados ?? []).filter((o) => o.copropiedadId === sesion.copropiedadId)
   const pendientes = objetos.filter(objetoPendiente)
   const cerrados = objetos.filter((o) => !objetoPendiente(o)).slice(0, 8)
   const invalido = motivoObjetoInvalido({ descripcion, lugar })
+  // Las personas del edificio, por unidad, para escoger a quién se entrega.
+  const delEdificio = sel
+    .unidadesDe(bd, sesion.copropiedadId)
+    .flatMap((u) =>
+      sel.residenciasDeUnidad(bd, u.id).map((r) => ({ valor: r.personaId, texto: `${sel.nombreCompleto(sel.persona(bd, r.personaId))} · ${etiquetaUnidad(u)}` })),
+    )
+  function cerrarEntrega() {
+    setEntregando(null)
+    setQuien('')
+    setOtroNombre('')
+    setOtroDocumento('')
+  }
 
   return (
     <div className="pila">
@@ -111,6 +128,60 @@ export function GestionObjetos() {
                 </div>
               )
             })}
+            {/* PN-38 — Lo reclaman en persona en la portería. */}
+            {entregando !== o.id ? (
+              <button className="boton boton--pequeno" style={{ alignSelf: 'flex-start' }} onClick={() => setEntregando(o.id)}>
+                Lo reclaman en persona
+              </button>
+            ) : (
+              <div className="tarjeta tarjeta--plana columna" style={{ gap: 'var(--e2)' }}>
+                <div className="campo" style={{ marginBottom: 0 }}>
+                  <label htmlFor={`quien-${o.id}`}>¿A quién se lo entregas?</label>
+                  <select id={`quien-${o.id}`} value={quien} onChange={(e) => setQuien(e.target.value)}>
+                    <option value="">Escoge…</option>
+                    {delEdificio.map((p) => (
+                      <option key={p.valor} value={p.valor}>{p.texto}</option>
+                    ))}
+                    <option value="otra">Otra persona (no vive aquí)</option>
+                  </select>
+                </div>
+                {quien === 'otra' && (
+                  <div className="fila-campos">
+                    <div className="campo">
+                      <label htmlFor={`otro-nombre-${o.id}`}>Nombre</label>
+                      <input id={`otro-nombre-${o.id}`} value={otroNombre} onChange={(e) => setOtroNombre(e.target.value)} />
+                    </div>
+                    <div className="campo">
+                      <label htmlFor={`otro-documento-${o.id}`}>Documento</label>
+                      <input id={`otro-documento-${o.id}`} value={otroDocumento} onChange={(e) => setOtroDocumento(e.target.value)} />
+                    </div>
+                  </div>
+                )}
+                <div className="grupo-botones">
+                  <button
+                    className="boton boton--primario boton--pequeno"
+                    disabled={cargando || !quien}
+                    onClick={async () => {
+                      const hecho = await ejecutar(
+                        (base) =>
+                          entregarObjeto(base, {
+                            objetoId: o.id,
+                            personaId: sesion.personaId,
+                            ...(quien === 'otra' ? { otraPersona: { nombre: otroNombre, documento: otroDocumento } } : { entregadoA: quien }),
+                          }),
+                        'Objeto entregado. Queda en la minuta.',
+                      )
+                      if (hecho) cerrarEntrega()
+                    }}
+                  >
+                    Entregar
+                  </button>
+                  <button className="boton boton--pequeno" onClick={cerrarEntrega}>
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            )}
             {puedeBaja && dandoDeBaja !== o.id && (
               <button className="boton boton--pequeno" style={{ alignSelf: 'flex-start' }} onClick={() => setDandoDeBaja(o.id)}>
                 Dar de baja
@@ -145,7 +216,7 @@ export function GestionObjetos() {
             <p key={o.id} className="subtitulo">
               {o.descripcion} ·{' '}
               {o.entrega
-                ? `Entregado a ${sel.nombreCompleto(sel.persona(bd, o.entrega.personaId))}`
+                ? `Entregado a ${o.entrega.personaId ? sel.nombreCompleto(sel.persona(bd, o.entrega.personaId)) : `${o.entrega.nombre} (${o.entrega.documento})`}`
                 : `${TEXTO_ESTADO_OBJETO[estadoObjeto(o)]}${o.baja ? `: ${o.baja.motivo}` : ''}`}
             </p>
           ))}

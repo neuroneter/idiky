@@ -2446,7 +2446,11 @@ export interface ObjetoEncontrado {
   encontradoEn: FechaHoraISO
   registradoPor: string
   reclamos: ReclamoObjeto[]
-  entrega?: { personaId: string; por: string; en: FechaHoraISO }
+  /**
+   * A quién se entregó. `personaId` si es alguien del edificio; si no (PN-38: lo reclama en persona alguien
+   * de afuera), `nombre` y `documento`.
+   */
+  entrega?: { personaId?: string; nombre?: string; documento?: string; por: string; en: FechaHoraISO }
   baja?: { motivo: string; por: string; en: FechaHoraISO }
 }
 

@@ -191,6 +191,16 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-01 · Mary + IA (Claude) · Portería: Residentes y Objetos perdidos (PN-38, PN-39)
+
+- **Corregido:** en «Residentes», quien no era propietario ni arrendatario salía como «Residente temporal»
+  (el familiar, por ejemplo). Ahora dice quién es y su marca (`features/porteria/ResidentesPage.tsx`).
+- **PN-38:** el objeto perdido se entrega a quien lo reclama en persona: alguien del edificio u otra persona
+  con nombre y documento (`componentes/GestionObjetos.tsx`).
+- **PN-39:** en «Residentes», el carro y la mascota de cada unidad, y búsqueda por placa; en el celular, el menú
+  de la portería muestra las cinco secciones (`componentes/LayoutPorteria.tsx`).
+- 163 pruebas pasan.
+
 ### 2026-12-01 · Mary + IA (Claude) · Proyectar la asamblea en el salón (PN-37)
 
 - **«Proyectar en el salón»**, en el detalle de la asamblea, abre en otra ventana la pantalla para el video beam
