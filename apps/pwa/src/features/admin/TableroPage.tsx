@@ -53,7 +53,7 @@ export function TableroPage() {
   const { bd } = useDatos()
   const { sesion } = useSesion()
   if (!sesion) return null
-  // PN-29 — El tablero completo (cartera, ocupación, lo que espera) es del Administrador y el
+  // RN-478 — El tablero completo (cartera, ocupación, lo que espera) es del Administrador y el
   // Delegado; los demás cargos ven el suyo.
   if (!esAdministracionPlena(sel.usuarioDeSesion(bd, sesion))) return <TableroDelCargo />
 

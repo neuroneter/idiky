@@ -1,5 +1,5 @@
 /**
- * CU-R-47 — Calificar la atención de una PQRS (PN-15).
+ * CU-R-47 — Calificar la atención de una PQRS (RN-464).
  * Doc: docs/casos-de-uso/residente.md#cu-r-47
  *
  * Cuando la administración la resuelve: «¿Cómo te atendimos?», de 1 a 5, con un

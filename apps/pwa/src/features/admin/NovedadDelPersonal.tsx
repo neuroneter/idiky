@@ -1,5 +1,5 @@
 /**
- * PN-32 — Aseo, Mantenimiento y el Piscinero registran sus novedades en la minuta del edificio
+ * RN-481 — Aseo, Mantenimiento y el Piscinero registran sus novedades en la minuta del edificio
  * (CU-P-02; Mary, 2026-11-27). Doc: docs/casos-de-uso/administrador.md#cu-a-09
  *
  * Pensado para el celular: el personal camina el edificio, no está en un escritorio. Qué pasó, dónde y
@@ -86,7 +86,7 @@ export function RegistrarNovedadDelPersonal() {
   )
 }
 
-/** PN-32 — Las novedades del personal, para la administración y para quien las registró. */
+/** RN-481 — Las novedades del personal, para la administración y para quien las registró. */
 export function NovedadesDelPersonal({ soloMias = false }: { soloMias?: boolean }) {
   const { bd } = useDatos()
   const { sesion } = useSesion()

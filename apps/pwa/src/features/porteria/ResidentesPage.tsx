@@ -67,7 +67,7 @@ export function ResidentesPage() {
         // Solo el rostro. La foto del documento no se pasa a esta pantalla ni
         // por descuido: lo que no llega aquí no se puede mostrar aquí.
         rostro: registro?.fotoPersona?.imagen,
-        // PN-39 — Los vehículos y las mascotas de su unidad (Mary, 2026-12-01): la portería los ve (permisos).
+        // RN-488 — Los vehículos y las mascotas de su unidad (Mary, 2026-12-01): la portería los ve (permisos).
         vehiculos: sel.vehiculosDeUnidad(bd, residencia.unidadId),
         mascotas: sel.mascotasDeUnidad(bd, residencia.unidadId),
       }
@@ -80,7 +80,7 @@ export function ResidentesPage() {
         (fila) =>
           fila.nombre.toLowerCase().includes(texto) ||
           (fila.unidad && etiquetaUnidad(fila.unidad).toLowerCase().includes(texto)) ||
-          // PN-39 — También por la placa: «KHT482» o «kht 482».
+          // RN-488 — También por la placa: «KHT482» o «kht 482».
           fila.vehiculos.some((v) => v.placa && v.placa.toLowerCase().replace(/\s|-/g, '').includes(texto.replace(/\s|-/g, ''))),
       )
     : gente
@@ -123,7 +123,7 @@ export function ResidentesPage() {
                 <span className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>
                   {fila.etiqueta}
                 </span>
-                {/* PN-39 — Lo de su unidad: para reconocer el carro o la mascota en la entrada. */}
+                {/* RN-488 — Lo de su unidad: para reconocer el carro o la mascota en la entrada. */}
                 {(fila.vehiculos.length > 0 || fila.mascotas.length > 0) && (
                   <span className="rostro__extras">
                     {fila.vehiculos.map((v) => (

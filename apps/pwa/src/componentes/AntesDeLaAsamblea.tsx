@@ -1,5 +1,5 @@
 /**
- * PN-24 — Antes de la asamblea: los documentos para leer y las preguntas de los
+ * RN-473 — Antes de la asamblea: los documentos para leer y las preguntas de los
  * propietarios (CU-A-12, CU-R-20; Mary, 2026-11-23).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-12 · docs/casos-de-uso/residente.md#cu-r-20
  *

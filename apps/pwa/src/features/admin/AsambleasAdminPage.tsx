@@ -148,13 +148,13 @@ export function AsambleasAdminPage() {
         </button>
       </div>
 
-      {/* PN-26 — Las fechas de la ley para la ordinaria que viene. */}
+      {/* RN-475 — Las fechas de la ley para la ordinaria que viene. */}
       <CalendarioOrdinaria />
 
-      {/* PN-27 — Si salen recordatorios a los propietarios, y cuándo. */}
+      {/* RN-476 — Si salen recordatorios a los propietarios, y cuándo. */}
       <RecordatoriosAsambleaTarjeta />
 
-      {/* PN-28 — Quién está hoy en el consejo, el comité y la revisoría fiscal. */}
+      {/* RN-477 — Quién está hoy en el consejo, el comité y la revisoría fiscal. */}
       <CargosVigentes modo="admin" />
 
       {/* RN-211 — Cómo se cuentan los votos en este edificio. Va arriba porque
@@ -541,7 +541,7 @@ function DetalleAsamblea({
 
   return (
     <Modal titulo={asamblea.titulo} descripcion={asamblea.citacion} onCerrar={alCerrar}>
-      {/* PN-37 — Para el video beam del salón: se abre en otra ventana y se actualiza sola. */}
+      {/* RN-486 — Para el video beam del salón: se abre en otra ventana y se actualiza sola. */}
       {(asamblea.estado === 'convocada' || asamblea.estado === 'instalada') && (
         <a
           href={`#/proyectar/${asamblea.id}`}
@@ -640,9 +640,9 @@ function DetalleAsamblea({
           </span>
         </div>
       )}
-      {/* PN-27 — Los recordatorios de esta asamblea: lo que salió y lo que sigue. */}
+      {/* RN-476 — Los recordatorios de esta asamblea: lo que salió y lo que sigue. */}
       <RecordatoriosDeLaAsamblea asamblea={asamblea} />
-      {/* PN-25 — En la entrada del salón: leer el QR y la llegada queda registrada. */}
+      {/* RN-474 — En la entrada del salón: leer el QR y la llegada queda registrada. */}
       <RegistrarLlegadaQr asamblea={asamblea} />
       <div className="separador" />
       <span className="titulo-seccion">Orden del día</span>
@@ -664,18 +664,18 @@ function DetalleAsamblea({
                   {admisible.motivo}
                 </p>
               )}
-              {/* PN-23 — Si es una elección: las postulaciones, antes de preparar la votación. */}
+              {/* RN-472 — Si es una elección: las postulaciones, antes de preparar la votación. */}
               <Postulaciones asamblea={asamblea} punto={punto} modo="admin" />
               {/* CU-A-18 — La votación del punto, donde se discute. */}
               <VotacionPunto asamblea={asamblea} punto={punto} />
-              {/* PN-28 — Si fue una elección: quiénes quedaron y si aceptaron. */}
+              {/* RN-477 — Si fue una elección: quiénes quedaron y si aceptaron. */}
               <ElegidosDelPunto asamblea={asamblea} punto={punto} modo="admin" />
             </li>
           )
         })}
       </ol>
 
-      {/* PN-24 — Documentos para leer y preguntas de los propietarios, antes de la reunión. */}
+      {/* RN-473 — Documentos para leer y preguntas de los propietarios, antes de la reunión. */}
       <div className="separador" />
       <AntesDeLaAsamblea asamblea={asamblea} modo="admin" />
 
@@ -690,7 +690,7 @@ function DetalleAsamblea({
             </button>
           </div>
           <p className="subtitulo">
-            {/* PN-31 — Antes de la reunión: cuánto coeficiente ya viene asegurado con poderes. */}
+            {/* RN-480 — Antes de la reunión: cuánto coeficiente ya viene asegurado con poderes. */}
             {asamblea.estado === 'convocada' && (() => {
               const conPoder = coeficienteConPoder(bd.poderes, asamblea.id, sel.unidadesDe(bd, asamblea.copropiedadId))
               return (
@@ -1319,7 +1319,7 @@ function FormularioConvocatoria({
                 ))}
               </select>
             )}
-            {/* PN-23 — Si el punto es una elección, y de qué cargo. */}
+            {/* RN-472 — Si el punto es una elección, y de qué cargo. */}
             {punto.seVota && (
               <select
                 aria-label={`Elección del punto ${i + 1}`}
@@ -1343,7 +1343,7 @@ function FormularioConvocatoria({
                 ))}
               </select>
             )}
-            {/* PN-28 — Cuántos puestos: consejo y comité, impar de 3 o más; el revisor fiscal es uno. */}
+            {/* RN-477 — Cuántos puestos: consejo y comité, impar de 3 o más; el revisor fiscal es uno. */}
             {punto.seVota && punto.eleccion && punto.eleccion !== 'revisor_fiscal' && (
               <select
                 aria-label={`Puestos del punto ${i + 1}`}

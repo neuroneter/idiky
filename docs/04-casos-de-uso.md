@@ -26,12 +26,12 @@ y es prioritario**. Los casos de uso en **negrita** son los que el equipo pidió
 | CU-R-02 | Ver resumen de mi copropiedad (inicio) | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-02) |
 | CU-R-03 | Consultar estado de cuenta | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-03) |
 | CU-R-04 | Pagar una cuota | 1 | ✅ Demo (simulado) | [ver](./casos-de-uso/residente.md#cu-r-04) |
-| CU-R-05 | Reservar una zona común (incluye el **parqueadero de visitantes**, con la placa, PN-21) | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-05) |
+| CU-R-05 | Reservar una zona común (incluye el **parqueadero de visitantes**, con la placa, RN-470) | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-05) |
 | CU-R-06 | Cancelar una reserva | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-06) |
 | CU-R-07 | Radicar una PQRS | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-07) |
 | CU-R-08 | Seguir una PQRS radicada | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-08) |
 | CU-R-09 | Leer comunicados de la cartelera | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-09) |
-| CU-R-10 | Autorizar un visitante y generar su código | 1 | ✅ Demo (QR real y escaneable desde el 2026-11-20, PN-12) | [ver](./casos-de-uso/residente.md#cu-r-10) |
+| CU-R-10 | Autorizar un visitante y generar su código | 1 | ✅ Demo (QR real y escaneable desde el 2026-11-20, RN-461) | [ver](./casos-de-uso/residente.md#cu-r-10) |
 | CU-R-11 | Ver correspondencia pendiente | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-11) |
 | CU-R-12 | **Descargar el paz y salvo** | 1 | ✅ Demo (se emite e imprime a PDF desde el teléfono) | [ver](./casos-de-uso/residente.md#cu-r-12) |
 | CU-R-13 | **Votar en una asamblea** | 1 | ✅ Demo (mayoría y quórum citando la ley; RN-74, RN-94; vota también el apoderado por la unidad que representa) | [ver](./casos-de-uso/residente.md#cu-r-13) |
@@ -41,10 +41,10 @@ y es prioritario**. Los casos de uso en **negrita** son los que el equipo pidió
 | CU-R-17 | **Directorio de contactos útiles y emergencias** | 3 | ✅ Demo (2026-11-12: por grupos con «Llamar», las emergencias primero; los proveedores solo para administración y consejo; RN-232, RN-233) | [ver](./casos-de-uso/residente.md#cu-r-17) |
 | CU-R-18 | **Descargar el informe de estado de cuenta** | 1 | ✅ Demo (se emite con consecutivo y código, y se imprime o guarda en PDF desde la app — RN-127) | [ver](./casos-de-uso/residente.md#cu-r-18) |
 | CU-R-19 | **Consultar y descargar mis comprobantes de pago** | 1 | ✅ Demo (2026-11-10: lista de recibos de caja, hoja del recibo y descarga en PDF; también desde la consola) | [ver](./casos-de-uso/residente.md#cu-r-19) |
-| CU-R-20 | **Recibir la citación a asamblea** | 1 | ✅ Demo (ve e imprime la citación que le llegó, CU-A-12; 2026-11-23: lee los documentos y pregunta antes de la reunión, PN-24). Confirmar asistencia **no se pide** (Mary, 2026-10-12) | [ver](./casos-de-uso/residente.md#cu-r-20) |
-| CU-R-21 | **Entrar a la asamblea y marcar mi asistencia** | 1 | ✅ Demo (2026-11-23: código QR para entrar al salón, PN-25; postularse a una elección, PN-23) | [ver](./casos-de-uso/residente.md#cu-r-21) |
+| CU-R-20 | **Recibir la citación a asamblea** | 1 | ✅ Demo (ve e imprime la citación que le llegó, CU-A-12; 2026-11-23: lee los documentos y pregunta antes de la reunión, RN-473). Confirmar asistencia **no se pide** (Mary, 2026-10-12) | [ver](./casos-de-uso/residente.md#cu-r-20) |
+| CU-R-21 | **Entrar a la asamblea y marcar mi asistencia** | 1 | ✅ Demo (2026-11-23: código QR para entrar al salón, RN-474; postularse a una elección, RN-472) | [ver](./casos-de-uso/residente.md#cu-r-21) |
 | CU-R-22 | ~~Otorgar poder a otro copropietario~~ | — | ⛔ Retirado (2026-10-02, puesta al día del catálogo): lo cubren CU-R-23 —dar poder desde la app—, CU-R-31 —enviar el papel en foto— y CU-A-19 —registrarlo en papel—. Lo que dejaba abierto (tope y firma) son preguntas jurídicas de §3 bis | [ver](./casos-de-uso/residente.md#cu-r-22) |
-| CU-R-23 | **Dar poder para que otro vote por mi unidad** | 1 | ✅ Demo (2026-11-27: plazo de los poderes, RN-309; poder con un toque desde el inicio, PN-31) | [ver](./casos-de-uso/residente.md#cu-r-23) |
+| CU-R-23 | **Dar poder para que otro vote por mi unidad** | 1 | ✅ Demo (2026-11-27: plazo de los poderes, RN-309; poder con un toque desde el inicio, RN-480) | [ver](./casos-de-uso/residente.md#cu-r-23) |
 | CU-R-24 | **Consultar mi coeficiente de copropiedad** | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-24) |
 | CU-R-25 | ~~Activar mi cuenta o recuperar mi contraseña~~ | 1 | ⛔ Retirado (2026-10-01: sin clave no hay nada que activar ni recuperar; ver CU-R-01) | [ver](./casos-de-uso/residente.md#cu-r-25) |
 | CU-R-26 | **Ajustar el tamaño de la letra** | 1 | ✅ Demo · ✅ BLOKY (en la puerta, 2026-09-21) | [ver](./casos-de-uso/residente.md#cu-r-26) |
@@ -55,21 +55,21 @@ y es prioritario**. Los casos de uso en **negrita** son los que el equipo pidió
 | CU-R-31 | **Enviar el poder firmado en foto** | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-31) |
 | CU-R-32 | **Seguir el avance de los proyectos de la copropiedad** | 1 | ✅ Demo | [ver](./casos-de-uso/residente.md#cu-r-32) |
 | CU-R-33 | **Mi apartamento lo maneja una inmobiliaria** | 1 | ✅ Demo (2026-11-10: el propietario la registra con soporte y escoge si asiste a asambleas y paga la administración; la administración la revisa; RN-228, RN-229) | [ver](./casos-de-uso/residente.md#cu-r-33) |
-| CU-R-35 | **Pagar con descuento por pronto pago** | 1 | ✅ Demo (2026-11-20, PN-01) | [ver](./casos-de-uso/residente.md#cu-r-35) |
-| CU-R-36 | **Programar el pago de mi cuota** | 1 | ✅ Demo, simulado (2026-11-20, PN-02) | [ver](./casos-de-uso/residente.md#cu-r-36) |
-| CU-R-37 | **Ver las cuentas claras del edificio** | 1 | ✅ Demo (2026-11-20, PN-03) | [ver](./casos-de-uso/residente.md#cu-r-37) |
-| CU-R-38 | **Consultar los documentos del edificio** | 1 | ✅ Demo (2026-11-20, PN-04) | [ver](./casos-de-uso/residente.md#cu-r-38) |
-| CU-R-39 | **Responder las encuestas del edificio** | 1 | ✅ Demo (2026-11-20, PN-05) | [ver](./casos-de-uso/residente.md#cu-r-39) |
-| CU-R-40 | **Reportar un daño con foto** | 1 | ✅ Demo (2026-11-20, PN-06) | [ver](./casos-de-uso/residente.md#cu-r-40) |
-| CU-R-41 | **Ver el calendario del edificio** | 1 | ✅ Demo (2026-11-20, PN-07) | [ver](./casos-de-uso/residente.md#cu-r-41) |
-| CU-R-42 | **Clasificados entre vecinos** | 1 | ✅ Demo (2026-11-20, PN-08) | [ver](./casos-de-uso/residente.md#cu-r-42) |
-| CU-R-43 | **Pedir ayuda a portería desde la app** | 1 | ✅ Demo (2026-11-20, PN-09) | [ver](./casos-de-uso/residente.md#cu-r-43) |
-| CU-R-44 | **Pedir permiso para un trasteo** | 1 | ✅ Demo (2026-11-20, PN-10) | [ver](./casos-de-uso/residente.md#cu-r-44) |
-| CU-R-45 | **Pedir permiso para una obra en el apartamento** | 1 | ✅ Demo (2026-11-20, PN-11) | [ver](./casos-de-uso/residente.md#cu-r-45) |
-| CU-R-46 | **Descargar el certificado de pagos del año** | 1 | ✅ Demo (2026-11-20, PN-14) | [ver](./casos-de-uso/residente.md#cu-r-46) |
-| CU-R-47 | **Calificar la atención de una PQRS** | 1 | ✅ Demo (2026-11-20, PN-15) | [ver](./casos-de-uso/residente.md#cu-r-47) |
-| CU-R-48 | **Elegir por dónde y de qué me avisan** | 1 | ✅ Demo (2026-11-20, PN-16) | [ver](./casos-de-uso/residente.md#cu-r-48) |
-| CU-R-49 | **Objetos perdidos** | 1 | ✅ Demo (2026-11-20, PN-17) | [ver](./casos-de-uso/residente.md#cu-r-49) |
+| CU-R-35 | **Pagar con descuento por pronto pago** | 1 | ✅ Demo (2026-11-20, RN-450) | [ver](./casos-de-uso/residente.md#cu-r-35) |
+| CU-R-36 | **Programar el pago de mi cuota** | 1 | ✅ Demo, simulado (2026-11-20, RN-451) | [ver](./casos-de-uso/residente.md#cu-r-36) |
+| CU-R-37 | **Ver las cuentas claras del edificio** | 1 | ✅ Demo (2026-11-20, RN-452) | [ver](./casos-de-uso/residente.md#cu-r-37) |
+| CU-R-38 | **Consultar los documentos del edificio** | 1 | ✅ Demo (2026-11-20, RN-453) | [ver](./casos-de-uso/residente.md#cu-r-38) |
+| CU-R-39 | **Responder las encuestas del edificio** | 1 | ✅ Demo (2026-11-20, RN-454) | [ver](./casos-de-uso/residente.md#cu-r-39) |
+| CU-R-40 | **Reportar un daño con foto** | 1 | ✅ Demo (2026-11-20, RN-455) | [ver](./casos-de-uso/residente.md#cu-r-40) |
+| CU-R-41 | **Ver el calendario del edificio** | 1 | ✅ Demo (2026-11-20, RN-456) | [ver](./casos-de-uso/residente.md#cu-r-41) |
+| CU-R-42 | **Clasificados entre vecinos** | 1 | ✅ Demo (2026-11-20, RN-457) | [ver](./casos-de-uso/residente.md#cu-r-42) |
+| CU-R-43 | **Pedir ayuda a portería desde la app** | 1 | ✅ Demo (2026-11-20, RN-458) | [ver](./casos-de-uso/residente.md#cu-r-43) |
+| CU-R-44 | **Pedir permiso para un trasteo** | 1 | ✅ Demo (2026-11-20, RN-459) | [ver](./casos-de-uso/residente.md#cu-r-44) |
+| CU-R-45 | **Pedir permiso para una obra en el apartamento** | 1 | ✅ Demo (2026-11-20, RN-460) | [ver](./casos-de-uso/residente.md#cu-r-45) |
+| CU-R-46 | **Descargar el certificado de pagos del año** | 1 | ✅ Demo (2026-11-20, RN-463) | [ver](./casos-de-uso/residente.md#cu-r-46) |
+| CU-R-47 | **Calificar la atención de una PQRS** | 1 | ✅ Demo (2026-11-20, RN-464) | [ver](./casos-de-uso/residente.md#cu-r-47) |
+| CU-R-48 | **Elegir por dónde y de qué me avisan** | 1 | ✅ Demo (2026-11-20, RN-465) | [ver](./casos-de-uso/residente.md#cu-r-48) |
+| CU-R-49 | **Objetos perdidos** | 1 | ✅ Demo (2026-11-20, RN-466) | [ver](./casos-de-uso/residente.md#cu-r-49) |
 | CU-R-34 | **Personalizar mi avatar en ALICE** (crear si no hay; editar el por defecto o el de BLOKY) | 1 | 🟡 Código en `develop` (2026-11-16; falta probar en teléfono) | [ver](./casos-de-uso/residente.md#cu-r-34) |
 
 ## 2. Administrador — consola web
@@ -87,15 +87,15 @@ y es prioritario**. Los casos de uso en **negrita** son los que el equipo pidió
 | CU-A-09 | Registrar correspondencia recibida | 1 | ✅ Demo | [ver](./casos-de-uso/administrador.md#cu-a-09) |
 | CU-A-10 | **Configurar zonas comunes y sus reglas** | 2 | ✅ Demo (crear, editar, cerrar por mantenimiento y desactivar con aviso; costos, depósito y multa por no cancelar; uso exclusivo o compartido; días y horario; aviso masivo del cierre; fotos y especificaciones — RN-104 a RN-117) | [ver](./casos-de-uso/administrador.md#cu-a-10) |
 | CU-A-11 | Cargar presupuesto anual | 3 | ⬜ Pendiente | — |
-| CU-A-12 | **Convocar la asamblea y emitir las citaciones** | 1 | ✅ Demo (2026-10-12: citación con número y código, enviada a cada propietario con constancia, antelación de 15 días para la ordinaria; RN-33, RN-219; 2026-11-23: cada punto que se vota dice al citar si es decisión económica, RN-211; elecciones con postulaciones, PN-23; documentos y preguntas antes de la reunión, PN-24; calendario legal de la ordinaria, PN-26; recordatorios automáticos a los propietarios, PN-27; puestos de cada elección, PN-28) | [ver](./casos-de-uso/administrador.md#cu-a-12) |
+| CU-A-12 | **Convocar la asamblea y emitir las citaciones** | 1 | ✅ Demo (2026-10-12: citación con número y código, enviada a cada propietario con constancia, antelación de 15 días para la ordinaria; RN-33, RN-219; 2026-11-23: cada punto que se vota dice al citar si es decisión económica, RN-211; elecciones con postulaciones, RN-472; documentos y preguntas antes de la reunión, RN-473; calendario legal de la ordinaria, RN-475; recordatorios automáticos a los propietarios, RN-476; puestos de cada elección, RN-477) | [ver](./casos-de-uso/administrador.md#cu-a-12) |
 | CU-A-13 | **Emitir el paz y salvo** | 1 | ✅ Demo (desde Cartera → Paz y salvo: busca la unidad, ve el saldo, emite, imprime y anula con motivo — RN-26, RN-36) | [ver](./casos-de-uso/administrador.md#cu-a-13) |
 | CU-A-14 | Gestionar proveedores y mantenimientos | 3 | 🟡 Parcial (2026-11-23: proveedores en el directorio, CU-R-17; mantenimientos programados en el calendario, CU-A-35; falta la hoja de vida de equipos con vencimientos y certificados) | — |
 | CU-A-15 | **Administrar varias copropiedades** | 1 | ✅ Demo (2026-11-23: Mary, 2026-11-23, «sí, varios»; selector de edificio en la consola) | — |
 | CU-A-16 | Exportar informes (cartera, PQRS) | 2 | ✅ Demo (2026-11-23: «Descargar a Excel» en Cartera y en la bandeja de PQRS) | — |
-| CU-A-17 | **Instalar la asamblea y llevar la asistencia** | 1 | ✅ Demo (2026-11-23: registrar la llegada con el QR, PN-25) | [ver](./casos-de-uso/administrador.md#cu-a-17) |
-| CU-A-18 | **Habilitar, abrir y cerrar una votación** | 1 | ✅ Demo (2026-11-26: en una elección, quiénes quedan elegidos y su aceptación, PN-28; 2026-11-27: vota la unidad presente y el voto en la sala, PN-30) | [ver](./casos-de-uso/administrador.md#cu-a-18) |
+| CU-A-17 | **Instalar la asamblea y llevar la asistencia** | 1 | ✅ Demo (2026-11-23: registrar la llegada con el QR, RN-474) | [ver](./casos-de-uso/administrador.md#cu-a-17) |
+| CU-A-18 | **Habilitar, abrir y cerrar una votación** | 1 | ✅ Demo (2026-11-26: en una elección, quiénes quedan elegidos y su aceptación, RN-477; 2026-11-27: vota la unidad presente y el voto en la sala, RN-479) | [ver](./casos-de-uso/administrador.md#cu-a-18) |
 | CU-A-19 | **Registrar un poder en papel y dar de alta a quien lo ejerce** | 1 | ✅ Demo (registra, valida el que llega en foto, muestra el acumulado y **aplica el tope de poderes por persona si el edificio lo configuró**, RN-220) | [ver](./casos-de-uso/administrador.md#cu-a-19) |
-| CU-A-20 | **Levantar el acta de la asamblea** | 1 | ✅ Demo (2026-11-26: dice quién quedó elegido en cada cargo, PN-28) | [ver](./casos-de-uso/administrador.md#cu-a-20) |
+| CU-A-20 | **Levantar el acta de la asamblea** | 1 | ✅ Demo (2026-11-26: dice quién quedó elegido en cada cargo, RN-477) | [ver](./casos-de-uso/administrador.md#cu-a-20) |
 | CU-A-21 | **Corregir los coeficientes mal cargados** | 1 | ✅ Demo (2026-10-13: no se cambian; se corrige un error con motivo, suma 100 % y sin asamblea instalada, con historial; RN-222) | [ver](./casos-de-uso/administrador.md#cu-a-21) |
 | CU-A-22 | **Administrar el catálogo de multas** | 1 | ✅ Demo | [ver](./casos-de-uso/administrador.md#cu-a-22) |
 | CU-A-23 | **Imponer una multa y llevar el proceso** | 1 | ✅ Demo | [ver](./casos-de-uso/administrador.md#cu-a-23) |
@@ -106,15 +106,15 @@ y es prioritario**. Los casos de uso en **negrita** son los que el equipo pidió
 | CU-A-28 | **Registrar un proyecto y sus avances, y contárselos a los propietarios** | 1 | ✅ Demo | [ver](./casos-de-uso/administrador.md#cu-a-28) |
 | CU-A-29 | **Ver la ocupación de las zonas comunes en un calendario** | 2 | ✅ Demo | [ver](./casos-de-uso/administrador.md#cu-a-29) |
 | CU-A-30 | **Ver y descargar el informe de uso de las zonas comunes** | 2 | ✅ Demo | [ver](./casos-de-uso/administrador.md#cu-a-30) |
-| CU-A-31 | **Configurar el descuento por pronto pago** | 1 | ✅ Demo (2026-11-20, PN-01) | [ver](./casos-de-uso/administrador.md#cu-a-31) |
-| CU-A-32 | **Publicar las cuentas claras del mes** | 1 | ✅ Demo (2026-11-20, PN-03) | [ver](./casos-de-uso/administrador.md#cu-a-32) |
-| CU-A-33 | **Publicar los documentos del edificio** | 1 | ✅ Demo (2026-11-20, PN-04) | [ver](./casos-de-uso/administrador.md#cu-a-33) |
-| CU-A-34 | **Crear encuestas rápidas** | 1 | ✅ Demo (2026-11-20, PN-05) | [ver](./casos-de-uso/administrador.md#cu-a-34) |
-| CU-A-35 | **Programar el calendario del edificio** | 1 | ✅ Demo (2026-11-20, PN-07) | [ver](./casos-de-uso/administrador.md#cu-a-35) |
-| CU-A-36 | **Cuidar los clasificados** | 1 | ✅ Demo (2026-11-20, PN-08) | [ver](./casos-de-uso/administrador.md#cu-a-36) |
-| CU-A-37 | **Aprobar los trasteos y las obras en los apartamentos** | 1 | ✅ Demo (2026-11-20, PN-10, PN-11) | [ver](./casos-de-uso/administrador.md#cu-a-37) |
-| CU-A-38 | **Ver cómo califican la atención** | 1 | ✅ Demo (2026-11-20, PN-15) | [ver](./casos-de-uso/administrador.md#cu-a-38) |
-| CU-A-39 | **Acuerdos de pago** (con la opción Sí/No en la parametrización) | 1 | ✅ Demo (2026-11-20, PN-19) | [ver](./casos-de-uso/administrador.md#cu-a-39) |
+| CU-A-31 | **Configurar el descuento por pronto pago** | 1 | ✅ Demo (2026-11-20, RN-450) | [ver](./casos-de-uso/administrador.md#cu-a-31) |
+| CU-A-32 | **Publicar las cuentas claras del mes** | 1 | ✅ Demo (2026-11-20, RN-452) | [ver](./casos-de-uso/administrador.md#cu-a-32) |
+| CU-A-33 | **Publicar los documentos del edificio** | 1 | ✅ Demo (2026-11-20, RN-453) | [ver](./casos-de-uso/administrador.md#cu-a-33) |
+| CU-A-34 | **Crear encuestas rápidas** | 1 | ✅ Demo (2026-11-20, RN-454) | [ver](./casos-de-uso/administrador.md#cu-a-34) |
+| CU-A-35 | **Programar el calendario del edificio** | 1 | ✅ Demo (2026-11-20, RN-456) | [ver](./casos-de-uso/administrador.md#cu-a-35) |
+| CU-A-36 | **Cuidar los clasificados** | 1 | ✅ Demo (2026-11-20, RN-457) | [ver](./casos-de-uso/administrador.md#cu-a-36) |
+| CU-A-37 | **Aprobar los trasteos y las obras en los apartamentos** | 1 | ✅ Demo (2026-11-20, RN-459, RN-460) | [ver](./casos-de-uso/administrador.md#cu-a-37) |
+| CU-A-38 | **Ver cómo califican la atención** | 1 | ✅ Demo (2026-11-20, RN-464) | [ver](./casos-de-uso/administrador.md#cu-a-38) |
+| CU-A-39 | **Acuerdos de pago** (con la opción Sí/No en la parametrización) | 1 | ✅ Demo (2026-11-20, RN-468) | [ver](./casos-de-uso/administrador.md#cu-a-39) |
 
 
 ## 3. Portería — consola de la entrada
@@ -162,7 +162,7 @@ con datos reales.
 | CU-S-02 | Marcar cuotas vencidas y calcular interés de mora | 1 | 🟡 Parcial (el vencimiento se marca; el interés no se calcula — **solo si la copropiedad lo activó**, RN-42) |
 | CU-S-03 | **Liberar reservas no confirmadas** | 2 | ✅ Demo (vence la solicitud sin respuesta al llegar su turno y avisa al residente; el tablero alerta las que vencen en menos de 48 h — RN-122) |
 | CU-S-04 | Vencer códigos de visitante | 1 | ✅ Demo (por fecha de vigencia) |
-| CU-S-05 | Alertar PQRS próximas a vencer SLA | 2 | ✅ Demo (2026-11-23, PN-22: «Te esperan» y el filtro «Por vencer», 3 días antes) |
+| CU-S-05 | Alertar PQRS próximas a vencer SLA | 2 | ✅ Demo (2026-11-23, RN-471: «Te esperan» y el filtro «Por vencer», 3 días antes) |
 | CU-S-06 | **Enviar recordatorios de pago** | 3 | ✅ Demo (2026-11-10: un recordatorio amable un par de días antes de vencer y las gracias al pagar; sin mensaje de cuota vencida; RN-226) |
 | CU-S-07 | **Calcular el quórum en vivo por coeficientes (presentes + representados)** | 1 | ✅ Demo (en la asamblea instalada, la consola muestra unidades, coeficiente reunido —presentes y representadas por poder— y cuánto falta, según la convocatoria: `hayQuorum`, `faltaParaQuorum`, RN-28, RN-92) |
 | CU-S-08 | **Consolidar el resultado de una votación ponderado por coeficiente** | 1 | ✅ Demo (se calcula por coeficiente **o por unidad** —RN-211, C-522 de 2002— con la mayoría y la base que exige la ley —`contarVotacion`, `resultadoVotacion`, RN-74— y se ve en la app del residente, en el acta y, mientras se vota, en la consola —CU-A-18, `VotacionPunto.tsx`—)

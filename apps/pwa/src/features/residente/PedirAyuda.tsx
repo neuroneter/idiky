@@ -1,5 +1,5 @@
 /**
- * CU-R-43 — Pedir ayuda a portería desde la app (PN-09).
+ * CU-R-43 — Pedir ayuda a portería desde la app (RN-458).
  * Doc: docs/casos-de-uso/residente.md#cu-r-43
  *
  * Un aviso urgente que portería ve arriba de su pantalla. No reemplaza al 123:

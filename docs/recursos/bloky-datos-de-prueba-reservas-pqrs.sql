@@ -17,7 +17,7 @@
 -- Las fechas son relativas a hoy, así que siempre hay reservas que vienen y PQRS por vencer.
 -- Todo lo creado lleva «datos-de-prueba» en quién lo creó o respondió, para reconocerlo.
 -- Valores tomados de `apps/bloky-api/src/dominio/reglas.ts` (develop, 2026-11-28): radicado PQRS-AAAA-NNNN
--- (RN-12), plazo de 15 días (RN-13), aviso a 3 días (PN-22).
+-- (RN-12), plazo de 15 días (RN-13), aviso a 3 días (RN-471).
 
 DO $$
 DECLARE

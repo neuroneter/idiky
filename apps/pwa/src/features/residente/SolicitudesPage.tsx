@@ -32,7 +32,7 @@ const SEGMENTOS = [
 export function SolicitudesPage() {
   const { bd } = useDatos()
   const { sesion } = useSesion()
-  // PN-29 — Solo los segmentos que le tocan al perfil (tabla de Mary, 2026-11-26).
+  // RN-478 — Solo los segmentos que le tocan al perfil (tabla de Mary, 2026-11-26).
   const usuario = sesion ? sel.usuarioDeSesion(bd, sesion) : 'propietario'
   const segmentos = SEGMENTOS.filter((s) => veModulo(usuario, moduloDeRutaApp(`/app/solicitudes/${s.ruta}`)!))
   return (

@@ -1,5 +1,5 @@
 /**
- * PN-25 — Entrada con QR a la asamblea presencial (CU-A-17, CU-R-21; Mary, 2026-11-23).
+ * RN-474 — Entrada con QR a la asamblea presencial (CU-A-17, CU-R-21; Mary, 2026-11-23).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-17 · docs/casos-de-uso/residente.md#cu-r-21
  *
  * En la entrada del salón ya no se busca a nadie en una lista de papel: el

@@ -51,7 +51,7 @@ export function VotacionPunto({ asamblea, punto }: { asamblea: Asamblea; punto: 
   const { bd, ejecutar, cargando } = useDatos()
   const { sesion } = useSesion()
   const [preparando, setPreparando] = useState(false)
-  // PN-23 — Una elección trae a los candidatos y el voto en blanco.
+  // RN-472 — Una elección trae a los candidatos y el voto en blanco.
   const [pregunta, setPregunta] = useState(
     punto.eleccion
       ? `¿A quién elige para ${CARGOS_ELECCION[punto.eleccion].nombre.toLowerCase()}?`
@@ -94,7 +94,7 @@ export function VotacionPunto({ asamblea, punto }: { asamblea: Asamblea; punto: 
           <button
             className="boton boton--pequeno"
             onClick={() => {
-              // PN-23 — Al prepararla, se toman las postulaciones vigentes en ese momento.
+              // RN-472 — Al prepararla, se toman las postulaciones vigentes en ese momento.
               if (punto.eleccion) setOpciones(opcionesDeEleccion(postulacionesVigentes(bd.postulaciones, punto.id)))
               setPreparando(true)
             }}
@@ -251,7 +251,7 @@ export function VotacionPunto({ asamblea, punto }: { asamblea: Asamblea; punto: 
           >
             Cerrar la votación
           </button>
-          {/* PN-30 — Quien vota en la sala sin celular, si esta sesión puede decidir el punto (RN-94). */}
+          {/* RN-479 — Quien vota en la sala sin celular, si esta sesión puede decidir el punto (RN-94). */}
           {decisionAdmisibleEnLaSesion(asamblea, punto).admisible && <VotoEnSala votacion={votacion} />}
         </div>
       )}

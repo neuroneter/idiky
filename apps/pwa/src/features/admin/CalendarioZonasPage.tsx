@@ -60,7 +60,7 @@ function estiloCelda(celda: CeldaCalendario, compartida: boolean, aforo: number,
 export function CalendarioZonasPage() {
   const { bd } = useDatos()
   const { sesion } = useSesion()
-  // PN-29 — El piscinero, solo la piscina.
+  // RN-478 — El piscinero, solo la piscina.
   const zonas = sesion ? zonasQueVe(sel.usuarioDeSesion(bd, sesion), sel.zonasDe(bd, sesion.copropiedadId).filter(zonaActiva)) : []
   const [zonaId, setZonaId] = useState(zonas[0]?.id ?? '')
   const [lunes, setLunes] = useState(lunesDeLaSemana(hoyISO()))

@@ -18,7 +18,7 @@
 | **Administrador Copropiedad** | No aplica | Administrador Idiky | Administrador Idiky |
 | **Delegado** | No aplica | Administrador Idiky | Administrador Idiky, **solo por solicitud directa** a `operaciones@idiky.com`, con el soporte |
 | **Presidente del consejo** | No aplica | Lo elige el consejo entre sus miembros; lo registra el **Administrador Copropiedad** con el acta del consejo | El Administrador Copropiedad con el acta; termina solo con una nueva elección |
-| **Consejero** | No aplica | Lo elige la **asamblea**: queda registrado al cerrar la votación de la elección (PN-28) | Termina solo con la nueva elección; si renuncia, lo registra el Administrador Copropiedad con el acta |
+| **Consejero** | No aplica | Lo elige la **asamblea**: queda registrado al cerrar la votación de la elección (RN-477) | Termina solo con la nueva elección; si renuncia, lo registra el Administrador Copropiedad con el acta |
 | **Portería** | No aplica | Administrador Copropiedad | Administrador Copropiedad |
 | **Auxiliar Administrativo** | No aplica | Administrador Copropiedad | Administrador Copropiedad |
 | **Contador** | No aplica | Administrador Copropiedad | Administrador Copropiedad |
@@ -64,7 +64,7 @@
 | 11 | 2026-11-26 | **El familiar o acompañante puede ser No Residente** (*«el familiar puede ir solo de visita, por esta razón puede ser no residente»*): es de la familia, no vive en la unidad y va de visita. |
 | 12 | 2026-11-27 | **Con BLOKY, el visitante entra con su ALICE** (*«del 1 al 3 toma lo de BLOKY»*; RN-367): le llega la invitación al celular, entra a su app y en portería muestra su **pase**, un QR que **cambia cada dos minutos** (RN-371). Quien lo invita ya no comparte un código. |
 | 13 | 2026-11-27 | **Al visitante y al residente recurrente se les autoriza por días y, si se quiere, por una franja de horas** (RN-392), **sin días de la semana**. Cambia lo de «escoge los días» de la decisión 10. |
-| 14 | 2026-11-27 | **Para crear a cualquier persona se pide siempre nombre, celular, tipo y número de documento**, como en BLOKY (*«5 y 6 como lo tiene BLOKY»*). Solo el menor de edad puede ir sin celular. El celular se registra con su **país**, Colombia por defecto (PN-34). |
+| 14 | 2026-11-27 | **Para crear a cualquier persona se pide siempre nombre, celular, tipo y número de documento**, como en BLOKY (*«5 y 6 como lo tiene BLOKY»*). Solo el menor de edad puede ir sin celular. El celular se registra con su **país**, Colombia por defecto (RN-483). |
 | 15 | 2026-11-27 | **Mantenimiento ve toda la bandeja de PQRS** (RN-380), como en BLOKY; antes solo las de daños (nota ¹¹). |
 | 16 | 2026-11-27 | **Los cargos del edificio se cargan a mano o salen de la elección** (*«al iniciar un contrato con una copropiedad, los del consejo se deben cargar manual»*): la administración agrega a los que ya estaban (consejo, comité, revisor fiscal); la siguiente elección los reemplaza. |
 | 17 | 2026-11-27 | **«Residente» es una marca, no un usuario** (*«tú tienes un perfil con el nombre residente y eso es una marca»*): en IDIKY los usuarios son los de §1 y «Residente» es la marca de residencia de cada uno. Lo que BLOKY llama usuario «Residente» es el **Familiar o acompañante** de esta tabla. |
@@ -219,14 +219,14 @@ la plata.
 
 ## 4 quater. Cómo quedó en la maqueta (`apps/pwa`, 2026-11-26)
 
-- La tabla está, celda por celda, en `apps/pwa/src/dominio/permisos.ts` (PN-29). Una prueba la compara.
+- La tabla está, celda por celda, en `apps/pwa/src/dominio/permisos.ts` (RN-478). Una prueba la compara.
 - El demo tiene un perfil por usuario: Delegada, Presidenta del consejo, Consejero, Auxiliar
   Administrativa, Contador, Revisora Fiscal, Piscinero, Aseo, Mantenimiento (consola) e Inmobiliaria
   y Operador (ALICE), además de los que ya había.
 - **El piscinero solo ve las reservas de la piscina** (Mary, 2026-11-26): la reserva y el calendario,
   sin el informe ni las zonas. La copropiedad marca cuál zona es la piscina.
 - **Aseo, Mantenimiento y el Piscinero registran sus novedades** en la minuta del edificio, también
-  desde el celular, y **Mantenimiento ve todas las PQRS** y atiende las de daños (PN-32; decisión 15).
+  desde el celular, y **Mantenimiento ve todas las PQRS** y atiende las de daños (RN-481; decisión 15).
 - **El visitante tiene su ALICE** (decisión 12): en el demo, Juan Sebastian Restrepo, visitante de la 402,
   ve en su inicio el pase que cambia cada dos minutos, y la portería lo lee (o, de respaldo, busca su
   documento). La autorización va por días y una franja de horas opcional (decisión 13).
@@ -258,10 +258,10 @@ la plata.
 | 2026-11-26 | Quién crea e inactiva a los cinco usuarios nuevos (decisión 7; en el Excel y aquí) | Mary |
 | 2026-11-26 | Inmobiliaria y Operador, dos roles (decisión 8). **Confirma los permisos** de Presidente del consejo, Consejero, Aseo y Mantenimiento | Mary |
 | 2026-11-26 | Confirma los permisos de la Inmobiliaria (cuentas claras solo de sus unidades) y del Operador. **La tabla queda completa** | Mary |
-| 2026-11-26 | **Aplicada en la maqueta** (PN-29, §4 quater) | IA, con Mary |
+| 2026-11-26 | **Aplicada en la maqueta** (RN-478, §4 quater) | IA, con Mary |
 | 2026-11-26 | El piscinero solo ve la piscina; marcas de residencia de octubre; el visitante frecuente pasa a familiar o acompañante, residente recurrente (decisiones 9 y 10) | Mary |
 | 2026-11-26 | El familiar o acompañante también puede ser No Residente (decisión 11) | Mary |
 | 2026-11-27 | Se alinea con BLOKY: visitante con app y pase que cambia, franja de horas, datos obligatorios, Mantenimiento con toda la bandeja y cargos cargados a mano (decisiones 12 a 17) | Mary |
 | 2026-11-27 | El familiar o acompañante no crea visitantes (decisión 18) | Mary |
 | 2026-11-27 | **Excel al día**: filas de Consejero, Revisor Fiscal, Visitante y Familiar, y hoja nueva «Decisiones» (12 a 18) | Mary + IA |
-| 2026-11-27 | El celular se registra con su **país** (Colombia por defecto; decisión 14, PN-34) | Mary |
+| 2026-11-27 | El celular se registra con su **país** (Colombia por defecto; decisión 14, RN-483) | Mary |

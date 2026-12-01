@@ -1,6 +1,6 @@
 /**
  * La portería del demo, mejorada con Mary (2026-12-01): el turno en el orden en que se usa,
- * los trabajadores de obra que entran y salen (PN-35), a quién se le entrega el paquete (PN-36)
+ * los trabajadores de obra que entran y salen (RN-484), a quién se le entrega el paquete (RN-485)
  * y las tablas que en el celular se vuelven tarjetas.
  */
 
@@ -23,7 +23,7 @@ test('el turno empieza por lo que más se hace: visitante, paquete y placa (Mary
   expect(ySinEntregar).toBeLessThan(yMinuta)
 })
 
-test('los trabajadores de la obra entran y salen, y queda en la minuta (PN-35)', async ({ page }) => {
+test('los trabajadores de la obra entran y salen, y queda en la minuta (RN-484)', async ({ page }) => {
   await entrarComo(page, /Jairo Alberto Pineda/)
   await page.goto('/#/porteria')
   const sinTurno = await page.evaluate(async () => {
@@ -53,7 +53,7 @@ test('los trabajadores de la obra entran y salen, y queda en la minuta (PN-35)',
   await expect(page.locator('.tarjeta', { hasText: 'Minuta de este turno' })).toContainText('Salió Wilson Andrés Cárdenas')
 })
 
-test('al entregar un paquete se escoge quién de la unidad se lo lleva (PN-36)', async ({ page }) => {
+test('al entregar un paquete se escoge quién de la unidad se lo lleva (RN-485)', async ({ page }) => {
   await entrarComo(page, /Jairo Alberto Pineda/)
   await page.goto('/#/porteria/correspondencia')
   const fila = page.locator('tr', { hasText: 'Mercado en linea' })
@@ -88,7 +88,7 @@ test('en el celular, las tablas de la portería se vuelven tarjetas (Mary, 2026-
   expect(ancho).toBeLessThanOrEqual(390)
 })
 
-test('el objeto perdido se entrega a quien lo reclama en persona (PN-38)', async ({ page }) => {
+test('el objeto perdido se entrega a quien lo reclama en persona (RN-487)', async ({ page }) => {
   await entrarComo(page, /Jairo Alberto Pineda/)
   await page.goto('/#/porteria/objetos')
   const tarjeta = page.locator('.tarjeta', { hasText: 'Llaves con llavero de Totoro' })
@@ -112,7 +112,7 @@ test('el objeto perdido se entrega a quien lo reclama en persona (PN-38)', async
   expect(r.aVecina).toBe('per-1')
 })
 
-test('en Residentes se ve quién es cada uno, su carro y su mascota, y se busca por placa (PN-39)', async ({ page }) => {
+test('en Residentes se ve quién es cada uno, su carro y su mascota, y se busca por placa (RN-488)', async ({ page }) => {
   await entrarComo(page, /Jairo Alberto Pineda/)
   await page.goto('/#/porteria/residentes')
   const tomas = page.locator('.tarjeta', { hasText: 'Tomas Restrepo Ossa' })
@@ -123,7 +123,7 @@ test('en Residentes se ve quién es cada uno, su carro y su mascota, y se busca 
   await expect(page.locator('.rejilla-rostros .tarjeta')).toHaveCount(2)
 })
 
-test('en el celular, el menú de la portería muestra las cinco secciones (PN-39)', async ({ page }) => {
+test('en el celular, el menú de la portería muestra las cinco secciones (RN-488)', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 })
   await entrarComo(page, /Jairo Alberto Pineda/)
   await page.goto('/#/porteria')

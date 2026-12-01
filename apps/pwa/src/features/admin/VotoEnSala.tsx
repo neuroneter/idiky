@@ -1,5 +1,5 @@
 /**
- * PN-30 — El voto en la sala (CU-A-18; Mary, 2026-11-27).
+ * RN-479 — El voto en la sala (CU-A-18; Mary, 2026-11-27).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-18
  *
  * En la asamblea presencial, cada propietario vota desde su celular. **Quien no tiene celular** vota

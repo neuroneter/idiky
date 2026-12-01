@@ -1,5 +1,5 @@
 /**
- * CU-P-01 · PN-12 — Escanear el QR del visitante con la cámara.
+ * CU-P-01 · RN-461 — Escanear el QR del visitante con la cámara.
  *
  * Usa el lector de códigos del propio navegador (`BarcodeDetector`, en Chrome y
  * Android), sin librerías. Donde no existe, el botón no aparece y portería

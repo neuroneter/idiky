@@ -22,7 +22,7 @@ export function MinutasPage() {
 
   return (
     <div className="pila">
-      {/* PN-32 — El personal registra aquí sus novedades; la administración las ve todas. */}
+      {/* RN-481 — El personal registra aquí sus novedades; la administración las ve todas. */}
       <RegistrarNovedadDelPersonal />
       <NovedadesDelPersonal />
       <p className="subtitulo">

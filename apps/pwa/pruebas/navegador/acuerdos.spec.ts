@@ -1,10 +1,10 @@
 /**
- * CU-A-39 — Acuerdos de pago (PN-19).
+ * CU-A-39 — Acuerdos de pago (RN-468).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('solo si el edificio lo permite; calendario exacto; uno a la vez; se mide contra lo pagado (PN-19)', async ({ page }) => {
+test('solo si el edificio lo permite; calendario exacto; uno a la vez; se mide contra lo pagado (RN-468)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')

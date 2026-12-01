@@ -72,7 +72,7 @@ export function LayoutAdmin() {
   const persona = sel.persona(bd, sesion.personaId)
   // CU-A-15 — Un administrador con varios edificios cambia de uno a otro sin salir.
   const edificios = sel.edificiosQueAdministra(bd, sesion.personaId)
-  // PN-29 — Cada cargo ve solo sus secciones; las que solo puede ver, sin botones para cambiar.
+  // RN-478 — Cada cargo ve solo sus secciones; las que solo puede ver, sin botones para cambiar.
   const usuario = sel.usuarioDeSesion(bd, sesion)
   const secciones = SECCIONES.filter((s) => {
     const modulo = moduloDeRutaConsola(s.ruta)

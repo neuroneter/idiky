@@ -1,11 +1,11 @@
 /**
- * PN-29 — Qué ve y qué hace cada usuario (tabla de Mary, 2026-11-26;
+ * RN-478 — Qué ve y qué hace cada usuario (tabla de Mary, 2026-11-26;
  * docs/recursos/roles-de-alice.md §4 bis).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('la tabla de permisos tiene a los 18 usuarios en los 20 módulos (PN-29)', async ({ page }) => {
+test('la tabla de permisos tiene a los 18 usuarios en los 20 módulos (RN-478)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const p = await import('/src/dominio/permisos.ts')
@@ -43,7 +43,7 @@ test('la tabla de permisos tiene a los 18 usuarios en los 20 módulos (PN-29)', 
   expect(r.piscineroMinutaCambia).toBe(true)
 })
 
-test('en la consola cada cargo ve solo lo suyo (PN-29)', async ({ page }) => {
+test('en la consola cada cargo ve solo lo suyo (RN-478)', async ({ page }) => {
   await entrarComo(page, /Luz Dary Mosquera/)
   const menu = page.locator('.lateral__nav')
   await expect(page.getByText('Entraste como Aseo')).toBeVisible()
@@ -61,7 +61,7 @@ test('en la consola cada cargo ve solo lo suyo (PN-29)', async ({ page }) => {
   await expect(page.locator('.lateral__pie')).toContainText('Revisor Fiscal')
 })
 
-test('el auxiliar prepara el paz y salvo y el administrador lo aprueba (PN-29)', async ({ page }) => {
+test('el auxiliar prepara el paz y salvo y el administrador lo aprueba (RN-478)', async ({ page }) => {
   await entrarComo(page, /Natalia Cifuentes/)
   await page.goto('/#/admin/cartera/paz-y-salvo')
   const fila = page.locator('tr', { hasText: '202' })
@@ -87,7 +87,7 @@ test('el auxiliar prepara el paz y salvo y el administrador lo aprueba (PN-29)',
   await expect(page.getByText(/PS-\d{4}-\d{4} · Torre 1/).first()).toBeVisible()
 })
 
-test('la inmobiliaria y el operador solo ven lo de sus unidades (PN-29)', async ({ page }) => {
+test('la inmobiliaria y el operador solo ven lo de sus unidades (RN-478)', async ({ page }) => {
   await entrarComo(page, /Inmobiliaria Habitar/)
   const nav = page.locator('.nav-inferior')
   await expect(nav).toContainText('Cuenta')
@@ -106,7 +106,7 @@ test('la inmobiliaria y el operador solo ven lo de sus unidades (PN-29)', async 
   await expect(segmentos).not.toContainText('Paz y salvo')
 })
 
-test('el piscinero solo ve las reservas de la piscina (PN-29)', async ({ page }) => {
+test('el piscinero solo ve las reservas de la piscina (RN-478)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const p = await import('/src/dominio/permisos.ts')

@@ -1,5 +1,5 @@
 /**
- * CU-R-41 — El calendario del edificio (PN-07).
+ * CU-R-41 — El calendario del edificio (RN-456).
  * Doc: docs/casos-de-uso/residente.md#cu-r-41
  *
  * Lo que programó la administración, las asambleas y las fechas propias (la

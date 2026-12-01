@@ -60,7 +60,7 @@ export function PqrsAdminPage() {
     if (resultado) setTexto('')
   }
 
-  // CU-A-38 · PN-15 — La satisfacción de la atención, para mostrársela al consejo.
+  // CU-A-38 · RN-464 — La satisfacción de la atención, para mostrársela al consejo.
   const satisfaccion = resumenCalificaciones(todas)
 
   return (

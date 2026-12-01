@@ -1,7 +1,7 @@
 /**
  * Revisión entre perfiles — Mary, 2026-11-20. Lo que espera a la administración,
  * lo que portería ve del día, la minuta completa, los trámites que la
- * administración hace por el propietario y lo que no le aplica al familiar (PN-20).
+ * administración hace por el propietario y lo que no le aplica al familiar (RN-469).
  */
 
 import { entrarComo, expect, test } from './base'
@@ -67,9 +67,9 @@ test('la administración genera el certificado de pagos por el propietario y ve 
   await expect(page.getByText(/Día 20 · débito PSE/)).toBeVisible()
 })
 
-test('al familiar no se le muestra lo que decide el propietario o el arrendatario (PN-20, PN-29)', async ({ page }) => {
+test('al familiar no se le muestra lo que decide el propietario o el arrendatario (RN-469, RN-478)', async ({ page }) => {
   await entrarComo(page, /Tomas Restrepo Ossa/)
-  // PN-29 (tabla de Mary): el familiar o acompañante no ve la cartera, ni las solicitudes, ni las asambleas.
+  // RN-478 (tabla de Mary): el familiar o acompañante no ve la cartera, ni las solicitudes, ni las asambleas.
   await expect(page.locator('.nav-inferior')).not.toContainText('Cuenta')
   await expect(page.locator('.nav-inferior')).not.toContainText('Solicitudes')
   await expect(page.locator('.nav-inferior')).not.toContainText('Asambleas')

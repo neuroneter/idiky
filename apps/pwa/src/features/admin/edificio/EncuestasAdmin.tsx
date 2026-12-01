@@ -1,5 +1,5 @@
 /**
- * CU-A-34 — Crear encuestas rápidas y ver sus resultados (PN-05).
+ * CU-A-34 — Crear encuestas rápidas y ver sus resultados (RN-454).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-34
  */
 

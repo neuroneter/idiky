@@ -57,7 +57,7 @@ export function PagoPage() {
   // Por defecto se paga todo; al tocar una cuota se paga hasta ella (y las anteriores).
   const corte = hasta ?? pendientes.length - 1
   const seleccionadas = pendientes.slice(0, corte + 1)
-  // PN-01 — El pronto pago se descuenta de la ordinaria que lo gana.
+  // RN-450 — El pronto pago se descuenta de la ordinaria que lo gana.
   const prontoPago = sel.copropiedad(bd, sesion.copropiedadId)?.prontoPago
   const hoy = hoyISO()
   const descuentoDe = (cuota: (typeof pendientes)[number]) => descuentoProntoPago(cuota, prontoPago, hoy)

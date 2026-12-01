@@ -1,5 +1,5 @@
 /**
- * PN-23 — Las postulaciones de un punto que es una elección (CU-A-12, CU-R-21).
+ * RN-472 — Las postulaciones de un punto que es una elección (CU-A-12, CU-R-21).
  * Doc: docs/casos-de-uso/residente.md#cu-r-21 · docs/casos-de-uso/administrador.md#cu-a-12
  *
  * El propietario ve quién se postula y por qué, y se postula desde la app

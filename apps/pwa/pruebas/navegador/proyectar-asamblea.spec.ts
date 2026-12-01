@@ -1,10 +1,10 @@
 /**
- * PN-37 — La pantalla para proyectar la asamblea en el salón (CU-A-18; Mary, 2026-12-01).
+ * RN-486 — La pantalla para proyectar la asamblea en el salón (CU-A-18; Mary, 2026-12-01).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('qué se proyecta: lo último que pasó, abierta o cerrada (PN-37)', async ({ page }) => {
+test('qué se proyecta: lo último que pasó, abierta o cerrada (RN-486)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const { puntoEnPantalla } = await import('/src/dominio/reglas.ts')
@@ -19,7 +19,7 @@ test('qué se proyecta: lo último que pasó, abierta o cerrada (PN-37)', async 
   expect(r).toEqual({ nada: undefined, abierta: '2', recienCerrada: '2', sinAnuladas: undefined })
 })
 
-test('la proyección muestra el quórum y la votación, y se actualiza sola (PN-37)', async ({ page, context }) => {
+test('la proyección muestra el quórum y la votación, y se actualiza sola (RN-486)', async ({ page, context }) => {
   await entrarComo(page, /Olga Lucia Henao/)
   await page.goto('/#/admin/asambleas')
   const id = await page.evaluate(async () => {
@@ -51,7 +51,7 @@ test('la proyección muestra el quórum y la votación, y se actualiza sola (PN-
   await expect(pantalla).toContainText('Votado')
 })
 
-test('desde la asamblea se abre la proyección en otra ventana (PN-37)', async ({ page }) => {
+test('desde la asamblea se abre la proyección en otra ventana (RN-486)', async ({ page }) => {
   await entrarComo(page, /Olga Lucia Henao/)
   await page.goto('/#/admin/asambleas')
   await page.locator('tr', { hasText: 'Asamblea extraordinaria — obras de la cubierta' }).getByRole('button', { name: 'Abrir' }).click()

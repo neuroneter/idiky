@@ -1,5 +1,5 @@
 /**
- * PN-31 — Dar poder con un toque, desde el inicio (CU-R-23; Mary, 2026-11-27).
+ * RN-480 — Dar poder con un toque, desde el inicio (CU-R-23; Mary, 2026-11-27).
  * Doc: docs/casos-de-uso/residente.md#cu-r-23
  *
  * Con la asamblea convocada y el plazo abierto (RN-309), al propietario que todavía no ha dado poder

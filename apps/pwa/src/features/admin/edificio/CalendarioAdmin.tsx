@@ -1,5 +1,5 @@
 /**
- * CU-A-35 — Programar el calendario del edificio (PN-07).
+ * CU-A-35 — Programar el calendario del edificio (RN-456).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-35
  */
 

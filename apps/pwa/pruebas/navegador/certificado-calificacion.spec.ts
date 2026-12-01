@@ -1,11 +1,11 @@
 /**
- * CU-R-46 — Certificado de pagos del año (PN-14).
- * CU-R-47, CU-A-38 — Calificar la atención de una PQRS (PN-15).
+ * CU-R-46 — Certificado de pagos del año (RN-463).
+ * CU-R-47, CU-A-38 — Calificar la atención de una PQRS (RN-464).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('el certificado de pagos suma los aplicados del año, sin anulados, y queda congelado (PN-14)', async ({ page }) => {
+test('el certificado de pagos suma los aplicados del año, sin anulados, y queda congelado (RN-463)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -43,7 +43,7 @@ test('la propietaria genera su certificado de pagos desde sus comprobantes (CU-R
   await expect(page.locator('.hoja-documento')).toHaveCount(1)
 })
 
-test('calificar la atención: solo resuelta, de 1 a 5, una vez; la administración ve el resumen (PN-15)', async ({ page }) => {
+test('calificar la atención: solo resuelta, de 1 a 5, una vez; la administración ve el resumen (RN-464)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')

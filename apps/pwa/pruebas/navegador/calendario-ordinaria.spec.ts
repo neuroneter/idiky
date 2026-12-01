@@ -1,10 +1,10 @@
 /**
- * PN-26 — Calendario legal de la asamblea ordinaria (CU-A-12; Mary, 2026-11-23).
+ * RN-475 — Calendario legal de la asamblea ordinaria (CU-A-12; Mary, 2026-11-23).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('las fechas de la ley para la ordinaria que viene (PN-26)', async ({ page }) => {
+test('las fechas de la ley para la ordinaria que viene (RN-475)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')
@@ -32,7 +32,7 @@ test('las fechas de la ley para la ordinaria que viene (PN-26)', async ({ page }
   expect(r.convocada.impugnacion).toBe('2027-05-20 informativo')
 })
 
-test('la administradora ve el calendario en Asambleas (PN-26)', async ({ page }) => {
+test('la administradora ve el calendario en Asambleas (RN-475)', async ({ page }) => {
   await entrarComo(page, /Olga Lucia Henao/)
   await page.goto('/#/admin/asambleas')
   await expect(page.getByText('Calendario de la asamblea ordinaria 2027')).toBeVisible()

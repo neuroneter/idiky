@@ -1,5 +1,5 @@
 /**
- * CU-R-38 — Consultar los documentos del edificio (PN-04).
+ * CU-R-38 — Consultar los documentos del edificio (RN-453).
  * Doc: docs/casos-de-uso/residente.md#cu-r-38
  */
 

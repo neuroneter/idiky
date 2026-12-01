@@ -1,7 +1,7 @@
 /**
- * CU-P-01 · PN-10, PN-11, PN-35 — Lo que portería debe saber hoy: los trasteos
+ * CU-P-01 · RN-459, RN-460, RN-484 — Lo que portería debe saber hoy: los trasteos
  * aprobados y las obras que trabajan, con los trabajadores autorizados. De cada
- * trabajador, la portería registra a qué hora entró y salió (PN-35, Mary 2026-12-01).
+ * trabajador, la portería registra a qué hora entró y salió (RN-484, Mary 2026-12-01).
  */
 
 import { AccionesDeposito, TextoDeposito } from '../../componentes/DepositoTrasteo'
@@ -19,9 +19,9 @@ export function HoyEnElEdificio() {
   const hoy = hoyISO()
   const trasteos = (bd.trasteos ?? []).filter((t) => t.copropiedadId === sesion.copropiedadId && t.fecha === hoy && t.estado === 'aprobado')
   const obras = (bd.permisosObra ?? []).filter((o) => o.copropiedadId === sesion.copropiedadId && obraTrabajaHoy(o, hoy))
-  // PN-07 — Lo que la administración programó para hoy: portería es a quien le preguntan.
+  // RN-456 — Lo que la administración programó para hoy: portería es a quien le preguntan.
   const eventos = (bd.eventosEdificio ?? []).filter((e) => e.copropiedadId === sesion.copropiedadId && e.fecha === hoy && !e.cancelacion)
-  // PN-21 — Los parqueaderos de visitantes reservados para hoy, con la placa.
+  // RN-470 — Los parqueaderos de visitantes reservados para hoy, con la placa.
   const parqueaderos = (bd.reservas ?? []).filter((r) => {
     const zona = bd.zonasComunes.find((z) => z.id === r.zonaId)
     return zona?.copropiedadId === sesion.copropiedadId && zona.parqueaderoVisitantes && r.fecha === hoy && r.estado === 'confirmada'

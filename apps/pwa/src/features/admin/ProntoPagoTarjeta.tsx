@@ -1,5 +1,5 @@
 /**
- * CU-A-31 — Configurar el descuento por pronto pago (PN-01).
+ * CU-A-31 — Configurar el descuento por pronto pago (RN-450).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-31
  *
  * Lo aprueba la asamblea: aquí se registra el porcentaje y hasta qué día del

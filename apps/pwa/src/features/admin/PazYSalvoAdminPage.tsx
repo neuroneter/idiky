@@ -38,7 +38,7 @@ export function PazYSalvoAdminPage() {
   if (!sesion) return null
 
   const quien = nombreCompleto(sel.persona(bd, sesion.personaId))
-  // PN-29 — El Auxiliar Administrativo prepara; el administrador o el delegado aprueba.
+  // RN-478 — El Auxiliar Administrativo prepara; el administrador o el delegado aprueba.
   const usuario = sel.usuarioDeSesion(bd, sesion)
   const prepara = nivelEn(usuario, 'paz_y_salvo') === 'Prep'
   const aprueba = esAdministracionPlena(usuario)

@@ -1,10 +1,10 @@
 /**
- * CU-R-01 (A6) — Todas mis propiedades en una sola vista (PN-18).
+ * CU-R-01 (A6) — Todas mis propiedades en una sola vista (RN-467).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('suma lo adeudado de cada propiedad y el familiar no ve la plata (PN-18)', async ({ page }) => {
+test('suma lo adeudado de cada propiedad y el familiar no ve la plata (RN-467)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')

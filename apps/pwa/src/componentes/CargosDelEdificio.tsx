@@ -1,5 +1,5 @@
 /**
- * PN-28 — Los elegidos y los cargos del edificio (CU-A-18, CU-A-20, CU-R-21;
+ * RN-477 — Los elegidos y los cargos del edificio (CU-A-18, CU-A-20, CU-R-21;
  * Mary, 2026-11-26).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-18
  *
@@ -145,7 +145,7 @@ export function CargosVigentes({ modo }: { modo: 'residente' | 'admin' }) {
 }
 
 /**
- * PN-28 — Cargar a mano a quien ya está en un cargo (Mary, 2026-11-27): al empezar el contrato con la
+ * RN-477 — Cargar a mano a quien ya está en un cargo (Mary, 2026-11-27): al empezar el contrato con la
  * copropiedad, el consejo, el comité y el revisor fiscal que ya venían. Después los cambia la elección.
  */
 function CargarCargoManual() {

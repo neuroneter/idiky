@@ -1,5 +1,5 @@
 /**
- * CU-R-49 · PN-17 — Los objetos encontrados, del lado de portería y de la
+ * CU-R-49 · RN-466 — Los objetos encontrados, del lado de portería y de la
  * administración: registrar lo que llega, ver quién dice que es suyo con sus
  * señas, entregarlo y —pasado el plazo, sin reclamos— darlo de baja.
  */
@@ -32,7 +32,7 @@ export function GestionObjetos() {
   const [foto, setFoto] = useState<string | null>(null)
   const [dandoDeBaja, setDandoDeBaja] = useState<string | null>(null)
   const [motivo, setMotivo] = useState('')
-  // PN-38 — Entregar a quien lo reclama en persona: alguien del edificio u otra persona.
+  // RN-487 — Entregar a quien lo reclama en persona: alguien del edificio u otra persona.
   const [entregando, setEntregando] = useState<string | null>(null)
   const [quien, setQuien] = useState('')
   const [otroNombre, setOtroNombre] = useState('')
@@ -128,7 +128,7 @@ export function GestionObjetos() {
                 </div>
               )
             })}
-            {/* PN-38 — Lo reclaman en persona en la portería. */}
+            {/* RN-487 — Lo reclaman en persona en la portería. */}
             {entregando !== o.id ? (
               <button className="boton boton--pequeno" style={{ alignSelf: 'flex-start' }} onClick={() => setEntregando(o.id)}>
                 Lo reclaman en persona

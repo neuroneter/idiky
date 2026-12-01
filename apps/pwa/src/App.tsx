@@ -152,7 +152,7 @@ export function App() {
         <Route path="edificio/objetos" element={<ObjetosPage />} />
       </Route>
 
-      {/* PN-37 — La asamblea en el video beam del salón: pantalla completa, sin el menú de la consola. */}
+      {/* RN-486 — La asamblea en el video beam del salón: pantalla completa, sin el menú de la consola. */}
       <Route
         path="/proyectar/:asambleaId"
         element={

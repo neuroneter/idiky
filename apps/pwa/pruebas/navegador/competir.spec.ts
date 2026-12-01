@@ -1,11 +1,11 @@
 /**
  * Para competir — Mary, 2026-11-20. CU-R-35 … CU-R-43, CU-A-31 … CU-A-36,
- * reglas PN-01 … PN-09 (pendientes de número RN).
+ * reglas RN-450 … RN-458 (antes PN-01 … PN-09, renumeradas el 2026-12-01).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('pronto pago: descuenta a tiempo, el recibo lo dice y anular lo devuelve (PN-01)', async ({ page }) => {
+test('pronto pago: descuenta a tiempo, el recibo lo dice y anular lo devuelve (RN-450)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -35,7 +35,7 @@ test('pronto pago: descuenta a tiempo, el recibo lo dice y anular lo devuelve (P
   expect(r.saldoAnulado).toBe(r.valor)
 })
 
-test('el pago programado paga la ordinaria del mes el día elegido, una sola vez (PN-02)', async ({ page }) => {
+test('el pago programado paga la ordinaria del mes el día elegido, una sola vez (RN-451)', async ({ page }) => {
   await page.goto('/')
   const preparado = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -66,7 +66,7 @@ test('el pago programado paga la ordinaria del mes el día elegido, una sola vez
   expect(r.mensaje).toMatch(/Pagamos la cuota/)
 })
 
-test('encuestas, cuentas claras, documentos, eventos, avisos y ayuda: reglas (PN-03 … PN-09)', async ({ page }) => {
+test('encuestas, cuentas claras, documentos, eventos, avisos y ayuda: reglas (RN-452 … RN-458)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -75,25 +75,25 @@ test('encuestas, cuentas claras, documentos, eventos, avisos y ayuda: reglas (PN
     const intento = async (f: () => Promise<{ bd: typeof bd; datos: unknown }>) => {
       try { const res = await f(); bd = res.bd; return res.datos } catch (e) { return 'ERR: ' + (e as Error).message }
     }
-    // PN-05
+    // RN-454
     const opcionesRepetidas = await intento(() => repo.crearEncuesta(bd, { copropiedadId: 'cop-1', personaId: 'per-admin', pregunta: '¿Color de la fachada?', opciones: ['Gris', 'gris'], cierraEl: '2026-10-20' }))
     await intento(() => repo.responderEncuesta(bd, { encuestaId: 'enc-1', unidadId: 'uni-torre1-402', personaId: 'per-1', opcionId: 'op-1' }))
     const otraVez = await intento(() => repo.responderEncuesta(bd, { encuestaId: 'enc-1', unidadId: 'uni-torre1-402', personaId: 'per-1', opcionId: 'op-2' }))
     const resultados = reglas.resultadosEncuesta(bd.encuestas.find((e) => e.id === 'enc-1')!).map((x) => x.votos)
-    // PN-03
+    // RN-452
     const periodo = bd.informesMensuales[0].periodo
     await intento(() => repo.publicarInformeMensual(bd, { copropiedadId: 'cop-1', personaId: 'per-admin', periodo, ingresos: 100, gastos: [{ rubro: 'Aseo', valor: 50 }], saldoFondo: 10 }))
     const informes = bd.informesMensuales.length
     const vigentes = reglas.informesVigentes(bd.informesMensuales, 'cop-1').length
-    // PN-04
+    // RN-453
     await intento(() => repo.retirarDocumentoEdificio(bd, { documentoId: 'ded-3', personaId: 'per-admin', motivo: 'Llegó la póliza nueva' }))
     const docSigue = !!bd.documentosEdificio.find((d) => d.id === 'ded-3')
-    // PN-07
+    // RN-456
     const eventoPasado = await intento(() => repo.programarEventoEdificio(bd, { copropiedadId: 'cop-1', personaId: 'per-admin', titulo: 'Fumigación', tipo: 'fumigacion', fecha: '2026-01-01' }))
-    // PN-08
+    // RN-457
     const regaloConPrecio = await intento(() => repo.publicarAviso(bd, { unidadId: 'uni-torre1-402', personaId: 'per-1', tipo: 'regalo', titulo: 'Sofá', descripcion: 'Sofá de tres puestos', precio: 1000, mostrarCelular: false }))
     const ajeno = await intento(() => repo.cerrarAviso(bd, { avisoId: 'avi-1', personaId: 'per-1', motivo: 'resuelto' }))
-    // PN-09
+    // RN-458
     await intento(() => repo.pedirAyuda(bd, { unidadId: 'uni-torre1-402', personaId: 'per-1', tipo: 'salud' }))
     const dosVeces = await intento(() => repo.pedirAyuda(bd, { unidadId: 'uni-torre1-402', personaId: 'per-1', tipo: 'salud' }))
     const vecinoAtiende = await intento(() => repo.atenderAyuda(bd, { alertaId: bd.alertasAyuda[0].id, personaId: 'per-2', paso: 'vista' }))

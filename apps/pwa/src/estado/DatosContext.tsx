@@ -71,7 +71,7 @@ export function ProveedorDatos({ children }: { children: ReactNode }) {
     }
   }, [fijarBd])
 
-  // PN-37 — Si otra ventana del demo cambia los datos (la administradora registra una llegada o cierra
+  // RN-486 — Si otra ventana del demo cambia los datos (la administradora registra una llegada o cierra
   // una votación), esta los toma: así la pantalla que se proyecta en el salón se actualiza sola.
   // Se lee lo guardado sin volver a guardar, para que dos ventanas no se respondan sin fin.
   useEffect(() => {

@@ -1,5 +1,5 @@
 /**
- * CU-A-37 · PN-10 — Parametrizar los trasteos del edificio.
+ * CU-A-37 · RN-459 — Parametrizar los trasteos del edificio.
  * Doc: docs/casos-de-uso/administrador.md#cu-a-37
  *
  * Mary, 2026-11-20: «los horarios de trasteos y los ascensores habilitados

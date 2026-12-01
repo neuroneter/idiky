@@ -1,11 +1,11 @@
 /**
- * CU-R-44, CU-R-45, CU-A-37 — Trasteos y obras en el apartamento (PN-10, PN-11).
- * CU-R-10, CU-P-01 — El código del visitante como QR real (PN-12).
+ * CU-R-44, CU-R-45, CU-A-37 — Trasteos y obras en el apartamento (RN-459, RN-460).
+ * CU-R-10, CU-P-01 — El código del visitante como QR real (RN-461).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('trasteo: anticipación, domingos, horario y un solo trasteo a la vez (PN-10)', async ({ page }) => {
+test('trasteo: anticipación, domingos, horario y un solo trasteo a la vez (RN-459)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -41,7 +41,7 @@ test('trasteo: anticipación, domingos, horario y un solo trasteo a la vez (PN-1
   expect(r.mensaje).toMatch(/aprobó el trasteo/)
 })
 
-test('obra: desde mañana, máximo 90 días y trabajadores con documento (PN-11)', async ({ page }) => {
+test('obra: desde mañana, máximo 90 días y trabajadores con documento (RN-460)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -90,7 +90,7 @@ test('la propietaria pide un trasteo, la administración lo aprueba y portería 
   await expect(page.getByText('Hecho', { exact: true })).toBeVisible()
 })
 
-test('el código del visitante es un QR real con su patrón de posición (PN-12)', async ({ page }) => {
+test('el código del visitante es un QR real con su patrón de posición (RN-461)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const { generarQr } = await import('/src/utilidades/qr.ts')
@@ -140,7 +140,7 @@ test('el pase vence a los dos minutos y la portería respeta la franja de horas 
   expect(r.dentro).toBe(false)
 })
 
-test('la administración parametriza horario, anticipación y ascensores de trasteo (PN-10)', async ({ page }) => {
+test('la administración parametriza horario, anticipación y ascensores de trasteo (RN-459)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -168,7 +168,7 @@ test('la administración parametriza horario, anticipación y ascensores de tras
   expect(r.deshabilitado).toMatch(/cuál ascensor/)
 })
 
-test('depósito del trasteo: se recibe, se devuelve o se retiene con motivo (PN-13)', async ({ page }) => {
+test('depósito del trasteo: se recibe, se devuelve o se retiene con motivo (RN-462)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -196,7 +196,7 @@ test('depósito del trasteo: se recibe, se devuelve o se retiene con motivo (PN-
   expect(r.otraVez).toMatch(/ya se cerró/)
 })
 
-test('portería recibe y devuelve el depósito del trasteo de hoy (PN-13)', async ({ page }) => {
+test('portería recibe y devuelve el depósito del trasteo de hoy (RN-462)', async ({ page }) => {
   await entrarComo(page, /Jairo Alberto Pineda/)
   await expect(page.getByText('Depósito recibido').first()).toBeVisible()
   await page.getByRole('button', { name: 'Se hizo' }).click()
@@ -205,7 +205,7 @@ test('portería recibe y devuelve el depósito del trasteo de hoy (PN-13)', asyn
   await expect(page.getByRole('button', { name: 'Retener por daños' })).toHaveCount(0)
 })
 
-test('sin ascensores en el edificio, no se preguntan ni se eligen (PN-10)', async ({ page }) => {
+test('sin ascensores en el edificio, no se preguntan ni se eligen (RN-459)', async ({ page }) => {
   await entrarComo(page, /Olga Lucia Henao/)
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')

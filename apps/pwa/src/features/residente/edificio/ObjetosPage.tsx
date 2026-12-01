@@ -1,5 +1,5 @@
 /**
- * CU-R-49 — Objetos perdidos (PN-17).
+ * CU-R-49 — Objetos perdidos (RN-466).
  * Doc: docs/casos-de-uso/residente.md#cu-r-49
  *
  * Lo que portería encontró en el edificio y espera a su dueño. «Es mío», con

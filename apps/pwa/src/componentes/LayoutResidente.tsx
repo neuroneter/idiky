@@ -110,7 +110,7 @@ export function LayoutResidente() {
   const unidadActiva = sel.unidad(bd, sesion.unidadActivaId)
   const misResidencias = sel.residenciasDePersona(bd, sesion.personaId)
   const miRol = misResidencias.find((r) => r.unidadId === sesion.unidadActivaId)?.rol
-  // PN-29 — Solo las pestañas y pantallas que le tocan a este perfil (tabla de Mary).
+  // RN-478 — Solo las pestañas y pantallas que le tocan a este perfil (tabla de Mary).
   const usuario = sel.usuarioDeSesion(bd, sesion)
   const pestanas = PESTANAS.filter((p) =>
     p.ruta === '/app/solicitudes' ? veSolicitudes(usuario) : !moduloDeRutaApp(p.ruta) || veModulo(usuario, moduloDeRutaApp(p.ruta)!),
@@ -292,7 +292,7 @@ export function LayoutResidente() {
           onCerrar={() => setEligiendoUnidad(false)}
         >
           <div className="lista">
-            {/* PN-18 — Todas, con lo que se debe en cada una. */}
+            {/* RN-467 — Todas, con lo que se debe en cada una. */}
             <button
               className="boton boton--bloque"
               onClick={() => {

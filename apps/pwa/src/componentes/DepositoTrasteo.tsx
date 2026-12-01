@@ -1,5 +1,5 @@
 /**
- * PN-13 — El depósito de un trasteo: en qué va y qué se puede hacer con él.
+ * RN-462 — El depósito de un trasteo: en qué va y qué se puede hacer con él.
  * Lo usan la administración (que además puede retener) y portería.
  * Mary, 2026-11-20: «sí, agrégalo».
  */

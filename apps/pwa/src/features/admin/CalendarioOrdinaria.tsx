@@ -1,5 +1,5 @@
 /**
- * PN-26 — El calendario legal de la asamblea ordinaria (CU-A-12; Mary, 2026-11-23).
+ * RN-475 — El calendario legal de la asamblea ordinaria (CU-A-12; Mary, 2026-11-23).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-12
  *
  * Las ordinarias se hacen de enero a marzo, y llegan todas a la vez. Aquí el

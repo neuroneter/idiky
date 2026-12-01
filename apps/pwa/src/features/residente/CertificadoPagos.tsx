@@ -1,5 +1,5 @@
 /**
- * CU-R-46 — Descargar el certificado de pagos del año (PN-14).
+ * CU-R-46 — Descargar el certificado de pagos del año (RN-463).
  * Doc: docs/casos-de-uso/residente.md#cu-r-46
  *
  * Vive en «Mis comprobantes de pago»: es donde la persona busca sus pagos.
@@ -23,7 +23,7 @@ export function CertificadoPagos({ viendo, alVer }: { viendo: string | null; alV
   const unidadId = sesion?.unidadActivaId ?? ''
   const anios = aniosConPagos(bd.pagos, unidadId)
   const [anio, setAnio] = useState<number | null>(anios[0] ?? null)
-  // PN-20 — El certificado lo pide el propietario o el arrendatario.
+  // RN-469 — El certificado lo pide el propietario o el arrendatario.
   if (!sesion || anios.length === 0 || !decideEnLaUnidad(sel.rolEnUnidad(bd, sesion.personaId, unidadId))) return null
 
   const emitidos = sel.documentosDeUnidad(bd, unidadId).filter((d) => d.tipo === 'certificado_pagos' && d.estado !== 'por_aprobar')

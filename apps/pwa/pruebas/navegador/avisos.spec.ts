@@ -1,10 +1,10 @@
 /**
- * CU-R-48 — Elegir por dónde y de qué me avisan (PN-16).
+ * CU-R-48 — Elegir por dónde y de qué me avisan (RN-465).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('el canal elegido se respeta, con respaldo si falta el dato, y lo apagado no se manda (PN-16)', async ({ page }) => {
+test('el canal elegido se respeta, con respaldo si falta el dato, y lo apagado no se manda (RN-465)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')

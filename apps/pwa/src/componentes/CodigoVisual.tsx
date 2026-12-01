@@ -1,5 +1,5 @@
 /**
- * CU-R-10 — El código del visitante como **QR real y escaneable** (PN-12).
+ * CU-R-10 — El código del visitante como **QR real y escaneable** (RN-461).
  *
  * Desde el 2026-11-20 (ADR-0005, actualizado) es un QR de verdad, generado sin
  * librerías (`utilidades/qr.ts`): lleva el código alfanumérico, el mismo que

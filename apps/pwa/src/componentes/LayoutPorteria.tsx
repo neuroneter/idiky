@@ -28,7 +28,7 @@ import { AvisoGlobal } from './Aviso'
 const SECCIONES: Array<{
   ruta: string
   texto: string
-  /** PN-39 — El nombre corto, para que en el celular quepan las cinco (Mary, 2026-12-01). */
+  /** RN-488 — El nombre corto, para que en el celular quepan las cinco (Mary, 2026-12-01). */
   corto: string
   icono: NombreIcono
   permiso: string

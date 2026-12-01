@@ -1,11 +1,11 @@
 /**
- * PN-23 — Elecciones en la asamblea: postulaciones al consejo, al comité de
+ * RN-472 — Elecciones en la asamblea: postulaciones al consejo, al comité de
  * convivencia y a revisor fiscal (CU-A-12, CU-R-21; Mary, 2026-11-23).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('quién puede postularse a cada cargo (PN-23)', async ({ page }) => {
+test('quién puede postularse a cada cargo (RN-472)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')
@@ -43,7 +43,7 @@ test('quién puede postularse a cada cargo (PN-23)', async ({ page }) => {
   expect(r.noEsEleccion).toMatch(/no es una elección/)
 })
 
-test('la propietaria se postula al consejo desde la app y el familiar no ve el botón (PN-23)', async ({ page }) => {
+test('la propietaria se postula al consejo desde la app y el familiar no ve el botón (RN-472)', async ({ page }) => {
   await entrarComo(page, /Maria Camila Restrepo/)
   await page.goto('/#/app/asambleas/asa-ordinaria-anual')
   const punto = page.locator('.tarjeta', { has: page.locator('strong', { hasText: /^Elección del consejo de administración$/ }) })
@@ -57,12 +57,12 @@ test('la propietaria se postula al consejo desde la app y el familiar no ve el b
 
   await entrarComo(page, /Tomas Restrepo Ossa/)
   await page.goto('/#/app/asambleas/asa-ordinaria-anual')
-  // PN-29 — El familiar o acompañante no ve las asambleas (tabla de Mary, 2026-11-26).
+  // RN-478 — El familiar o acompañante no ve las asambleas (tabla de Mary, 2026-11-26).
   await expect(page.getByText('Esto no es para tu perfil')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Postularme' })).toHaveCount(0)
 })
 
-test('la votación de la elección trae a los candidatos y el voto en blanco (PN-23)', async ({ page }) => {
+test('la votación de la elección trae a los candidatos y el voto en blanco (RN-472)', async ({ page }) => {
   await entrarComo(page, /Olga Lucia Henao/)
   await page.goto('/#/admin/asambleas')
   await page.locator('tr', { hasText: 'Asamblea ordinaria anual' }).getByRole('button', { name: 'Abrir' }).click()
@@ -80,7 +80,7 @@ test('la votación de la elección trae a los candidatos y el voto en blanco (PN
   await expect(punto.getByRole('button', { name: 'No es económica' })).toHaveAttribute('aria-current', 'page')
 })
 
-test('al citar, un punto se marca como elección y deja de preguntar si es económico (PN-23)', async ({ page }) => {
+test('al citar, un punto se marca como elección y deja de preguntar si es económico (RN-472)', async ({ page }) => {
   await entrarComo(page, /Olga Lucia Henao/)
   await page.goto('/#/admin/asambleas')
   await page.getByRole('button', { name: /Convocar/ }).first().click()

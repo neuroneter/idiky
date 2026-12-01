@@ -1,10 +1,10 @@
 /**
- * PN-25 — Entrada con QR a la asamblea presencial (CU-A-17, CU-R-21; Mary, 2026-11-23).
+ * RN-474 — Entrada con QR a la asamblea presencial (CU-A-17, CU-R-21; Mary, 2026-11-23).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('el código de entrada se lee de vuelta y rechaza lo que no es suyo (PN-25)', async ({ page }) => {
+test('el código de entrada se lee de vuelta y rechaza lo que no es suyo (RN-474)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')
@@ -21,7 +21,7 @@ test('el código de entrada se lee de vuelta y rechaza lo que no es suyo (PN-25)
   expect(r.codigo.length).toBeLessThan(84)
 })
 
-test('la propietaria ve su código y la administradora registra la llegada con él (PN-25)', async ({ page }) => {
+test('la propietaria ve su código y la administradora registra la llegada con él (RN-474)', async ({ page }) => {
   await entrarComo(page, /Maria Camila Restrepo/)
   await page.goto('/#/app/asambleas/asa-ordinaria-anual')
   await expect(page.getByText('Tu código para entrar')).toBeVisible()

@@ -475,7 +475,7 @@ export function minutaDeTurno(bd: BaseDatos, turno: { id: string; copropiedadId:
   for (const i of bd.ingresos ?? []) {
     if (i.copropiedadId !== turno.copropiedadId) continue
     const como = i.forma === 'vehicular' ? `en vehículo ${i.placa}` : 'a pie'
-    // PN-35 — El trabajador de una obra queda dicho como tal.
+    // RN-484 — El trabajador de una obra queda dicho como tal.
     const quien = i.permisoObraId ? 'trabajador de la obra' : como
     if (enTurno(i.entradaEn, turno)) lineas.push({ en: i.entradaEn, tipo: 'entrada', texto: `Entró ${i.nombre} (${i.documento}), ${quien}, a ${unidadTexto(i.unidadId)}` })
     if (i.salidaEn && enTurno(i.salidaEn, turno)) lineas.push({ en: i.salidaEn, tipo: 'salida', texto: `Salió ${i.nombre}, de ${unidadTexto(i.unidadId)}` })
@@ -488,18 +488,18 @@ export function minutaDeTurno(bd: BaseDatos, turno: { id: string; copropiedadId:
   }
   for (const n of bd.novedades ?? []) {
     if (n.turnoId === turno.id) lineas.push({ en: n.registradaEn, tipo: 'novedad', texto: n.texto })
-    // PN-32 — Las del personal entran a la minuta del turno en que pasaron: una sola minuta.
+    // RN-481 — Las del personal entran a la minuta del turno en que pasaron: una sola minuta.
     else if (!n.turnoId && n.area && n.copropiedadId === turno.copropiedadId && enTurno(n.registradaEn, turno)) {
       lineas.push({ en: n.registradaEn, tipo: 'novedad', texto: `${TEXTO_AREA_NOVEDAD[n.area]}, ${n.lugar ?? ''}: ${n.texto}` })
     }
   }
-  // PN-09 — Los pedidos de ayuda: cuándo llegaron y cómo se atendieron.
+  // RN-458 — Los pedidos de ayuda: cuándo llegaron y cómo se atendieron.
   for (const a of bd.alertasAyuda ?? []) {
     if (a.copropiedadId !== turno.copropiedadId) continue
     if (enTurno(a.creadaEn, turno)) lineas.push({ en: a.creadaEn, tipo: 'ayuda', texto: `Pidieron ayuda desde ${unidadTexto(a.unidadId)}${a.detalle ? `: ${a.detalle}` : ''}` })
     if (a.atendida && enTurno(a.atendida.en, turno)) lineas.push({ en: a.atendida.en, tipo: 'ayuda', texto: `Se atendió la ayuda de ${unidadTexto(a.unidadId)}${a.atendida.nota ? `: ${a.atendida.nota}` : ''}` })
   }
-  // PN-10, PN-13 — Los trasteos hechos y su depósito.
+  // RN-459, RN-462 — Los trasteos hechos y su depósito.
   for (const t of bd.trasteos ?? []) {
     if (t.copropiedadId !== turno.copropiedadId) continue
     if (t.realizado && enTurno(t.realizado.en, turno)) lineas.push({ en: t.realizado.en, tipo: 'trasteo', texto: `Se hizo el trasteo de ${unidadTexto(t.unidadId)}${t.empresa ? ` (${t.empresa})` : ''}` })
@@ -508,7 +508,7 @@ export function minutaDeTurno(bd: BaseDatos, turno: { id: string; copropiedadId:
       lineas.push({ en: t.deposito.cierre.en, tipo: 'trasteo', texto: `Depósito del trasteo de ${unidadTexto(t.unidadId)}: ${t.deposito.cierre.resultado === 'devuelto' ? 'devuelto' : `retenido por ${t.deposito.cierre.motivo}`}` })
     }
   }
-  // PN-17 — Los objetos encontrados, entregados y dados de baja.
+  // RN-466 — Los objetos encontrados, entregados y dados de baja.
   for (const o of bd.objetosEncontrados ?? []) {
     if (o.copropiedadId !== turno.copropiedadId) continue
     if (enTurno(o.encontradoEn, turno)) lineas.push({ en: o.encontradoEn, tipo: 'objeto', texto: `Se recibió: ${o.descripcion} (en ${o.lugar.toLowerCase()})` })
@@ -537,7 +537,7 @@ export function quienEsLaPlaca(bd: BaseDatos, copropiedadId: string, placaEscrit
     (v) => (v.placa ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '') === placa && estadoRealVisitante(v, hoy) === 'activo',
   )
   if (visitante) return { tipo: 'visitante' as const, placa, unidadId: visitante.unidadId, visitante }
-  // PN-21 — La placa de un parqueadero de visitantes reservado para hoy.
+  // RN-470 — La placa de un parqueadero de visitantes reservado para hoy.
   const reserva = bd.reservas.find(
     (r) => r.placaVisitante === placa && r.fecha === hoy && r.estado === 'confirmada' && unidad(bd, r.unidadId)?.copropiedadId === copropiedadId,
   )
@@ -589,7 +589,7 @@ export interface FilaCalendario {
 }
 
 /**
- * CU-R-41 · PN-07 — **El calendario del edificio**: lo que programó la
+ * CU-R-41 · RN-456 — **El calendario del edificio**: lo que programó la
  * administración, las asambleas, el vencimiento de las cuotas de la unidad y
  * sus reservas confirmadas. Desde hoy, en orden.
  */
@@ -651,14 +651,14 @@ export function calendarioDelEdificio(bd: BaseDatos, copropiedadId: string, unid
 }
 
 // ---------------------------------------------------------------------------
-// Todas mis propiedades — Mary, 2026-11-20 · CU-R-01 (A6) · PN-18
+// Todas mis propiedades — Mary, 2026-11-20 · CU-R-01 (A6) · RN-467
 // ---------------------------------------------------------------------------
 
 export interface ResumenPropiedad {
   residencia: Residencia
   unidad: Unidad
   copropiedad?: string
-  /** `null` cuando su rol no ve la cuenta (PN-18). */
+  /** `null` cuando su rol no ve la cuenta (RN-467). */
   saldo: number | null
   pendienteDesde?: FechaISO
   proximoVencimiento?: FechaISO
@@ -666,7 +666,7 @@ export interface ResumenPropiedad {
 }
 
 /**
- * PN-18 — **Todas las propiedades de una persona en una sola vista**: cada
+ * RN-467 — **Todas las propiedades de una persona en una sola vista**: cada
  * unidad con vínculo vigente, lo que se debe (si su rol la ve), desde cuándo hay
  * algo pendiente, el próximo vencimiento y las solicitudes abiertas.
  */
@@ -696,7 +696,7 @@ export function propiedadesDePersona(bd: BaseDatos, personaId: string): ResumenP
     .filter((x): x is ResumenPropiedad => x !== null)
 }
 
-/** PN-20 — El rol de la persona en esa unidad, si tiene vínculo vigente. */
+/** RN-469 — El rol de la persona en esa unidad, si tiene vínculo vigente. */
 export function rolEnUnidad(bd: BaseDatos, personaId: string, unidadId?: string): Residencia['rol'] | undefined {
   if (!unidadId) return undefined
   return residenciasDePersona(bd, personaId).find((r) => r.unidadId === unidadId && !r.cierre)?.rol
@@ -713,7 +713,7 @@ export function edificiosQueAdministra(bd: BaseDatos, personaId: string) {
 }
 
 /**
- * PN-29 — Qué usuario de la tabla de Mary es quien entró: en la consola, su cargo (sin cargo, el
+ * RN-478 — Qué usuario de la tabla de Mary es quien entró: en la consola, su cargo (sin cargo, el
  * Administrador Copropiedad); en portería, Portería; en ALICE, su papel en la unidad activa.
  */
 export function usuarioDeSesion(bd: BaseDatos, sesion: Pick<Sesion, 'rol' | 'cargo' | 'personaId' | 'unidadActivaId'>): UsuarioIdiky {
@@ -724,7 +724,7 @@ export function usuarioDeSesion(bd: BaseDatos, sesion: Pick<Sesion, 'rol' | 'car
   return rol ?? 'visitante'
 }
 
-/** PN-32 — Las novedades del personal (Aseo, Mantenimiento, Piscina), las más nuevas primero. */
+/** RN-481 — Las novedades del personal (Aseo, Mantenimiento, Piscina), las más nuevas primero. */
 export function novedadesDelPersonal(bd: BaseDatos, copropiedadId: string) {
   return (bd.novedades ?? [])
     .filter((n) => n.copropiedadId === copropiedadId && n.area)

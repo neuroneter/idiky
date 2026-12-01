@@ -1,11 +1,11 @@
 /**
- * PN-28 — Los elegidos de una elección, su aceptación, los cargos del edificio
+ * RN-477 — Los elegidos de una elección, su aceptación, los cargos del edificio
  * y el acta (CU-A-18, CU-A-20; Mary, 2026-11-26).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('quiénes quedan elegidos: los más votados, la plancha y el empate (PN-28)', async ({ page }) => {
+test('quiénes quedan elegidos: los más votados, la plancha y el empate (RN-477)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')
@@ -48,7 +48,7 @@ test('quiénes quedan elegidos: los más votados, la plancha y el empate (PN-28)
   expect(r.revisor).toBeNull()
 })
 
-test('al cerrar la elección quedan los elegidos, el consejo anterior termina y la elegida acepta (PN-28)', async ({ page }) => {
+test('al cerrar la elección quedan los elegidos, el consejo anterior termina y la elegida acepta (RN-477)', async ({ page }) => {
   await entrarComo(page, /Maria Camila Restrepo/)
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -104,7 +104,7 @@ test('al cerrar la elección quedan los elegidos, el consejo anterior termina y 
   expect(r.ajeno).toMatch(/persona elegida/)
 })
 
-test('el propietario ve quién está en los cargos y el elegido acepta desde el inicio (PN-28)', async ({ page }) => {
+test('el propietario ve quién está en los cargos y el elegido acepta desde el inicio (RN-477)', async ({ page }) => {
   await entrarComo(page, /Maria Camila Restrepo/)
   await page.goto('/#/app/edificio')
   const cargos = page.locator('.tarjeta', { has: page.locator('strong', { hasText: 'Quién está en los cargos del edificio' }) })
@@ -132,7 +132,7 @@ test('el propietario ve quién está en los cargos y el elegido acepta desde el 
   await expect(page.getByText('Claudia Patricia Mora')).toBeVisible()
 })
 
-test('al citar una elección del consejo se escogen los puestos (PN-28)', async ({ page }) => {
+test('al citar una elección del consejo se escogen los puestos (RN-477)', async ({ page }) => {
   await entrarComo(page, /Olga Lucia Henao/)
   await page.goto('/#/admin/asambleas')
   await page.getByRole('button', { name: /Convocar/ }).first().click()
@@ -145,7 +145,7 @@ test('al citar una elección del consejo se escogen los puestos (PN-28)', async 
   await expect(page.getByLabel('Puestos del punto 1')).toHaveCount(0)
 })
 
-test('la administración carga a mano a los que ya estaban en un cargo (PN-28)', async ({ page }) => {
+test('la administración carga a mano a los que ya estaban en un cargo (RN-477)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
