@@ -191,6 +191,14 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-01 · Mary + IA (Claude) · Revisión por perfiles y datos de prueba para BLOKY
+
+- **Revisión del demo con cada perfil** (los 20 del acceso del demo, contra `dominio/permisos.ts`): cada pantalla
+  muestra, bloquea o deja solo ver según la tabla de Mary. Un solo hallazgo, corregido: al **visitante** le
+  aparecía en el inicio el aviso de paquetes en portería (`features/residente/InicioPage.tsx`).
+- **Datos de prueba de reservas y PQRS para BLOKY Dev** (`docs/recursos/bloky-datos-de-prueba-reservas-pqrs.sql`):
+  los corre Daniel o Justo (aviso M4 en `docs/avisos/daniel.md`).
+
 ### 2026-11-27 · Mary + IA (Claude) · El país del celular (PN-34) y el Excel de roles al día
 
 - **El celular se registra con su país**, Colombia por defecto (`componentes/Registro.tsx`, `dominio/reglas.ts`):

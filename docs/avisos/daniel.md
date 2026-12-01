@@ -107,6 +107,19 @@ El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
 
 ---
 
+### M4. Datos de prueba de reservas y PQRS para BLOKY Dev — ⏳ abierto (2026-12-01)
+
+Mary pide reservas y PQRS de ejemplo para probar BLOKY. Quedaron en
+[`docs/recursos/bloky-datos-de-prueba-reservas-pqrs.sql`](../recursos/bloky-datos-de-prueba-reservas-pqrs.sql):
+12 reservas (confirmadas, por aprobar, cancelada, rechazada, vencida y terminadas) y 10 PQRS (abiertas, en gestión,
+por vencer, vencidas, resuelta y cerradas con calificación), con su conversación y sus cambios de estado.
+
+- **Se corre en la base de UNA copropiedad de BLOKY Dev**, nunca en producción: `psql "<conexión de esa copropiedad>" -f docs/recursos/bloky-datos-de-prueba-reservas-pqrs.sql`.
+- Toma las 6 primeras unidades y quien vive en ellas; a la zona reservable sin reglas le pone unas de prueba.
+- Las fechas son relativas a hoy y se puede correr dos veces sin duplicar. Lo creado lleva «datos-de-prueba».
+- Se probó contra las migraciones de `copropiedad/` de `develop` (2026-11-28) en un PostgreSQL 16 local.
+- **Pide a Daniel o a Justo:** correrlo en la copropiedad de prueba y decirle a Mary en cuál quedó.
+
 ### M3. Mary alinea la maqueta con BLOKY — ⏳ abierto (2026-11-27)
 
 Mary revisó lo que mostraste de BLOKY y decidió (detalle en `docs/recursos/roles-de-alice.md` §2 bis, decisiones 12 a 17):
