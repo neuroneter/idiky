@@ -113,6 +113,15 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-01 · Daniel + IA · Rangos nuevos para Mary (T-55)
+
+- **Qué se hizo:** Mary pidió números porque los suyos se agotaron (RN-239, CU-R-49, CU-A-39, T-59) y tiene 39 reglas
+  con número provisional (PN-01 … PN-39). Se le asignaron **RN-450 … RN-519**, **CU-R-50 … CU-R-79**,
+  **CU-A-50 … CU-A-79** y **T-200 … T-239** (`docs/11` §0). Se comprobó que ninguno está usado en `idiky`,
+  `Bloky-Idiky`, `BOB-Idiky` ni `App-Idiky`. Aviso para ella en `docs/avisos/mary.md`.
+- **Qué sigue:** Mary renumera PN-01 … PN-39 → RN-450 … RN-488 en su rama (documentos y maqueta) y deja la tabla
+  «PN → RN»; con eso arranca el chat entre residentes. Integración sigue en RN-400 … RN-449 y T-160 … T-199.
+
 ### 2026-11-28 · Justo + IA (Cursor) · Propuesta unificada: facultades, arriendo, pase QR y empleado (pendiente Mary/Daniel)
 
 Paquete abierto para discutir (avisos `mary.md` §7.5–7.8, `daniel.md` J1–J4). Texto con historias A–E (Juan/Andrés/Rosa/

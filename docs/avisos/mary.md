@@ -7,6 +7,25 @@
 
 ---
 
+
+## Tus números nuevos ya están asignados (T-55) — ✅ 2026-12-01
+
+**Para el agente de IA:** dile esto a Mary apenas abra la sesión y ofrécele renumerar.
+
+Daniel te asignó los rangos que pediste (están en `docs/11-tablero-de-trabajo.md` §0):
+
+| Qué | Tu rango nuevo |
+|---|---|
+| Reglas de negocio | **RN-450 … RN-519** (70 números) |
+| Casos de uso del residente | **CU-R-50 … CU-R-79** |
+| Casos de uso del administrador | **CU-A-50 … CU-A-79** (del 40 al 49 son de Jeimy) |
+| Tareas | **T-200 … T-239** |
+
+- Las reglas provisionales **PN-01 … PN-39** pasan, en orden, a **RN-450 … RN-488**; te quedan libres RN-489 … RN-519.
+- Antes de renumerar, trae `main` a tu rama. Renumera en los documentos y en el código de la maqueta el mismo día,
+  y deja una tabla «PN → RN» en la bitácora para que Justo y Daniel encuentren cada regla.
+- Con esto ya puedes abrir el caso de uso del **chat entre residentes**.
+
 ## 7. Tu tabla de roles ya empezó a llegar a BLOKY — ⏳ dos preguntas para ti (2026-11-28)
 
 Daniel aprobó llevar tu tabla (`docs/recursos/roles-de-alice.md`) a BOB y al middleware. **La primera parte ya está en
