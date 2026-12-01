@@ -35,6 +35,8 @@ export function CorrespondenciaPage() {
   const [creando, setCreando] = useState(false)
   const [entregando, setEntregando] = useState<string | null>(null)
   const [recibidoPor, setRecibidoPor] = useState('')
+  // PN-36 — Quién de la unidad se lo lleva; vacío es «otra persona» (nombre y documento).
+  const [quienRecibe, setQuienRecibe] = useState('')
   const [formulario, setFormulario] = useState({
     unidadId: '',
     tipo: 'paquete' as TipoCorrespondencia,
@@ -70,19 +72,34 @@ export function CorrespondenciaPage() {
     }
   }
 
+  // PN-36 — Las personas de la unidad del envío: se escoge a quien se lo lleva.
+  const envio = entregando ? registros.find((r) => r.id === entregando) : undefined
+  const deLaUnidad = envio
+    ? sel
+        .residenciasDeUnidad(bd, envio.unidadId)
+        .map((r) => ({ residencia: r, persona: sel.persona(bd, r.personaId) }))
+        .filter((x) => !!x.persona)
+    : []
+
+  function cerrarEntrega() {
+    setEntregando(null)
+    setRecibidoPor('')
+    setQuienRecibe('')
+  }
+
   async function entregar() {
-    if (!entregando || recibidoPor.trim().length < 3) {
-      mostrarAviso('Indica quien recibió el envío.', 'error')
+    if (!entregando) return
+    const persona = quienRecibe ? sel.persona(bd, quienRecibe) : undefined
+    if (!persona && recibidoPor.trim().length < 3) {
+      mostrarAviso('Escoge quién de la unidad se lo lleva, o escribe el nombre y el documento de quien lo recoge.', 'error')
       return
     }
     const entregado = await ejecutar(
-      (base) => entregarCorrespondencia(base, entregando, recibidoPor.trim()),
+      (base) =>
+        entregarCorrespondencia(base, entregando, persona ? nombreCompleto(persona) : recibidoPor.trim(), persona?.id),
       'Entrega registrada.',
     )
-    if (entregado) {
-      setEntregando(null)
-      setRecibidoPor('')
-    }
+    if (entregado) cerrarEntrega()
   }
 
   return (
@@ -102,7 +119,7 @@ export function CorrespondenciaPage() {
       ) : (
         <div className="tarjeta" style={{ padding: 0 }}>
           <div className="contenedor-tabla">
-            <table className="tabla">
+            <table className="tabla tabla--apilable">
               <thead>
                 <tr>
                   <th>Unidad</th>
@@ -127,15 +144,15 @@ export function CorrespondenciaPage() {
                             : 'Sin residente'}
                         </div>
                       </td>
-                      <td className="suave">{capitalizar(registro.tipo)}</td>
-                      <td className="suave">{registro.remitente}</td>
-                      <td className="suave">
+                      <td className="suave" data-etiqueta="Tipo">{capitalizar(registro.tipo)}</td>
+                      <td className="suave" data-etiqueta="Remitente">{registro.remitente}</td>
+                      <td className="suave" data-etiqueta="Recibido">
                         {formatearFechaHora(registro.fechaRecepcion)}
                         {/* Quien lo recibio del mensajero: sin esto, si el paquete
                             se pierde el registro no dice quien lo tenia. */}
                         <div className="subtitulo">{registro.registradoPor}</div>
                       </td>
-                      <td>
+                      <td data-etiqueta="Estado">
                         <ChipCorrespondencia estado={registro.estado} />
                         {registro.estado === 'entregada' && registro.fechaEntrega && (
                           <div className="subtitulo">
@@ -149,7 +166,7 @@ export function CorrespondenciaPage() {
                           </div>
                         )}
                       </td>
-                      <td style={{ textAlign: 'right' }}>
+                      <td className="tabla__accion" style={{ textAlign: 'right' }}>
                         {registro.estado === 'en_porteria' && (
                           <button
                             className="boton boton--pequeno"
@@ -240,18 +257,45 @@ export function CorrespondenciaPage() {
       {entregando && (
         <Modal
           titulo="Registrar entrega"
-          descripcion="Queda constancia de quien recibio y cuando."
-          onCerrar={() => setEntregando(null)}
+          descripcion="Queda constancia de quién lo recibió y cuándo."
+          onCerrar={cerrarEntrega}
         >
-          <div className="campo">
-            <label htmlFor="recibido-por">Recibido por</label>
-            <input
-              id="recibido-por"
-              value={recibidoPor}
-              onChange={(evento) => setRecibidoPor(evento.target.value)}
-              placeholder="Nombre de quien recoge"
-            />
+          {/* PN-36 — Se escoge a la persona de la unidad; si lo recoge otra, nombre y documento. */}
+          <span className="subtitulo">¿Quién se lo lleva?</span>
+          <div className="lista lista--compacta" role="radiogroup" aria-label="Quién se lo lleva" style={{ margin: 'var(--e2) 0' }}>
+            {deLaUnidad.map(({ residencia, persona }) => (
+              <button
+                key={residencia.id}
+                type="button"
+                role="radio"
+                aria-checked={quienRecibe === persona!.id}
+                className={`tarjeta tarjeta--plana tarjeta--accion${quienRecibe === persona!.id ? ' tarjeta--seleccionada' : ''}`}
+                onClick={() => setQuienRecibe(persona!.id)}
+              >
+                <strong>{nombreCompleto(persona)}</strong>
+              </button>
+            ))}
+            <button
+              type="button"
+              role="radio"
+              aria-checked={quienRecibe === ''}
+              className={`tarjeta tarjeta--plana tarjeta--accion${quienRecibe === '' ? ' tarjeta--seleccionada' : ''}`}
+              onClick={() => setQuienRecibe('')}
+            >
+              <strong>Otra persona</strong>
+            </button>
           </div>
+          {quienRecibe === '' && (
+            <div className="campo">
+              <label htmlFor="recibido-por">Nombre y documento de quien lo recoge</label>
+              <input
+                id="recibido-por"
+                value={recibidoPor}
+                onChange={(evento) => setRecibidoPor(evento.target.value)}
+                placeholder="Ej: Pedro Gómez, CC 80123456"
+              />
+            </div>
+          )}
           <button className="boton boton--primario boton--bloque" disabled={cargando} onClick={entregar}>
             Confirmar entrega
           </button>

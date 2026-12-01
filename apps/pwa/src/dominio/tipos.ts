@@ -856,6 +856,8 @@ export interface Correspondencia {
   estado: EstadoCorrespondencia
   /** El residente que la recogio, segun porteria. */
   recibidoPor?: string
+  /** PN-36 — Si se lo llevó alguien de la unidad, quién (Mary, 2026-12-01). Si no, solo el nombre y el documento. */
+  recibidoPorPersonaId?: string
   fechaEntrega?: FechaHoraISO
   /**
    * La confirmacion del residente desde su app: «Recibido» (RN-103, Mary
@@ -1998,7 +2000,10 @@ export interface IngresoVisitante {
   id: string
   copropiedadId: string
   turnoId: string
-  visitanteId: string
+  /** El visitante autorizado. No lo tiene el trabajador de una obra (PN-35): ese trae `permisoObraId`. */
+  visitanteId?: string
+  /** PN-35 — El permiso de obra del trabajador que entró (Mary, 2026-12-01). */
+  permisoObraId?: string
   unidadId: string
   nombre: string
   documento: string

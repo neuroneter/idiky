@@ -28,6 +28,12 @@ administrador.
 
 ## CU-P-01 — Registrar y entregar correspondencia
 
+> **2026-12-01 (Mary):** el turno se ordena según lo que más hace el portero: arriba, «Llegó un visitante» y
+> «Llegó un paquete» (con cuántos autorizados y cuántos sin entregar) y la placa; luego quién está adentro, lo
+> de hoy y lo pendiente; la minuta y el cierre, al final. Al entregar un paquete se **escoge quién de la unidad
+> se lo lleva**, u «Otra persona» con nombre y documento (PN-36). Los **trabajadores de una obra** se marcan al
+> entrar y al salir (PN-35). En el celular, las tablas de la portería se vuelven tarjetas.
+
 - **Actor principal:** Portería (el administrador, de respaldo — CU-A-09)
 - **Precondiciones:** Sesión de portería.
 - **Disparador:** Llega un paquete, una carta o un domicilio.

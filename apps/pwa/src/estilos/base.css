@@ -623,6 +623,12 @@ textarea {
   flex-direction: column;
   gap: var(--e2);
 }
+/* Mary, 2026-12-01 — Lo pendiente de cada acción, dentro del botón: así no hace falta otra tarjeta. */
+.accion-turno__dato {
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  opacity: 0.85;
+}
 
 /* ------------------------------------------------------- Hoja imprimible */
 /* Como el residente obtiene su PDF sin servidor y sin conexion: el navegador
@@ -870,4 +876,39 @@ textarea {
   gap: var(--e1);
   font-size: var(--texto-sm);
   color: var(--color-texto-suave);
+}
+
+/* Mary, 2026-12-01 — En un celular, la tabla de la portería se vuelve una tarjeta por fila: nada queda
+   escondido a la derecha (el botón «Marcar entregado» era lo primero que se perdía). */
+@media (max-width: 640px) {
+  .tabla--apilable thead {
+    display: none;
+  }
+  .tabla--apilable,
+  .tabla--apilable tbody,
+  .tabla--apilable tr,
+  .tabla--apilable td {
+    display: block;
+    width: 100%;
+  }
+  .tabla--apilable tr {
+    padding: var(--e2) 0;
+    border-bottom: 1px solid var(--color-borde);
+  }
+  .tabla--apilable td {
+    border-bottom: none;
+    padding: var(--e1) var(--e3);
+  }
+  .tabla--apilable td.numerico,
+  .tabla--apilable td.tabla__accion {
+    text-align: left !important;
+  }
+  .tabla--apilable td[data-etiqueta]::before {
+    content: attr(data-etiqueta) ': ';
+    color: var(--color-texto-tenue);
+    font-size: var(--texto-xs);
+  }
+  .tabla--apilable td:empty {
+    display: none;
+  }
 }

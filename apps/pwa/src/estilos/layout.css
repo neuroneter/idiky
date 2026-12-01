@@ -1100,3 +1100,12 @@
   color: var(--color-marca);
   padding: var(--e1) 0;
 }
+
+/* PN-36 — La persona escogida al entregar un paquete (Mary, 2026-12-01). */
+.tarjeta--seleccionada {
+  border: 1px solid var(--color-acento);
+  background: var(--color-acento-suave);
+}
+.tarjeta--seleccionada strong {
+  color: var(--color-acento);
+}

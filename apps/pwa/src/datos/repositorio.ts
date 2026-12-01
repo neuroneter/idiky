@@ -274,7 +274,7 @@ import {
   motivoProntoPagoInvalido,
   respuestaDeUnidad,
 } from '../dominio/reglas'
-import { motivoFranjaInvalida } from '../dominio/reglas'
+import { motivoFranjaInvalida, obraTrabajaHoy } from '../dominio/reglas'
 import { AREA_DEL_CARGO, motivoNovedadInvalida, TEXTO_AREA_NOVEDAD } from '../dominio/reglas'
 import { motivoFueraDePlazoPoder, motivoNoVotaSinAsistencia, motivoPlazoPoderesInvalido } from '../dominio/reglas'
 import type { PlazoPoderes, Soporte } from '../dominio/tipos'
@@ -1623,6 +1623,8 @@ export async function entregarCorrespondencia(
   bdActual: BaseDatos,
   correspondenciaId: string,
   recibidoPor: string,
+  /** PN-36 — La persona de la unidad que se lo lleva, si es de la unidad. */
+  recibidoPorPersonaId?: string,
 ): Promise<Resultado<Correspondencia>> {
   await esperar()
   const bd = clonar(bdActual)
@@ -1630,6 +1632,14 @@ export async function entregarCorrespondencia(
   if (!registro) throw new ErrorDeNegocio('El registro no existe.')
   // RN-25: la correspondencia entregada no se edita.
   if (registro.estado === 'entregada') throw new ErrorDeNegocio('Ya fue entregada.')
+  if (recibidoPorPersonaId) {
+    // PN-36 — Solo alguien que hoy está en la unidad del envío.
+    const deLaUnidad = bd.residencias.some((r) => r.unidadId === registro.unidadId && r.personaId === recibidoPorPersonaId && residenciaVigente(r))
+    if (!deLaUnidad) throw new ErrorDeNegocio('Esa persona no está en la unidad del envío.')
+    registro.recibidoPorPersonaId = recibidoPorPersonaId
+  } else if (recibidoPor.trim().length < 3) {
+    throw new ErrorDeNegocio('Escribe el nombre y el documento de quien se lo lleva.')
+  }
   registro.estado = 'entregada'
   registro.recibidoPor = recibidoPor
   registro.fechaEntrega = ahoraISO()
@@ -4450,6 +4460,40 @@ export async function registrarEntrada(
     documento: visitante.documento,
     forma: parametros.forma,
     ...(placa ? { placa } : {}),
+    entradaEn: ahoraISO(),
+    registradoPor: parametros.personaId,
+  }
+  bd.ingresos = [...(bd.ingresos ?? []), ingreso]
+  return persistir(bd, ingreso)
+}
+
+/**
+ * PN-35 — Entra un trabajador de una obra (Mary, 2026-12-01). La portería ya veía quiénes pueden entrar
+ * (PN-11); ahora deja en la minuta a qué hora entró y salió cada uno. Solo si la obra trabaja hoy y la
+ * persona está en la lista del permiso; con el turno abierto, a nombre de quien está en él (RN-235).
+ */
+export async function registrarEntradaTrabajador(
+  bdActual: BaseDatos,
+  parametros: { copropiedadId: string; personaId: string; permisoObraId: string; documento: string },
+): Promise<Resultado<IngresoVisitante>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const turno = exigirTurnoAbierto(bd, parametros.copropiedadId, parametros.personaId)
+  const obra = (bd.permisosObra ?? []).find((o) => o.id === parametros.permisoObraId && o.copropiedadId === parametros.copropiedadId)
+  if (!obra || !obraTrabajaHoy(obra, hoyISO())) throw new ErrorDeNegocio('Esa obra no tiene permiso para trabajar hoy.')
+  const trabajador = obra.trabajadores.find((t) => t.documento === parametros.documento)
+  if (!trabajador) throw new ErrorDeNegocio('Esa persona no está en la lista de trabajadores de la obra.')
+  const adentro = (bd.ingresos ?? []).find((i) => i.permisoObraId === obra.id && i.documento === trabajador.documento && !i.salidaEn)
+  if (adentro) throw new ErrorDeNegocio(`${trabajador.nombre} ya está adentro: marca su salida antes de una nueva entrada.`)
+  const ingreso: IngresoVisitante = {
+    id: nuevoId('ing'),
+    copropiedadId: parametros.copropiedadId,
+    turnoId: turno.id,
+    permisoObraId: obra.id,
+    unidadId: obra.unidadId,
+    nombre: trabajador.nombre,
+    documento: trabajador.documento,
+    forma: 'peatonal',
     entradaEn: ahoraISO(),
     registradoPor: parametros.personaId,
   }
