@@ -74,6 +74,7 @@
 | 20 | 2026-12-02 | **Empleado del hogar, perfil aparte** (propuesta de Justo, caso D; aceptado por Daniel). *«Lo puede crear el propietario o arrendatario, residente recurrente, puede tener o no fechas: a veces los empleados son internos y solo salen los domingos; lo parametriza quien lo crea.»* Lo crean el **Propietario o el Arrendatario**; marca **Residente Recurrente**; **fechas opcionales** y días y horario que fija quien lo crea (el interno, sin fecha de fin). Lo inactiva **quien lo creó o el perfil superior** (Mary, 2026-12-02). **Qué ve en la app** (Mary, 2026-12-02: *«agrégalos todos»*): su **pase** para entrar, los **paquetes por recoger** de la unidad, **pedir ayuda a la portería**, los **teléfonos útiles y emergencias**, y la **cartelera** y el **calendario** del edificio, solo para leer. Nada más. |
 | 21 | 2026-12-02 | **Con arriendo vigente, manda el arrendatario** (propuesta de Justo, caso C; aceptado por Daniel). *«El propietario no puede crear visitantes y no ve los visitantes.»* Mientras el arriendo esté vigente, en esa unidad los visitantes los crea, ve y retira el **Arrendatario** (y sus familiares, decisión 19); el **Propietario** no los crea ni los ve. Al vencer o terminar el arriendo, el propietario lo recupera. Sigue siendo el dueño: vota, ve su cartera y crea o termina el arriendo. |
 | 22 | 2026-12-02 | **Pase QR sin app para la visita ocasional** (propuesta de Justo, caso E; aceptado por Daniel). Quien invita registra **nombre y documento** del visitante y le comparte un **QR** (como la entrada a un concierto); el visitante entra con él **sin bajar ALICE**. Desde la **entrada número 10** se le pide su cuenta de ALICE. Cambia lo de la decisión 12 para la visita ocasional: quien viene seguido sí entra con su app. |
+| 23 | 2026-12-02 | **La inmobiliaria ve de la asamblea lo que ve el propietario** (*«ve lo que debe ver el propietario: es quien lo representa»*): la citación, los documentos, el orden del día y las actas de las unidades que le asignaron. **Votar** sigue siendo con el poder del propietario (Ley 675, art. 37). |
 | 4 | 2026-11-26 | **Al familiar o acompañante lo crean el propietario o el arrendatario** (*«lo pueden crear el propietario o arrendatario»*). |
 | 5 | 2026-11-26 | **Administrador Idiky**, el rol más alto (el dueño, el equipo de IDIKY): el primero se crea al instalar el sistema; los demás los crea otro Administrador Idiky. Lo inactiva **otro** Administrador Idiky, nunca él mismo, y **siempre queda al menos uno activo**: así IDIKY nunca queda sin dueño y quien se va o pierde su clave se bloquea el mismo día. Propuesta aceptada por Mary (*«sí, déjalo así»*). |
 
@@ -210,7 +211,7 @@ Operador **solo ven las unidades que les asignan** (decisión 8). El Presidente 
 | 5. Paz y salvo y certificados | V | V | — | — | S | — |
 | 6. Contabilidad (la contable) | V | V | — | — | — | — |
 | 7. Cuentas claras e informes | V | V | — | — | s ✅ ¹⁴ | — |
-| 8. Asambleas: citación, documentos, asistencia y actas | V | V | — | — | Con poder ¹ | — |
+| 8. Asambleas: citación, documentos, asistencia y actas | V | V | — | — | s ²³ | — |
 | 9. Votar y dar poder | Ley | Ley | — | — | Con poder ¹ | — |
 | 10. Reservas de zonas comunes | V | V | V ¹⁰ | V ¹⁰ | S | S |
 | 11. PQRS | V | V | — | V E ¹¹ | S | S |
@@ -223,6 +224,8 @@ Operador **solo ven las unidades que les asignan** (decisión 8). El Presidente 
 | 18. Pedir ayuda | — | — | — | — | — | S |
 | 19. Clasificados entre vecinos | — | — | — | — | — | — |
 | 20. Vehículos y mascotas | — | — | — | — | — | s |
+
+²³ Lo que ve el propietario que representa (decisión 23); para votar necesita su poder.
 
 ¹⁰ Para alistar o cerrar la zona. ¹¹ Ve toda la bandeja y atiende las de daños (registra lo que hizo). Hasta el 2026-11-27 eran solo las de daños (decisión 15).
 ¹² Registra las novedades de su trabajo. ¹³ Crea y retira a los **visitantes** de las unidades que le asignan.
@@ -285,3 +288,4 @@ la plata.
 | 2026-12-02 | Empleado del hogar: quién lo crea, su marca y su horario (decisión 20; en el Excel y aquí) | Mary |
 | 2026-12-02 | Con arriendo vigente, el propietario no crea ni ve visitantes (decisión 21; en el Excel y aquí) | Mary |
 | 2026-12-02 | Pase QR sin app para la visita ocasional; ALICE desde la entrada 10 (decisión 22; en el Excel y aquí) | Mary |
+| 2026-12-02 | La inmobiliaria ve la asamblea como el propietario; vota con su poder (decisión 23) | Mary |
