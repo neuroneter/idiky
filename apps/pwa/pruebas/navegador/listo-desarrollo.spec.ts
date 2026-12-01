@@ -28,7 +28,7 @@ test('el día de vencimiento lo fija el edificio y aplica a las cuotas nuevas (R
   expect(r.mismas).toBe(true)
 })
 
-test('el parqueadero de visitantes pide la placa y portería la reconoce hoy (PN-21)', async ({ page }) => {
+test('el parqueadero de visitantes pide la placa y portería la reconoce hoy (RN-470)', async ({ page }) => {
   await entrarComo(page, /Maria Camila Restrepo/)
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -63,7 +63,7 @@ test('la administradora cambia de edificio sin salir y ve los datos de cada uno 
   await expect(page.getByText('Torre 1 · 402').first()).toBeVisible()
 })
 
-test('cartera y PQRS se descargan a Excel; las PQRS por vencer se avisan antes (CU-A-16, CU-S-05, PN-22)', async ({ page }) => {
+test('cartera y PQRS se descargan a Excel; las PQRS por vencer se avisan antes (CU-A-16, CU-S-05, RN-471)', async ({ page }) => {
   await entrarComo(page, /Olga Lucia Henao/)
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')

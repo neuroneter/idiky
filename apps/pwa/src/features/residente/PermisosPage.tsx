@@ -1,6 +1,6 @@
 /**
- * CU-R-44 — Pedir permiso para un trasteo (PN-10).
- * CU-R-45 — Pedir permiso para una obra en el apartamento (PN-11).
+ * CU-R-44 — Pedir permiso para un trasteo (RN-459).
+ * CU-R-45 — Pedir permiso para una obra en el apartamento (RN-460).
  * Doc: docs/casos-de-uso/residente.md#cu-r-44
  *
  * Los dos trámites que más se repiten con la administración y que hoy se hacen
@@ -47,7 +47,7 @@ export function PermisosPage() {
   const trasteos = (bd.trasteos ?? []).filter((t) => t.unidadId === unidadId).sort((a, b) => b.fecha.localeCompare(a.fecha))
   const obras = (bd.permisosObra ?? []).filter((p) => p.unidadId === unidadId).sort((a, b) => b.desde.localeCompare(a.desde))
 
-  // PN-20 — El permiso de obra lo pide el propietario o el arrendatario.
+  // RN-469 — El permiso de obra lo pide el propietario o el arrendatario.
   const pideObras = decideEnLaUnidad(sel.rolEnUnidad(bd, sesion.personaId, unidadId))
   const cancelar = (tipo: 'trasteo' | 'obra', id: string) =>
     void ejecutar((base) => cancelarPermiso(base, { tipo, id, personaId: sesion.personaId }), 'Solicitud cancelada.')

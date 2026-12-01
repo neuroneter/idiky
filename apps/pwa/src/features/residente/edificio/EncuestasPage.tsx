@@ -1,5 +1,5 @@
 /**
- * CU-R-39 — Responder las encuestas del edificio (PN-05).
+ * CU-R-39 — Responder las encuestas del edificio (RN-454).
  * Doc: docs/casos-de-uso/residente.md#cu-r-39
  *
  * No es una votación de asamblea: no obliga. Una respuesta por unidad; los
@@ -25,7 +25,7 @@ export function EncuestasPage() {
   const unidadId = sesion.unidadActivaId ?? ''
   const hoy = hoyISO()
   const encuestas = sel.encuestasDe(bd, sesion.copropiedadId)
-  // PN-20 — Responde el propietario o el arrendatario; los demás ven los resultados.
+  // RN-469 — Responde el propietario o el arrendatario; los demás ven los resultados.
   const responde = decideEnLaUnidad(sel.rolEnUnidad(bd, sesion.personaId, unidadId))
 
   return (

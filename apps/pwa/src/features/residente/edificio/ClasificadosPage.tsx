@@ -1,5 +1,5 @@
 /**
- * CU-R-42 — Clasificados entre vecinos (PN-08).
+ * CU-R-42 — Clasificados entre vecinos (RN-457).
  * Doc: docs/casos-de-uso/residente.md#cu-r-42
  *
  * Vendo, regalo, busco y servicios. El aviso dura 30 días; quien lo publicó lo

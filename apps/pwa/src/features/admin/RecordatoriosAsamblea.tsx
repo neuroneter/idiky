@@ -1,5 +1,5 @@
 /**
- * PN-27 — Recordatorios de la asamblea a los propietarios (CU-A-12; Mary, 2026-11-26).
+ * RN-476 — Recordatorios de la asamblea a los propietarios (CU-A-12; Mary, 2026-11-26).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-12
  *
  * - `RecordatoriosAsambleaTarjeta`: la parametrización del edificio (Sí/No y

@@ -1,4 +1,4 @@
-/** PN-05 — Los resultados de una encuesta: por opción, sin nombres. El mismo en las dos caras. */
+/** RN-454 — Los resultados de una encuesta: por opción, sin nombres. El mismo en las dos caras. */
 
 import type { Encuesta } from '../dominio/tipos'
 import { resultadosEncuesta } from '../dominio/reglas'

@@ -1,11 +1,11 @@
 /**
- * PN-27 — Recordatorios de la asamblea a los propietarios (CU-A-12, CU-R-20;
+ * RN-476 — Recordatorios de la asamblea a los propietarios (CU-A-12, CU-R-20;
  * Mary, 2026-11-26). El reloj del demo está fijo en el 2026-10-09.
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('qué recordatorio toca y cómo se dice (PN-27)', async ({ page }) => {
+test('qué recordatorio toca y cómo se dice (RN-476)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')
@@ -52,7 +52,7 @@ test('qué recordatorio toca y cómo se dice (PN-27)', async ({ page }) => {
   expect(r.sinDias).not.toBeNull()
 })
 
-test('el sistema manda el recordatorio de los 8 días una sola vez, una por persona (PN-27)', async ({ page }) => {
+test('el sistema manda el recordatorio de los 8 días una sola vez, una por persona (RN-476)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -83,7 +83,7 @@ test('el sistema manda el recordatorio de los 8 días una sola vez, una por pers
   expect(r.registrado).toEqual([{ dias: 8, enviadoEn: expect.any(String), personas: r.enPrimera }])
 })
 
-test('la administradora parametriza y manda un recordatorio a mano; la propietaria lo puede apagar (PN-27)', async ({ page }) => {
+test('la administradora parametriza y manda un recordatorio a mano; la propietaria lo puede apagar (RN-476)', async ({ page }) => {
   await entrarComo(page, /Olga Lucia Henao/)
   await page.goto('/#/admin/asambleas')
   await expect(page.getByText('Recordatorios de la asamblea')).toBeVisible()

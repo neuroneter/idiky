@@ -1,11 +1,11 @@
 /**
- * CU-R-01 (A6) — Todas mis propiedades en una sola vista (PN-18).
+ * CU-R-01 (A6) — Todas mis propiedades en una sola vista (RN-467).
  * Doc: docs/casos-de-uso/residente.md#cu-r-01
  *
  * Para quien tiene varios apartamentos —el que vive fuera, el que invierte— no
  * basta con cambiar de unidad una por una: aquí ve todas, lo que debe en cada
  * una y desde cuándo, y entra a la que quiera. La plata solo la ve quien es
- * propietario o arrendatario (PN-18).
+ * propietario o arrendatario (RN-467).
  */
 
 import { useNavigate } from 'react-router-dom'

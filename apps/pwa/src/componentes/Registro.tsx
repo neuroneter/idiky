@@ -66,7 +66,7 @@ export const CATEGORIAS: Record<CategoriaRegistro, { texto: string; ayuda: strin
     texto: 'Visitante',
     ayuda: 'Viene de visita: una tarde o se queda unos días.',
   },
-  // PN-29 — No viven en la unidad y solo ven las que les asignan (Mary, 2026-11-26).
+  // RN-478 — No viven en la unidad y solo ven las que les asignan (Mary, 2026-11-26).
   inmobiliaria: {
     texto: 'Inmobiliaria',
     ayuda: 'Maneja el arriendo de la unidad: paga la administración, pide el paz y salvo y los trasteos.',
@@ -84,7 +84,7 @@ export const CATEGORIAS: Record<CategoriaRegistro, { texto: string; ayuda: strin
 export function textoCondicion(categoria: CategoriaRegistro, condicion: CondicionRegistro): string {
   if (condicion === 'residente') return 'Residente'
   if (condicion === 'temporal') return 'Residente temporal'
-  // PN-29 — El que viene ciertos días: «Residente recurrente» (tabla de Mary, 2026-11-26).
+  // RN-478 — El que viene ciertos días: «Residente recurrente» (tabla de Mary, 2026-11-26).
   if (condicion === 'frecuente') return 'Residente recurrente'
   return categoria === 'visitante' ? 'De un día' : 'No residente'
 }
@@ -181,7 +181,7 @@ export function FormularioRegistro({
   const [documento, setDocumento] = useState('')
   const [email, setEmail] = useState('')
   const [telefono, setTelefono] = useState('')
-  // PN-34 — El país del celular; por defecto, Colombia.
+  // RN-483 — El país del celular; por defecto, Colombia.
   const [paisCelular, setPaisCelular] = useState('CO')
   const [desde, setDesde] = useState(hoyISO())
   const [hasta, setHasta] = useState(sumarDias(hoyISO(), 30))

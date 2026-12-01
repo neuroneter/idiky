@@ -1,5 +1,5 @@
 /**
- * CU-A-37 — Aprobar los trasteos y las obras en los apartamentos (PN-10, PN-11).
+ * CU-A-37 — Aprobar los trasteos y las obras en los apartamentos (RN-459, RN-460).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-37
  *
  * Si no se aprueba, se explica con amabilidad para que lo puedan pedir de nuevo.
@@ -22,7 +22,7 @@ export function PermisosAdmin() {
   const [motivo, setMotivo] = useState('')
   if (!sesion) return null
   const hoy = hoyISO()
-  // También los pasados con el depósito abierto: falta devolverlo (PN-13).
+  // También los pasados con el depósito abierto: falta devolverlo (RN-462).
   const trasteos = (bd.trasteos ?? []).filter(
     (t) => t.copropiedadId === sesion.copropiedadId && (t.fecha >= hoy || (t.deposito?.recibido && !t.deposito.cierre)),
   ).sort((a, b) => a.fecha.localeCompare(b.fecha))

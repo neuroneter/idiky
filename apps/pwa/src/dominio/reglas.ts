@@ -2417,11 +2417,11 @@ const CATEGORIAS_POR_ROL: Record<RolResidencia, readonly CategoriaRegistro[]> = 
   arrendatario: ['familiar', 'visitante'],
   // El familiar mayor de edad registra visitas de un día, y nada más (Mary,
   // 2026-10-02). El menor, a nadie.
-  // PN-29 (tabla de Mary, 2026-11-26): al visitante lo crean el propietario y el arrendatario; el
+  // RN-478 (tabla de Mary, 2026-11-26): al visitante lo crean el propietario y el arrendatario; el
   // familiar o acompañante ya no registra a nadie (antes, visitas de un día).
   familiar: [],
   autorizado: [],
-  // PN-29 — La inmobiliaria y el operador crean y retiran visitantes de las unidades que les asignan.
+  // RN-478 — La inmobiliaria y el operador crean y retiran visitantes de las unidades que les asignan.
   inmobiliaria: ['visitante'],
   operador: ['visitante'],
 }
@@ -2547,7 +2547,7 @@ export function categoriaDeResidencia(residencia: Pick<Residencia, 'rol'>): Cate
  * frecuente (2026-10-02). El frecuente entra los días escogidos hasta su fecha.
  */
 export function saleConCodigo(clase: Pick<RegistroPersona, 'categoria' | 'condicion'>): boolean {
-  // PN-29 — El residente recurrente (el familiar o acompañante que viene ciertos días) entra con
+  // RN-478 — El residente recurrente (el familiar o acompañante que viene ciertos días) entra con
   // código esos días, como antes el visitante frecuente.
   return (clase.categoria === 'visitante' && clase.condicion === 'no_residente') || clase.condicion === 'frecuente'
 }
@@ -2675,9 +2675,9 @@ const CONDICIONES: Record<CategoriaRegistro, readonly CondicionRegistro[]> = {
   // acompañante»). En los datos sigue siendo `frecuente`.
   // Y **no residente**: el familiar que no vive ahí y va de visita (Mary, 2026-11-26).
   familiar: ['residente', 'no_residente', 'temporal', 'frecuente'],
-  // PN-29 — Ya no hay visitante frecuente: es de un día o temporal (Mary, 2026-11-26).
+  // RN-478 — Ya no hay visitante frecuente: es de un día o temporal (Mary, 2026-11-26).
   visitante: ['no_residente', 'temporal'],
-  // PN-29 — No viven en la unidad (Mary, 2026-11-26).
+  // RN-478 — No viven en la unidad (Mary, 2026-11-26).
   inmobiliaria: ['no_residente'],
   operador: ['no_residente'],
 }
@@ -4199,7 +4199,7 @@ export function debeCerrarseSola(reserva: Reserva, zona: Pick<ZonaComun, 'multaN
 
 // ---------------------------------------------------------------------------
 // Para competir — Mary, 2026-11-20 · CU-R-35…43, CU-A-31…36
-// Reglas PN-01…PN-09: pendientes de número RN (el rango de Mary se agotó).
+// Reglas RN-450…RN-458 (antes PN-01…PN-09; renumeradas el 2026-12-01, T-55).
 // ---------------------------------------------------------------------------
 
 /** La fecha local (AAAA-MM-DD) de un instante ISO. */
@@ -4208,13 +4208,13 @@ export function fechaLocalDe(instante: string): FechaISO {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
-/** PN-01 — Hasta qué fecha aplica el pronto pago de una cuota del periodo. */
+/** RN-450 — Hasta qué fecha aplica el pronto pago de una cuota del periodo. */
 export function fechaLimiteProntoPago(periodo: Periodo, diaLimite: number): FechaISO {
   return `${periodo}-${String(diaLimite).padStart(2, '0')}`
 }
 
 /**
- * PN-01 — **El descuento por pronto pago.** Solo la cuota **ordinaria**, solo si
+ * RN-450 — **El descuento por pronto pago.** Solo la cuota **ordinaria**, solo si
  * se paga **completa** (sin abonos previos) y **hasta el día límite** de su mes.
  * Se calcula sobre el valor facturado y se redondea al peso. Si no aplica, 0.
  */
@@ -4225,7 +4225,7 @@ export function descuentoProntoPago(cuota: Cuota, config: ProntoPago | undefined
   return Math.round((cuota.valor * config.porcentaje) / 100)
 }
 
-/** PN-01 — Por qué no se puede guardar esta configuración, o `null`. */
+/** RN-450 — Por qué no se puede guardar esta configuración, o `null`. */
 export function motivoProntoPagoInvalido(porcentaje: number, diaLimite: number): string | null {
   if (!Number.isFinite(porcentaje) || porcentaje <= 0 || porcentaje > 30) {
     return 'El descuento va entre 0,1 % y 30 %.'
@@ -4236,7 +4236,7 @@ export function motivoProntoPagoInvalido(porcentaje: number, diaLimite: number):
   return null
 }
 
-/** PN-02 — Día válido para el pago programado: del 1 al 28. */
+/** RN-451 — Día válido para el pago programado: del 1 al 28. */
 export function motivoPagoProgramadoInvalido(dia: number): string | null {
   return Number.isInteger(dia) && dia >= 1 && dia <= 28
     ? null
@@ -4244,7 +4244,7 @@ export function motivoPagoProgramadoInvalido(dia: number): string | null {
 }
 
 /**
- * PN-02 — **Qué cuota paga hoy un pago programado**: la ordinaria del mes en
+ * RN-451 — **Qué cuota paga hoy un pago programado**: la ordinaria del mes en
  * curso con saldo, si ya llegó el día y ese mes no se pagó. Solo la ordinaria:
  * lo demás (extraordinarias, sanciones) lo decide el propietario.
  */
@@ -4258,12 +4258,12 @@ export function cuotaQuePagaElProgramado(programado: PagoProgramado, cuotas: Cuo
   )
 }
 
-/** PN-03 — Total de gastos de un informe. */
+/** RN-452 — Total de gastos de un informe. */
 export function totalGastos(informe: InformeMensual): number {
   return informe.gastos.reduce((suma, g) => suma + g.valor, 0)
 }
 
-/** PN-03 — Por qué no se puede publicar el informe, o `null`. */
+/** RN-452 — Por qué no se puede publicar el informe, o `null`. */
 export function motivoInformeInvalido(informe: { ingresos: number; gastos: RubroInforme[]; saldoFondo: number }): string | null {
   if (!Number.isFinite(informe.ingresos) || informe.ingresos < 0) return 'Escribe cuánto entró en el mes.'
   if (informe.gastos.length === 0) return 'Agrega al menos un gasto, con su rubro.'
@@ -4274,7 +4274,7 @@ export function motivoInformeInvalido(informe: { ingresos: number; gastos: Rubro
   return null
 }
 
-/** PN-03 — Los informes vigentes (los no reemplazados), del más reciente al más viejo. */
+/** RN-452 — Los informes vigentes (los no reemplazados), del más reciente al más viejo. */
 export function informesVigentes(informes: InformeMensual[], copropiedadId: string): InformeMensual[] {
   return informes
     .filter((i) => i.copropiedadId === copropiedadId && !i.reemplazadoPor)
@@ -4290,10 +4290,10 @@ export const TEXTO_CATEGORIA_DOCUMENTO: Record<CategoriaDocumentoEdificio, strin
   otro: 'Otros documentos',
 }
 
-/** PN-04 — Tamaño máximo de un archivo en el demo (el navegador se llena, ADR-0009). */
+/** RN-453 — Tamaño máximo de un archivo en el demo (el navegador se llena, ADR-0009). */
 export const MAXIMO_ARCHIVO_DOCUMENTO_KB = 400
 
-/** PN-05 — Por qué no se puede crear la encuesta, o `null`. */
+/** RN-454 — Por qué no se puede crear la encuesta, o `null`. */
 export function motivoEncuestaInvalida(encuesta: { pregunta: string; opciones: string[]; cierraEl: FechaISO }, hoy: FechaISO): string | null {
   if (encuesta.pregunta.trim().length < 8) return 'Escribe la pregunta completa.'
   const opciones = encuesta.opciones.map((o) => o.trim()).filter(Boolean)
@@ -4304,17 +4304,17 @@ export function motivoEncuestaInvalida(encuesta: { pregunta: string; opciones: s
   return null
 }
 
-/** PN-05 — La encuesta recibe respuestas hasta su día de cierre, inclusive. */
+/** RN-454 — La encuesta recibe respuestas hasta su día de cierre, inclusive. */
 export function encuestaAbierta(encuesta: Encuesta, hoy: FechaISO): boolean {
   return !encuesta.cerradaAntes && hoy <= encuesta.cierraEl
 }
 
-/** PN-05 — Lo que respondió la unidad, si ya respondió. */
+/** RN-454 — Lo que respondió la unidad, si ya respondió. */
 export function respuestaDeUnidad(encuesta: Encuesta, unidadId: string) {
   return encuesta.respuestas.find((r) => r.unidadId === unidadId)
 }
 
-/** PN-05 — El conteo por opción, con su porcentaje sobre las respuestas. */
+/** RN-454 — El conteo por opción, con su porcentaje sobre las respuestas. */
 export function resultadosEncuesta(encuesta: Encuesta): Array<{ opcion: OpcionEncuesta; votos: number; porcentaje: number }> {
   const total = encuesta.respuestas.length
   return encuesta.opciones.map((opcion) => {
@@ -4331,7 +4331,7 @@ export const TEXTO_TIPO_EVENTO: Record<TipoEventoEdificio, string> = {
   otro: 'Otro',
 }
 
-/** PN-07 — Por qué no se puede programar el evento, o `null`. */
+/** RN-456 — Por qué no se puede programar el evento, o `null`. */
 export function motivoEventoInvalido(evento: { titulo: string; fecha: FechaISO; horaInicio?: string; horaFin?: string }, hoy: FechaISO): string | null {
   if (evento.titulo.trim().length < 4) return 'Escribe qué va a pasar.'
   if (!evento.fecha || evento.fecha < hoy) return 'La fecha debe ser hoy o después.'
@@ -4348,15 +4348,15 @@ export const TEXTO_TIPO_AVISO: Record<TipoAviso, string> = {
   servicio: 'Servicio',
 }
 
-/** PN-08 — Un aviso de clasificados dura 30 días. */
+/** RN-457 — Un aviso de clasificados dura 30 días. */
 export const DIAS_VIGENCIA_AVISO = 30
 
-/** PN-08 — El aviso se ve mientras no esté cerrado ni vencido. */
+/** RN-457 — El aviso se ve mientras no esté cerrado ni vencido. */
 export function avisoVigente(aviso: AvisoClasificado, hoy: FechaISO): boolean {
   return !aviso.cierre && hoy <= aviso.venceEl
 }
 
-/** PN-08 — Por qué no se puede publicar el aviso, o `null`. */
+/** RN-457 — Por qué no se puede publicar el aviso, o `null`. */
 export function motivoAvisoInvalido(aviso: { tipo: TipoAviso; titulo: string; descripcion: string; precio?: number }): string | null {
   if (aviso.titulo.trim().length < 4) return 'Ponle un título a tu aviso.'
   if (aviso.descripcion.trim().length < 10) return 'Cuenta un poco más en la descripción.'
@@ -4371,7 +4371,7 @@ export const TEXTO_TIPO_AYUDA: Record<TipoAyuda, string> = {
   otro: 'Otra cosa urgente',
 }
 
-/** PN-09 — Las alertas que portería no ha atendido, la más vieja primero. */
+/** RN-458 — Las alertas que portería no ha atendido, la más vieja primero. */
 export function alertasPendientes(alertas: AlertaAyuda[], copropiedadId: string): AlertaAyuda[] {
   return alertas
     .filter((a) => a.copropiedadId === copropiedadId && !a.atendida)
@@ -4379,10 +4379,10 @@ export function alertasPendientes(alertas: AlertaAyuda[], copropiedadId: string)
 }
 
 // ---------------------------------------------------------------------------
-// Trasteos y obras en el apartamento — PN-10, PN-11 · CU-R-44, CU-R-45, CU-A-37
+// Trasteos y obras en el apartamento — RN-459, RN-460 · CU-R-44, CU-R-45, CU-A-37
 // ---------------------------------------------------------------------------
 
-/** PN-10 — Las reglas de trasteo cuando el edificio no ha fijado las suyas. */
+/** RN-459 — Las reglas de trasteo cuando el edificio no ha fijado las suyas. */
 export const REGLAS_TRASTEO_POR_DEFECTO: ReglasTrasteo = {
   horaDesde: '08:00',
   horaHasta: '17:00',
@@ -4396,7 +4396,7 @@ export function esDiaDeDescanso(fecha: FechaISO): boolean {
 }
 
 /**
- * PN-10 — **Por qué no se puede pedir este trasteo**, o `null`. Con la
+ * RN-459 — **Por qué no se puede pedir este trasteo**, o `null`. Con la
  * anticipación del edificio, nunca domingo ni festivo (sábado solo si el
  * edificio lo permite), dentro del horario y sin cruzarse con otro trasteo
  * pedido o aprobado ese día: hay un solo ascensor de carga.
@@ -4437,12 +4437,12 @@ export function motivoTrasteoInvalido(
   return null
 }
 
-/** PN-10 — Los ascensores habilitados para trasteos. */
+/** RN-459 — Los ascensores habilitados para trasteos. */
 export function ascensoresHabilitados(reglas: ReglasTrasteo): AscensorTrasteo[] {
   return (reglas.ascensores ?? []).filter((a) => a.habilitado)
 }
 
-/** PN-10 — Por qué no se pueden guardar las reglas de trasteo, o `null`. */
+/** RN-459 — Por qué no se pueden guardar las reglas de trasteo, o `null`. */
 export function motivoReglasTrasteoInvalidas(reglas: ReglasTrasteo): string | null {
   if (!/^\d{2}:\d{2}$/.test(reglas.horaDesde) || !/^\d{2}:\d{2}$/.test(reglas.horaHasta) || reglas.horaHasta <= reglas.horaDesde) {
     return 'La hora de cierre de trasteos debe ser después de la de inicio.'
@@ -4457,13 +4457,13 @@ export function motivoReglasTrasteoInvalidas(reglas: ReglasTrasteo): string | nu
   return null
 }
 
-/** PN-11 — El horario de obras que se le recuerda a quien pide el permiso. */
+/** RN-460 — El horario de obras que se le recuerda a quien pide el permiso. */
 export const HORARIO_OBRAS = 'Lunes a viernes de 8:00 a. m. a 5:00 p. m. y sábados de 9:00 a. m. a 1:00 p. m. Domingos y festivos no.'
 
-/** PN-11 — Una obra dura como mucho 90 días por permiso. */
+/** RN-460 — Una obra dura como mucho 90 días por permiso. */
 export const DIAS_MAXIMOS_OBRA = 90
 
-/** PN-11 — Por qué no se puede pedir este permiso de obra, o `null`. */
+/** RN-460 — Por qué no se puede pedir este permiso de obra, o `null`. */
 export function motivoPermisoObraInvalido(
   permiso: { descripcion: string; desde: FechaISO; hasta: FechaISO; trabajadores: TrabajadorObra[] },
   hoy: FechaISO,
@@ -4483,7 +4483,7 @@ export function motivoPermisoObraInvalido(
   return null
 }
 
-/** PN-11 — La obra puede trabajar hoy: aprobada, dentro de sus fechas y no es día de descanso. */
+/** RN-460 — La obra puede trabajar hoy: aprobada, dentro de sus fechas y no es día de descanso. */
 export function obraTrabajaHoy(permiso: PermisoObra, hoy: FechaISO): boolean {
   return permiso.estado === 'aprobado' && permiso.desde <= hoy && hoy <= permiso.hasta && !esDiaDeDescanso(hoy)
 }
@@ -4496,12 +4496,12 @@ export const TEXTO_ESTADO_PERMISO: Record<EstadoPermiso, string> = {
 }
 
 // ---------------------------------------------------------------------------
-// Depósito de trasteo — PN-13 · CU-R-44, CU-A-37
+// Depósito de trasteo — RN-462 · CU-R-44, CU-A-37
 // ---------------------------------------------------------------------------
 
 export type EstadoDeposito = 'por_recibir' | 'recibido' | 'devuelto' | 'retenido'
 
-/** PN-13 — En qué va el depósito. */
+/** RN-462 — En qué va el depósito. */
 export function estadoDeposito(deposito: DepositoTrasteo): EstadoDeposito {
   if (deposito.cierre) return deposito.cierre.resultado
   return deposito.recibido ? 'recibido' : 'por_recibir'
@@ -4515,7 +4515,7 @@ export const TEXTO_ESTADO_DEPOSITO: Record<EstadoDeposito, string> = {
 }
 
 /**
- * PN-13 — Por qué no se puede cerrar el depósito así, o `null`. Se cierra solo
+ * RN-462 — Por qué no se puede cerrar el depósito así, o `null`. Se cierra solo
  * si se recibió y el trasteo ya se hizo. Retener exige el valor (hasta el total)
  * y el motivo: el residente tiene que poder entender qué se le cobró.
  */
@@ -4539,7 +4539,7 @@ export function motivoCierreDepositoInvalido(
 }
 
 /**
- * PN-10 — **Las reglas de trasteo que valen para este edificio.** Si el edificio
+ * RN-459 — **Las reglas de trasteo que valen para este edificio.** Si el edificio
  * no tiene ascensores, no hay ascensores para trasteos aunque se hubieran
  * guardado antes: una sola agenda y nada que elegir.
  */
@@ -4549,11 +4549,11 @@ export function reglasTrasteoDe(copropiedad?: { tieneAscensores?: boolean; regla
 }
 
 // ---------------------------------------------------------------------------
-// Certificado de pagos del año — PN-14 · CU-R-46
+// Certificado de pagos del año — RN-463 · CU-R-46
 // ---------------------------------------------------------------------------
 
 /**
- * PN-14 — **Los pagos que certifica el año**: los aplicados, por la fecha en que
+ * RN-463 — **Los pagos que certifica el año**: los aplicados, por la fecha en que
  * se pagaron, del más viejo al más nuevo. Los anulados no cuentan y los abonos
  * por conciliar todavía no tienen recibo.
  */
@@ -4563,7 +4563,7 @@ export function pagosDelAnio(pagos: Pago[], unidadId: string, anio: number): Pag
     .sort((a, b) => a.fecha.localeCompare(b.fecha))
 }
 
-/** PN-14 — Los años con pagos de la unidad, el más reciente primero. */
+/** RN-463 — Los años con pagos de la unidad, el más reciente primero. */
 export function aniosConPagos(pagos: Pago[], unidadId: string): number[] {
   const anios = new Set(
     pagos
@@ -4573,7 +4573,7 @@ export function aniosConPagos(pagos: Pago[], unidadId: string): number[] {
   return [...anios].sort((a, b) => b - a)
 }
 
-/** PN-14 — Por qué no se puede emitir el certificado de ese año, o `null`. */
+/** RN-463 — Por qué no se puede emitir el certificado de ese año, o `null`. */
 export function motivoCertificadoPagosInvalido(anio: number, pagosDelAnio: Pago[], hoy: FechaISO): string | null {
   if (!Number.isInteger(anio) || anio > Number(hoy.slice(0, 4))) return 'Elige un año que ya haya empezado.'
   if (pagosDelAnio.length === 0) return `En ${anio} no hay pagos aplicados de esta unidad.`
@@ -4581,10 +4581,10 @@ export function motivoCertificadoPagosInvalido(anio: number, pagosDelAnio: Pago[
 }
 
 // ---------------------------------------------------------------------------
-// Calificar la atención — PN-15 · CU-R-47, CU-A-38
+// Calificar la atención — RN-464 · CU-R-47, CU-A-38
 // ---------------------------------------------------------------------------
 
-/** PN-15 — Lo que dice cada puntaje, para que la escala se entienda sin pensar. */
+/** RN-464 — Lo que dice cada puntaje, para que la escala se entienda sin pensar. */
 export const TEXTO_PUNTAJE: Record<number, string> = {
   1: 'Muy mala',
   2: 'Mala',
@@ -4594,7 +4594,7 @@ export const TEXTO_PUNTAJE: Record<number, string> = {
 }
 
 /**
- * PN-15 — Por qué no se puede calificar, o `null`. Se califica cuando la
+ * RN-464 — Por qué no se puede calificar, o `null`. Se califica cuando la
  * administración la dio por resuelta o cerrada, una sola vez, de 1 a 5.
  */
 export function motivoCalificacionInvalida(pqrs: Pqrs, puntaje: number, comentario?: string): string | null {
@@ -4606,7 +4606,7 @@ export function motivoCalificacionInvalida(pqrs: Pqrs, puntaje: number, comentar
 }
 
 /**
- * PN-15 — **La satisfacción de la atención**: cuántas se calificaron, el
+ * RN-464 — **La satisfacción de la atención**: cuántas se calificaron, el
  * promedio y qué parte quedó satisfecha (4 o 5). Es lo que el administrador le
  * muestra al consejo.
  */
@@ -4624,7 +4624,7 @@ export function resumenCalificaciones(pqrs: Pqrs[]): { calificadas: number; prom
 }
 
 // ---------------------------------------------------------------------------
-// Por dónde me avisan — PN-16 · CU-R-48
+// Por dónde me avisan — RN-465 · CU-R-48
 // ---------------------------------------------------------------------------
 
 export const TEXTO_CANAL_AVISO: Record<CanalAviso, string> = {
@@ -4642,7 +4642,7 @@ export const TEXTO_TEMA_AVISO: Record<TemaAviso, { titulo: string; detalle: stri
 }
 
 /**
- * PN-16 — **De qué tema es cada aviso.** Los que no tienen tema **no se pueden
+ * RN-465 — **De qué tema es cada aviso.** Los que no tienen tema **no se pueden
  * apagar**: responden a algo que la persona pidió (un registro, una reserva, un
  * permiso, una pregunta) o le cuentan un cobro que se hizo a su nombre (el pago
  * programado). Esos le llegan siempre.
@@ -4665,7 +4665,7 @@ export function temaDelAviso(motivo: MotivoMensaje): TemaAviso | null {
 }
 
 /**
- * PN-16 — **Por dónde sale un aviso y a qué dirección.** El canal que eligió la
+ * RN-465 — **Por dónde sale un aviso y a qué dirección.** El canal que eligió la
  * persona (WhatsApp si no ha elegido). Si le falta el dato —correo sin correo,
  * WhatsApp o SMS sin celular— se usa el otro que sí tenga. Sin ninguno, `null`:
  * no hay a dónde mandarlo. «Solo en la app» queda en la app.
@@ -4684,22 +4684,22 @@ export function canalDelAviso(persona: { email: string; telefono: string; prefer
   return correo ? { canal: 'correo', destino: correo } : null
 }
 
-/** PN-16 — Si la persona quiere recibir este aviso. */
+/** RN-465 — Si la persona quiere recibir este aviso. */
 export function quiereElAviso(preferencias: PreferenciasAvisos | undefined, motivo: MotivoMensaje): boolean {
   const tema = temaDelAviso(motivo)
   return tema === null || preferencias?.temas?.[tema] !== false
 }
 
 // ---------------------------------------------------------------------------
-// Objetos perdidos — PN-17 · CU-R-49
+// Objetos perdidos — RN-466 · CU-R-49
 // ---------------------------------------------------------------------------
 
-/** PN-17 — Días que un objeto espera a su dueño en portería antes de poder darse de baja. */
+/** RN-466 — Días que un objeto espera a su dueño en portería antes de poder darse de baja. */
 export const DIAS_OBJETO_EN_PORTERIA = 60
 
 export type EstadoObjeto = 'en_porteria' | 'reclamado' | 'entregado' | 'dado_de_baja'
 
-/** PN-17 — En qué va el objeto. */
+/** RN-466 — En qué va el objeto. */
 export function estadoObjeto(objeto: ObjetoEncontrado): EstadoObjeto {
   if (objeto.entrega) return 'entregado'
   if (objeto.baja) return 'dado_de_baja'
@@ -4713,12 +4713,12 @@ export const TEXTO_ESTADO_OBJETO: Record<EstadoObjeto, string> = {
   dado_de_baja: 'Dado de baja',
 }
 
-/** PN-17 — Sigue esperando a su dueño: ni entregado ni dado de baja. */
+/** RN-466 — Sigue esperando a su dueño: ni entregado ni dado de baja. */
 export function objetoPendiente(objeto: ObjetoEncontrado): boolean {
   return !objeto.entrega && !objeto.baja
 }
 
-/** PN-17 — Por qué no se puede registrar el objeto, o `null`. */
+/** RN-466 — Por qué no se puede registrar el objeto, o `null`. */
 export function motivoObjetoInvalido(objeto: { descripcion: string; lugar: string }): string | null {
   if (objeto.descripcion.trim().length < 4) return 'Describe el objeto: «llaves con llavero rojo», «chaqueta azul».'
   if (objeto.lugar.trim().length < 3) return 'Di dónde se encontró.'
@@ -4726,7 +4726,7 @@ export function motivoObjetoInvalido(objeto: { descripcion: string; lugar: strin
 }
 
 /**
- * PN-17 — Por qué no se puede dar de baja, o `null`. Solo después del plazo, sin
+ * RN-466 — Por qué no se puede dar de baja, o `null`. Solo después del plazo, sin
  * reclamos pendientes, y con motivo (donado, desechado…).
  */
 export function motivoBajaObjetoInvalida(objeto: ObjetoEncontrado, motivo: string, hoy: FechaISO): string | null {
@@ -4739,11 +4739,11 @@ export function motivoBajaObjetoInvalida(objeto: ObjetoEncontrado, motivo: strin
 }
 
 // ---------------------------------------------------------------------------
-// Todas mis propiedades — PN-18 · CU-R-01 (A6)
+// Todas mis propiedades — RN-467 · CU-R-01 (A6)
 // ---------------------------------------------------------------------------
 
 /**
- * PN-18 — **Quién ve la plata de cada propiedad** en la vista de todas: el
+ * RN-467 — **Quién ve la plata de cada propiedad** en la vista de todas: el
  * propietario y el arrendatario. El familiar y el autorizado ven la unidad, no
  * lo que se debe (no es suyo ni les toca pagarlo).
  */
@@ -4752,14 +4752,14 @@ export function veLaCuentaDe(rol: Residencia['rol']): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// Acuerdos de pago — PN-19 · CU-A-39
+// Acuerdos de pago — RN-468 · CU-A-39
 // ---------------------------------------------------------------------------
 
-/** PN-19 — Entre 2 y 24 cuotas mensuales: lo que el edificio fije dentro de ese rango. */
+/** RN-468 — Entre 2 y 24 cuotas mensuales: lo que el edificio fije dentro de ese rango. */
 export const CUOTAS_ACUERDO = { minimo: 2, maximo: 24 }
 
 /**
- * PN-19 — **El calendario de un acuerdo**: la deuda en `cuotas` mensuales
+ * RN-468 — **El calendario de un acuerdo**: la deuda en `cuotas` mensuales
  * iguales desde la primera fecha; la última absorbe el redondeo, para que la
  * suma dé exacta.
  */
@@ -4773,7 +4773,7 @@ export function calendarioAcuerdo(deuda: number, cuotas: number, primera: FechaI
   })
 }
 
-/** PN-19 — Por qué no se puede proponer este acuerdo, o `null`. */
+/** RN-468 — Por qué no se puede proponer este acuerdo, o `null`. */
 export function motivoAcuerdoInvalido(
   propuesta: { cuotas: number; primera: FechaISO; deuda: number },
   config: { activo: boolean; cuotasMaximas: number } | undefined,
@@ -4792,7 +4792,7 @@ export function motivoAcuerdoInvalido(
   return null
 }
 
-/** PN-19 — Por qué no se puede guardar la parametrización, o `null`. */
+/** RN-468 — Por qué no se puede guardar la parametrización, o `null`. */
 export function motivoConfigAcuerdosInvalida(cuotasMaximas: number): string | null {
   return Number.isInteger(cuotasMaximas) && cuotasMaximas >= CUOTAS_ACUERDO.minimo && cuotasMaximas <= CUOTAS_ACUERDO.maximo
     ? null
@@ -4800,7 +4800,7 @@ export function motivoConfigAcuerdosInvalida(cuotasMaximas: number): string | nu
 }
 
 /**
- * PN-19 — **Cómo va el acuerdo**: lo que debía haberse pagado hasta hoy según
+ * RN-468 — **Cómo va el acuerdo**: lo que debía haberse pagado hasta hoy según
  * el calendario, lo que se ha pagado desde que se aprobó, y si va al día o se
  * cumplió. Se dice en positivo: «vas al día», «te falta ponerte al día con $X».
  */
@@ -4813,13 +4813,13 @@ export function avanceAcuerdo(acuerdo: AcuerdoPago, pagos: Pago[], hoy: FechaISO
   return { debido, pagado, alDia: pagado >= debido, cumplido: pagado >= acuerdo.deudaAcordada }
 }
 
-/** PN-19 — Un acuerdo en curso: propuesto o aprobado. */
+/** RN-468 — Un acuerdo en curso: propuesto o aprobado. */
 export function acuerdoEnCurso(acuerdo: AcuerdoPago): boolean {
   return acuerdo.estado === 'propuesto' || acuerdo.estado === 'aprobado'
 }
 
 /**
- * PN-20 — **Lo que decide sobre la unidad lo hacen el propietario y el
+ * RN-469 — **Lo que decide sobre la unidad lo hacen el propietario y el
  * arrendatario**: responder encuestas, pedir permisos de obra, programar el
  * pago, proponer acuerdos, pedir el certificado de pagos, preguntar sobre las
  * obras. Al familiar y al autorizado **no se les muestra** (Mary, 2026-11-20:
@@ -4830,10 +4830,10 @@ export function decideEnLaUnidad(rol: Residencia['rol'] | undefined): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// Parqueaderos de visitantes — PN-21 · CU-R-05 (Mary, 2026-11-23)
+// Parqueaderos de visitantes — RN-470 · CU-R-05 (Mary, 2026-11-23)
 // ---------------------------------------------------------------------------
 
-/** PN-21 — En un parqueadero de visitantes la placa es obligatoria y válida. */
+/** RN-470 — En un parqueadero de visitantes la placa es obligatoria y válida. */
 export function motivoParqueaderoInvalido(zona: { parqueaderoVisitantes?: boolean }, placa?: string): string | null {
   if (!zona.parqueaderoVisitantes) return null
   if (!placa?.trim()) return 'Escribe la placa del carro de tu visitante: portería la necesita.'
@@ -4843,14 +4843,14 @@ export function motivoParqueaderoInvalido(zona: { parqueaderoVisitantes?: boolea
 }
 
 // ---------------------------------------------------------------------------
-// PQRS por vencer — PN-22 · CU-S-05 (Mary, 2026-11-23)
+// PQRS por vencer — RN-471 · CU-S-05 (Mary, 2026-11-23)
 // ---------------------------------------------------------------------------
 
-/** PN-22 — Con cuántos días de anticipación se avisa que una PQRS va a vencer. */
+/** RN-471 — Con cuántos días de anticipación se avisa que una PQRS va a vencer. */
 export const DIAS_AVISO_PQRS = 3
 
 /**
- * PN-22 — **Una PQRS por vencer**: abierta, todavía dentro del plazo (RN-13) y
+ * RN-471 — **Una PQRS por vencer**: abierta, todavía dentro del plazo (RN-13) y
  * con `DIAS_AVISO_PQRS` días o menos. Se avisa **antes**, no cuando ya venció.
  */
 export function pqrsPorVencer(pqrs: Pqrs, hoy: FechaISO = hoyISO()): boolean {
@@ -4860,10 +4860,10 @@ export function pqrsPorVencer(pqrs: Pqrs, hoy: FechaISO = hoyISO()): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// Elecciones en la asamblea — PN-23 · CU-A-12, CU-R-21 (Mary, 2026-11-23)
+// Elecciones en la asamblea — RN-472 · CU-A-12, CU-R-21 (Mary, 2026-11-23)
 // ---------------------------------------------------------------------------
 
-/** PN-23 — Cada cargo, quién puede aspirar y de dónde sale la regla. */
+/** RN-472 — Cada cargo, quién puede aspirar y de dónde sale la regla. */
 export const CARGOS_ELECCION: Record<
   CargoEleccion,
   { nombre: string; quienes: string; fuente: string }
@@ -4885,13 +4885,13 @@ export const CARGOS_ELECCION: Record<
   },
 }
 
-/** PN-23 — Las postulaciones que siguen en pie para un punto. */
+/** RN-472 — Las postulaciones que siguen en pie para un punto. */
 export function postulacionesVigentes(postulaciones: Postulacion[] | undefined, puntoId: string): Postulacion[] {
   return (postulaciones ?? []).filter((p) => p.puntoId === puntoId && !p.retiro)
 }
 
 /**
- * PN-23 — Si se puede recibir una postulación.
+ * RN-472 — Si se puede recibir una postulación.
  *
  * - El punto es una elección y la asamblea no ha terminado.
  * - **Mientras no se prepare la votación**: después, las opciones ya están fijas.
@@ -4929,7 +4929,7 @@ export function motivoPostulacionInvalida(p: {
 }
 
 /**
- * PN-28 — Cargar a mano a quien ya está en un cargo (Mary, 2026-11-27): al empezar el contrato con
+ * RN-477 — Cargar a mano a quien ya está en un cargo (Mary, 2026-11-27): al empezar el contrato con
  * una copropiedad, el consejo, el comité y el revisor fiscal ya fueron elegidos antes de IDIKY. Pide lo
  * mismo que la elección: al consejo, un propietario (art. 53); al comité, propietario o arrendatario
  * (art. 58); al revisor fiscal, su matrícula (art. 56). Y que no esté ya en ese cargo.
@@ -4954,17 +4954,17 @@ export function motivoCargoManualInvalido(p: {
   return null
 }
 
-/** PN-23 — Las opciones de la votación de una elección: cada postulación y el voto en blanco. */
+/** RN-472 — Las opciones de la votación de una elección: cada postulación y el voto en blanco. */
 export function opcionesDeEleccion(postulaciones: Postulacion[]): string[] {
   return [...postulaciones.map((p) => p.nombre), 'Voto en blanco']
 }
 
 // ---------------------------------------------------------------------------
-// Antes de la asamblea — PN-24 · CU-A-12, CU-R-20 (Mary, 2026-11-23)
+// Antes de la asamblea — RN-473 · CU-A-12, CU-R-20 (Mary, 2026-11-23)
 // ---------------------------------------------------------------------------
 
 /**
- * PN-24 — Las preguntas antes de la asamblea se reciben **mientras está
+ * RN-473 — Las preguntas antes de la asamblea se reciben **mientras está
  * convocada**: una vez instalada, se pregunta en la reunión. Las hace el
  * propietario (la asamblea es de propietarios, RN-30).
  */
@@ -4978,25 +4978,25 @@ export function motivoPreguntaAsambleaInvalida(
   return motivoPreguntaInvalida(texto)
 }
 
-/** PN-24 — Las que la administración todavía no responde. */
+/** RN-473 — Las que la administración todavía no responde. */
 export function preguntasAsambleaSinResponder(asamblea: Pick<Asamblea, 'estado' | 'preguntas'>): PreguntaAsamblea[] {
   if (asamblea.estado === 'cerrada' || asamblea.estado === 'cancelada') return []
   return (asamblea.preguntas ?? []).filter((p) => !p.respuesta)
 }
 
-/** PN-24 — El mensaje a quien preguntó, cuando le responden. */
+/** RN-473 — El mensaje a quien preguntó, cuando le responden. */
 export function textoRespuestaAsamblea(asamblea: Pick<Asamblea, 'titulo'>, copropiedad: string): string {
   return `${copropiedad}: la administración respondió tu pregunta para la «${asamblea.titulo}». Gracias por preguntar. Míralo en Idiky.`
 }
 
 // ---------------------------------------------------------------------------
-// Entrada con QR a la asamblea presencial — PN-25 · CU-A-17, CU-R-21 (Mary, 2026-11-23)
+// Entrada con QR a la asamblea presencial — RN-474 · CU-A-17, CU-R-21 (Mary, 2026-11-23)
 // ---------------------------------------------------------------------------
 
 const PREFIJO_ASISTENCIA = 'IDIKY|ASIS'
 
 /**
- * PN-25 — El código que el propietario (o su apoderado) muestra en la entrada.
+ * RN-474 — El código que el propietario (o su apoderado) muestra en la entrada.
  * Lleva la asamblea, la unidad y la persona: **no da el voto**, solo dice quién
  * llega; el que vale lo verifica la administración al leerlo.
  */
@@ -5004,7 +5004,7 @@ export function codigoAsistencia(p: { asambleaId: string; unidadId: string; pers
   return `${PREFIJO_ASISTENCIA}|${p.asambleaId}|${p.unidadId}|${p.personaId}`
 }
 
-/** PN-25 — Lee el código; si no es de asistencia, `null`. */
+/** RN-474 — Lee el código; si no es de asistencia, `null`. */
 export function leerCodigoAsistencia(texto: string): { asambleaId: string; unidadId: string; personaId: string } | null {
   const partes = texto.trim().split('|')
   if (partes.length !== 5 || `${partes[0]}|${partes[1]}` !== PREFIJO_ASISTENCIA) return null
@@ -5014,7 +5014,7 @@ export function leerCodigoAsistencia(texto: string): { asambleaId: string; unida
 }
 
 // ---------------------------------------------------------------------------
-// Calendario legal de la asamblea ordinaria — PN-26 · CU-A-12 (Mary, 2026-11-23)
+// Calendario legal de la asamblea ordinaria — RN-475 · CU-A-12 (Mary, 2026-11-23)
 // ---------------------------------------------------------------------------
 
 export type EstadoPasoCalendario = 'hecho' | 'pendiente' | 'vencido' | 'informativo'
@@ -5035,7 +5035,7 @@ function sumarMeses(fecha: FechaISO, meses: number): FechaISO {
 }
 
 /**
- * PN-26 — **El calendario de la asamblea ordinaria** y en qué va cada paso.
+ * RN-475 — **El calendario de la asamblea ordinaria** y en qué va cada paso.
  *
  * La ordinaria se reúne dentro de los **tres meses siguientes** al cierre del
  * período presupuestal —con el año calendario, hasta el 31 de marzo— y se cita
@@ -5135,13 +5135,13 @@ export function calendarioOrdinaria(p: {
 }
 
 // ---------------------------------------------------------------------------
-// Recordatorios de la asamblea — PN-27 · CU-A-12, CU-R-20 (Mary, 2026-11-26)
+// Recordatorios de la asamblea — RN-476 · CU-A-12, CU-R-20 (Mary, 2026-11-26)
 // ---------------------------------------------------------------------------
 
-/** PN-27 — Lo que trae el edificio si el administrador no lo cambia. */
+/** RN-476 — Lo que trae el edificio si el administrador no lo cambia. */
 export const RECORDATORIOS_ASAMBLEA_POR_DEFECTO = { activo: true, dias: [8, 1, 0] }
 
-/** PN-27 — Los días entre los que el administrador escoge. */
+/** RN-476 — Los días entre los que el administrador escoge. */
 export const DIAS_RECORDATORIO_ASAMBLEA = [15, 8, 3, 1, 0]
 
 export function recordatoriosAsambleaDe(copropiedad?: { recordatoriosAsamblea?: { activo: boolean; dias: number[] } }): {
@@ -5151,7 +5151,7 @@ export function recordatoriosAsambleaDe(copropiedad?: { recordatoriosAsamblea?: 
   return copropiedad?.recordatoriosAsamblea ?? RECORDATORIOS_ASAMBLEA_POR_DEFECTO
 }
 
-/** PN-27 — Encendidos, con al menos un día y solo de los que se ofrecen. */
+/** RN-476 — Encendidos, con al menos un día y solo de los que se ofrecen. */
 export function motivoRecordatoriosAsambleaInvalidos(activo: boolean, dias: number[]): string | null {
   if (!activo) return null
   if (dias.length === 0) return 'Escoge al menos un día para el recordatorio.'
@@ -5160,7 +5160,7 @@ export function motivoRecordatoriosAsambleaInvalidos(activo: boolean, dias: numb
 }
 
 /**
- * PN-27 — **Qué recordatorio toca hoy.** Solo con la asamblea convocada. Si hay
+ * RN-476 — **Qué recordatorio toca hoy.** Solo con la asamblea convocada. Si hay
  * varios días pendientes (por ejemplo, se citó tarde), sale **uno solo**, el más
  * cercano a la reunión, y los demás se dan por pasados: nadie recibe tres
  * mensajes el mismo día. Devuelve el día que se envía y todos los que se marcan.
@@ -5180,7 +5180,7 @@ export function recordatorioAsambleaQueToca(
 }
 
 /**
- * PN-27 — El recordatorio, en tono de invitación (no de cobro ni de regaño): la
+ * RN-476 — El recordatorio, en tono de invitación (no de cobro ni de regaño): la
  * fecha, dónde, y —si todavía no ha dado poder— que puede darlo desde la app.
  * El día de la reunión, en la presencial, le recuerda su código para entrar.
  */
@@ -5211,10 +5211,10 @@ export function textoRecordatorioAsamblea(p: {
 }
 
 // ---------------------------------------------------------------------------
-// Los elegidos y los cargos del edificio — PN-28 · CU-A-18, CU-A-20 (Mary, 2026-11-26)
+// Los elegidos y los cargos del edificio — RN-477 · CU-A-18, CU-A-20 (Mary, 2026-11-26)
 // ---------------------------------------------------------------------------
 
-/** PN-28 — Puestos si el administrador no los cambia: consejo y comité, 3 (arts. 53 y 58); revisor fiscal, 1. */
+/** RN-477 — Puestos si el administrador no los cambia: consejo y comité, 3 (arts. 53 y 58); revisor fiscal, 1. */
 export const PUESTOS_POR_DEFECTO: Record<CargoEleccion, number> = { consejo: 3, comite_convivencia: 3, revisor_fiscal: 1 }
 
 export function puestosDe(punto: Pick<PuntoOrdenDelDia, 'eleccion' | 'puestos'>): number {
@@ -5223,7 +5223,7 @@ export function puestosDe(punto: Pick<PuntoOrdenDelDia, 'eleccion' | 'puestos'>)
   return punto.puestos ?? PUESTOS_POR_DEFECTO[punto.eleccion]
 }
 
-/** PN-28 — Consejo y comité: un número impar de tres o más (arts. 53 y 58). El revisor fiscal es uno. */
+/** RN-477 — Consejo y comité: un número impar de tres o más (arts. 53 y 58). El revisor fiscal es uno. */
 export function motivoPuestosInvalidos(cargo: CargoEleccion, puestos: number): string | null {
   if (cargo === 'revisor_fiscal') return puestos === 1 ? null : 'El revisor fiscal es una persona.'
   if (!Number.isInteger(puestos) || puestos < 3 || puestos % 2 === 0) return 'Son tres o más puestos, en número impar (Ley 675, arts. 53 y 58).'
@@ -5242,7 +5242,7 @@ export interface Elegido {
 }
 
 /**
- * PN-28 — **Quiénes quedan elegidos.** Las opciones se ordenan de más a menos
+ * RN-477 — **Quiénes quedan elegidos.** Las opciones se ordenan de más a menos
  * votos (coeficiente o unidades, según la base de RN-211) y llenan los puestos;
  * el voto en blanco no elige a nadie. Una **plancha** que sale pone a sus
  * integrantes en su orden. Si en el último puesto hay **empate**, ese puesto no
@@ -5287,27 +5287,27 @@ export function elegidosDeEleccion(p: {
   return { elegidos, empate, vacantes: p.puestos - elegidos.length }
 }
 
-/** PN-28 — Un cargo vigente: no ha terminado ni fue rechazado. */
+/** RN-477 — Un cargo vigente: no ha terminado ni fue rechazado. */
 export function cargoVigente(cargo: CargoElegido): boolean {
   return !cargo.fin && !cargo.declinacion
 }
 
-/** PN-28 — Los cargos vigentes de un edificio, por cargo. */
+/** RN-477 — Los cargos vigentes de un edificio, por cargo. */
 export function cargosVigentesDe(cargos: CargoElegido[] | undefined, copropiedadId: string): CargoElegido[] {
   return (cargos ?? []).filter((c) => c.copropiedadId === copropiedadId && cargoVigente(c))
 }
 
-/** PN-28 — El mensaje al elegido. */
+/** RN-477 — El mensaje al elegido. */
 export function textoEleccionCargo(p: { copropiedad: string; nombre: string; cargo: CargoEleccion }): string {
   return `${p.copropiedad}: ${p.nombre}, la asamblea te eligió para ${CARGOS_ELECCION[p.cargo].nombre.toLowerCase()}. Gracias por ofrecerte. Entra a Idiky para aceptar el cargo.`
 }
 
 // ---------------------------------------------------------------------------
-// Votar en la asamblea — PN-30 · CU-R-21, CU-A-18 (Mary, 2026-11-27)
+// Votar en la asamblea — RN-479 · CU-R-21, CU-A-18 (Mary, 2026-11-27)
 // ---------------------------------------------------------------------------
 
 /**
- * PN-30 — **Solo vota la unidad que está en la asamblea**: la que registró su llegada (presencial,
+ * RN-479 — **Solo vota la unidad que está en la asamblea**: la que registró su llegada (presencial,
  * con su código, o virtual) o está representada por quien llegó con poder. Así se vota desde el
  * celular en el salón sin que nadie vote desde la casa en una reunión presencial (Ley 675, art. 45:
  * deciden los presentes y representados).
@@ -5317,7 +5317,7 @@ export function motivoNoVotaSinAsistencia(asistencias: Asistencia[], asambleaId:
   return 'Primero registra tu llegada a la asamblea: votan las unidades presentes o representadas.'
 }
 
-/** PN-30 — Las unidades que están en la asamblea y todavía no votan este punto. */
+/** RN-479 — Las unidades que están en la asamblea y todavía no votan este punto. */
 export function presentesSinVotar(asistencias: Asistencia[], asambleaId: string, votos: Voto[], votacionId: string): Asistencia[] {
   return asistencias.filter((a) => a.asambleaId === asambleaId && !yaVoto(votos, votacionId, a.unidadId))
 }
@@ -5362,11 +5362,11 @@ export function motivoFueraDePlazoPoder(
 }
 
 // ---------------------------------------------------------------------------
-// Dar poder con un toque — PN-31 · CU-R-23, CU-A-21 (Mary, 2026-11-27)
+// Dar poder con un toque — RN-480 · CU-R-23, CU-A-21 (Mary, 2026-11-27)
 // ---------------------------------------------------------------------------
 
 /**
- * PN-31 — A quién se le ofrece dar el poder con un toque: **a quien se lo dio la vez pasada** y a
+ * RN-480 — A quién se le ofrece dar el poder con un toque: **a quien se lo dio la vez pasada** y a
  * los adultos que viven en la unidad (familiar o acompañante, arrendatario), sin repetir y sin quien
  * lo otorga. La ley deja que el apoderado sea cualquier persona (RN-30); esto solo ahorra escribir.
  */
@@ -5390,7 +5390,7 @@ export function candidatosApoderado(p: {
 }
 
 /**
- * PN-31 — **Lo que ya está asegurado antes de la reunión**: las unidades que dieron poder (en curso,
+ * RN-480 — **Lo que ya está asegurado antes de la reunión**: las unidades que dieron poder (en curso,
  * no revocado). Con eso la administración sabe si el quórum está cerca o si hay que insistir.
  */
 export function coeficienteConPoder(poderes: Poder[], asambleaId: string, unidades: Array<Pick<Unidad, 'id' | 'coeficiente'>>): { unidades: number; coeficiente: number } {
@@ -5400,10 +5400,10 @@ export function coeficienteConPoder(poderes: Poder[], asambleaId: string, unidad
 }
 
 // ---------------------------------------------------------------------------
-// Las novedades del personal — PN-32 · CU-P-02 (Mary, 2026-11-27)
+// Las novedades del personal — RN-481 · CU-P-02 (Mary, 2026-11-27)
 // ---------------------------------------------------------------------------
 
-/** PN-32 — El área de cada cargo que registra novedades. */
+/** RN-481 — El área de cada cargo que registra novedades. */
 export const AREA_DEL_CARGO: Partial<Record<string, AreaNovedad>> = {
   aseo: 'aseo',
   mantenimiento: 'mantenimiento',
@@ -5417,7 +5417,7 @@ export const TEXTO_AREA_NOVEDAD: Record<AreaNovedad, string> = {
 }
 
 /**
- * PN-32 — Lo que pide una novedad del personal: qué pasó (al menos una frase) y dónde. Solo
+ * RN-481 — Lo que pide una novedad del personal: qué pasó (al menos una frase) y dónde. Solo
  * Mantenimiento la une a una PQRS, y la PQRS tiene que estar abierta.
  */
 export function motivoNovedadInvalida(p: { area?: AreaNovedad; texto: string; lugar: string; pqrs?: Pick<Pqrs, 'estado'> | null; conPqrs: boolean }): string | null {
@@ -5446,7 +5446,7 @@ export function motivoFranjaInvalida(desde?: string, hasta?: string): string | n
 }
 
 /**
- * PN-34 — El país del celular (Mary, 2026-11-27: decisión 14 de roles-de-alice.md). El propietario
+ * RN-483 — El país del celular (Mary, 2026-11-27: decisión 14 de roles-de-alice.md). El propietario
  * que vive afuera o el visitante extranjero registran su número con el indicativo de su país; por
  * defecto, Colombia. Colombia pide 10 cifras que empiezan por 3; los demás, entre 6 y 12 cifras.
  */
@@ -5465,7 +5465,7 @@ export const PAISES_CELULAR: Array<{ codigo: string; nombre: string; indicativo:
   { codigo: 'BR', nombre: 'Brasil', indicativo: '+55' },
 ]
 
-/** PN-34 — Si el celular no sirve para ese país. Vacío no se revisa aquí (lo revisa `faltaContacto`). */
+/** RN-483 — Si el celular no sirve para ese país. Vacío no se revisa aquí (lo revisa `faltaContacto`). */
 export function motivoCelularInvalido(pais: string, numero: string): string | null {
   const cifras = numero.replace(/[\s.-]/g, '')
   if (!cifras) return null
@@ -5474,7 +5474,7 @@ export function motivoCelularInvalido(pais: string, numero: string): string | nu
   return cifras.length >= 6 && cifras.length <= 12 ? null : 'Revisa el celular: tiene entre 6 y 12 números.'
 }
 
-/** PN-34 — El celular como se guarda: con el indicativo del país adelante («+57 3001234567»). */
+/** RN-483 — El celular como se guarda: con el indicativo del país adelante («+57 3001234567»). */
 export function celularConPais(pais: string, numero: string): string {
   const cifras = numero.replace(/[\s.-]/g, '')
   if (!cifras) return ''
@@ -5519,11 +5519,11 @@ export function leerPase(texto: string, ahoraMs: number): { visitanteId: string 
 }
 
 // ---------------------------------------------------------------------------
-// Pantalla para proyectar la asamblea — PN-37 · CU-A-18 (Mary, 2026-12-01)
+// Pantalla para proyectar la asamblea — RN-486 · CU-A-18 (Mary, 2026-12-01)
 // ---------------------------------------------------------------------------
 
 /**
- * PN-37 — **Qué votación se proyecta en el salón: la de lo último que pasó.** Si se acaba de abrir, esa
+ * RN-486 — **Qué votación se proyecta en el salón: la de lo último que pasó.** Si se acaba de abrir, esa
  * (cuántos han votado); si se acaba de cerrar, esa (su resultado), aunque haya otra abierta desde antes:
  * así el salón alcanza a ver cada resultado. Si todavía no se ha votado nada, ninguna. Mientras está
  * abierta se muestra cuántos han votado, **nunca cómo va cada opción**: el resultado se ve al cerrar,

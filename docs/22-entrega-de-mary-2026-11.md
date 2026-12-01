@@ -24,14 +24,14 @@ maqueta, sin servidor (ver §5).
 
 | Área | Qué hay | Casos de uso · reglas |
 |---|---|---|
-| **Pagos** | Descuento por **pronto pago** (Sí/No en la parametrización, % y día límite; el recibo lo muestra aparte). **Pago programado** de la cuota mensual (simulado). **Acuerdos de pago** (Sí/No y máximo de cuotas en la parametrización; el propietario propone, la administración aprueba; se mide contra el calendario). **Certificado de pagos del año** (numerado y verificable; también lo genera la administración). | CU-R-35, CU-R-36, CU-R-46, CU-A-31, CU-A-39 · PN-01, PN-02, PN-14, PN-19 |
-| **Transparencia** | **Cuentas claras** del mes. **Obras:** lo pagado frente al presupuesto, con qué se paga y preguntas de los propietarios (respondidas sin el nombre de quien preguntó). **Calificación de la atención** de las PQRS, con el resumen para el consejo. | CU-R-32, CU-R-37, CU-R-47, CU-A-28, CU-A-32, CU-A-38 · RN-238, RN-239, PN-03, PN-15 |
-| **Tu edificio** | **Documentos** (reglamento, manual, actas, pólizas). **Encuestas** rápidas (una respuesta por unidad). **Calendario** del edificio. **Clasificados** entre vecinos. **Objetos perdidos**. | CU-R-38 … CU-R-42, CU-R-49, CU-A-33 … CU-A-36 · PN-04, PN-05, PN-07, PN-08, PN-17 |
-| **Trámites** | **Trasteos** (horario, anticipación, depósito y ascensores los parametriza el administrador; sin ascensores no se preguntan). **Obras en el apartamento** con los trabajadores autorizados. **Depósito** recibido, devuelto o retenido con motivo. **Reportar un daño con foto**. | CU-R-40, CU-R-44, CU-R-45, CU-A-37 · PN-06, PN-10, PN-11, PN-13 |
-| **Seguridad y portería** | **Pedir ayuda a portería** desde el inicio. **QR real y escaneable** para visitantes, sin librerías (ADR-0005 actualizado), compartible por WhatsApp; portería lo escanea con la cámara. **Hoy en el edificio** (trasteos, obras, calendario). **Minuta** completa del turno. | CU-R-10, CU-R-43, CU-P-02 · PN-09, PN-12 |
-| **La persona** | **Mis avisos:** por dónde (WhatsApp, SMS, correo o solo la app) y de qué temas. **Mis propiedades:** todas las unidades con lo que se debe en cada una. | CU-R-48, CU-R-01 (A6) · PN-16, PN-18 |
-| **Asambleas ordinarias** (2026-11-23) | Al citar, cada punto dice si es **decisión económica** y si es una **elección**. **Elecciones** con postulaciones (consejo, comité de convivencia, revisor fiscal) y voto en blanco. **Documentos y preguntas antes** de la reunión. **Entrada con QR** al salón. **Calendario legal** de la ordinaria. **Recordatorios automáticos** a los propietarios. **Elegidos y cargos del edificio**, con aceptación y en el acta (2026-11-26) | CU-A-12, CU-A-17, CU-R-20, CU-R-21 · RN-211, PN-23 a PN-28 |
-| **Entre perfiles** | **«Te esperan»** en el tablero de la administración. Al **familiar y al autorizado no se les muestra** lo que decide el propietario o el arrendatario. | PN-20 |
+| **Pagos** | Descuento por **pronto pago** (Sí/No en la parametrización, % y día límite; el recibo lo muestra aparte). **Pago programado** de la cuota mensual (simulado). **Acuerdos de pago** (Sí/No y máximo de cuotas en la parametrización; el propietario propone, la administración aprueba; se mide contra el calendario). **Certificado de pagos del año** (numerado y verificable; también lo genera la administración). | CU-R-35, CU-R-36, CU-R-46, CU-A-31, CU-A-39 · RN-450, RN-451, RN-463, RN-468 |
+| **Transparencia** | **Cuentas claras** del mes. **Obras:** lo pagado frente al presupuesto, con qué se paga y preguntas de los propietarios (respondidas sin el nombre de quien preguntó). **Calificación de la atención** de las PQRS, con el resumen para el consejo. | CU-R-32, CU-R-37, CU-R-47, CU-A-28, CU-A-32, CU-A-38 · RN-238, RN-239, RN-452, RN-464 |
+| **Tu edificio** | **Documentos** (reglamento, manual, actas, pólizas). **Encuestas** rápidas (una respuesta por unidad). **Calendario** del edificio. **Clasificados** entre vecinos. **Objetos perdidos**. | CU-R-38 … CU-R-42, CU-R-49, CU-A-33 … CU-A-36 · RN-453, RN-454, RN-456, RN-457, RN-466 |
+| **Trámites** | **Trasteos** (horario, anticipación, depósito y ascensores los parametriza el administrador; sin ascensores no se preguntan). **Obras en el apartamento** con los trabajadores autorizados. **Depósito** recibido, devuelto o retenido con motivo. **Reportar un daño con foto**. | CU-R-40, CU-R-44, CU-R-45, CU-A-37 · RN-455, RN-459, RN-460, RN-462 |
+| **Seguridad y portería** | **Pedir ayuda a portería** desde el inicio. **QR real y escaneable** para visitantes, sin librerías (ADR-0005 actualizado), compartible por WhatsApp; portería lo escanea con la cámara. **Hoy en el edificio** (trasteos, obras, calendario). **Minuta** completa del turno. | CU-R-10, CU-R-43, CU-P-02 · RN-458, RN-461 |
+| **La persona** | **Mis avisos:** por dónde (WhatsApp, SMS, correo o solo la app) y de qué temas. **Mis propiedades:** todas las unidades con lo que se debe en cada una. | CU-R-48, CU-R-01 (A6) · RN-465, RN-467 |
+| **Asambleas ordinarias** (2026-11-23) | Al citar, cada punto dice si es **decisión económica** y si es una **elección**. **Elecciones** con postulaciones (consejo, comité de convivencia, revisor fiscal) y voto en blanco. **Documentos y preguntas antes** de la reunión. **Entrada con QR** al salón. **Calendario legal** de la ordinaria. **Recordatorios automáticos** a los propietarios. **Elegidos y cargos del edificio**, con aceptación y en el acta (2026-11-26) | CU-A-12, CU-A-17, CU-R-20, CU-R-21 · RN-211, RN-472 a RN-477 |
+| **Entre perfiles** | **«Te esperan»** en el tablero de la administración. Al **familiar y al autorizado no se les muestra** lo que decide el propietario o el arrendatario. | RN-469 |
 
 Para probarlo: el demo trae a **María Camila** (propietaria al día), **Andrés** (con cuotas
 vencidas: acuerdos), **Gustavo** (dos propiedades), **Tomás** (familiar), **Jairo** (portería) y
@@ -45,11 +45,11 @@ dependencia nueva.
 ### Daniel (BLOKY e integración)
 | Tarea | Qué |
 |---|---|
-| **T-55** | **Primero:** asignarle a Mary rangos nuevos de **RN, CU-R y CU-A**. Se agotaron y hay **20 reglas con número provisional** (PN-01 … PN-20, en [`05`](./05-modelo-de-datos.md)). Con el rango, se renumeran de una vez. |
+| **T-55** | ✅ **Hecho (2026-12-01):** Daniel le asignó a Mary RN-450 … RN-519, CU-R-50 … CU-R-79, CU-A-50 … CU-A-79 y T-200 … T-239, y las reglas provisionales PN-01 … PN-39 se renumeraron a **RN-450 … RN-488** (tabla en `09`). |
 | **T-54** | Llevar a BLOKY y a ALICE (con Justo) todo lo de §2. En la **parametrización del edificio**: pronto pago Sí/No, acuerdos de pago Sí/No, trasteos (horario, anticipación, depósito, ascensores) y «¿tiene ascensores?» al crear el edificio. |
 | T-48 · T-49 | Interés de mora Sí/No y cuota ordinaria automática. |
 | T-53 | Pago programado real (pasarela de pagos, fase 4). |
-| T-18 · T-109 | Envío real de mensajes (WhatsApp, SMS, correo), respetando las preferencias de cada persona (PN-16). |
+| T-18 · T-109 | Envío real de mensajes (WhatsApp, SMS, correo), respetando las preferencias de cada persona (RN-465). |
 
 ### Jeimy (contable)
 | Tarea | Qué |
@@ -66,7 +66,7 @@ equivalente nativo; el contrato de la API del middleware está en [`20`](./20-al
 
 ### El abogado (lo pide Daniel)
 1. Cómo vota un edificio **mixto**.
-1. bis. Cómo se reparten los puestos del **consejo** en una elección (planchas o cociente electoral) y el **período presupuestal** que no es el año calendario (PN-23, PN-26).
+1. bis. Cómo se reparten los puestos del **consejo** en una elección (planchas o cociente electoral) y el **período presupuestal** que no es el año calendario (RN-472, RN-475).
 2. Si la **tasa de mora puede ser cero** y si eso necesita acta.
 3. Si un **poder general** es válido.
 4. Qué **soporte** vale para registrar una **inmobiliaria**.
@@ -130,18 +130,18 @@ Las fechas las ponen Daniel y Justo según su avance.
 | CU-A-12, CU-R-21 Elecciones | `/admin/asambleas`, `/app/asambleas/:id` | `componentes/Postulaciones.tsx`, `features/admin/VotacionPunto.tsx` | `elecciones.spec.ts` |
 | CU-A-12, CU-R-20 Antes de la asamblea | `/admin/asambleas`, `/app/asambleas/:id` | `componentes/AntesDeLaAsamblea.tsx` | `antes-asamblea.spec.ts` |
 | CU-A-17, CU-R-21 Entrada con QR | `/admin/asambleas`, `/app/asambleas/:id` | `componentes/EntradaConQr.tsx` | `entrada-qr.spec.ts` |
-| Visitante con su app y pase que cambia (PN-33) | `/app` con Juan Sebastian Restrepo, `/porteria/visitantes` | `componentes/MiPase.tsx`, `features/porteria/ValidarVisitantePage.tsx` | `permisos-qr.spec.ts`, `porteria.spec.ts` |
+| Visitante con su app y pase que cambia (RN-482) | `/app` con Juan Sebastian Restrepo, `/porteria/visitantes` | `componentes/MiPase.tsx`, `features/porteria/ValidarVisitantePage.tsx` | `permisos-qr.spec.ts`, `porteria.spec.ts` |
 | App del residente en el celular: «Ahora se vota», ley plegada, botones de 40 px | `/app/asambleas/:id`, `/app` | `features/residente/AsambleaDetallePage.tsx`, `estilos/base.css` | `residente-celular.spec.ts` |
-| CU-A-18 Proyectar la asamblea en el salón (PN-37) | `/admin/asambleas` → Abrir → «Proyectar en el salón», `/proyectar/:id` | `features/admin/ProyectarAsamblea.tsx` | `proyectar-asamblea.spec.ts` |
-| Portería: objetos entregados en persona (PN-38), Residentes con carro y mascota y menú de celular (PN-39) | `/porteria/objetos`, `/porteria/residentes` | `componentes/GestionObjetos.tsx`, `features/porteria/ResidentesPage.tsx` | `porteria-mejoras.spec.ts` |
-| Portería mejorada: turno ordenado, trabajadores de obra (PN-35), entrega de paquetes (PN-36), celular | `/porteria`, `/porteria/correspondencia` | `features/porteria/TurnoPage.tsx`, `HoyEnElEdificio.tsx`, `CorrespondenciaPage.tsx` | `porteria-mejoras.spec.ts` |
-| País del celular (PN-34) | `/app/unidad/personas` → Registrar | `componentes/Registro.tsx` | `usuarios.spec.ts` |
-| Cargos cargados a mano (PN-28) | `/admin/asambleas` | `componentes/CargosDelEdificio.tsx` | `elegidos.spec.ts` |
-| Novedades del personal (PN-32) | `/admin/porteria`, `/admin` con Aseo o Mantenimiento | `features/admin/NovedadDelPersonal.tsx` | `novedades-personal.spec.ts` |
-| CU-R-23 Poder con un toque (PN-31) | `/app`, `/admin/asambleas` | `componentes/PoderEnUnToque.tsx` | `poder-en-un-toque.spec.ts` |
+| CU-A-18 Proyectar la asamblea en el salón (RN-486) | `/admin/asambleas` → Abrir → «Proyectar en el salón», `/proyectar/:id` | `features/admin/ProyectarAsamblea.tsx` | `proyectar-asamblea.spec.ts` |
+| Portería: objetos entregados en persona (RN-487), Residentes con carro y mascota y menú de celular (RN-488) | `/porteria/objetos`, `/porteria/residentes` | `componentes/GestionObjetos.tsx`, `features/porteria/ResidentesPage.tsx` | `porteria-mejoras.spec.ts` |
+| Portería mejorada: turno ordenado, trabajadores de obra (RN-484), entrega de paquetes (RN-485), celular | `/porteria`, `/porteria/correspondencia` | `features/porteria/TurnoPage.tsx`, `HoyEnElEdificio.tsx`, `CorrespondenciaPage.tsx` | `porteria-mejoras.spec.ts` |
+| País del celular (RN-483) | `/app/unidad/personas` → Registrar | `componentes/Registro.tsx` | `usuarios.spec.ts` |
+| Cargos cargados a mano (RN-477) | `/admin/asambleas` | `componentes/CargosDelEdificio.tsx` | `elegidos.spec.ts` |
+| Novedades del personal (RN-481) | `/admin/porteria`, `/admin` con Aseo o Mantenimiento | `features/admin/NovedadDelPersonal.tsx` | `novedades-personal.spec.ts` |
+| CU-R-23 Poder con un toque (RN-480) | `/app`, `/admin/asambleas` | `componentes/PoderEnUnToque.tsx` | `poder-en-un-toque.spec.ts` |
 | CU-R-23, CU-A-12 Plazo de los poderes (RN-309) | `/admin/asambleas`, `/app/asambleas/:id` | `features/admin/PlazoPoderesTarjeta.tsx`, `features/residente/AsambleaDetallePage.tsx` | `plazo-poderes.spec.ts` |
-| CU-A-18, CU-R-21 Votar en la asamblea (PN-30) | `/admin/asambleas`, `/app/asambleas/:id` | `features/admin/VotoEnSala.tsx`, `features/residente/AsambleaDetallePage.tsx` | `voto-en-sala.spec.ts` |
-| Roles y permisos (PN-29) | `/admin`, `/app` con cada perfil | `dominio/permisos.ts`, `componentes/LayoutAdmin.tsx`, `componentes/LayoutResidente.tsx`, `features/admin/TableroDelCargo.tsx` | `permisos.spec.ts` |
+| CU-A-18, CU-R-21 Votar en la asamblea (RN-479) | `/admin/asambleas`, `/app/asambleas/:id` | `features/admin/VotoEnSala.tsx`, `features/residente/AsambleaDetallePage.tsx` | `voto-en-sala.spec.ts` |
+| Roles y permisos (RN-478) | `/admin`, `/app` con cada perfil | `dominio/permisos.ts`, `componentes/LayoutAdmin.tsx`, `componentes/LayoutResidente.tsx`, `features/admin/TableroDelCargo.tsx` | `permisos.spec.ts` |
 | CU-A-18, CU-A-20 Elegidos y cargos | `/admin/asambleas`, `/app`, `/app/edificio` | `componentes/CargosDelEdificio.tsx`, `componentes/HojaActa.tsx` | `elegidos.spec.ts` |
 | CU-A-12 Recordatorios de la asamblea | `/admin/asambleas`, `/app/avisos` | `features/admin/RecordatoriosAsamblea.tsx` | `recordatorios-asamblea.spec.ts` |
 | CU-A-12 Calendario de la ordinaria | `/admin/asambleas` | `features/admin/CalendarioOrdinaria.tsx` | `calendario-ordinaria.spec.ts` |
@@ -168,7 +168,7 @@ Las fechas las ponen Daniel y Justo según su avance.
 | CU-A-16 Exportar a Excel | `/admin/cartera`, `/admin/pqrs` | `features/admin/{CarteraPage,PqrsAdminPage}.tsx` | `listo-desarrollo.spec.ts` |
 | CU-S-05 PQRS por vencer · «Te esperan» | `/admin`, `/admin/pqrs` | `features/admin/TeEsperan.tsx` | `entre-perfiles.spec.ts`, `listo-desarrollo.spec.ts` |
 | RN-23 Día de vencimiento | `/admin/cartera` | `features/admin/DiaVencimientoTarjeta.tsx` | `listo-desarrollo.spec.ts` |
-| PN-20 Lo que no aplica al perfil | entrar como **Tomás** | `dominio/reglas.ts` (`decideEnLaUnidad`) | `entre-perfiles.spec.ts` |
+| RN-469 Lo que no aplica al perfil | entrar como **Tomás** | `dominio/reglas.ts` (`decideEnLaUnidad`) | `entre-perfiles.spec.ts` |
 
 **Las reglas** (RN y PN) viven en `apps/pwa/src/dominio/reglas.ts` como funciones puras: son la
 especificación ejecutable que hay que llevar al middleware. **Los datos** pasan siempre por

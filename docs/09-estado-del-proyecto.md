@@ -200,6 +200,57 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-01 · Mary + IA (Claude) · Renumeración: PN-01 … PN-39 → RN-450 … RN-488 (T-55)
+
+Daniel le asignó a Mary **RN-450 … RN-519**, **CU-R-50 … CU-R-79**, **CU-A-50 … CU-A-79** y **T-200 … T-239**.
+Las 39 reglas con número provisional se renumeraron en orden, el mismo día, en los documentos, el código y las
+pruebas de la maqueta (`apps/pwa`): **PN-NN es RN-(449 + NN)**. Libres: RN-489 … RN-519.
+
+**Para Daniel y Justo:** el código de BLOKY y de ALICE que cite una PN (por ejemplo, la migración de PQRS cita
+PN-06, PN-15 y PN-22) se lee con esta tabla.
+
+| Antes | Ahora | Regla |
+|---|---|---|
+| PN-01 | RN-450 | Descuento por pronto pago |
+| PN-02 | RN-451 | Pago programado |
+| PN-03 | RN-452 | Cuentas claras |
+| PN-04 | RN-453 | Documentos del edificio |
+| PN-05 | RN-454 | Encuestas |
+| PN-06 | RN-455 | Daño con foto |
+| PN-07 | RN-456 | Calendario del edificio |
+| PN-08 | RN-457 | Clasificados |
+| PN-09 | RN-458 | Pedir ayuda |
+| PN-10 | RN-459 | Trasteos |
+| PN-11 | RN-460 | Obras en el apartamento |
+| PN-12 | RN-461 | QR del visitante |
+| PN-13 | RN-462 | Depósito del trasteo |
+| PN-14 | RN-463 | Certificado de pagos del año |
+| PN-15 | RN-464 | Calificar la atención |
+| PN-16 | RN-465 | Por dónde y de qué me avisan |
+| PN-17 | RN-466 | Objetos perdidos |
+| PN-18 | RN-467 | Todas mis propiedades |
+| PN-19 | RN-468 | Acuerdos de pago |
+| PN-20 | RN-469 | Lo que decide sobre la unidad lo hacen el propietario y el arrendatari |
+| PN-21 | RN-470 | Parqueadero de visitantes |
+| PN-22 | RN-471 | PQRS por vencer |
+| PN-23 | RN-472 | Elecciones en la asamblea |
+| PN-24 | RN-473 | Antes de la asamblea |
+| PN-25 | RN-474 | Entrada con QR a la asamblea presencial |
+| PN-26 | RN-475 | Calendario legal de la asamblea ordinaria |
+| PN-27 | RN-476 | Recordatorios de la asamblea |
+| PN-28 | RN-477 | Los elegidos y los cargos del edificio |
+| PN-29 | RN-478 | Qué ve y qué hace cada usuario |
+| PN-30 | RN-479 | Votar en la asamblea |
+| PN-31 | RN-480 | Dar poder con un toque |
+| PN-32 | RN-481 | Las novedades del personal |
+| PN-33 | RN-482 | La maqueta se alinea con BLOKY en los visitantes y los datos de las pe |
+| PN-34 | RN-483 | El celular se registra con su país |
+| PN-35 | RN-484 | Los trabajadores de una obra entran y salen por la portería |
+| PN-36 | RN-485 | Al entregar un paquete se escoge quién se lo lleva |
+| PN-37 | RN-486 | La pantalla para proyectar la asamblea |
+| PN-38 | RN-487 | El objeto perdido se entrega a quien lo reclama en persona |
+| PN-39 | RN-488 | Residentes de la portería: quién es, su marca, su carro y su mascota |
+
 ### 2026-12-01 · Mary + IA (Claude) · La app del residente, revisada en el celular
 
 Se recorrieron las 30 pantallas de ALICE (maqueta) como Maria Camila, a 390 px de ancho.
@@ -214,17 +265,17 @@ Se recorrieron las 30 pantallas de ALICE (maqueta) como Maria Camila, a 390 px d
 - **Dar poder desde el inicio**: «Vive contigo» o «Se lo diste la vez pasada», debajo del nombre.
 - 165 pruebas pasan.
 
-### 2026-12-01 · Mary + IA (Claude) · Portería: Residentes y Objetos perdidos (PN-38, PN-39)
+### 2026-12-01 · Mary + IA (Claude) · Portería: Residentes y Objetos perdidos (RN-487, RN-488)
 
 - **Corregido:** en «Residentes», quien no era propietario ni arrendatario salía como «Residente temporal»
   (el familiar, por ejemplo). Ahora dice quién es y su marca (`features/porteria/ResidentesPage.tsx`).
-- **PN-38:** el objeto perdido se entrega a quien lo reclama en persona: alguien del edificio u otra persona
+- **RN-487:** el objeto perdido se entrega a quien lo reclama en persona: alguien del edificio u otra persona
   con nombre y documento (`componentes/GestionObjetos.tsx`).
-- **PN-39:** en «Residentes», el carro y la mascota de cada unidad, y búsqueda por placa; en el celular, el menú
+- **RN-488:** en «Residentes», el carro y la mascota de cada unidad, y búsqueda por placa; en el celular, el menú
   de la portería muestra las cinco secciones (`componentes/LayoutPorteria.tsx`).
 - 163 pruebas pasan.
 
-### 2026-12-01 · Mary + IA (Claude) · Proyectar la asamblea en el salón (PN-37)
+### 2026-12-01 · Mary + IA (Claude) · Proyectar la asamblea en el salón (RN-486)
 
 - **«Proyectar en el salón»**, en el detalle de la asamblea, abre en otra ventana la pantalla para el video beam
   (`features/admin/ProyectarAsamblea.tsx`, ruta `/proyectar/:asambleaId`): el quórum en vivo con la marca del
@@ -233,16 +284,16 @@ Se recorrieron las 30 pantallas de ALICE (maqueta) como Maria Camila, a 390 px d
 - **Se actualiza sola**: `estado/DatosContext.tsx` toma los cambios que otra ventana del demo guarda.
 - 160 pruebas pasan.
 
-### 2026-12-01 · Mary + IA (Claude) · La portería del demo, mejorada (PN-35, PN-36)
+### 2026-12-01 · Mary + IA (Claude) · La portería del demo, mejorada (RN-484, RN-485)
 
 Mary acordó con Jeimy que la pantalla de portería le toca a ella. Se mejoró la del demo:
 
 1. **El turno, en el orden en que se usa** (`features/porteria/TurnoPage.tsx`, `GestionTurno.tsx`): arriba
    «Llegó un visitante» y «Llegó un paquete», con lo pendiente adentro del botón, y la placa; luego quién está
    adentro, lo de hoy, lo sin entregar y las reservas; la minuta y el cierre, al final.
-2. **Los trabajadores de obra entran y salen** (PN-35, `HoyEnElEdificio.tsx`): quedan en «Adentro ahora» y en la minuta.
+2. **Los trabajadores de obra entran y salen** (RN-484, `HoyEnElEdificio.tsx`): quedan en «Adentro ahora» y en la minuta.
 3. **En el celular**, las tablas de visitantes y correspondencia se vuelven tarjetas (`estilos/base.css`, `.tabla--apilable`).
-4. **Al entregar un paquete se escoge quién se lo lleva** (PN-36, `CorrespondenciaPage.tsx`).
+4. **Al entregar un paquete se escoge quién se lo lleva** (RN-485, `CorrespondenciaPage.tsx`).
 
 No se tocó qué hacer con un visitante sin pase: espera la respuesta de Daniel y Justo a la propuesta de Justo.
 157 pruebas pasan.
@@ -255,7 +306,7 @@ No se tocó qué hacer con un visitante sin pase: espera la respuesta de Daniel 
 - **Datos de prueba de reservas y PQRS para BLOKY Dev** (`docs/recursos/bloky-datos-de-prueba-reservas-pqrs.sql`):
   los corre Daniel o Justo (aviso M4 en `docs/avisos/daniel.md`).
 
-### 2026-11-27 · Mary + IA (Claude) · El país del celular (PN-34) y el Excel de roles al día
+### 2026-11-27 · Mary + IA (Claude) · El país del celular (RN-483) y el Excel de roles al día
 
 - **El celular se registra con su país**, Colombia por defecto (`componentes/Registro.tsx`, `dominio/reglas.ts`):
   Colombia pide 10 números que empiezan por 3; se guarda con el indicativo («+1 3055551234»). Los textos del
@@ -265,7 +316,7 @@ No se tocó qué hacer con un visitante sin pase: espera la respuesta de Daniel 
 
 153 pruebas pasan.
 
-### 2026-11-27 · Mary + IA (Claude) · La maqueta se alinea con BLOKY (PN-33, PN-28, decisiones 12 a 17)
+### 2026-11-27 · Mary + IA (Claude) · La maqueta se alinea con BLOKY (RN-482, RN-477, decisiones 12 a 17)
 
 Mary comparó la maqueta con lo que Daniel mostró de BLOKY y decidió (`docs/recursos/roles-de-alice.md` §2 bis):
 
@@ -275,14 +326,14 @@ Mary comparó la maqueta con lo que Daniel mostró de BLOKY y decidió (`docs/re
 - **Por días y una franja de horas opcional**, sin días de la semana (RN-392), también para el residente recurrente.
 - **Celular obligatorio** para todo adulto (con nombre y documento).
 - **Mantenimiento ve toda la bandeja de PQRS** (RN-380), no solo las de daños.
-- **Los cargos se cargan a mano** al empezar con una copropiedad, además de salir de la elección (PN-28,
+- **Los cargos se cargan a mano** al empezar con una copropiedad, además de salir de la elección (RN-477,
   `cargarCargoManual`).
 - **«Residente» es una marca, no un usuario.** **El familiar o acompañante no crea visitantes** (decisión 18):
   solo el propietario y el arrendatario. BLOKY (RN-370) lo debe ajustar; quedó en el aviso M3 de Daniel.
 
 Semilla v56. 152 pruebas pasan.
 
-### 2026-11-27 · Mary + IA (Claude) · Las novedades del personal, desde el celular (PN-32)
+### 2026-11-27 · Mary + IA (Claude) · Las novedades del personal, desde el celular (RN-481)
 
 Mary escogió la opción A: **la misma minuta del edificio**. Aseo, Mantenimiento y el Piscinero
 registran qué pasó o qué hicieron, dónde y una foto, desde la consola o **el celular** (el inicio de su
@@ -290,10 +341,10 @@ perfil abre con el formulario). Las novedades entran al turno de portería en qu
 administración las ve todas. **Mantenimiento solo ve las PQRS de daños** y puede unir su novedad a una:
 quien la radicó ve lo que se hizo y la PQRS pasa a «en gestión». Archivos:
 `features/admin/NovedadDelPersonal.tsx`, `registrarNovedadDelPersonal` en `datos/repositorio.ts`;
-prueba `novedades-personal.spec.ts`. A Daniel se le dejó el aviso **M2** (RN-309 confirmada, PN-30 a
-PN-32) en `avisos/daniel.md`.
+prueba `novedades-personal.spec.ts`. A Daniel se le dejó el aviso **M2** (RN-309 confirmada, RN-479 a
+RN-481) en `avisos/daniel.md`.
 
-### 2026-11-27 · Mary + IA (Claude) · Dar poder con un toque (PN-31)
+### 2026-11-27 · Mary + IA (Claude) · Dar poder con un toque (RN-480)
 
 Para llegar al quórum en las ordinarias: en el inicio de ALICE, al propietario que no ha dado poder ni
 llegado le sale «¿No puedes ir a la asamblea?» con un toque para dárselo a quien se lo dio la vez
@@ -312,7 +363,7 @@ Vale para dar el poder (app, foto y papel) y para revocarlo. Archivos:
 `plazo-poderes.spec.ts`. **Para Daniel:** RN-309 ya no está «por confirmar» (T-106). **Para el abogado:**
 confirmar que la ley no fija plazo.
 
-### 2026-11-27 · Mary + IA (Claude) · Votar en la asamblea: la unidad presente, desde el celular o en la sala (PN-30)
+### 2026-11-27 · Mary + IA (Claude) · Votar en la asamblea: la unidad presente, desde el celular o en la sala (RN-479)
 
 El propietario ya votaba desde la app, pero **la app dejaba votar a cualquiera aunque no estuviera en la
 asistencia**. Mary: *«una de las primeras cosas que se hace al iniciar la asamblea es verificar el
@@ -330,7 +381,7 @@ Mary pidió que a Daniel se lo muestren apenas entre: quedó como aviso **M1** e
 dice que a Daniel se le muestran los avisos de Mary **en toda sesión**, no solo cuando la tarea toca la
 cadena o ALICE.
 
-### 2026-11-26 · Mary + IA (Claude) · La tabla de roles y permisos, en la maqueta (PN-29)
+### 2026-11-26 · Mary + IA (Claude) · La tabla de roles y permisos, en la maqueta (RN-478)
 
 La tabla obligatoria de Mary quedó en `apps/pwa/src/dominio/permisos.ts` (18 usuarios × 20 módulos,
 con una prueba que la compara con `recursos/roles-de-alice.md`). La consola y ALICE **muestran a cada
@@ -400,7 +451,7 @@ de la unidad son Propietario, Arrendatario, Visitante y Familiar o acompañante)
 Mary antes de seguir construyendo sobre esos roles (§4 de la página). **Para Mary:** completar quién
 crea e inactiva al familiar o acompañante y al Administrador Idiky, y decir si el Delegado sigue (§3). **Actualización:** Mary incluyó al **Delegado** (lo crea y lo cambia el Administrador Idiky desde BOB, por solicitud a `operaciones@idiky.com`; `docs/13` §3), en el Excel y en la página.
 
-### 2026-11-26 · Mary + IA (Claude) · El acta con los elegidos y los cargos del edificio (PN-28)
+### 2026-11-26 · Mary + IA (Claude) · El acta con los elegidos y los cargos del edificio (RN-477)
 
 Al citar una elección se fijan los puestos (consejo y comité: impar de 3 o más; revisor fiscal: 1).
 Al cerrar la votación quedan los más votados (plancha: sus integrantes; empate en el último puesto:
@@ -413,7 +464,7 @@ ordinaria anterior. Archivos: `componentes/CargosDelEdificio.tsx`, `componentes/
 **Para el abogado:** cociente electoral y suplentes. **Sigue:** los números definitivos de Daniel
 (T-55) para PN-01 a PN-28.
 
-### 2026-11-26 · Mary + IA (Claude) · Recordatorios de la asamblea (PN-27)
+### 2026-11-26 · Mary + IA (Claude) · Recordatorios de la asamblea (RN-476)
 
 Para llegar al quórum en las ordinarias: con la asamblea convocada, salen solos a cada propietario
 (uno por persona) **8 días antes, el día anterior y el mismo día**, por el canal que eligió. El
@@ -904,26 +955,26 @@ app; billeteras para quien usa ALICE; Ley 1581). **En principio, ADR aparte:** D
 propietario · arrendatario · conviviente · invitado; el visitante es un pase. Varios propietarios por unidad → definir el
 principal con Mary. Justo redacta el ADR.
 
-### 2026-11-23 · Mary + IA (Claude) · Asambleas ordinarias: elecciones, antes de la reunión, QR y calendario (PN-23 a PN-26)
+### 2026-11-23 · Mary + IA (Claude) · Asambleas ordinarias: elecciones, antes de la reunión, QR y calendario (RN-472 a RN-475)
 
 Para llegar fuertes a las ordinarias (Mary: *«nuestro producto solo tiene tres semanas para
 posicionarse»*), se construyeron en la maqueta los puntos 1, 2, 3 y 5 de la propuesta. El 4,
 la pantalla para proyectar en el salón, queda **a decisión de Mary**.
-- **Elecciones** (PN-23): al citar, un punto puede ser elección de consejo, comité de convivencia o
+- **Elecciones** (RN-472): al citar, un punto puede ser elección de consejo, comité de convivencia o
   revisor fiscal; postulaciones desde ALICE (y en plancha), el revisor fiscal lo registra la
   administración con matrícula; la votación trae a los candidatos y el voto en blanco
   (`componentes/Postulaciones.tsx`).
-- **Antes de la asamblea** (PN-24): documentos para la asamblea y preguntas de los propietarios,
+- **Antes de la asamblea** (RN-473): documentos para la asamblea y preguntas de los propietarios,
   respondidas sin nombre; lo sin responder va a «Te esperan» (`componentes/AntesDeLaAsamblea.tsx`).
-- **Entrada con QR** (PN-25): el propietario y el apoderado muestran su código; la administración lo
+- **Entrada con QR** (RN-474): el propietario y el apoderado muestran su código; la administración lo
   lee y la asistencia queda presencial (`componentes/EntradaConQr.tsx`).
-- **Calendario legal de la ordinaria** (PN-26): fechas de los arts. 39, 41, 47 y 49 y en qué va cada
+- **Calendario legal de la ordinaria** (RN-475): fechas de los arts. 39, 41, 47 y 49 y en qué va cada
   una (`features/admin/CalendarioOrdinaria.tsx`).
 
 Semilla en la versión 52 (una postulación de Gustavo y una pregunta respondida en la ordinaria).
 Pruebas nuevas: `elecciones`, `antes-asamblea`, `entrada-qr` y `calendario-ordinaria`; **127 pasan**.
 **Para el abogado:** reparto de puestos del consejo y período presupuestal distinto del año
-calendario. **Sigue:** que Daniel lleve PN-23 a PN-26 a BLOKY y el middleware (T-55: números).
+calendario. **Sigue:** que Daniel lleve RN-472 a RN-475 a BLOKY y el middleware (T-55: números).
 
 ### 2026-11-23 · Mary + IA (Claude) · Al citar, cada punto dice cómo se cuenta (RN-211, aviso 4)
 
@@ -938,11 +989,11 @@ segunda convocatoria, la votación lo trae marcado (`VotacionPunto.tsx`) y la ci
 
 Con las decisiones de negocio del día se construyó en la maqueta, sin números nuevos:
 - **día de vencimiento por edificio** (RN-23, T-59);
-- **parqueadero de visitantes**, con la placa que portería reconoce (CU-R-05, PN-21);
+- **parqueadero de visitantes**, con la placa que portería reconoce (CU-R-05, RN-470);
 - **varios edificios por administrador**, con un selector en la consola (CU-A-15); el demo trae un
   segundo edificio, el *Mirador del Parque*;
 - **exportar cartera y PQRS a Excel** (CU-A-16);
-- **PQRS por vencer**, avisadas 3 días antes (CU-S-05, PN-22).
+- **PQRS por vencer**, avisadas 3 días antes (CU-S-05, RN-471).
 
 Documentación para el desarrollador:
 - estados del catálogo al día;
@@ -1356,7 +1407,7 @@ Daniel, Jeimy, Justo y al abogado, y la lista de lo que falta para salir a un ed
 se puede: es la maqueta). **Qué sigue:** que Daniel asigne los rangos nuevos (T-55) y decidir el
 piloto de demostración con un administrador real.
 
-### 2026-11-20 · Mary + IA (Claude) · Revisión entre perfiles (PN-20)
+### 2026-11-20 · Mary + IA (Claude) · Revisión entre perfiles (RN-469)
 
 Mary: *«revisar si falta algo en la app entre perfiles»*, *«sí, constrúyelo»* y *«lo que no aplique
 al perfil no se debe visualizar»*. Cinco arreglos:
@@ -1366,7 +1417,7 @@ al perfil no se debe visualizar»*. Cinco arreglos:
 3. **La minuta del turno** registra ayuda, trasteos y depósitos, y objetos perdidos.
 4. **La administración** genera el certificado de pagos por el propietario (Cartera → Certificados
    de pago) y ve los pagos programados.
-5. **PN-20:** al familiar y al autorizado no se les muestra lo que decide el propietario o el
+5. **RN-469:** al familiar y al autorizado no se les muestra lo que decide el propietario o el
    arrendatario (encuestas, obra, pago programado, acuerdo, certificado, preguntas de obra).
    Perfil nuevo en el demo: **Tomás**, familiar de la 402. La semilla sube a la versión 49.
 Archivos nuevos: `apps/pwa/src/features/admin/{TeEsperan,PagosProgramadosAdmin,CertificadosAdminPage}.tsx`,
@@ -1375,7 +1426,7 @@ Archivos nuevos: `apps/pwa/src/features/admin/{TeEsperan,PagosProgramadosAdmin,C
 `CertificadoPagos`, `PreguntasProyecto`, `LayoutAdmin`, `App.tsx`, `dominio/reglas.ts`,
 `datos/{selectores,semilla}.ts`.
 
-### 2026-11-20 · Mary + IA (Claude) · Acuerdos de pago (CU-A-39, PN-19)
+### 2026-11-20 · Mary + IA (Claude) · Acuerdos de pago (CU-A-39, RN-468)
 
 Mary: *«sigamos con el acuerdo de pago, pero hay que crear en la parametrización si en el edificio
 es viable que el administrador haga acuerdos de pago»*. En **Cartera**, «Acuerdos de pago»: Sí/No
@@ -1389,7 +1440,7 @@ La semilla sube a la versión 48 (el demo los permite, hasta 6 cuotas). Archivos
 y `apps/pwa/pruebas/navegador/acuerdos.spec.ts` (nuevos), `CarteraPage`, `CuentaPage`,
 `dominio/{tipos,reglas}.ts`, `datos/{repositorio,semilla}.ts`.
 
-### 2026-11-20 · Mary + IA (Claude) · Todas mis propiedades (CU-R-01 A6, PN-18)
+### 2026-11-20 · Mary + IA (Claude) · Todas mis propiedades (CU-R-01 A6, RN-467)
 
 Mary: *«sigamos con el 8»*. Quien tiene varias unidades ve en el inicio «Tus N propiedades» y en
 **Mis propiedades** cada una con lo que debe, desde cuándo, el próximo vencimiento y las
@@ -1400,7 +1451,7 @@ Archivos: `apps/pwa/src/features/residente/PropiedadesPage.tsx` y
 `apps/pwa/pruebas/navegador/propiedades.spec.ts` (nuevos), `InicioPage`, `LayoutResidente`,
 `App.tsx`, `dominio/reglas.ts`, `datos/{selectores,semilla}.ts`.
 
-### 2026-11-20 · Mary + IA (Claude) · Objetos perdidos (CU-R-49, PN-17)
+### 2026-11-20 · Mary + IA (Claude) · Objetos perdidos (CU-R-49, RN-466)
 
 Mary: *«sigamos con la 9»*. Portería o la administración registran lo encontrado; los residentes
 lo ven en **Tu edificio → Objetos perdidos** y dicen «es mío» con una seña; portería lo entrega a
@@ -1412,7 +1463,7 @@ Archivos: `apps/pwa/src/componentes/GestionObjetos.tsx`,
 `LayoutPorteria`, `LayoutResidente`, `App.tsx`, `dominio/{tipos,reglas}.ts`,
 `datos/{repositorio,semilla}.ts`.
 
-### 2026-11-20 · Mary + IA (Claude) · Elegir por dónde y de qué me avisan (CU-R-48, PN-16)
+### 2026-11-20 · Mary + IA (Claude) · Elegir por dónde y de qué me avisan (CU-R-48, RN-465)
 
 Mary: *«con el 6 por favor»*. Desde el perfil, **Mis avisos**: el canal (WhatsApp por defecto, SMS,
 correo o solo la app) y los temas que se pueden apagar (pagos, obras, zonas comunes). Lo que
@@ -1426,9 +1477,9 @@ Archivos: `apps/pwa/src/features/residente/AvisosPage.tsx` y
 
 Mary: *«sigamos con el punto 5, certificado de pagos, y luego con el 7, calificar la atención»*.
 - **Certificado de pagos del año** (en Mis comprobantes de pago): documento CP numerado y con código
-  de verificación, recibo por recibo y con su total; se congela al emitirlo (PN-14).
+  de verificación, recibo por recibo y con su total; se congela al emitirlo (RN-463).
 - **Calificar la atención**: al quedar resuelta una PQRS, «¿Cómo te atendimos?» con 5 estrellas y
-  un comentario (PN-15). La administración ve en la bandeja de PQRS el promedio, la parte
+  un comentario (RN-464). La administración ve en la bandeja de PQRS el promedio, la parte
   satisfecha y cuántas faltan.
 
 La semilla sube a la versión 45. Archivos nuevos: `apps/pwa/src/componentes/HojaCertificadoPagos.tsx`,
@@ -1436,14 +1487,14 @@ La semilla sube a la versión 45. Archivos nuevos: `apps/pwa/src/componentes/Hoj
 `apps/pwa/pruebas/navegador/certificado-calificacion.spec.ts`. Cambiados: `ComprobantesPage`,
 `PqrsPage`, `PqrsAdminPage`, `dominio/{tipos,reglas}.ts`, `datos/{repositorio,semilla}.ts`.
 
-### 2026-11-20 · Mary + IA (Claude) · Edificio sin ascensores (CU-A-37, PN-10)
+### 2026-11-20 · Mary + IA (Claude) · Edificio sin ascensores (CU-A-37, RN-459)
 
 Mary: *«si la propiedad por ejemplo no tiene ascensores no se debe habilitar esa pregunta para el
 administrador»*. El edificio guarda si tiene ascensores (`tieneAscensores`, se define al crearlo en
 BLOKY). Sin ascensores, la parametrización de trasteos no los pregunta, el residente no elige
 ascensor y los trasteos van uno a la vez (`reglasTrasteoDe`). La semilla sube a la versión 44.
 
-### 2026-11-20 · Mary + IA (Claude) · Depósito del trasteo (CU-A-37, CU-R-44, PN-13)
+### 2026-11-20 · Mary + IA (Claude) · Depósito del trasteo (CU-A-37, CU-R-44, RN-462)
 
 Mary: *«el depósito también lo parametriza el administrador»* (ya estaba en la parametrización) y
 *«sí, agrégalo»* (registrarlo). Cada trasteo trae su depósito fijo. La administración o portería
@@ -1454,7 +1505,7 @@ un mensaje. T-56 para Jeimy: llevarlo aparte en la contable. La semilla sube a l
 `PermisosAdmin`, `HoyEnElEdificio`, `PermisosPage`, `dominio/{tipos,reglas}.ts`,
 `datos/{repositorio,semilla}.ts`, `pruebas/navegador/permisos-qr.spec.ts`.
 
-### 2026-11-20 · Mary + IA (Claude) · Parametrización de trasteos (CU-A-37, PN-10)
+### 2026-11-20 · Mary + IA (Claude) · Parametrización de trasteos (CU-A-37, RN-459)
 
 Mary: *«los horarios de trasteos y los ascensores habilitados para los trasteos los parametriza el
 administrador»* y *«también los días de anticipación»*. En **Edificio → Trasteos y obras** el
@@ -1478,7 +1529,7 @@ Mary: *«1, 2 y 3 por favor»*. Quedan tres cosas en el demo:
   compartir como imagen o por WhatsApp, y portería lo escanea con la cámara donde el navegador
   lo permite.
 
-Reglas PN-10 a PN-12, a la espera de número (T-55). La semilla sube a la versión 41.
+Reglas RN-459 a RN-461, a la espera de número (T-55). La semilla sube a la versión 41.
 Archivos nuevos: `apps/pwa/src/utilidades/qr.ts`,
 `apps/pwa/src/features/residente/{PermisosPage,CompartirCodigo}.tsx`,
 `apps/pwa/src/features/admin/edificio/PermisosAdmin.tsx`,
@@ -1487,10 +1538,10 @@ Archivos nuevos: `apps/pwa/src/utilidades/qr.ts`,
 `VisitantesPage`, `ValidarVisitantePage`, `TurnoPage`, `MiUnidadPage`, `EdificioAdminPage`,
 `App.tsx`, `LayoutResidente`, `dominio/{tipos,reglas}.ts`, `datos/{repositorio,semilla}.ts`.
 
-### 2026-11-20 · Mary + IA (Claude) · Quién define el pronto pago (CU-A-31, PN-01)
+### 2026-11-20 · Mary + IA (Claude) · Quién define el pronto pago (CU-A-31, RN-450)
 
 Mary: *«el que define el % de descuento es el administrador cuando crea el edificio»*. Queda en
-CU-A-31, PN-01 (`docs/05`) y T-54: en BLOKY va en la creación del edificio («Arma tu
+CU-A-31, RN-450 (`docs/05`) y T-54: en BLOKY va en la creación del edificio («Arma tu
 copropiedad», CU-B-03). Y *«en la parametrización debe tener la opción»*: «¿Aplica descuento por
 pronto pago? Sí / No», por defecto No, como el interés de mora. Sin cambios de código: en el demo el
 administrador ya lo activa o lo apaga en Cartera.

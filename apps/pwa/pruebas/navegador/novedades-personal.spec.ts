@@ -1,11 +1,11 @@
 /**
- * PN-32 — Aseo, Mantenimiento y el Piscinero registran sus novedades en la minuta del edificio,
+ * RN-481 — Aseo, Mantenimiento y el Piscinero registran sus novedades en la minuta del edificio,
  * también desde el celular (Mary, 2026-11-27).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('quién registra novedades y qué pide (PN-32)', async ({ page }) => {
+test('quién registra novedades y qué pide (RN-481)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')
@@ -27,7 +27,7 @@ test('quién registra novedades y qué pide (PN-32)', async ({ page }) => {
   expect(r.mantAbierta).toBeNull()
 })
 
-test('desde el celular, Mantenimiento registra lo que hizo y atiende la PQRS de daño (PN-32)', async ({ page }) => {
+test('desde el celular, Mantenimiento registra lo que hizo y atiende la PQRS de daño (RN-481)', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await entrarComo(page, /Jhon Fredy Arango/)
   await expect(page.getByText('Registrar una novedad · Mantenimiento')).toBeVisible()
@@ -50,7 +50,7 @@ test('desde el celular, Mantenimiento registra lo que hizo y atiende la PQRS de 
   await expect(page.getByRole('button', { name: 'Registrar novedad' })).toHaveCount(0)
 })
 
-test('Aseo registra su novedad y queda en la minuta del edificio (PN-32)', async ({ page }) => {
+test('Aseo registra su novedad y queda en la minuta del edificio (RN-481)', async ({ page }) => {
   await entrarComo(page, /Luz Dary Mosquera/)
   await page.getByLabel('Dónde').fill('Lobby Torre 1')
   await page.getByLabel('Qué pasó o qué hiciste').fill('Se lavó el piso del lobby y se dejó el aviso de piso mojado.')

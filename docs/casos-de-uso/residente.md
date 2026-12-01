@@ -49,7 +49,7 @@ autenticado o con SMS, como funciona ahora la mayoría de ingresos»*)
   devuelve a elegir canal y pedir otro.
 - A5. **No es él** quien el teléfono recuerda → toca «No soy yo» y vuelve al campo.
 - A6. Cambia de unidad activa desde el selector del encabezado.
-  **Todas mis propiedades** (Mary, 2026-11-20: *«sigamos con el 8»*, PN-18): quien tiene varias
+  **Todas mis propiedades** (Mary, 2026-11-20: *«sigamos con el 8»*, RN-467): quien tiene varias
   unidades ve en el inicio «Tus N propiedades» con el valor adeudado en todas, y en
   **Mis propiedades** (`/app/propiedades`, también desde el selector) cada una con su edificio, su
   rol, lo que debe, desde cuándo hay algo pendiente, el próximo vencimiento y las solicitudes en
@@ -336,7 +336,7 @@ a la reserva al crearla, así que si la zona cambia después, la reserva conserv
 - **Actor principal:** Residente
 - **Resultado esperado:** Portería puede validar el ingreso del visitante sin llamar al residente.
 
-> **2026-11-27 (Mary, alineado con BLOKY, PN-33):** el visitante **entra con su ALICE** (RN-367): le llega
+> **2026-11-27 (Mary, alineado con BLOKY, RN-482):** el visitante **entra con su ALICE** (RN-367): le llega
 > la invitación al celular y en portería muestra su **pase, un QR que cambia cada dos minutos** (RN-371).
 > El residente ya no comparte un código. Se autoriza **por días y, si se quiere, por una franja de
 > horas**, sin días de la semana (RN-392). El celular es obligatorio. Los pasos 3 y 4 de abajo quedan así.
@@ -356,7 +356,7 @@ a la reserva al crearla, así que si la zona cambia después, la reserva conserv
   como `programado`, después de `vigenciaHasta` como `vencido` (CU-S-04).
 - RN-17: el código es de un solo uso salvo que se marque como recurrente.
 
-- **PN-12 (2026-11-20):** el código se muestra como **QR real y escaneable** (ISO/IEC 18004,
+- **RN-461 (2026-11-20):** el código se muestra como **QR real y escaneable** (ISO/IEC 18004,
   nivel M), generado sin librerías; lleva el mismo código alfanumérico. «Compartir el código»
   manda la imagen del QR con un texto amable (hoja de compartir del teléfono) o, si el aparato
   no comparte imágenes, el texto por WhatsApp. Portería lo escanea con la cámara (CU-P-02) o lo
@@ -575,7 +575,7 @@ espera a ADR-0006.
 ### CU-R-20
 ## CU-R-20 — Recibir la citación a asamblea
 
-> **Ampliación 2026-11-23 (PN-24):** en la asamblea convocada, el propietario **lee los documentos** que la administración publicó para ella y **pregunta antes**, en general o sobre un punto; ve las respuestas de todos, sin nombres. Pantalla: `componentes/AntesDeLaAsamblea.tsx`; prueba: `antes-asamblea.spec.ts`.
+> **Ampliación 2026-11-23 (RN-473):** en la asamblea convocada, el propietario **lee los documentos** que la administración publicó para ella y **pregunta antes**, en general o sobre un punto; ve las respuestas de todos, sin nombres. Pantalla: `componentes/AntesDeLaAsamblea.tsx`; prueba: `antes-asamblea.spec.ts`.
 
 - **Actor principal:** Copropietario
 - **Precondiciones:** El administrador convocó la asamblea (CU-A-12).
@@ -616,12 +616,12 @@ entrega** la convocatoria en PDF (ADR-0006).
 > **2026-12-01 (Mary):** en el celular, el punto que se está votando va en **«Ahora se vota»**, justo después
 > de registrar la llegada. Cada punto dice en una línea con qué se aprueba; la explicación legal está en «¿Por qué?».
 
-> **Ampliación 2026-11-27 (PN-30):** el propietario vota desde su celular **cuando su llegada quedó registrada** (con su código en la entrada, o al entrar a la reunión virtual); si no, la app le dice que primero registre su llegada.
+> **Ampliación 2026-11-27 (RN-479):** el propietario vota desde su celular **cuando su llegada quedó registrada** (con su código en la entrada, o al entrar a la reunión virtual); si no, la app le dice que primero registre su llegada.
 
-> **Ampliación 2026-11-26 (PN-28):** si la asamblea lo eligió, le aparece en el inicio para **aceptar o no el cargo**; en *Tu edificio* ve **quién está en el consejo, el comité y la revisoría fiscal** (`componentes/CargosDelEdificio.tsx`).
+> **Ampliación 2026-11-26 (RN-477):** si la asamblea lo eligió, le aparece en el inicio para **aceptar o no el cargo**; en *Tu edificio* ve **quién está en el consejo, el comité y la revisoría fiscal** (`componentes/CargosDelEdificio.tsx`).
 ## CU-R-21 — Entrar a la asamblea y marcar mi asistencia
 
-> **Ampliación 2026-11-23:** en la presencial o mixta, el propietario —y el apoderado, por cada unidad que representa— ve **su código QR para entrar** (PN-25, `componentes/EntradaConQr.tsx`). Si un punto es una **elección**, ve a los candidatos con su presentación y, si el cargo se lo permite, **se postula** (PN-23, `componentes/Postulaciones.tsx`). Pruebas: `entrada-qr.spec.ts`, `elecciones.spec.ts`.
+> **Ampliación 2026-11-23:** en la presencial o mixta, el propietario —y el apoderado, por cada unidad que representa— ve **su código QR para entrar** (RN-474, `componentes/EntradaConQr.tsx`). Si un punto es una **elección**, ve a los candidatos con su presentación y, si el cargo se lo permite, **se postula** (RN-472, `componentes/Postulaciones.tsx`). Pruebas: `entrada-qr.spec.ts`, `elecciones.spec.ts`.
 
 - **Actor principal:** Copropietario
 - **Precondiciones:** La asamblea está instalada (CU-A-17).
@@ -707,7 +707,7 @@ curso es **mixta**, así que se ven las dos formas de asistir.
 
 > **Ampliación 2026-11-27 (RN-309):** el poder se da y se revoca **dentro del plazo que fija el edificio** (por defecto, hasta que se verifica el quórum); la app lo dice junto al botón y, fuera de plazo, no ofrece darlo ni revocarlo: el poder queda para esa reunión.
 >
-> **Ampliación 2026-11-27 (PN-31):** en el **inicio** sale «¿No puedes ir a la asamblea?» con un toque para darle el poder a quien se lo dio la vez pasada o a quien vive con él, o «A otra persona» (abre el formulario). Pantalla: `componentes/PoderEnUnToque.tsx`; prueba: `poder-en-un-toque.spec.ts`.
+> **Ampliación 2026-11-27 (RN-480):** en el **inicio** sale «¿No puedes ir a la asamblea?» con un toque para darle el poder a quien se lo dio la vez pasada o a quien vive con él, o «A otra persona» (abre el formulario). Pantalla: `componentes/PoderEnUnToque.tsx`; prueba: `poder-en-un-toque.spec.ts`.
 ## ~~CU-R-23 — Recibir y ejercer poderes de otros copropietarios~~ (versión anterior)
 
 > 🔄 **Esta es la primera versión de CU-R-23, reemplazada.** El número quedó para **«Dar poder
@@ -1515,7 +1515,7 @@ borran, RN-61), y marca quiénes son del **consejo de administración**.
 - A2. Se anula el recibo → la cuota vuelve a su saldo completo (descuento incluido).
 - A3. Abono informado y conciliado después (CU-A-27) → cuenta la fecha en que el propietario pagó.
 
-**Reglas:** PN-01. **Estado en el demo:** ✅ — `/app/cuenta`, `/app/cuenta/pagar`. La semilla trae 5 % hasta el día 5.
+**Reglas:** RN-450. **Estado en el demo:** ✅ — `/app/cuenta`, `/app/cuenta/pagar`. La semilla trae 5 % hasta el día 5.
 
 ---
 
@@ -1536,7 +1536,7 @@ borran, RN-61), y marca quiénes son del **consejo de administración**.
 - A1. El día de este mes ya pasó (o es hoy) → empieza el mes siguiente: nadie quiere un cobro sorpresa.
 - A2. Solo paga la ordinaria del mes; extraordinarias y sanciones las decide el propietario. Una vez por mes.
 
-**Reglas:** PN-02. **Estado:** ✅ simulado (sin pasarela, fase 4; T-53).
+**Reglas:** RN-451. **Estado:** ✅ simulado (sin pasarela, fase 4; T-53).
 
 ---
 
@@ -1550,7 +1550,7 @@ borran, RN-61), y marca quiénes son del **consejo de administración**.
 
 **Flujo principal:** en **Tu edificio → Cuentas claras**, el mes más reciente: entró, se gastó, cada rubro con su barra, el fondo de imprevistos y la nota de la administración. Puede ver los meses anteriores.
 
-**Reglas:** PN-03. **Estado:** ✅ — `/app/edificio/cuentas`. Hoy las escribe la administración (CU-A-32); con backend, de la contable (T-52).
+**Reglas:** RN-452. **Estado:** ✅ — `/app/edificio/cuentas`. Hoy las escribe la administración (CU-A-32); con backend, de la contable (T-52).
 
 ---
 
@@ -1564,7 +1564,7 @@ borran, RN-61), y marca quiénes son del **consejo de administración**.
 
 **Flujo principal:** en **Tu edificio → Documentos**, agrupados por tipo, con su fecha; «Descargar». Los retirados no se ven (siguen guardados).
 
-**Reglas:** PN-04. **Estado:** ✅ — `/app/edificio/documentos`.
+**Reglas:** RN-453. **Estado:** ✅ — `/app/edificio/documentos`.
 
 ---
 
@@ -1584,7 +1584,7 @@ borran, RN-61), y marca quiénes son del **consejo de administración**.
 
 **Decisión:** **no es una votación de asamblea** y no obliga; por eso no pesa por coeficiente: una respuesta por unidad.
 
-**Reglas:** PN-05. **Estado:** ✅ — `/app/edificio/encuestas`.
+**Reglas:** RN-454. **Estado:** ✅ — `/app/edificio/encuestas`.
 
 ---
 
@@ -1598,7 +1598,7 @@ borran, RN-61), y marca quiénes son del **consejo de administración**.
 
 **Flujo principal:** en **Solicitudes → Peticiones y quejas**, «Reportar un daño con foto»: foto, dónde está y qué pasa. Entra como **petición de mantenimiento** con radicado y plazo (RN-12, RN-13). La foto y el lugar se ven en la PQRS, para el propietario y la administración.
 
-**Reglas:** PN-06 (la foto y la ubicación quedan en la PQRS y no se cambian), RN-12, RN-13. **Estado:** ✅ — `/app/solicitudes/pqrs`.
+**Reglas:** RN-455 (la foto y la ubicación quedan en la PQRS y no se cambian), RN-12, RN-13. **Estado:** ✅ — `/app/solicitudes/pqrs`.
 
 ---
 
@@ -1612,7 +1612,7 @@ borran, RN-61), y marca quiénes son del **consejo de administración**.
 
 **Flujo principal:** en **Tu edificio → Calendario**, desde hoy y en orden. Lo cancelado se ve tachado con su motivo. Las asambleas, la cuota y la reserva llevan a su pantalla.
 
-**Reglas:** PN-07. **Estado:** ✅ — `/app/edificio/calendario`.
+**Reglas:** RN-456. **Estado:** ✅ — `/app/edificio/calendario`.
 
 ---
 
@@ -1632,7 +1632,7 @@ borran, RN-61), y marca quiénes son del **consejo de administración**.
 
 **Flujos alternativos:** la administración retira un aviso que no cumple el manual, con motivo (CU-A-36). Nada se borra.
 
-**Reglas:** PN-08. **Estado:** ✅ — `/app/edificio/clasificados`.
+**Reglas:** RN-457. **Estado:** ✅ — `/app/edificio/clasificados`.
 
 ---
 
@@ -1651,7 +1651,7 @@ borran, RN-61), y marca quiénes son del **consejo de administración**.
 
 **Flujos alternativos:** ya hay un pedido abierto de la unidad → no se duplica; se le dice que portería ya lo tiene.
 
-**Reglas:** PN-09. **Estado:** ✅ — inicio de `/app` y `/porteria`.
+**Reglas:** RN-458. **Estado:** ✅ — inicio de `/app` y `/porteria`.
 
 ---
 
@@ -1678,9 +1678,9 @@ borran, RN-61), y marca quiénes son del **consejo de administración**.
 - A3. Quien lo pidió lo cancela; queda guardado.
 - A4. **El edificio pide depósito** → el trasteo lo trae fijo desde que se pide, y el residente ve
   en qué va: *por entregar*, *recibido*, *devuelto* o *retenido* (con lo retenido y el motivo).
-  Cuando se cierra le llega un mensaje (PN-13).
+  Cuando se cierra le llega un mensaje (RN-462).
 
-**Reglas:** PN-10, PN-13. **Estado:** ✅ — `/app/unidad/permisos`. El horario, los días de anticipación,
+**Reglas:** RN-459, RN-462. **Estado:** ✅ — `/app/unidad/permisos`. El horario, los días de anticipación,
 los sábados, el depósito y los ascensores los **parametriza el administrador** (CU-A-37). En el
 demo: 8:00 a 17:00, 2 días, sábados sí y los ascensores de servicio de las dos torres.
 
@@ -1705,7 +1705,7 @@ demo: 8:00 a 17:00, 2 días, sábados sí y los ascensores de servicio de las do
   no se puede pedir, y se dice por qué. Si la obra sigue, se pide otro permiso.
 - A2. Domingos y festivos no se trabaja: portería no la ve esos días.
 
-**Reglas:** PN-11. **Estado:** ✅ — `/app/unidad/permisos`.
+**Reglas:** RN-460. **Estado:** ✅ — `/app/unidad/permisos`.
 
 ---
 
@@ -1731,7 +1731,7 @@ demo: 8:00 a 17:00, 2 días, sábados sí y los ascensores de servicio de las do
 - A2. Después se anula un recibo → el certificado ya emitido **no cambia** (lo que certifica se
   congela al emitirlo); se puede emitir uno nuevo.
 
-**Reglas:** PN-14, RN-36 (consecutivo y código), RN-77, RN-78. **Estado:** ✅ — `/app/cuenta/pagos`.
+**Reglas:** RN-463, RN-36 (consecutivo y código), RN-77, RN-78. **Estado:** ✅ — `/app/cuenta/pagos`.
 
 ---
 
@@ -1752,7 +1752,7 @@ demo: 8:00 a 17:00, 2 días, sábados sí y los ascensores de servicio de las do
 **Flujos alternativos:** abierta o en gestión → todavía no se califica. Ya calificada → no se
 cambia.
 
-**Reglas:** PN-15. **Estado:** ✅ — `/app/solicitudes/pqrs`.
+**Reglas:** RN-464. **Estado:** ✅ — `/app/solicitudes/pqrs`.
 
 ---
 
@@ -1781,7 +1781,7 @@ cambia.
 (registros, reservas, permisos de trasteo u obra, sus preguntas) ni los pagos que se hagan a su
 nombre (pago programado): son respuesta, no publicidad. En la app ve todo, elija lo que elija.
 
-**Reglas:** PN-16, RN-64. **Estado:** ✅ — `/app/avisos`. Con backend, el envío real por
+**Reglas:** RN-465, RN-64. **Estado:** ✅ — `/app/avisos`. Con backend, el envío real por
 WhatsApp, SMS o correo (T-18).
 
 ---
@@ -1811,7 +1811,7 @@ WhatsApp, SMS o correo (T-18).
   corresponde.
 - A3. Nada se borra: lo entregado y lo dado de baja quedan en «Cerrados».
 
-**Reglas:** PN-17. **Estado:** ✅ — `/app/edificio/objetos`, `/porteria/objetos` y `/admin/edificio`.
+**Reglas:** RN-466. **Estado:** ✅ — `/app/edificio/objetos`, `/porteria/objetos` y `/admin/edificio`.
 
 ---
 

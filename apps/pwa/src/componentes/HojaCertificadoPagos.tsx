@@ -1,5 +1,5 @@
 /**
- * El certificado de pagos del año tal como se lee y se descarga — CU-R-46, PN-14.
+ * El certificado de pagos del año tal como se lee y se descarga — CU-R-46, RN-463.
  *
  * Lo pide el propietario para la declaración de renta (sobre todo quien arrienda
  * su apartamento) o para quien se lo exija. Certifica lo pagado en el año, recibo

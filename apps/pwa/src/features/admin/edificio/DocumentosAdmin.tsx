@@ -1,5 +1,5 @@
 /**
- * CU-A-33 — Publicar los documentos del edificio (PN-04).
+ * CU-A-33 — Publicar los documentos del edificio (RN-453).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-33
  */
 

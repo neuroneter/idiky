@@ -1,10 +1,10 @@
 /**
- * PN-31 — Dar poder con un toque, desde el inicio (CU-R-23; Mary, 2026-11-27).
+ * RN-480 — Dar poder con un toque, desde el inicio (CU-R-23; Mary, 2026-11-27).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('a quién se le ofrece el poder y cuánto viene asegurado (PN-31)', async ({ page }) => {
+test('a quién se le ofrece el poder y cuánto viene asegurado (RN-480)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')
@@ -29,7 +29,7 @@ test('a quién se le ofrece el poder y cuánto viene asegurado (PN-31)', async (
   expect(r.asegurado).toEqual({ unidades: 1, coeficiente: 2.5 })
 })
 
-test('la propietaria da su poder desde el inicio con un toque y la administración lo ve (PN-31)', async ({ page }) => {
+test('la propietaria da su poder desde el inicio con un toque y la administración lo ve (RN-480)', async ({ page }) => {
   await entrarComo(page, /Maria Camila Restrepo/)
   const tarjeta = page.locator('.tarjeta', { has: page.getByText(/¿No puedes ir a la asamblea ordinaria anual\?/) })
   await expect(tarjeta).toBeVisible()

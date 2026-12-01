@@ -225,7 +225,7 @@ test("el formulario ofrece solo lo que aplica y el propietario aprueba la estad�
   await p.locator('.opcion-categoria', { has: p.locator('strong', { hasText: /^Arrendatario$/ }) }).click(); await p.waitForTimeout(100)
   check(JSON.stringify(await segs())===JSON.stringify(['Residente','Residente temporal']), 'arrendatario: sin «no residente» ' + await segs())
   await p.locator('.opcion-categoria', { has: p.locator('strong', { hasText: /^Visitante$/ }) }).click(); await p.waitForTimeout(100)
-  // PN-29 — Ya no hay visitante frecuente: quien viene ciertos días es familiar o acompañante, residente recurrente (Mary, 2026-11-26).
+  // RN-478 — Ya no hay visitante frecuente: quien viene ciertos días es familiar o acompañante, residente recurrente (Mary, 2026-11-26).
   check(JSON.stringify(await segs())===JSON.stringify(['De un día','Residente temporal']), 'visitante: de un día o temporal ' + await segs())
   check(await p.getByText('Pedirle las fotos').count()===1, 'la visita de un día ofrece pedir fotos')
   // Sandra, arrendataria: visitante temporal de 10 días
@@ -373,7 +373,7 @@ test("familiar, menores, visitante frecuente, fotos en cadena y aviso de fin de 
     reg = await autorizar(reg, maria); const fam = bd.residencias.find(x=>x.id===reg.residenciaId)
     out.familiar = fam.rol + '/' + fam.reside
     out.familiarNoRegistra = puedeRegistrar('familiar', 'visitante', false, 'temporal')
-    // PN-29 — El familiar que va de visita: No residente (Mary, 2026-11-26).
+    // RN-478 — El familiar que va de visita: No residente (Mary, 2026-11-26).
     out.familiarNoResidente = (await intento(()=>repo.crearRegistroPersona(bd, { ...b402, telefono:'3002', creadoPor: maria, categoria:'familiar', condicion:'no_residente', documento:'3002' }))).estado
     // 2
     out.adultoSinContacto = await intento(()=>repo.crearRegistroPersona(bd, { ...b402, telefono:'', creadoPor: maria, categoria:'familiar', condicion:'residente', documento:'3003' }))
@@ -430,7 +430,7 @@ test("el formulario con familiar, menores y visitante frecuente (RN-60, RN-62)",
   check(opciones==='Propietario|Arrendatario|Familiar o acompañante|Visitante', 'propietario ve cuatro tipos: '+opciones)
   check(await p.getByText('Es menor de edad').count()===0, 'al propietario no se le ofrece «menor de edad»')
   await p.locator('.opcion-categoria', { hasText: 'Familiar' }).click(); await p.waitForTimeout(100)
-  // PN-29 — El familiar que va de visita es No residente (Mary, 2026-11-26).
+  // RN-478 — El familiar que va de visita es No residente (Mary, 2026-11-26).
   check(await segs()==='Residente|No residente|Residente temporal|Residente recurrente', 'familiar: residente, no residente, temporal o recurrente '+await segs())
   const tiposAntes = await p.locator('select[aria-label="Tipo de documento"] option').allTextContents()
   await p.getByText('Es menor de edad').click()
@@ -458,7 +458,7 @@ test("el formulario con familiar, menores y visitante frecuente (RN-60, RN-62)",
   
 })
 
-test("la familia sale con el propietario y el familiar ya no registra a nadie (RN-60, RN-65, PN-29)", async ({ page }) => {
+test("la familia sale con el propietario y el familiar ya no registra a nadie (RN-60, RN-65, RN-478)", async ({ page }) => {
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 420, height: 900 })
   const p = page
@@ -493,7 +493,7 @@ test("la familia sale con el propietario y el familiar ya no registra a nadie (R
     out.arrendatarioSigue = residenciaVigente(bd.residencias.find(x=>x.id===arr.id))
     return { out, famAdulta: famAdulta.personaId }
   })
-  // PN-29 (tabla de Mary, 2026-11-26): al visitante lo crean el propietario y el arrendatario; el familiar, a nadie.
+  // RN-478 (tabla de Mary, 2026-11-26): al visitante lo crean el propietario y el arrendatario; el familiar, a nadie.
   const esp = { adultaRegistraVisita:/^ERR/, adultaVisitaTemporal:/^ERR/, adultaFrecuente:/^ERR/, adultaArrendatario:/^ERR/, menorRegistra:/^ERR/, familiaSale:true, arrendatarioSigue:true }
   for (const [k,v] of Object.entries(esp)) { const ok = v instanceof RegExp ? v.test(String(r.out[k])) : r.out[k]===v; expect.soft(ok, k).toBeTruthy() }
   // UI: la hija mayor entra y registra
@@ -507,7 +507,7 @@ test("la familia sale con el propietario y el familiar ya no registra a nadie (R
   })
   await p.evaluate((id) => localStorage.setItem('idiky.demo.sesion', JSON.stringify({ perfilId:'perfil-'+id, personaId:id, rol:'residente', copropiedadId:'cop-1', unidadActivaId:'uni-torre1-402' })), hija)
   await p.goto(URL); await p.reload(); await p.goto(URL+'#/app/unidad/personas'); await p.waitForTimeout(600)
-  // PN-29 — Las personas de la unidad no son de su perfil: no se le muestran.
+  // RN-478 — Las personas de la unidad no son de su perfil: no se le muestran.
   await expect(p.getByText('Esto no es para tu perfil')).toBeVisible()
   expect.soft(errores, 'sin errores de página').toEqual([])
 })
@@ -546,7 +546,7 @@ test('el edificio decide si el propietario aprueba las estadías largas del arre
   })
 })
 
-test('al residente recurrente (antes visitante frecuente) lo registra quien vive en la unidad, sin aprobación (RN-60, RN-210, PN-29)', async ({ page }) => {
+test('al residente recurrente (antes visitante frecuente) lo registra quien vive en la unidad, sin aprobación (RN-60, RN-210, RN-478)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -586,7 +586,7 @@ test('la administradora ve y cambia la opción en Registros (RN-210)', async ({ 
   expect(guardado).toBe(false)
 })
 
-test('el celular se registra con el país, Colombia por defecto (PN-34)', async ({ page }) => {
+test('el celular se registra con el país, Colombia por defecto (RN-483)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')

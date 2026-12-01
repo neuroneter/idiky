@@ -181,7 +181,7 @@ const DEFINICION_PERSONAS: Array<[nombres: string, apellidos: string, unidad: st
   // (RN-68). Aprueban las estadías largas de sus arrendatarias (RN-60).
   ['Gustavo Adolfo', 'Mejia Toro', 'uni-torre1-301', 'propietario', false],
   ['Beatriz Elena', 'Franco Rios', 'uni-torre2-502', 'propietario', false],
-  // PN-20 — El hijo de María Camila: familiar. Para ver qué no le aparece (Mary, 2026-11-20).
+  // RN-469 — El hijo de María Camila: familiar. Para ver qué no le aparece (Mary, 2026-11-20).
   ['Tomas', 'Restrepo Ossa', 'uni-torre1-402', 'familiar'],
 ]
 
@@ -205,7 +205,7 @@ const residencias: Residencia[] = [
     // Casi todos viven en su unidad; los dueños de las arrendadas, no.
     reside: reside ?? true,
   })),
-  // PN-18 — Gustavo tiene dos: la 301 y, con Beatriz, la 502. Así se ve
+  // RN-467 — Gustavo tiene dos: la 301 y, con Beatriz, la 502. Así se ve
   // «Mis propiedades» en el demo (Mary, 2026-11-20).
   {
     id: 'res-gustavo-502',
@@ -216,7 +216,7 @@ const residencias: Residencia[] = [
     principal: false,
     reside: false,
   },
-  // PN-29 — La inmobiliaria maneja dos unidades arrendadas y el operador, una (Mary, 2026-11-26):
+  // RN-478 — La inmobiliaria maneja dos unidades arrendadas y el operador, una (Mary, 2026-11-26):
   // cada uno solo ve las unidades que le asignan.
   ...([
     ['res-inmobiliaria-502', 'per-inmobiliaria', 'uni-torre2-502', 'inmobiliaria'],
@@ -234,7 +234,7 @@ const residencias: Residencia[] = [
 ]
 
 /**
- * PN-29 — El personal y los terceros de la tabla de Mary (2026-11-26). No viven en el edificio:
+ * RN-478 — El personal y los terceros de la tabla de Mary (2026-11-26). No viven en el edificio:
  * entran a la consola (los de la administración) o a ALICE (la inmobiliaria y el operador).
  */
 const PERSONAL: Persona[] = ([
@@ -401,7 +401,7 @@ const zonasComunes: ZonaComun[] = [
     anticipacionMinimaHoras: 4,
     cupoMensualPorUnidad: 8,
   },
-  // PN-21 — Parqueaderos de visitantes (Mary, 2026-11-23): se reservan por turnos y piden la placa.
+  // RN-470 — Parqueaderos de visitantes (Mary, 2026-11-23): se reservan por turnos y piden la placa.
   {
     id: 'zon-parq-visitantes',
     copropiedadId: COPROPIEDAD_ID,
@@ -419,7 +419,7 @@ const zonasComunes: ZonaComun[] = [
     modoUso: 'compartido',
     parqueaderoVisitantes: true,
   },
-  // PN-29 — La piscina: el piscinero ve solo sus reservas (Mary, 2026-11-26).
+  // RN-478 — La piscina: el piscinero ve solo sus reservas (Mary, 2026-11-26).
   {
     id: 'zon-piscina',
     copropiedadId: COPROPIEDAD_ID,
@@ -880,7 +880,7 @@ function construirPqrs(): { pqrs: Pqrs[]; consecutivo: number } {
           fecha: `${sumarDias(hoy, -18)}T16:20:00.000Z`,
         },
       ],
-      // PN-15 — Calificada por quien la radicó.
+      // RN-464 — Calificada por quien la radicó.
       calificacion: {
         puntaje: 5,
         comentario: 'Respondieron rápido y quedó bien.',
@@ -1228,7 +1228,7 @@ const asambleas: Asamblea[] = [
     lugar: 'Salón social, Torre 1',
     estado: 'convocada',
     citacion: 'Convocatoria 001 de la administración',
-    // PN-24 — Una pregunta ya respondida antes de la reunión.
+    // RN-473 — Una pregunta ya respondida antes de la reunión.
     preguntas: [
       {
         id: 'pra-1',
@@ -1640,13 +1640,13 @@ export function crearSemilla(): BaseDatos {
         // RN-233 — Andrés es del consejo: ve a los proveedores en el directorio.
         consejo: ['per-2'],
         quorumMinimo: 50,
-        // PN-01 — Aprobado en la asamblea: 5 % de descuento pagando hasta el día 5.
+        // RN-450 — Aprobado en la asamblea: 5 % de descuento pagando hasta el día 5.
         prontoPago: { activo: true, porcentaje: 5, diaLimite: 5 },
-        // PN-19 — Lo parametriza la administración: este edificio sí hace acuerdos, hasta 6 cuotas.
+        // RN-468 — Lo parametriza la administración: este edificio sí hace acuerdos, hasta 6 cuotas.
         acuerdosPago: { activo: true, cuotasMaximas: 6 },
         // Se define al crear el edificio: con ascensores, la parametrización de trasteos los pregunta.
         tieneAscensores: true,
-        // PN-10 — Lo parametriza la administración: horario y ascensores para trasteos.
+        // RN-459 — Lo parametriza la administración: horario y ascensores para trasteos.
         reglasTrasteo: {
           horaDesde: '08:00',
           horaHasta: '17:00',
@@ -1847,7 +1847,7 @@ export function crearSemilla(): BaseDatos {
         personaId: 'per-admin',
         copropiedadId: COPROPIEDAD_ID,
       },
-      // PN-29 — Un perfil por cada usuario de la tabla de Mary (2026-11-26): cada uno ve solo lo suyo.
+      // RN-478 — Un perfil por cada usuario de la tabla de Mary (2026-11-26): cada uno ve solo lo suyo.
       ...([
         ['perfil-delegado', 'Luisa Fernanda Marin', 'Delegada · propietaria de la 201', 'delegado', 'per-3'],
         ['perfil-presidente', 'Paula Andrea Rojas', 'Presidenta del consejo', 'presidente_consejo', 'per-7'],
@@ -2095,7 +2095,7 @@ function construirParaCompetir() {
       },
     ],
     acuerdosPago: [],
-    // PN-28 — El consejo y el revisor fiscal que eligió la ordinaria anterior.
+    // RN-477 — El consejo y el revisor fiscal que eligió la ordinaria anterior.
     cargosElegidos: [
       ...([
         ['per-4', 'Jorge Enrique Valencia Ruiz', 'uni-torre1-202'],
@@ -2127,7 +2127,7 @@ function construirParaCompetir() {
         aceptacion: { por: 'per-admin', en: `${sumarDias(hoy, -148)}T15:00:00.000Z` },
       },
     ],
-    // PN-23 — Una postulación al consejo ya recibida: así se ve la elección en el demo.
+    // RN-472 — Una postulación al consejo ya recibida: así se ve la elección en el demo.
     postulaciones: [
       {
         id: 'pos-1',

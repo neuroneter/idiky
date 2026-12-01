@@ -83,7 +83,7 @@ export function AsambleaDetallePage() {
   const { asambleaId } = useParams()
   // `null` cerrado; `'app'` lo otorga aqui (CU-R-23); `'foto'` envia el papel
   // firmado (CU-R-31). Un solo formulario, dos respaldos distintos.
-  // PN-31 — Desde el inicio («A otra persona») llega con el formulario abierto.
+  // RN-480 — Desde el inicio («A otra persona») llega con el formulario abierto.
   const [busqueda] = useSearchParams()
   const [dandoPoder, setDandoPoder] = useState<null | 'app' | 'foto'>(busqueda.get('dar-poder') ? 'app' : null)
   const [viendoHoja, setViendoHoja] = useState(false)
@@ -320,7 +320,7 @@ export function AsambleaDetallePage() {
           </p>
         )}
 
-        {/* PN-30 — Vota la unidad que está en la asamblea: primero se registra la llegada. */}
+        {/* RN-479 — Vota la unidad que está en la asamblea: primero se registra la llegada. */}
         {abierta && puedo && !miVoto && !miAsistencia && !representada && (
           <p className="acceso__nota">
             Para votar, primero registra tu llegada a la asamblea
@@ -630,7 +630,7 @@ export function AsambleaDetallePage() {
       )}
 
       {/* Mary, 2026-12-01 — **Ahora se vota**, justo después de registrar la llegada (sin ella no se vota,
-          PN-30): en el celular, el punto abierto quedaba cuatro pantallas más abajo. Aquí va la votación completa; en el orden del día, ese punto lo remite aquí. */}
+          RN-479): en el celular, el punto abierto quedaba cuatro pantallas más abajo. Aquí va la votación completa; en el orden del día, ese punto lo remite aquí. */}
       {enVotacion.map((punto) => (
         <div key={punto.id} className="tarjeta tarjeta--ahora-se-vota" aria-label="Ahora se vota">
           <span className="ahora-se-vota__titulo">Ahora se vota · punto {punto.orden}</span>
@@ -915,10 +915,10 @@ export function AsambleaDetallePage() {
         </div>
       )}
 
-      {/* PN-25 — El código para entrar al salón. */}
+      {/* RN-474 — El código para entrar al salón. */}
       <MiCodigoDeEntrada asamblea={asamblea} esPropietario={puedo} />
 
-      {/* PN-24 — Lo que se lee y se pregunta antes de ir. */}
+      {/* RN-473 — Lo que se lee y se pregunta antes de ir. */}
       <AntesDeLaAsamblea asamblea={asamblea} modo="residente" rol={miRol} />
 
       <div className="pila">
@@ -937,7 +937,7 @@ export function AsambleaDetallePage() {
               <strong>{punto.titulo}</strong>
               <span className="subtitulo">{punto.descripcion}</span>
             </div>
-            {/* PN-23 — Si es una elección: quién se postula, y postularse. */}
+            {/* RN-472 — Si es una elección: quién se postula, y postularse. */}
             <Postulaciones asamblea={asamblea} punto={punto} modo="residente" rol={miRol} />
             {punto.seVota && (
               <>
@@ -947,7 +947,7 @@ export function AsambleaDetallePage() {
                 ) : (
                   bloqueVotacion(punto)
                 )}
-                {/* PN-28 — Si fue una elección: quiénes quedaron. */}
+                {/* RN-477 — Si fue una elección: quiénes quedaron. */}
                 <ElegidosDelPunto asamblea={asamblea} punto={punto} modo="residente" />
               </>
             )}

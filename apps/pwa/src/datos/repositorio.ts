@@ -379,11 +379,11 @@ function aplicarProcesosDelSistema(bd: BaseDatos, ahora: Date = new Date()): boo
   if (generarCuotasAutomaticas(bd, momento)) cambio = true
   // RN-226 — Los recordatorios de pago, después: así alcanzan a la cuota recién generada.
   if (enviarRecordatoriosDePago(bd, momento)) cambio = true
-  // PN-27 — Los recordatorios de la asamblea, a los propietarios.
+  // RN-476 — Los recordatorios de la asamblea, a los propietarios.
   if (enviarRecordatoriosDeAsamblea(bd, momento)) cambio = true
   // RN-227 — El poder de cada asamblea para quien tiene apoderado permanente.
   if (aplicarApoderadosPermanentes(bd)) cambio = true
-  // PN-02 — Los pagos programados, después de generar la cuota del mes.
+  // RN-451 — Los pagos programados, después de generar la cuota del mes.
   if (cobrarPagosProgramados(bd, momento)) cambio = true
   return cambio
 }
@@ -442,7 +442,7 @@ function moverSaldos(bd: BaseDatos, imputaciones: Imputacion[], signo: 1 | -1): 
   for (const linea of imputaciones) {
     const cuota = bd.cuotas.find((c) => c.id === linea.cuotaId)
     if (!cuota) continue
-    // PN-01 — El descuento por pronto pago baja el saldo igual que lo pagado.
+    // RN-450 — El descuento por pronto pago baja el saldo igual que lo pagado.
     const cubre = linea.valor + (linea.descuento ?? 0)
     cuota.saldo = Math.min(cuota.valor, Math.max(0, cuota.saldo - cubre * signo))
     cuota.estado = estadoRealCuota(cuota)
@@ -542,7 +542,7 @@ export async function registrarPago(
 }
 
 /**
- * PN-01 — Marca el descuento por pronto pago en las líneas que lo ganan: la
+ * RN-450 — Marca el descuento por pronto pago en las líneas que lo ganan: la
  * ordinaria pagada completa, a tiempo, por el valor menos el descuento.
  */
 function aplicarProntoPago(bd: BaseDatos, unidadId: string, imputaciones: Imputacion[], fecha: FechaISO): Imputacion[] {
@@ -617,7 +617,7 @@ export async function aplicarPago(
   const validacion = validarImputacion({ valor: pago.valor, imputaciones, cuotas })
   if (!validacion.valido) throw new ErrorDeNegocio(validacion.motivo!)
 
-  // PN-01 — Cuenta la fecha en que el propietario pagó, no la de la conciliación.
+  // RN-450 — Cuenta la fecha en que el propietario pagó, no la de la conciliación.
   pago.imputaciones = aplicarProntoPago(bd, pago.unidadId, imputaciones, fechaLocalDe(pago.fecha)).filter(
     (linea) => linea.valor > 0,
   )
@@ -958,7 +958,7 @@ export async function crearReserva(
     aceptaCondiciones?: boolean
     /** RN-126 — Los nombres de sus invitados. */
     invitados?: string[]
-    /** PN-21 — En un parqueadero de visitantes: la placa y a quién se espera. */
+    /** RN-470 — En un parqueadero de visitantes: la placa y a quién se espera. */
     placaVisitante?: string
     visitanteEsperado?: string
   },
@@ -1623,7 +1623,7 @@ export async function entregarCorrespondencia(
   bdActual: BaseDatos,
   correspondenciaId: string,
   recibidoPor: string,
-  /** PN-36 — La persona de la unidad que se lo lleva, si es de la unidad. */
+  /** RN-485 — La persona de la unidad que se lo lleva, si es de la unidad. */
   recibidoPorPersonaId?: string,
 ): Promise<Resultado<Correspondencia>> {
   await esperar()
@@ -1633,7 +1633,7 @@ export async function entregarCorrespondencia(
   // RN-25: la correspondencia entregada no se edita.
   if (registro.estado === 'entregada') throw new ErrorDeNegocio('Ya fue entregada.')
   if (recibidoPorPersonaId) {
-    // PN-36 — Solo alguien que hoy está en la unidad del envío.
+    // RN-485 — Solo alguien que hoy está en la unidad del envío.
     const deLaUnidad = bd.residencias.some((r) => r.unidadId === registro.unidadId && r.personaId === recibidoPorPersonaId && residenciaVigente(r))
     if (!deLaUnidad) throw new ErrorDeNegocio('Esa persona no está en la unidad del envío.')
     registro.recibidoPorPersonaId = recibidoPorPersonaId
@@ -2712,9 +2712,9 @@ export async function convocarAsamblea(
       mayoria?: MayoriaExigida
       /** RN-211 — Si es decisión económica, definido al citar. */
       contenidoEconomico?: boolean
-      /** PN-23 — Si el punto es una elección y de qué cargo. */
+      /** RN-472 — Si el punto es una elección y de qué cargo. */
       eleccion?: CargoEleccion
-      /** PN-28 — Cuántos puestos se eligen. */
+      /** RN-477 — Cuántos puestos se eligen. */
       puestos?: number
     }>
     /** Quien convoca: firma la citacion (RN-219). */
@@ -2723,7 +2723,7 @@ export async function convocarAsamblea(
 ): Promise<Resultado<Asamblea>> {
   await esperar()
   const bd = clonar(bdActual)
-  // PN-28 — Los puestos de cada elección, como manda la ley.
+  // RN-477 — Los puestos de cada elección, como manda la ley.
   for (const punto of parametros.ordenDelDia) {
     if (!punto.seVota || !punto.eleccion) continue
     const motivoPuestos = motivoPuestosInvalidos(punto.eleccion, puestosDe(punto))
@@ -2765,7 +2765,7 @@ export async function convocarAsamblea(
       seVota: punto.seVota,
       ...(punto.mayoria ? { mayoria: punto.mayoria } : {}),
       ...(punto.seVota && punto.contenidoEconomico !== undefined ? { contenidoEconomico: punto.contenidoEconomico } : {}),
-      // PN-23 — Una elección no es económica: se cuenta según el edificio.
+      // RN-472 — Una elección no es económica: se cuenta según el edificio.
       ...(punto.seVota && punto.eleccion ? { eleccion: punto.eleccion, contenidoEconomico: false, puestos: puestosDe(punto) } : {}),
     })),
     estado: 'convocada',
@@ -3064,7 +3064,7 @@ export async function cerrarVotacion(
   if (votacion.estado !== 'abierta') throw new ErrorDeNegocio('Solo se cierra una votación abierta.')
   votacion.estado = 'cerrada'
   votacion.cerradaEn = ahoraISO()
-  // PN-28 — Si es una elección, quedan registrados los elegidos.
+  // RN-477 — Si es una elección, quedan registrados los elegidos.
   registrarElegidos(bd, votacion)
   return persistir(bd, votacion)
 }
@@ -3155,7 +3155,7 @@ export async function anularVotacion(
   if (motivo.length < 10) throw new ErrorDeNegocio('Escribe el motivo de la anulación: queda en el acta.')
   votacion.estado = 'anulada'
   votacion.anulacion = { motivo, por: parametros.personaId, en: ahoraISO() }
-  // PN-28 — Los cargos que salieron de esta votación terminan con ella.
+  // RN-477 — Los cargos que salieron de esta votación terminan con ella.
   for (const cargo of bd.cargosElegidos ?? []) {
     if (cargo.votacionId === votacion.id && !cargo.fin) cargo.fin = { en: ahoraISO(), motivo: `Se anuló la votación: ${motivo}` }
   }
@@ -4468,8 +4468,8 @@ export async function registrarEntrada(
 }
 
 /**
- * PN-35 — Entra un trabajador de una obra (Mary, 2026-12-01). La portería ya veía quiénes pueden entrar
- * (PN-11); ahora deja en la minuta a qué hora entró y salió cada uno. Solo si la obra trabaja hoy y la
+ * RN-484 — Entra un trabajador de una obra (Mary, 2026-12-01). La portería ya veía quiénes pueden entrar
+ * (RN-460); ahora deja en la minuta a qué hora entró y salió cada uno. Solo si la obra trabaja hoy y la
  * persona está en la lista del permiso; con el turno abierto, a nombre de quien está en él (RN-235).
  */
 export async function registrarEntradaTrabajador(
@@ -4690,7 +4690,7 @@ function avisarAPersona(
   },
 ): boolean {
   const persona = bd.personas.find((p) => p.id === aviso.personaId)
-  // PN-16 — Lo que la persona apagó no se le manda; respetar eso también es avisar bien.
+  // RN-465 — Lo que la persona apagó no se le manda; respetar eso también es avisar bien.
   if (persona && !quiereElAviso(persona.preferenciasAvisos, aviso.motivo)) return true
   const salida = canalDelAviso(persona)
   const mensaje = redactar({
@@ -5465,7 +5465,7 @@ export async function emitirVoto(
   )
   if (mora) throw new ErrorDeNegocio(mora)
 
-  // PN-30 — Vota la unidad que está en la asamblea (Mary, 2026-11-27).
+  // RN-479 — Vota la unidad que está en la asamblea (Mary, 2026-11-27).
   const sinAsistencia = motivoNoVotaSinAsistencia(bd.asistencias, votacion.asambleaId, unidad.id)
   if (sinAsistencia) throw new ErrorDeNegocio(sinAsistencia)
 
@@ -5586,7 +5586,7 @@ export async function emitirPazYSalvo(
     copropiedadId: string
     unidadId: string
     emitidoPor?: string
-    /** PN-29 — Lo prepara el Auxiliar Administrativo: queda por aprobar, sin número. */
+    /** RN-478 — Lo prepara el Auxiliar Administrativo: queda por aprobar, sin número. */
     preparadoPor?: string
   },
 ): Promise<Resultado<Documento>> {
@@ -5628,7 +5628,7 @@ export async function emitirPazYSalvo(
     estado: 'vigente',
   }
   if (parametros.preparadoPor) {
-    // PN-29 — Sin número hasta que lo apruebe el administrador: el consecutivo no deja huecos.
+    // RN-478 — Sin número hasta que lo apruebe el administrador: el consecutivo no deja huecos.
     documento.numero = 'Por aprobar'
     documento.estado = 'por_aprobar'
     documento.preparacion = { por: parametros.preparadoPor, en: ahoraISO() }
@@ -5664,7 +5664,7 @@ export async function anularDocumento(
 }
 
 // ---------------------------------------------------------------------------
-// Para competir — Mary, 2026-11-20 · CU-R-35…43, CU-A-31…36 · PN-01…PN-09
+// Para competir — Mary, 2026-11-20 · CU-R-35…43, CU-A-31…36 · RN-450…RN-458 (antes PN-01…PN-09)
 // ---------------------------------------------------------------------------
 
 /** Quien vive o es dueño de la unidad, con vínculo vigente (cualquier rol). */
@@ -5682,7 +5682,7 @@ function exigirAdministracion(bd: BaseDatos, personaId: string, copropiedadId: s
   if (!esAdministracion(bd, personaId, copropiedadId)) throw new ErrorDeNegocio(`${que} lo hace la administración.`)
 }
 
-/** CU-A-31 · PN-01 — La administración configura el descuento por pronto pago. */
+/** CU-A-31 · RN-450 — La administración configura el descuento por pronto pago. */
 export async function configurarProntoPago(
   bdActual: BaseDatos,
   parametros: { copropiedadId: string; personaId: string; activo: boolean; porcentaje: number; diaLimite: number },
@@ -5707,7 +5707,7 @@ export async function configurarProntoPago(
 }
 
 /**
- * CU-R-36 · PN-02 — El propietario programa el pago de la ordinaria de cada mes.
+ * CU-R-36 · RN-451 — El propietario programa el pago de la ordinaria de cada mes.
  * Uno por unidad: el nuevo reemplaza al anterior. Si el día de este mes ya
  * pasó (o es hoy), empieza el mes siguiente: nadie quiere un cobro sorpresa.
  */
@@ -5764,7 +5764,7 @@ export async function cancelarPagoProgramado(
 const TEXTO_MEDIO_PROGRAMADO: Record<MedioProgramado, string> = { pse: 'débito PSE', tarjeta: 'tarjeta' }
 
 /**
- * PN-02 — El proceso del sistema: el día programado se paga la ordinaria del
+ * RN-451 — El proceso del sistema: el día programado se paga la ordinaria del
  * mes (con el pronto pago si aplica) y se le cuenta al propietario. Simulado:
  * no hay pasarela (fase 4); con backend lo hace el servidor (T-53).
  */
@@ -5812,7 +5812,7 @@ function cobrarPagosProgramados(bd: BaseDatos, momento: string): boolean {
 }
 
 /**
- * CU-A-32 · PN-03 — La administración publica las cuentas claras del mes. Si ya
+ * CU-A-32 · RN-452 — La administración publica las cuentas claras del mes. Si ya
  * había un informe del periodo, el nuevo lo reemplaza y el viejo queda
  * guardado. Sale un comunicado en la cartelera.
  */
@@ -5865,7 +5865,7 @@ export async function publicarInformeMensual(
   return persistir(bd, informe)
 }
 
-/** CU-A-33 · PN-04 — Publicar un documento del edificio. */
+/** CU-A-33 · RN-453 — Publicar un documento del edificio. */
 export async function publicarDocumentoEdificio(
   bdActual: BaseDatos,
   parametros: {
@@ -5876,7 +5876,7 @@ export async function publicarDocumentoEdificio(
     descripcion?: string
     fecha: FechaISO
     archivo?: { nombre: string; tipo: string; datos: string }
-    /** PN-24 — Si es un documento para una asamblea. */
+    /** RN-473 — Si es un documento para una asamblea. */
     asambleaId?: string
   },
 ): Promise<Resultado<DocumentoEdificio>> {
@@ -5909,7 +5909,7 @@ export async function publicarDocumentoEdificio(
   return persistir(bd, documento)
 }
 
-/** CU-A-33 · PN-04 — Se retira con motivo (por ejemplo, lo reemplazó uno nuevo); no se borra. */
+/** CU-A-33 · RN-453 — Se retira con motivo (por ejemplo, lo reemplazó uno nuevo); no se borra. */
 export async function retirarDocumentoEdificio(
   bdActual: BaseDatos,
   parametros: { documentoId: string; personaId: string; motivo: string },
@@ -5925,7 +5925,7 @@ export async function retirarDocumentoEdificio(
   return persistir(bd, documento)
 }
 
-/** CU-A-34 · PN-05 — Crear una encuesta rápida. */
+/** CU-A-34 · RN-454 — Crear una encuesta rápida. */
 export async function crearEncuesta(
   bdActual: BaseDatos,
   parametros: { copropiedadId: string; personaId: string; pregunta: string; descripcion?: string; opciones: string[]; cierraEl: FechaISO },
@@ -5953,7 +5953,7 @@ export async function crearEncuesta(
   return persistir(bd, encuesta)
 }
 
-/** CU-R-39 · PN-05 — Responder: una vez por unidad, mientras esté abierta. */
+/** CU-R-39 · RN-454 — Responder: una vez por unidad, mientras esté abierta. */
 export async function responderEncuesta(
   bdActual: BaseDatos,
   parametros: { encuestaId: string; unidadId: string; personaId: string; opcionId: string },
@@ -5992,7 +5992,7 @@ export async function cerrarEncuesta(
   return persistir(bd, encuesta)
 }
 
-/** CU-A-35 · PN-07 — Programar algo en el calendario del edificio. */
+/** CU-A-35 · RN-456 — Programar algo en el calendario del edificio. */
 export async function programarEventoEdificio(
   bdActual: BaseDatos,
   parametros: {
@@ -6043,7 +6043,7 @@ export async function cancelarEventoEdificio(
   return persistir(bd, evento)
 }
 
-/** CU-R-42 · PN-08 — Publicar un aviso de clasificados. */
+/** CU-R-42 · RN-457 — Publicar un aviso de clasificados. */
 export async function publicarAviso(
   bdActual: BaseDatos,
   parametros: {
@@ -6107,7 +6107,7 @@ export async function cerrarAviso(
   return persistir(bd, aviso)
 }
 
-/** CU-R-43 · PN-09 — Pedir ayuda a portería. */
+/** CU-R-43 · RN-458 — Pedir ayuda a portería. */
 export async function pedirAyuda(
   bdActual: BaseDatos,
   parametros: { unidadId: string; personaId: string; tipo: TipoAyuda; detalle?: string },
@@ -6155,7 +6155,7 @@ export async function atenderAyuda(
 }
 
 // ---------------------------------------------------------------------------
-// Trasteos y obras en el apartamento — Mary, 2026-11-20 · CU-R-44, CU-R-45, CU-A-37 · PN-10, PN-11
+// Trasteos y obras en el apartamento — Mary, 2026-11-20 · CU-R-44, CU-R-45, CU-A-37 · RN-459, RN-460
 // ---------------------------------------------------------------------------
 
 function avisarDecisionPermiso(bd: BaseDatos, permiso: Trasteo | PermisoObra, que: string): void {
@@ -6171,7 +6171,7 @@ function avisarDecisionPermiso(bd: BaseDatos, permiso: Trasteo | PermisoObra, qu
   })
 }
 
-/** CU-R-44 · PN-10 — Pedir permiso para un trasteo. */
+/** CU-R-44 · RN-459 — Pedir permiso para un trasteo. */
 export async function solicitarTrasteo(
   bdActual: BaseDatos,
   parametros: {
@@ -6216,14 +6216,14 @@ export async function solicitarTrasteo(
     observaciones: parametros.observaciones?.trim() || undefined,
     estado: 'solicitado',
     creadoEn: ahoraISO(),
-    // PN-13 — El depósito que pide hoy el edificio queda fijo en el trasteo.
+    // RN-462 — El depósito que pide hoy el edificio queda fijo en el trasteo.
     deposito: reglas.deposito ? { valor: reglas.deposito } : undefined,
   }
   bd.trasteos.push(trasteo)
   return persistir(bd, trasteo)
 }
 
-/** CU-R-45 · PN-11 — Pedir permiso para una obra en el apartamento. */
+/** CU-R-45 · RN-460 — Pedir permiso para una obra en el apartamento. */
 export async function solicitarPermisoObra(
   bdActual: BaseDatos,
   parametros: {
@@ -6314,7 +6314,7 @@ export async function cancelarPermiso(
   return persistir(bd, permiso)
 }
 
-/** CU-P-01 · PN-10 — Portería marca que el trasteo de hoy se hizo. */
+/** CU-P-01 · RN-459 — Portería marca que el trasteo de hoy se hizo. */
 export async function marcarTrasteoRealizado(
   bdActual: BaseDatos,
   parametros: { trasteoId: string; personaId: string },
@@ -6331,7 +6331,7 @@ export async function marcarTrasteoRealizado(
 }
 
 /**
- * CU-A-37 · PN-10 — La administración parametriza los trasteos: horario,
+ * CU-A-37 · RN-459 — La administración parametriza los trasteos: horario,
  * anticipación, sábados, depósito y los ascensores habilitados. Lo ya
  * aprobado no cambia.
  */
@@ -6364,7 +6364,7 @@ export async function configurarReglasTrasteo(
   return persistir(bd, copropiedad)
 }
 
-/** CU-A-37 · PN-13 — La administración o portería registra que recibió el depósito. */
+/** CU-A-37 · RN-462 — La administración o portería registra que recibió el depósito. */
 export async function recibirDepositoTrasteo(
   bdActual: BaseDatos,
   parametros: { trasteoId: string; personaId: string },
@@ -6383,7 +6383,7 @@ export async function recibirDepositoTrasteo(
 }
 
 /**
- * CU-A-37 · PN-13 — Cerrar el depósito después del trasteo: devolverlo completo
+ * CU-A-37 · RN-462 — Cerrar el depósito después del trasteo: devolverlo completo
  * (administración o portería) o retener una parte o todo por daños (solo la
  * administración, con el valor y el motivo). A quien lo pidió le llega un mensaje.
  */
@@ -6426,7 +6426,7 @@ export async function cerrarDepositoTrasteo(
 }
 
 /**
- * CU-R-46 · PN-14 — El certificado de pagos de un año, para la declaración de
+ * CU-R-46 · RN-463 — El certificado de pagos de un año, para la declaración de
  * renta o para quien lo pida. Lo emite el propietario (o el arrendatario) desde
  * su app, o la administración. Queda numerado y con código de verificación, y
  * lo que certifica se congela al emitirlo.
@@ -6438,7 +6438,7 @@ export async function emitirCertificadoPagos(
     unidadId: string
     anio: number
     personaId: string
-    /** PN-29 — Lo prepara el Auxiliar Administrativo: queda por aprobar, sin número. */
+    /** RN-478 — Lo prepara el Auxiliar Administrativo: queda por aprobar, sin número. */
     porAprobar?: boolean
   },
 ): Promise<Resultado<Documento>> {
@@ -6498,7 +6498,7 @@ export async function emitirCertificadoPagos(
 }
 
 /**
- * CU-R-47 · PN-15 — Quien radicó la PQRS (o quien maneja la unidad) califica la
+ * CU-R-47 · RN-464 — Quien radicó la PQRS (o quien maneja la unidad) califica la
  * atención cuando quedó resuelta. Una vez; no se cambia.
  */
 export async function calificarAtencion(
@@ -6523,7 +6523,7 @@ export async function calificarAtencion(
   return persistir(bd, pqrs)
 }
 
-/** CU-R-48 · PN-16 — La persona elige por dónde le avisamos y qué temas quiere. */
+/** CU-R-48 · RN-465 — La persona elige por dónde le avisamos y qué temas quiere. */
 export async function configurarAvisos(
   bdActual: BaseDatos,
   parametros: { personaId: string; canal: CanalAviso; temas: Partial<Record<TemaAviso, boolean>> },
@@ -6543,10 +6543,10 @@ export async function configurarAvisos(
 }
 
 // ---------------------------------------------------------------------------
-// Objetos perdidos — Mary, 2026-11-20 · CU-R-49 · PN-17
+// Objetos perdidos — Mary, 2026-11-20 · CU-R-49 · RN-466
 // ---------------------------------------------------------------------------
 
-/** CU-R-49 · PN-17 — Portería (o la administración) registra un objeto encontrado. */
+/** CU-R-49 · RN-466 — Portería (o la administración) registra un objeto encontrado. */
 export async function registrarObjetoEncontrado(
   bdActual: BaseDatos,
   parametros: { copropiedadId: string; personaId: string; descripcion: string; lugar: string; foto?: string },
@@ -6574,7 +6574,7 @@ export async function registrarObjetoEncontrado(
 }
 
 /**
- * CU-R-49 · PN-17 — Quien vive en el edificio dice «es mío» con las señas
+ * CU-R-49 · RN-466 — Quien vive en el edificio dice «es mío» con las señas
  * (cómo es, qué tiene adentro). Una vez por persona. Portería lo comprueba al
  * entregarlo.
  */
@@ -6596,7 +6596,7 @@ export async function reclamarObjeto(
   return persistir(bd, objeto)
 }
 
-/** CU-R-49 · PN-17 — Portería entrega el objeto a quien lo reclamó (o a quien lo pida en persona). */
+/** CU-R-49 · RN-466 — Portería entrega el objeto a quien lo reclamó (o a quien lo pida en persona). */
 export async function entregarObjeto(
   bdActual: BaseDatos,
   parametros: {
@@ -6604,7 +6604,7 @@ export async function entregarObjeto(
     personaId: string
     /** Alguien del edificio: quien lo reclamó en la app o lo pide en la portería. */
     entregadoA?: string
-    /** PN-38 — Alguien de afuera que lo reclama en persona: nombre y documento. */
+    /** RN-487 — Alguien de afuera que lo reclama en persona: nombre y documento. */
     otraPersona?: { nombre: string; documento: string }
   },
 ): Promise<Resultado<ObjetoEncontrado>> {
@@ -6627,7 +6627,7 @@ export async function entregarObjeto(
   return persistir(bd, objeto)
 }
 
-/** CU-R-49 · PN-17 — Pasado el plazo y sin reclamos, se da de baja con motivo. */
+/** CU-R-49 · RN-466 — Pasado el plazo y sin reclamos, se da de baja con motivo. */
 export async function darDeBajaObjeto(
   bdActual: BaseDatos,
   parametros: { objetoId: string; personaId: string; motivo: string },
@@ -6644,10 +6644,10 @@ export async function darDeBajaObjeto(
 }
 
 // ---------------------------------------------------------------------------
-// Acuerdos de pago — Mary, 2026-11-20 · CU-A-39 · PN-19
+// Acuerdos de pago — Mary, 2026-11-20 · CU-A-39 · RN-468
 // ---------------------------------------------------------------------------
 
-/** CU-A-39 · PN-19 — En la parametrización: si el edificio permite acuerdos y hasta cuántas cuotas. */
+/** CU-A-39 · RN-468 — En la parametrización: si el edificio permite acuerdos y hasta cuántas cuotas. */
 export async function configurarAcuerdosPago(
   bdActual: BaseDatos,
   parametros: { copropiedadId: string; personaId: string; activo: boolean; cuotasMaximas: number },
@@ -6670,7 +6670,7 @@ export async function configurarAcuerdosPago(
   return persistir(bd, copropiedad)
 }
 
-/** CU-A-39 · PN-19 — El propietario o el arrendatario propone ponerse al día en cuotas. */
+/** CU-A-39 · RN-468 — El propietario o el arrendatario propone ponerse al día en cuotas. */
 export async function proponerAcuerdoPago(
   bdActual: BaseDatos,
   parametros: { unidadId: string; personaId: string; cuotas: number; primera: FechaISO; nota?: string },
@@ -6701,7 +6701,7 @@ export async function proponerAcuerdoPago(
   return persistir(bd, acuerdo)
 }
 
-/** CU-A-39 · PN-19 — La administración aprueba o no; si no, explica por qué con amabilidad. */
+/** CU-A-39 · RN-468 — La administración aprueba o no; si no, explica por qué con amabilidad. */
 export async function decidirAcuerdoPago(
   bdActual: BaseDatos,
   parametros: { acuerdoId: string; personaId: string; aprobar: boolean; motivo?: string },
@@ -6769,11 +6769,11 @@ export async function configurarDiaVencimiento(
 }
 
 // ---------------------------------------------------------------------------
-// Elecciones en la asamblea — PN-23 · CU-A-12, CU-R-21 (Mary, 2026-11-23)
+// Elecciones en la asamblea — RN-472 · CU-A-12, CU-R-21 (Mary, 2026-11-23)
 // ---------------------------------------------------------------------------
 
 /**
- * PN-23 — Postularse (el propietario, desde la app) o registrar una postulación
+ * RN-472 — Postularse (el propietario, desde la app) o registrar una postulación
  * (la administración: el revisor fiscal, o quien se postule en la sala).
  */
 export async function postularACargo(
@@ -6834,7 +6834,7 @@ export async function postularACargo(
   return persistir(bd, postulacion)
 }
 
-/** PN-23 — Retirar una postulación: el candidato o la administración, antes de preparar la votación. No se borra. */
+/** RN-472 — Retirar una postulación: el candidato o la administración, antes de preparar la votación. No se borra. */
 export async function retirarPostulacion(
   bdActual: BaseDatos,
   parametros: { postulacionId: string; personaId: string },
@@ -6856,10 +6856,10 @@ export async function retirarPostulacion(
 }
 
 // ---------------------------------------------------------------------------
-// Antes de la asamblea — PN-24 · CU-A-12, CU-R-20 (Mary, 2026-11-23)
+// Antes de la asamblea — RN-473 · CU-A-12, CU-R-20 (Mary, 2026-11-23)
 // ---------------------------------------------------------------------------
 
-/** PN-24 — El propietario pregunta antes de la asamblea, en general o sobre un punto. */
+/** RN-473 — El propietario pregunta antes de la asamblea, en general o sobre un punto. */
 export async function preguntarAntesDeAsamblea(
   bdActual: BaseDatos,
   parametros: { asambleaId: string; personaId: string; unidadId: string; texto: string; puntoId?: string },
@@ -6888,7 +6888,7 @@ export async function preguntarAntesDeAsamblea(
   return persistir(bd, pregunta)
 }
 
-/** PN-24 — La administración responde; la ven todos y a quien preguntó le llega el aviso. */
+/** RN-473 — La administración responde; la ven todos y a quien preguntó le llega el aviso. */
 export async function responderPreguntaAsamblea(
   bdActual: BaseDatos,
   parametros: { asambleaId: string; preguntaId: string; personaId: string; texto: string },
@@ -6916,11 +6916,11 @@ export async function responderPreguntaAsamblea(
 }
 
 // ---------------------------------------------------------------------------
-// Entrada con QR a la asamblea presencial — PN-25 (Mary, 2026-11-23)
+// Entrada con QR a la asamblea presencial — RN-474 (Mary, 2026-11-23)
 // ---------------------------------------------------------------------------
 
 /**
- * PN-25 — La administración lee el QR en la entrada y la llegada queda
+ * RN-474 — La administración lee el QR en la entrada y la llegada queda
  * registrada como presencial. Vale si quien llega es **propietario de la
  * unidad** o su **apoderado con poder vigente** (RN-30); si no, no entra a
  * contar y se le dice por qué.
@@ -6957,11 +6957,11 @@ export async function registrarLlegadaConCodigo(
 }
 
 // ---------------------------------------------------------------------------
-// Recordatorios de la asamblea — PN-27 (Mary, 2026-11-26)
+// Recordatorios de la asamblea — RN-476 (Mary, 2026-11-26)
 // ---------------------------------------------------------------------------
 
 /**
- * PN-27 — Le manda el recordatorio a cada propietario del edificio, **una vez
+ * RN-476 — Le manda el recordatorio a cada propietario del edificio, **una vez
  * por persona** aunque tenga varias unidades. Si alguna de sus unidades no tiene
  * poder en curso, le recuerda que puede darlo. Devuelve a cuántas personas salió.
  */
@@ -6976,7 +6976,7 @@ function recordarAsamblea(bd: BaseDatos, asamblea: Asamblea, dias: number | 'man
       porPersona.set(persona.id, { persona, sinPoder: (previo?.sinPoder ?? false) || sinPoder })
     }
   }
-  // Se cuentan los mensajes que salieron: a quien apagó el tema no se le manda (PN-16).
+  // Se cuentan los mensajes que salieron: a quien apagó el tema no se le manda (RN-465).
   const antes = bd.mensajes.length
   for (const { persona, sinPoder } of porPersona.values()) {
     avisarAPersona(bd, {
@@ -6996,7 +6996,7 @@ function recordarAsamblea(bd: BaseDatos, asamblea: Asamblea, dias: number | 'man
   return bd.mensajes.length - antes
 }
 
-/** PN-27 — El proceso del sistema: el recordatorio que toque hoy, en cada asamblea convocada. */
+/** RN-476 — El proceso del sistema: el recordatorio que toque hoy, en cada asamblea convocada. */
 function enviarRecordatoriosDeAsamblea(bd: BaseDatos, momento: string = ahoraISO()): boolean {
   let cambio = false
   const hoy = fechaLocalDe(momento)
@@ -7015,7 +7015,7 @@ function enviarRecordatoriosDeAsamblea(bd: BaseDatos, momento: string = ahoraISO
   return cambio
 }
 
-/** PN-27 — La administración manda un recordatorio a mano (por ejemplo, si teme que no haya quórum). */
+/** RN-476 — La administración manda un recordatorio a mano (por ejemplo, si teme que no haya quórum). */
 export async function enviarRecordatorioAsamblea(
   bdActual: BaseDatos,
   parametros: { asambleaId: string; personaId: string },
@@ -7032,7 +7032,7 @@ export async function enviarRecordatorioAsamblea(
   return persistir(bd, personas)
 }
 
-/** PN-27 — Si el edificio manda recordatorios de asamblea, y cuántos días antes. */
+/** RN-476 — Si el edificio manda recordatorios de asamblea, y cuántos días antes. */
 export async function configurarRecordatoriosAsamblea(
   bdActual: BaseDatos,
   parametros: { copropiedadId: string; personaId: string; activo: boolean; dias: number[] },
@@ -7054,11 +7054,11 @@ export async function configurarRecordatoriosAsamblea(
 }
 
 // ---------------------------------------------------------------------------
-// Los elegidos y los cargos del edificio — PN-28 (Mary, 2026-11-26)
+// Los elegidos y los cargos del edificio — RN-477 (Mary, 2026-11-26)
 // ---------------------------------------------------------------------------
 
 /**
- * PN-28 — Al cerrar la votación de una elección: quienes salieron elegidos
+ * RN-477 — Al cerrar la votación de una elección: quienes salieron elegidos
  * ocupan el cargo desde el día de la asamblea; los que lo tenían terminan
  * («lo reemplazó la elección»), y a los elegidos del edificio les llega el aviso.
  */
@@ -7115,7 +7115,7 @@ function registrarElegidos(bd: BaseDatos, votacion: Votacion): void {
 }
 
 /**
- * PN-28 — El elegido acepta o no el cargo. Lo hace él desde la app; si es de
+ * RN-477 — El elegido acepta o no el cargo. Lo hace él desde la app; si es de
  * afuera (el revisor fiscal) o lo dijo en la sala, lo registra la administración.
  */
 export async function responderCargo(
@@ -7138,7 +7138,7 @@ export async function responderCargo(
 }
 
 /**
- * PN-28 — La administración carga a mano a quien ya está en un cargo (Mary, 2026-11-27): al empezar
+ * RN-477 — La administración carga a mano a quien ya está en un cargo (Mary, 2026-11-27): al empezar
  * el contrato con la copropiedad, los del consejo, el comité y el revisor fiscal que ya venían. Quedan
  * aceptados (ya están ejerciendo) y la próxima elección de ese cargo los reemplaza como a los demás.
  */
@@ -7200,10 +7200,10 @@ export async function cargarCargoManual(
 }
 
 // ---------------------------------------------------------------------------
-// Lo que prepara el auxiliar y aprueba el administrador — PN-29 (Mary, 2026-11-26)
+// Lo que prepara el auxiliar y aprueba el administrador — RN-478 (Mary, 2026-11-26)
 // ---------------------------------------------------------------------------
 
-/** PN-29 — El Administrador Copropiedad o el Delegado: los que aprueban. */
+/** RN-478 — El Administrador Copropiedad o el Delegado: los que aprueban. */
 function esAdministracionPlenaEn(bd: BaseDatos, personaId: string, copropiedadId: string): boolean {
   return bd.perfilesDemo.some(
     (p) => p.rol === 'admin' && p.personaId === personaId && p.copropiedadId === copropiedadId && (!p.cargo || p.cargo === 'administrador' || p.cargo === 'delegado'),
@@ -7211,7 +7211,7 @@ function esAdministracionPlenaEn(bd: BaseDatos, personaId: string, copropiedadId
 }
 
 /**
- * PN-29 — El administrador aprueba el paz y salvo que preparó el auxiliar: recibe su número y el
+ * RN-478 — El administrador aprueba el paz y salvo que preparó el auxiliar: recibe su número y el
  * propietario ya lo ve. Si mientras tanto la unidad quedó debiendo, no se aprueba (RN-26).
  */
 export async function aprobarDocumento(
@@ -7244,11 +7244,11 @@ export async function aprobarDocumento(
 }
 
 // ---------------------------------------------------------------------------
-// El voto en la sala — PN-30 (Mary, 2026-11-27)
+// El voto en la sala — RN-479 (Mary, 2026-11-27)
 // ---------------------------------------------------------------------------
 
 /**
- * PN-30 — En el salón, quien no tiene celular vota de viva voz o con la mano, y la administración
+ * RN-479 — En el salón, quien no tiene celular vota de viva voz o con la mano, y la administración
  * lo registra por él. El voto es de quien asistió por la unidad —el propietario o su apoderado—, con
  * las mismas reglas de siempre (mora, poder, un voto por unidad), y queda marcado «en sala».
  */
@@ -7292,10 +7292,10 @@ export async function configurarPlazoPoderes(
 }
 
 // ---------------------------------------------------------------------------
-// Dar poder con un toque — PN-31 (Mary, 2026-11-27)
+// Dar poder con un toque — RN-480 (Mary, 2026-11-27)
 // ---------------------------------------------------------------------------
 
-/** PN-31 — El poder a una persona que ya está en el directorio: sin escribir sus datos otra vez. */
+/** RN-480 — El poder a una persona que ya está en el directorio: sin escribir sus datos otra vez. */
 export async function darPoderEnUnToque(
   bdActual: BaseDatos,
   parametros: { asambleaId: string; unidadId: string; otorgadoPor: string; apoderadoId: string },
@@ -7314,11 +7314,11 @@ export async function darPoderEnUnToque(
 }
 
 // ---------------------------------------------------------------------------
-// Las novedades del personal — PN-32 (Mary, 2026-11-27)
+// Las novedades del personal — RN-481 (Mary, 2026-11-27)
 // ---------------------------------------------------------------------------
 
 /**
- * PN-32 — Aseo, Mantenimiento o el Piscinero registran una novedad en la minuta del edificio. Si
+ * RN-481 — Aseo, Mantenimiento o el Piscinero registran una novedad en la minuta del edificio. Si
  * Mantenimiento la une a una PQRS de daño, la PQRS recibe el mensaje de lo que se hizo (lo ve quien
  * la radicó) y pasa a «en gestión»; la cierra la administración.
  */

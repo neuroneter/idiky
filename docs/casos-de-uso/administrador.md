@@ -259,7 +259,7 @@ marca las que el residente canceló fuera de plazo (RN-112).
 
 ### CU-A-09
 
-> **Ampliación 2026-11-27 (PN-32):** la minuta del edificio también recibe las **novedades del personal** (Aseo, Mantenimiento, Piscina): dónde, qué pasó y una foto, desde la consola o el celular. Mantenimiento puede unirla a una PQRS de daño. Pantalla: `features/admin/NovedadDelPersonal.tsx`; prueba: `novedades-personal.spec.ts`.
+> **Ampliación 2026-11-27 (RN-481):** la minuta del edificio también recibe las **novedades del personal** (Aseo, Mantenimiento, Piscina): dónde, qué pasó y una foto, desde la consola o el celular. Mantenimiento puede unirla a una PQRS de daño. Pantalla: `features/admin/NovedadDelPersonal.tsx`; prueba: `novedades-personal.spec.ts`.
 ## CU-A-09 — Registrar correspondencia recibida
 
 - **Actor principal:** **Portería** (CU-P-01). El administrador la gestiona de respaldo, y es
@@ -311,15 +311,15 @@ marca las que el residente canceló fuera de plazo (RN-112).
    cada uno, **qué mayoría exige**: simple (art. 45), calificada del 70 % (art. 46) o
    **unanimidad** si el reglamento la pide (RN-224); y si es **decisión económica** (se cuenta por
    coeficiente) o **no económica** (según el edificio), o lo deja para cuando abra la votación (RN-211).
-   Un punto puede ser una **elección** (consejo, comité de convivencia o revisor fiscal, PN-23):
+   Un punto puede ser una **elección** (consejo, comité de convivencia o revisor fiscal, RN-472):
    antes de preparar la votación se reciben las postulaciones —la administración registra al
    revisor fiscal y a quien se postule en la sala— y la votación trae a los candidatos y el voto
    en blanco. Con la asamblea convocada, la administración publica los **documentos para la
-   asamblea** y responde las **preguntas** de los propietarios (PN-24). Arriba de Asambleas, el
-   **calendario legal de la ordinaria** dice las fechas de la ley y en qué va cada una (PN-26).
+   asamblea** y responde las **preguntas** de los propietarios (RN-473). Arriba de Asambleas, el
+   **calendario legal de la ordinaria** dice las fechas de la ley y en qué va cada una (RN-475).
    Los **recordatorios** a los propietarios salen solos según la parametrización del edificio
    (por defecto 8 días antes, el día anterior y el mismo día); en cada asamblea convocada se ve lo
-   que salió y el próximo, y se puede mandar uno a mano (PN-27). También fija el **plazo de los
+   que salió y el próximo, y se puede mandar uno a mano (RN-476). También fija el **plazo de los
    poderes** (RN-309): hasta verificar el quórum, hasta el día anterior o unos días antes.
 3. El sistema valida la antelación (RN-33; Ley 675, art. 39): la **ordinaria** se cita con al
    menos **15 días calendario** y, si no, no deja convocar; la **extraordinaria** solo avisa,
@@ -410,7 +410,7 @@ necesita autorización previa— no cambia: hoy pueden emitirlo los dos.
 ### CU-A-17
 ## CU-A-17 — Instalar la asamblea y llevar la asistencia
 
-> **Ampliación 2026-11-23 (PN-25):** en la presencial o mixta, la llegada se registra **leyendo el QR** que el propietario o su apoderado trae en la app (o escribiendo el código). Solo cuenta si es propietario de la unidad o tiene poder vigente. Pantalla: `componentes/EntradaConQr.tsx` (`RegistrarLlegadaQr`); prueba: `entrada-qr.spec.ts`.
+> **Ampliación 2026-11-23 (RN-474):** en la presencial o mixta, la llegada se registra **leyendo el QR** que el propietario o su apoderado trae en la app (o escribiendo el código). Solo cuenta si es propietario de la unidad o tiene poder vigente. Pantalla: `componentes/EntradaConQr.tsx` (`RegistrarLlegadaQr`); prueba: `entrada-qr.spec.ts`.
 
 - **Actor principal:** Administrador
 - **Precondiciones:** La asamblea está convocada y llegó su fecha.
@@ -473,13 +473,13 @@ coeficiente y se cierra.
 
 ### CU-A-18
 
-> **2026-12-01 (Mary, PN-37):** la asamblea se **proyecta en el salón**. «Proyectar en el salón» abre en otra
+> **2026-12-01 (Mary, RN-486):** la asamblea se **proyecta en el salón**. «Proyectar en el salón» abre en otra
 > ventana el quórum en vivo, la votación de lo último que pasó (cuántos han votado o el resultado al cerrar) y el
 > orden del día. Mientras se vota no se ve cómo va cada opción. Se actualiza sola.
 
-> **Ampliación 2026-11-27 (PN-30):** con la votación abierta, «**Votos en la sala**» dice cuántas unidades presentes faltan por votar y deja registrar el voto de quien no tiene celular (unidad y opción). Solo cuentan las unidades que quedaron en la asistencia. Pantalla: `features/admin/VotoEnSala.tsx`; prueba: `voto-en-sala.spec.ts`.
+> **Ampliación 2026-11-27 (RN-479):** con la votación abierta, «**Votos en la sala**» dice cuántas unidades presentes faltan por votar y deja registrar el voto de quien no tiene celular (unidad y opción). Solo cuentan las unidades que quedaron en la asistencia. Pantalla: `features/admin/VotoEnSala.tsx`; prueba: `voto-en-sala.spec.ts`.
 
-> **Ampliación 2026-11-26 (PN-28):** al cerrar la votación de una elección quedan los **más votados** en los puestos que se fijaron al citar (empate en el último puesto: se define por el reglamento). La administración ve quiénes quedaron y registra si aceptó quien es de afuera o lo dijo en la sala; arriba de Asambleas, **quién está hoy en cada cargo**. Pantalla: `componentes/CargosDelEdificio.tsx`; prueba: `elegidos.spec.ts`.
+> **Ampliación 2026-11-26 (RN-477):** al cerrar la votación de una elección quedan los **más votados** en los puestos que se fijaron al citar (empate en el último puesto: se define por el reglamento). La administración ve quiénes quedaron y registra si aceptó quien es de afuera o lo dijo en la sala; arriba de Asambleas, **quién está hoy en cada cargo**. Pantalla: `componentes/CargosDelEdificio.tsx`; prueba: `elegidos.spec.ts`.
 ## CU-A-18 — Habilitar, abrir y cerrar una votación
 
 - **Actor principal:** Administrador
@@ -595,7 +595,7 @@ alguien lo impugne.
 
 ### CU-A-20
 
-> **Ampliación 2026-11-26 (PN-28):** en una elección, el acta dice **quién quedó elegido** en cada cargo, con sus votos y si aceptó, en vez de «se aprueba» (`componentes/HojaActa.tsx`).
+> **Ampliación 2026-11-26 (RN-477):** en una elección, el acta dice **quién quedó elegido** en cada cargo, con sus votos y si aceptó, en vez de «se aprueba» (`componentes/HojaActa.tsx`).
 ## CU-A-20 — Levantar el acta de la asamblea
 
 - **Actor principal:** Administrador
@@ -1287,7 +1287,7 @@ consola del administrador (T-45).
 
 **Decisión:** el descuento **no es ingreso**: el recibo lo muestra aparte y la contable debe registrarlo como descuento (T-51).
 
-**Reglas:** PN-01. **Estado:** ✅ — `/admin/cartera`.
+**Reglas:** RN-450. **Estado:** ✅ — `/admin/cartera`.
 
 ---
 
@@ -1303,7 +1303,7 @@ consola del administrador (T-45).
 
 **Flujos alternativos:** ya había cuentas de ese mes → las nuevas las **reemplazan** y las anteriores quedan guardadas; el comunicado dice «(corregidas)».
 
-**Reglas:** PN-03. **Estado:** ✅ — `/admin/edificio`. Con backend, desde la contable (T-52).
+**Reglas:** RN-452. **Estado:** ✅ — `/admin/edificio`. Con backend, desde la contable (T-52).
 
 > **Revisión entre perfiles (Mary, 2026-11-20).** El **tablero** de la administración (`/admin`)
 > abre con **«Te esperan»**: pedidos de ayuda sin atender, acuerdos de pago, trasteos y obras por
@@ -1324,7 +1324,7 @@ consola del administrador (T-45).
 
 **Flujo principal:** en **Edificio → Documentos**: título, tipo, fecha, descripción y archivo (PDF, imagen o texto; en el demo hasta 400 KB, ADR-0009). «Retirar» pide el motivo; el documento queda guardado.
 
-**Reglas:** PN-04. **Estado:** ✅ — `/admin/edificio`.
+**Reglas:** RN-453. **Estado:** ✅ — `/admin/edificio`.
 
 ---
 
@@ -1338,7 +1338,7 @@ consola del administrador (T-45).
 
 **Flujo principal:** en **Edificio → Encuestas**: pregunta, para qué es, de 2 a 6 opciones (sin repetir) y fecha de cierre. Ve los resultados en vivo y puede «Cerrar ahora».
 
-**Reglas:** PN-05. **Estado:** ✅ — `/admin/edificio`.
+**Reglas:** RN-454. **Estado:** ✅ — `/admin/edificio`.
 
 ---
 
@@ -1352,7 +1352,7 @@ consola del administrador (T-45).
 
 **Flujo principal:** en **Edificio → Calendario**: qué va a pasar, tipo, fecha (hoy o después), horas opcionales y qué debe saber el propietario. «Cancelar» pide el motivo; se sigue viendo tachado.
 
-**Reglas:** PN-07. **Estado:** ✅ — `/admin/edificio`.
+**Reglas:** RN-456. **Estado:** ✅ — `/admin/edificio`.
 
 ---
 
@@ -1366,7 +1366,7 @@ consola del administrador (T-45).
 
 **Flujo principal:** en **Edificio → Clasificados** ve los avisos vigentes con quién los publicó; «Retirar» exige un motivo respetuoso (mínimo 10 caracteres). Nada se borra.
 
-**Reglas:** PN-08. **Estado:** ✅ — `/admin/edificio`.
+**Reglas:** RN-457. **Estado:** ✅ — `/admin/edificio`.
 
 ---
 
@@ -1408,7 +1408,7 @@ administrador»* y *«sí, agrégalo»*). Si el edificio lo pide, cada trasteo l
 Los trasteos pasados con el depósito abierto siguen en la lista hasta cerrarlo. Es plata del
 residente que el edificio guarda: la contable debe llevarla aparte (T-56).
 
-**Reglas:** PN-10, PN-11, PN-13. **Estado:** ✅ — `/admin/edificio`.
+**Reglas:** RN-459, RN-460, RN-462. **Estado:** ✅ — `/admin/edificio`.
 
 ---
 
@@ -1425,7 +1425,7 @@ residente que el edificio guarda: la contable debe llevarla aparte (T-56).
 parte quedó satisfecha (4 o 5 estrellas) y cuántas se calificaron y cuántas faltan. Al abrir una
 PQRS calificada ve las estrellas y el comentario.
 
-**Reglas:** PN-15. **Estado:** ✅ — `/admin/pqrs`.
+**Reglas:** RN-464. **Estado:** ✅ — `/admin/pqrs`.
 
 ---
 
@@ -1464,5 +1464,5 @@ defecto No) y hasta cuántas cuotas mensuales (de 2 a 24). Con No, el propietari
 - Si se suspenden o no los intereses de mora durante el acuerdo es decisión del edificio y de la
   contable (T-57; pregunta también para el abogado).
 
-**Reglas:** PN-19. **Estado:** ✅ — `/admin/cartera` y `/app/cuenta`.
+**Reglas:** RN-468. **Estado:** ✅ — `/admin/cartera` y `/app/cuenta`.
 

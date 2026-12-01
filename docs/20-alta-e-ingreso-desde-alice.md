@@ -604,7 +604,7 @@ publicar (CU-A-08 A2) y los comunicados que publican otros módulos solos (asamb
 > **2026-11-25 (T-157):** la Administración también publica, corrige y anula desde **BLOKY** («Comunicados»). Para ALICE no
 > cambia nada: es la misma cartelera. Un comunicado publicado desde BLOKY llega con su `autor` igual que los demás.
 
-## 5e. PQRS y solicitudes (CU-R-07, CU-R-08, CU-R-40, CU-R-47, CU-A-07, CU-A-38; RN-12, RN-13, RN-14, RN-24, PN-15, PN-22, RN-378 a RN-380; T-153)
+## 5e. PQRS y solicitudes (CU-R-07, CU-R-08, CU-R-40, CU-R-47, CU-A-07, CU-A-38; RN-12, RN-13, RN-14, RN-24, RN-464, RN-471, RN-378 a RN-380; T-153)
 
 > **En BLOKY Dev desde el 2026-11-24** (`bloky-c226d0f`). Módulo `pqrs` de la matriz: el propietario y el arrendatario de
 > operación completa radican, escriben y califican (`VCE`); el conviviente y el arrendatario «solo vivir» radican y escriben
@@ -617,7 +617,7 @@ publicar (CU-A-08 A2) y los comunicados que publican otros módulos solos (asamb
 | `POST …` `{ tipo: "peticion" \| "queja" \| "reclamo" \| "sugerencia", categoria: "convivencia" \| "mantenimiento" \| "seguridad" \| "administracion" \| "otro", asunto, descripcion, ubicacion? }` | `crear` | Radica: `PQRS-AAAA-NNNN` consecutivo (RN-12), límite a 15 días (RN-13). `ubicacion` es el «dónde» de un daño (CU-R-40) |
 | `GET …` · `GET …/:id` | `ver` | Las de la unidad; una con su conversación (`mensajes`) y sus `cambiosDeEstado` |
 | `POST …/:id/mensajes` `{ texto }` | `crear` | Escribe mientras no esté cerrada (`409 cerrada`). En una **resuelta**, la reabre a «en gestión» (RN-379) |
-| `POST …/:id/calificar` `{ puntaje: 1..5, comentario? }` | `ver` si la radicó; si no, `editar` | Resuelta o cerrada, **una vez** (`409 ya_calificada`, PN-15) |
+| `POST …/:id/calificar` `{ puntaje: 1..5, comentario? }` | `ver` si la radicó; si no, `editar` | Resuelta o cerrada, **una vez** (`409 ya_calificada`, RN-464) |
 
 **La bandeja** (por los roles en la copropiedad). Prefijo `/api/app/c/:copropiedadId/pqrs`:
 
@@ -637,7 +637,7 @@ de ADR-0019), reasignar a un responsable (CU-A-07 A2) y los avisos al radicar o 
 > **2026-11-25 (T-158):** la Administración también responde y cambia el estado desde **BLOKY** («PQRS»). Para ALICE no cambia
 > nada: es la misma conversación. Los mensajes escritos desde BLOKY llegan con `autor: "administracion"` igual que los demás.
 
-## 5f. Reservas, sin la plata (CU-R-05, CU-R-06, CU-A-06, CU-A-10; RN-09, RN-10, RN-105 a RN-108, RN-111, RN-113 a RN-116, RN-122, RN-126, RN-128, RN-129, PN-21, RN-381 a RN-383; T-154)
+## 5f. Reservas, sin la plata (CU-R-05, CU-R-06, CU-A-06, CU-A-10; RN-09, RN-10, RN-105 a RN-108, RN-111, RN-113 a RN-116, RN-122, RN-126, RN-128, RN-129, RN-470, RN-381 a RN-383; T-154)
 
 > **En BLOKY Dev desde el 2026-11-24** (`bloky-ab6b2fb`). **Sin la plata:** cobro por uso, depósito, multa por no cancelar y
 > la constancia de condiciones (RN-109, RN-110, RN-112, RN-118 a RN-121, RN-124) esperan a que la cartera esté en el producto;
@@ -661,7 +661,7 @@ Las zonas son los elementos de la Estructura de tipo salón, piscina, gimnasio, 
 |---|---|---|
 | `GET …/zonas` | `ver` | Las zonas activas con sus reglas y cierres (la desactivada no aparece) |
 | `GET …/zonas/:zonaId/turnos?fecha=` | `ver` | Los turnos de ese día con `libres` y `disponible`; si no abre o está cerrada, `motivo` |
-| `POST …/unidades/:unidadId/reservas` `{ zonaId, fecha, horaInicio: "10:00", personas, invitados?, placa?, aQuienEspera? }` | `crear` | Reserva: `confirmada`, o `solicitada` si la zona pide aprobación. Valida turno, ocupación (RN-09) o cupos (RN-111), aforo (RN-113), anticipación (RN-10), cierre, cupo mensual y la placa del parqueadero de visitantes (PN-21) |
+| `POST …/unidades/:unidadId/reservas` `{ zonaId, fecha, horaInicio: "10:00", personas, invitados?, placa?, aQuienEspera? }` | `crear` | Reserva: `confirmada`, o `solicitada` si la zona pide aprobación. Valida turno, ocupación (RN-09) o cupos (RN-111), aforo (RN-113), anticipación (RN-10), cierre, cupo mensual y la placa del parqueadero de visitantes (RN-470) |
 | `GET …/unidades/:unidadId/reservas` | `ver` | Las de la unidad, con `cancelableHasta` (RN-128) y el `motivo` si la cancelaron |
 | `PUT …/unidades/:unidadId/reservas/:id/invitados` `{ invitados }` | `crear` | Hasta que empiece el turno; caben las personas menos quien reserva (RN-126) |
 | `POST …/unidades/:unidadId/reservas/:id/cancelar` | `eliminar` | Antes del límite que se copió al reservar (RN-128) |

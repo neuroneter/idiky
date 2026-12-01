@@ -105,20 +105,20 @@ export interface Copropiedad {
    * reglamento (el 10, el 15…). Sin esto, el 10 (Mary, 2026-11-23).
    */
   diaVencimiento?: number
-  /** CU-R-44 · PN-10 — Horario y anticipación de los trasteos. Sin esto, los valores por defecto. */
+  /** CU-R-44 · RN-459 — Horario y anticipación de los trasteos. Sin esto, los valores por defecto. */
   reglasTrasteo?: ReglasTrasteo
   /**
-   * CU-A-39 · PN-19 — Si el edificio permite acuerdos de pago y hasta cuántas
+   * CU-A-39 · RN-468 — Si el edificio permite acuerdos de pago y hasta cuántas
    * cuotas (Mary, 2026-11-20). Sin esto, no se permiten.
    */
   acuerdosPago?: { activo: boolean; cuotasMaximas: number; cambiadoPor?: string; cambiadoEn?: FechaHoraISO }
   /**
-   * PN-27 — Los recordatorios de la asamblea a los propietarios: si se mandan y
+   * RN-476 — Los recordatorios de la asamblea a los propietarios: si se mandan y
    * cuántos días antes (Mary, 2026-11-26). Sin dato: sí, a los 8 días, el día
    * anterior y el mismo día.
    */
   recordatoriosAsamblea?: { activo: boolean; dias: number[]; cambiadoPor?: string; cambiadoEn?: FechaHoraISO }
-  /** CU-A-31 · PN-01 — Descuento por pronto pago de la cuota ordinaria. */
+  /** CU-A-31 · RN-450 — Descuento por pronto pago de la cuota ordinaria. */
   prontoPago?: ProntoPago
   /**
    * Meses que un antecedente en firme sigue agravando la multa (RN-72).
@@ -171,7 +171,7 @@ export interface Persona {
   documento: string
   email: string
   telefono: string
-  /** CU-R-48 · PN-16 — Por dónde y de qué quiere que le avisemos. Sin esto, por WhatsApp y de todo. */
+  /** CU-R-48 · RN-465 — Por dónde y de qué quiere que le avisemos. Sin esto, por WhatsApp y de todo. */
   preferenciasAvisos?: PreferenciasAvisos
 }
 
@@ -189,7 +189,7 @@ export interface Persona {
  */
 /**
  * El papel de la persona en la unidad. `autorizado` es el **Visitante** de la tabla de Mary (el que se
- * queda unos días); `inmobiliaria` y `operador` (PN-29, Mary 2026-11-26) no viven en la unidad y solo
+ * queda unos días); `inmobiliaria` y `operador` (RN-478, Mary 2026-11-26) no viven en la unidad y solo
  * ven las unidades que les asignan.
  */
 export type RolResidencia = 'propietario' | 'arrendatario' | 'familiar' | 'autorizado' | 'inmobiliaria' | 'operador'
@@ -345,7 +345,7 @@ export interface Imputacion {
   cuotaId: string
   valor: Dinero
   /**
-   * PN-01 — Descuento por pronto pago que se concedio sobre esta cuota. Baja
+   * RN-450 — Descuento por pronto pago que se concedio sobre esta cuota. Baja
    * el saldo junto con `valor`, pero **no es plata recibida**: el recibo lo
    * muestra aparte y la contable lo registra como descuento (T-51).
    */
@@ -572,11 +572,11 @@ export interface ZonaComun {
   anticipacionMinimaHoras: number
   cupoMensualPorUnidad: number
   /**
-   * PN-21 — Es un parqueadero de visitantes (Mary, 2026-11-23): se reserva como
+   * RN-470 — Es un parqueadero de visitantes (Mary, 2026-11-23): se reserva como
    * cualquier zona, pero pide la placa del visitante y portería la ve ese día.
    */
   parqueaderoVisitantes?: boolean
-  /** PN-29 — Es la piscina: el piscinero solo ve las reservas de esta zona (Mary, 2026-11-26). */
+  /** RN-478 — Es la piscina: el piscinero solo ve las reservas de esta zona (Mary, 2026-11-26). */
   piscina?: boolean
   /**
    * Fotos de la zona, para reservar viendo como es (RN-104, Mary 2026-10-01).
@@ -697,7 +697,7 @@ export interface Reserva {
    */
   motivoCancelacion?: string
   canceladaEn?: FechaHoraISO
-  /** PN-21 — En un parqueadero de visitantes: la placa y a quién se espera. */
+  /** RN-470 — En un parqueadero de visitantes: la placa y a quién se espera. */
   placaVisitante?: string
   visitanteEsperado?: string
   /**
@@ -801,11 +801,11 @@ export interface Pqrs {
   foto?: Soporte
   /** CU-R-40 — Dónde está el daño: «piso 4, pasillo», «parqueadero P-06». */
   ubicacion?: string
-  /** CU-R-47 · PN-15 — Cómo calificó la atención quien la radicó. Una vez, no se cambia. */
+  /** CU-R-47 · RN-464 — Cómo calificó la atención quien la radicó. Una vez, no se cambia. */
   calificacion?: CalificacionAtencion
 }
 
-/** PN-15 — De 1 a 5, con un comentario opcional. */
+/** RN-464 — De 1 a 5, con un comentario opcional. */
 export interface CalificacionAtencion {
   puntaje: number
   comentario?: string
@@ -856,7 +856,7 @@ export interface Correspondencia {
   estado: EstadoCorrespondencia
   /** El residente que la recogio, segun porteria. */
   recibidoPor?: string
-  /** PN-36 — Si se lo llevó alguien de la unidad, quién (Mary, 2026-12-01). Si no, solo el nombre y el documento. */
+  /** RN-485 — Si se lo llevó alguien de la unidad, quién (Mary, 2026-12-01). Si no, solo el nombre y el documento. */
   recibidoPorPersonaId?: string
   fechaEntrega?: FechaHoraISO
   /**
@@ -1122,7 +1122,7 @@ export interface Mensaje {
   cuotaId?: string
   /** RN-226 — El pago que se agradece. */
   pagoId?: string
-  /** PN-16 — A quién y por dónde salió. Los mensajes viejos no lo traen. */
+  /** RN-465 — A quién y por dónde salió. Los mensajes viejos no lo traen. */
   personaId?: string
   canal?: CanalAviso
   enviadoEn: FechaHoraISO
@@ -1189,7 +1189,7 @@ export interface PreguntaProyecto {
   respuesta?: { texto: string; respondidoPor: string; fecha: FechaHoraISO }
 }
 
-/** PN-24 — Una pregunta antes de la asamblea; puede ser sobre un punto. */
+/** RN-473 — Una pregunta antes de la asamblea; puede ser sobre un punto. */
 export interface PreguntaAsamblea extends PreguntaProyecto {
   puntoId?: string
 }
@@ -1272,16 +1272,16 @@ export interface PuntoOrdenDelDia {
    */
   contenidoEconomico?: boolean
   /**
-   * PN-23 — Si el punto es **una elección** y de qué cargo (Mary, 2026-11-23).
+   * RN-472 — Si el punto es **una elección** y de qué cargo (Mary, 2026-11-23).
    * Una elección es una decisión no económica: se cuenta según el edificio.
    */
   eleccion?: CargoEleccion
-  /** PN-28 — Cuántos puestos se eligen en este punto (consejo y comité: impar, 3 o más). */
+  /** RN-477 — Cuántos puestos se eligen en este punto (consejo y comité: impar, 3 o más). */
   puestos?: number
 }
 
 /**
- * PN-28 — Una persona en un cargo que eligió la asamblea (consejo, comité de
+ * RN-477 — Una persona en un cargo que eligió la asamblea (consejo, comité de
  * convivencia, revisor fiscal). Nace al cerrar la votación de la elección.
  * **No se borra**: termina (la reemplaza otra elección, no aceptó, se anuló la
  * votación), con cuándo y por qué.
@@ -1295,7 +1295,7 @@ export interface CargoElegido {
   unidadId?: string
   matricula?: string
   /**
-   * PN-28 — `eleccion`: lo eligió la asamblea (trae asamblea, punto y votación). `manual`: lo cargó
+   * RN-477 — `eleccion`: lo eligió la asamblea (trae asamblea, punto y votación). `manual`: lo cargó
    * la administración al empezar el contrato con la copropiedad, con los que ya estaban (Mary, 2026-11-27).
    */
   origen?: 'eleccion' | 'manual'
@@ -1311,11 +1311,11 @@ export interface CargoElegido {
   fin?: { en: FechaHoraISO; motivo: string }
 }
 
-/** PN-23 — Los cargos que elige la asamblea (Ley 675 de 2001, arts. 53, 56 y 58). */
+/** RN-472 — Los cargos que elige la asamblea (Ley 675 de 2001, arts. 53, 56 y 58). */
 export type CargoEleccion = 'consejo' | 'comite_convivencia' | 'revisor_fiscal'
 
 /**
- * PN-23 — Una postulación a un cargo que se elige en la asamblea (CU-A-12, CU-R-21).
+ * RN-472 — Una postulación a un cargo que se elige en la asamblea (CU-A-12, CU-R-21).
  *
  * El propietario se postula desde la app; la administración registra al revisor
  * fiscal (es un contador de afuera) y a quien se postule en la sala. **No se
@@ -1378,13 +1378,13 @@ export interface Asamblea {
   ordenDelDia: PuntoOrdenDelDia[]
   estado: EstadoAsamblea
   /**
-   * PN-24 — Lo que los propietarios preguntan **antes** de la asamblea
+   * RN-473 — Lo que los propietarios preguntan **antes** de la asamblea
    * (Mary, 2026-11-23). Se responde antes de la reunión y la respuesta la ven
    * todos, sin el nombre de quien preguntó.
    */
   preguntas?: PreguntaAsamblea[]
   /**
-   * PN-27 — Los recordatorios que ya salieron: cuántos días antes (o `manual`,
+   * RN-476 — Los recordatorios que ya salieron: cuántos días antes (o `manual`,
    * si la administración lo mandó a mano), cuándo y a cuántas personas.
    */
   recordatorios?: Array<{ dias: number | 'manual'; enviadoEn: FechaHoraISO; personas: number }>
@@ -1786,7 +1786,7 @@ export interface Voto {
   coeficiente: number
   fecha: FechaHoraISO
   /**
-   * PN-30 — Lo votó en el salón quien no tiene celular, y lo registró la administración
+   * RN-479 — Lo votó en el salón quien no tiene celular, y lo registró la administración
    * (Mary, 2026-11-27). El voto sigue siendo de quien asistió por la unidad (`emitidoPor`).
    */
   enSala?: { registradoPor: string }
@@ -1831,16 +1831,16 @@ export interface Documento {
    * emitirlo. Reimprimirlo da el mismo papel aunque la cartera siga su curso.
    */
   estadoCuenta?: EstadoCuentaCongelado
-  /** Solo en el certificado de pagos (CU-R-46, PN-14): lo que certifica, congelado al emitirlo. */
+  /** Solo en el certificado de pagos (CU-R-46, RN-463): lo que certifica, congelado al emitirlo. */
   certificadoPagos?: CertificadoPagosCongelado
   /** Quien lo emitio: el residente desde su app (CU-R-12) o la administracion (CU-A-13). */
   emitidoPor?: string
   /**
-   * PN-29 — `por_aprobar`: lo preparó el Auxiliar Administrativo y **no sale hasta que lo aprueba el
+   * RN-478 — `por_aprobar`: lo preparó el Auxiliar Administrativo y **no sale hasta que lo aprueba el
    * administrador** (tabla de Mary, 2026-11-26). Mientras tanto no tiene número ni lo ve el propietario.
    */
   estado: 'vigente' | 'anulado' | 'por_aprobar'
-  /** PN-29 — Quién lo preparó y quién lo aprobó. */
+  /** RN-478 — Quién lo preparó y quién lo aprobó. */
   preparacion?: { por: string; en: FechaHoraISO; aprobadoPor?: string; aprobadoEn?: FechaHoraISO }
   /** Un documento no se borra: se anula, con motivo (ADR-0006 §5, O3). */
   anuladoEn?: FechaHoraISO
@@ -1901,7 +1901,7 @@ export interface PerfilDemo {
   descripcion: string
   rol: RolUsuario
   /**
-   * PN-29 — En la consola, el cargo de quien entra (tabla de Mary). Sin dato, es el Administrador
+   * RN-478 — En la consola, el cargo de quien entra (tabla de Mary). Sin dato, es el Administrador
    * Copropiedad. Decide qué menús ve y qué puede cambiar.
    */
   cargo?: CargoConsola
@@ -1919,7 +1919,7 @@ export interface PerfilDemo {
 /** RN-309 — El plazo de los poderes: el día anterior, hasta verificar el quórum o N días antes. */
 export type PlazoPoderes = { tipo: 'hasta_quorum' } | { tipo: 'dia_anterior' } | { tipo: 'dias_antes'; dias: number }
 
-/** PN-29 — Los usuarios que entran a la consola (la de la administración). */
+/** RN-478 — Los usuarios que entran a la consola (la de la administración). */
 export type CargoConsola =
   | 'administrador'
   | 'delegado'
@@ -1936,7 +1936,7 @@ export interface Sesion {
   perfilId: string
   personaId: string
   rol: RolUsuario
-  /** PN-29 — Copiado del perfil: el cargo en la consola. */
+  /** RN-478 — Copiado del perfil: el cargo en la consola. */
   cargo?: CargoConsola
   copropiedadId: string
   unidadActivaId?: string
@@ -2000,9 +2000,9 @@ export interface IngresoVisitante {
   id: string
   copropiedadId: string
   turnoId: string
-  /** El visitante autorizado. No lo tiene el trabajador de una obra (PN-35): ese trae `permisoObraId`. */
+  /** El visitante autorizado. No lo tiene el trabajador de una obra (RN-484): ese trae `permisoObraId`. */
   visitanteId?: string
-  /** PN-35 — El permiso de obra del trabajador que entró (Mary, 2026-12-01). */
+  /** RN-484 — El permiso de obra del trabajador que entró (Mary, 2026-12-01). */
   permisoObraId?: string
   unidadId: string
   nombre: string
@@ -2019,13 +2019,13 @@ export interface IngresoVisitante {
 export interface NovedadPorteria {
   id: string
   copropiedadId: string
-  /** El turno de portería. Las del personal (PN-32) no tienen: entran a la minuta por la hora. */
+  /** El turno de portería. Las del personal (RN-481) no tienen: entran a la minuta por la hora. */
   turnoId?: string
   texto: string
   registradaEn: FechaHoraISO
   registradaPor: string
   /**
-   * PN-32 — Si la registró el personal (Mary, 2026-11-27): Aseo, Mantenimiento o el Piscinero, en la
+   * RN-481 — Si la registró el personal (Mary, 2026-11-27): Aseo, Mantenimiento o el Piscinero, en la
    * **misma minuta del edificio**, desde la consola o el celular.
    */
   area?: AreaNovedad
@@ -2036,7 +2036,7 @@ export interface NovedadPorteria {
   pqrsId?: string
 }
 
-/** PN-32 — Las áreas del personal que registra novedades. */
+/** RN-481 — Las áreas del personal que registra novedades. */
 export type AreaNovedad = 'aseo' | 'mantenimiento' | 'piscina'
 
 /** RN-232 — Los grupos del directorio. Los proveedores no los ven todos (RN-233). */
@@ -2104,9 +2104,9 @@ export interface BaseDatos {
   objetosEncontrados: ObjetoEncontrado[]
   /** CU-A-39 — Acuerdos de pago. */
   acuerdosPago: AcuerdoPago[]
-  /** PN-23 — Postulaciones a los cargos que elige la asamblea. */
+  /** RN-472 — Postulaciones a los cargos que elige la asamblea. */
   postulaciones: Postulacion[]
-  /** PN-28 — Quién ocupa los cargos que elige la asamblea, y quién los ocupó. */
+  /** RN-477 — Quién ocupa los cargos que elige la asamblea, y quién los ocupó. */
   cargosElegidos: CargoElegido[]
   accesosSoportes: AccesoSoporte[]
   asambleas: Asamblea[]
@@ -2129,7 +2129,7 @@ export interface BaseDatos {
     estadoCuenta?: number
     /** Consecutivo de la citacion a asamblea (RN-36, RN-219). Ausente en bases viejas: empieza en 1. */
     citacion?: number
-    /** Consecutivo del certificado de pagos (RN-36, PN-14). Ausente en bases viejas: empieza en 1. */
+    /** Consecutivo del certificado de pagos (RN-36, RN-463). Ausente en bases viejas: empieza en 1. */
     certificadoPagos?: number
   }
 }
@@ -2139,11 +2139,11 @@ export interface BaseDatos {
 //
 // «La idea es salir siendo competitivos.» Lo que traen las apps de propiedad
 // horizontal del mercado, con el trato de IDIKY: cuidar al propietario. Las
-// reglas van como PN-01…PN-09 (pendientes de número) hasta que el integrador
+// reglas son RN-450…RN-458 (antes PN-01…PN-09, renumeradas el 2026-12-01, T-55); antes el integrador
 // le asigne a Mary un rango nuevo de RN.
 // ---------------------------------------------------------------------------
 
-/** PN-01 — Descuento por pronto pago (lo aprueba la asamblea). */
+/** RN-450 — Descuento por pronto pago (lo aprueba la asamblea). */
 export interface ProntoPago {
   activo: boolean
   /** Porcentaje sobre el valor de la cuota ordinaria. */
@@ -2156,7 +2156,7 @@ export interface ProntoPago {
 
 export type MedioProgramado = 'pse' | 'tarjeta'
 
-/** PN-02 — El propietario deja programado el pago de la ordinaria de cada mes. */
+/** RN-451 — El propietario deja programado el pago de la ordinaria de cada mes. */
 export interface PagoProgramado {
   id: string
   unidadId: string
@@ -2177,7 +2177,7 @@ export interface RubroInforme {
 }
 
 /**
- * PN-03 — Las cuentas claras del mes: cuánto entró, en qué se gastó y cuánto
+ * RN-452 — Las cuentas claras del mes: cuánto entró, en qué se gastó y cuánto
  * hay en el fondo. Una por periodo; si se corrige, la nueva **reemplaza** a la
  * anterior y la anterior queda guardada (nada se borra).
  */
@@ -2196,7 +2196,7 @@ export interface InformeMensual {
 
 export type CategoriaDocumentoEdificio = 'reglamento' | 'manual' | 'acta' | 'poliza' | 'presupuesto' | 'otro'
 
-/** PN-04 — Un documento del edificio. Se retira (con motivo), no se borra. */
+/** RN-453 — Un documento del edificio. Se retira (con motivo), no se borra. */
 export interface DocumentoEdificio {
   id: string
   copropiedadId: string
@@ -2206,7 +2206,7 @@ export interface DocumentoEdificio {
   fecha: FechaISO
   /** El archivo, como data URL en el demo (ADR-0009). */
   archivo?: { nombre: string; tipo: string; datos: string }
-  /** PN-24 — Si se publicó para una asamblea: el propietario lo lee antes de ir. */
+  /** RN-473 — Si se publicó para una asamblea: el propietario lo lee antes de ir. */
   asambleaId?: string
   publicadoPor: string
   publicadoEn: FechaHoraISO
@@ -2219,7 +2219,7 @@ export interface OpcionEncuesta {
 }
 
 /**
- * PN-05 — Una encuesta rápida. **No es una votación de asamblea**: no obliga.
+ * RN-454 — Una encuesta rápida. **No es una votación de asamblea**: no obliga.
  * Una respuesta por unidad, sin nombre a la vista de los demás.
  */
 export interface Encuesta {
@@ -2237,7 +2237,7 @@ export interface Encuesta {
 
 export type TipoEventoEdificio = 'mantenimiento' | 'corte' | 'reunion' | 'fumigacion' | 'otro'
 
-/** PN-07 — Algo que pasa en el edificio y conviene saber de antemano. Se cancela, no se borra. */
+/** RN-456 — Algo que pasa en el edificio y conviene saber de antemano. Se cancela, no se borra. */
 export interface EventoEdificio {
   id: string
   copropiedadId: string
@@ -2254,7 +2254,7 @@ export interface EventoEdificio {
 
 export type TipoAviso = 'vendo' | 'regalo' | 'busco' | 'servicio'
 
-/** PN-08 — Un aviso de clasificados entre vecinos. Vence a los 30 días. */
+/** RN-457 — Un aviso de clasificados entre vecinos. Vence a los 30 días. */
 export interface AvisoClasificado {
   id: string
   copropiedadId: string
@@ -2274,7 +2274,7 @@ export interface AvisoClasificado {
 
 export type TipoAyuda = 'salud' | 'seguridad' | 'otro'
 
-/** PN-09 — Un pedido de ayuda a portería desde la app. */
+/** RN-458 — Un pedido de ayuda a portería desde la app. */
 export interface AlertaAyuda {
   id: string
   copropiedadId: string
@@ -2294,7 +2294,7 @@ export interface AlertaAyuda {
 
 export type EstadoPermiso = 'solicitado' | 'aprobado' | 'rechazado' | 'cancelado'
 
-/** PN-10 — Cómo se trastea en este edificio (lo fija el reglamento o el manual). */
+/** RN-459 — Cómo se trastea en este edificio (lo fija el reglamento o el manual). */
 export interface ReglasTrasteo {
   horaDesde: string
   horaHasta: string
@@ -2305,7 +2305,7 @@ export interface ReglasTrasteo {
   /** Depósito que pide el edificio para responder por daños, si lo pide. */
   deposito?: number
   /**
-   * PN-10 — Los ascensores que se pueden usar para trasteos. Cada uno lleva su
+   * RN-459 — Los ascensores que se pueden usar para trasteos. Cada uno lleva su
    * propia agenda: dos trasteos a la misma hora solo si van por ascensores
    * distintos. Se deshabilitan, no se borran. Sin ninguno, una sola agenda.
    */
@@ -2326,7 +2326,7 @@ export interface DecisionPermiso {
   motivo?: string
 }
 
-/** PN-10 — Un permiso de trasteo: llega o se va un trasteo, en un horario, con el ascensor. */
+/** RN-459 — Un permiso de trasteo: llega o se va un trasteo, en un horario, con el ascensor. */
 export interface Trasteo {
   id: string
   copropiedadId: string
@@ -2336,7 +2336,7 @@ export interface Trasteo {
   fecha: FechaISO
   horaInicio: string
   horaFin: string
-  /** PN-10 — Por qué ascensor va, si el edificio tiene ascensores habilitados. */
+  /** RN-459 — Por qué ascensor va, si el edificio tiene ascensores habilitados. */
   ascensorId?: string
   empresa?: string
   placa?: string
@@ -2347,12 +2347,12 @@ export interface Trasteo {
   cancelacion?: { por: string; en: FechaHoraISO }
   /** Portería lo marca el día del trasteo. */
   realizado?: { por: string; en: FechaHoraISO }
-  /** PN-13 — El depósito, si el edificio lo pide: cuánto, cuándo se recibió y cómo terminó. */
+  /** RN-462 — El depósito, si el edificio lo pide: cuánto, cuándo se recibió y cómo terminó. */
   deposito?: DepositoTrasteo
 }
 
 /**
- * PN-13 — El depósito de un trasteo. Es **plata del residente** que el edificio
+ * RN-462 — El depósito de un trasteo. Es **plata del residente** que el edificio
  * guarda mientras tanto: se recibe antes y se devuelve después, completo o con
  * lo que se retuvo por daños, siempre con el motivo.
  */
@@ -2374,7 +2374,7 @@ export interface TrabajadorObra {
   documento: string
 }
 
-/** PN-11 — Un permiso de obra en el apartamento, con los trabajadores que entran. */
+/** RN-460 — Un permiso de obra en el apartamento, con los trabajadores que entran. */
 export interface PermisoObra {
   id: string
   copropiedadId: string
@@ -2392,7 +2392,7 @@ export interface PermisoObra {
 }
 
 /**
- * PN-14 — Lo que dice el certificado de pagos de un año, **congelado al emitirlo**:
+ * RN-463 — Lo que dice el certificado de pagos de un año, **congelado al emitirlo**:
  * reimprimirlo da el mismo papel aunque después se anule un recibo.
  */
 export interface CertificadoPagosCongelado {
@@ -2404,7 +2404,7 @@ export interface CertificadoPagosCongelado {
 }
 
 // ---------------------------------------------------------------------------
-// Por dónde me avisan — Mary, 2026-11-20 · CU-R-48 · PN-16
+// Por dónde me avisan — Mary, 2026-11-20 · CU-R-48 · RN-465
 // ---------------------------------------------------------------------------
 
 /** Por dónde le llegan los avisos a la persona. En la app le llegan siempre. */
@@ -2421,7 +2421,7 @@ export interface PreferenciasAvisos {
 }
 
 // ---------------------------------------------------------------------------
-// Objetos perdidos — Mary, 2026-11-20 · CU-R-49 · PN-17
+// Objetos perdidos — Mary, 2026-11-20 · CU-R-49 · RN-466
 // ---------------------------------------------------------------------------
 
 /** Quien dice que el objeto es suyo, con las señas para comprobarlo. */
@@ -2433,7 +2433,7 @@ export interface ReclamoObjeto {
 }
 
 /**
- * PN-17 — Un objeto que alguien encontró en el edificio y quedó en portería.
+ * RN-466 — Un objeto que alguien encontró en el edificio y quedó en portería.
  * Se entrega a su dueño o, pasado el plazo, se da de baja con motivo. No se borra.
  */
 export interface ObjetoEncontrado {
@@ -2447,7 +2447,7 @@ export interface ObjetoEncontrado {
   registradoPor: string
   reclamos: ReclamoObjeto[]
   /**
-   * A quién se entregó. `personaId` si es alguien del edificio; si no (PN-38: lo reclama en persona alguien
+   * A quién se entregó. `personaId` si es alguien del edificio; si no (RN-487: lo reclama en persona alguien
    * de afuera), `nombre` y `documento`.
    */
   entrega?: { personaId?: string; nombre?: string; documento?: string; por: string; en: FechaHoraISO }
@@ -2455,13 +2455,13 @@ export interface ObjetoEncontrado {
 }
 
 // ---------------------------------------------------------------------------
-// Acuerdos de pago — Mary, 2026-11-20 · CU-A-39 · PN-19
+// Acuerdos de pago — Mary, 2026-11-20 · CU-A-39 · RN-468
 // ---------------------------------------------------------------------------
 
 export type EstadoAcuerdo = 'propuesto' | 'aprobado' | 'rechazado' | 'cancelado'
 
 /**
- * PN-19 — Un acuerdo de pago: quien está atrasado propone ponerse al día en
+ * RN-468 — Un acuerdo de pago: quien está atrasado propone ponerse al día en
  * cuotas y la administración lo aprueba. **No cambia la deuda ni borra cuotas**:
  * es un calendario pactado; lo que se paga entra a la cartera como siempre
  * (RN-06) y se mide contra ese calendario.

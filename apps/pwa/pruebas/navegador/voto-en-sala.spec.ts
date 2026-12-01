@@ -1,11 +1,11 @@
 /**
- * PN-30 — Votar en la asamblea: vota la unidad que está presente (la que quedó en la asistencia),
+ * RN-479 — Votar en la asamblea: vota la unidad que está presente (la que quedó en la asistencia),
  * desde su celular o, si no tiene, con la administración en la sala (Mary, 2026-11-27).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('vota la unidad que llegó; quien no tiene celular vota en la sala (PN-30)', async ({ page }) => {
+test('vota la unidad que llegó; quien no tiene celular vota en la sala (RN-479)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
@@ -33,13 +33,13 @@ test('vota la unidad que llegó; quien no tiene celular vota en la sala (PN-30)'
   expect(r.porLaPropietaria).toMatch(/administración/)
 })
 
-test('la propietaria que no ha llegado ve que primero registra su llegada (PN-30)', async ({ page }) => {
+test('la propietaria que no ha llegado ve que primero registra su llegada (RN-479)', async ({ page }) => {
   await entrarComo(page, /Maria Camila Restrepo/)
   await page.goto('/#/app/asambleas/asa-extra-cubierta')
   await expect(page.getByText(/Para votar, primero registra tu llegada a la asamblea/).first()).toBeVisible()
 })
 
-test('la administradora registra en la sala el voto de quien no tiene celular (PN-30)', async ({ page }) => {
+test('la administradora registra en la sala el voto de quien no tiene celular (RN-479)', async ({ page }) => {
   await entrarComo(page, /Olga Lucia Henao/)
   await page.goto('/#/admin/asambleas')
   await page.locator('tr', { hasText: 'obras de la cubierta' }).getByRole('button', { name: 'Abrir' }).click()

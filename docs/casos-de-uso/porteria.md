@@ -31,8 +31,8 @@ administrador.
 > **2026-12-01 (Mary):** el turno se ordena según lo que más hace el portero: arriba, «Llegó un visitante» y
 > «Llegó un paquete» (con cuántos autorizados y cuántos sin entregar) y la placa; luego quién está adentro, lo
 > de hoy y lo pendiente; la minuta y el cierre, al final. Al entregar un paquete se **escoge quién de la unidad
-> se lo lleva**, u «Otra persona» con nombre y documento (PN-36). Los **trabajadores de una obra** se marcan al
-> entrar y al salir (PN-35). En el celular, las tablas de la portería se vuelven tarjetas.
+> se lo lleva**, u «Otra persona» con nombre y documento (RN-485). Los **trabajadores de una obra** se marcan al
+> entrar y al salir (RN-484). En el celular, las tablas de la portería se vuelven tarjetas.
 
 - **Actor principal:** Portería (el administrador, de respaldo — CU-A-09)
 - **Precondiciones:** Sesión de portería.
@@ -61,7 +61,7 @@ consola, de respaldo (CU-A-09). Lo recibido y lo entregado queda en **la minuta 
 - **Precondiciones:** El residente generó el código (CU-R-10).
 - **Disparador:** El visitante llega a la entrada.
 
-> **2026-11-27 (Mary, alineado con BLOKY, PN-33):** la portería lee el **pase** de la ALICE del visitante
+> **2026-11-27 (Mary, alineado con BLOKY, RN-482):** la portería lee el **pase** de la ALICE del visitante
 > (vence a los dos minutos: si venció, le pide abrirlo de nuevo) o, de respaldo, **busca su documento**.
 > Si llega fuera de su franja de horas, ve «Fuera de horario» y no registra la entrada.
 
@@ -70,7 +70,7 @@ consola, de respaldo (CU-A-09). Lo recibido y lo entregado queda en **la minuta 
 > registra los pedidos de ayuda y cómo se atendieron, los trasteos hechos con su depósito, y los
 > objetos recibidos, entregados o dados de baja.
 >
-> **2026-11-20 (PN-12):** «Escanear el QR» abre la cámara y lee el código del visitante (lector del propio navegador, en Chrome y Android). Donde no hay lector, se escribe como siempre. En la misma pantalla de turno, **Hoy en el edificio** muestra los trasteos aprobados de hoy (se marcan «Se hizo») y las obras que trabajan, con los trabajadores autorizados (PN-10, PN-11).
+> **2026-11-20 (RN-461):** «Escanear el QR» abre la cámara y lee el código del visitante (lector del propio navegador, en Chrome y Android). Donde no hay lector, se escribe como siempre. En la misma pantalla de turno, **Hoy en el edificio** muestra los trasteos aprobados de hoy (se marcan «Se hizo») y las obras que trabajan, con los trabajadores autorizados (RN-459, RN-460).
 - **Resultado esperado:** La portería sabe si el código sirve **ahora**, y a qué unidad va.
 
 **Flujo principal**
@@ -119,7 +119,7 @@ Archivos: `src/features/porteria/GestionTurno.tsx`, `src/componentes/MinutaTurno
 
 ## CU-P-03 — Reconocer a quien vive aquí
 
-> **2026-12-01 (Mary, PN-39):** cada tarjeta dice quién es la persona y su marca de residencia («Familiar o
+> **2026-12-01 (Mary, RN-488):** cada tarjeta dice quién es la persona y su marca de residencia («Familiar o
 > acompañante · Residente»), y los vehículos y las mascotas de su unidad; se busca también por placa.
 
 - **Actor principal:** Portería.

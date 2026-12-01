@@ -1,10 +1,10 @@
 /**
- * PN-37 — La pantalla para proyectar la asamblea en el salón (CU-A-18; Mary, 2026-12-01).
+ * RN-486 — La pantalla para proyectar la asamblea en el salón (CU-A-18; Mary, 2026-12-01).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-18
  *
  * Lo que se ve en el video beam mientras la administración lleva la asamblea desde la consola, en otra
  * ventana: **el quórum en vivo**, **el punto que se está votando** y, al cerrar cada votación, **el
- * resultado**. Se actualiza sola: cada llegada o voto que registra la consola aparece aquí (PN-37).
+ * resultado**. Se actualiza sola: cada llegada o voto que registra la consola aparece aquí (RN-486).
  *
  * - Mientras se vota, solo cuántos han votado; **nunca cómo va cada opción** (CU-A-18, paso 4).
  * - Nada personal: ni deudas, ni quién votó qué. Lo que se proyecta lo ve todo el salón.

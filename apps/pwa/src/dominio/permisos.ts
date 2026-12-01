@@ -1,5 +1,5 @@
 /**
- * PN-29 — Qué ve y qué hace cada usuario de IDIKY, por módulo (Mary, 2026-11-26).
+ * RN-478 — Qué ve y qué hace cada usuario de IDIKY, por módulo (Mary, 2026-11-26).
  *
  * Es la tabla **obligatoria** de `docs/recursos/roles-de-alice.md` §4 bis, tal cual:
  * si cambia allá, cambia aquí el mismo día, y **un cambio se le pregunta a Mary**.
@@ -100,18 +100,18 @@ const MATRIZ: Record<UsuarioIdiky, Record<ModuloIdiky, Nivel>> = Object.fromEntr
   }),
 ) as Record<UsuarioIdiky, Record<ModuloIdiky, Nivel>>
 
-/** PN-29 — La letra de la tabla para un usuario y un módulo. */
+/** RN-478 — La letra de la tabla para un usuario y un módulo. */
 export function nivelEn(usuario: UsuarioIdiky, modulo: ModuloIdiky): Nivel {
   return MATRIZ[usuario][modulo]
 }
 
-/** PN-29 — Si el módulo se le muestra. Lo que no le aplica, no se ve. */
+/** RN-478 — Si el módulo se le muestra. Lo que no le aplica, no se ve. */
 export function veModulo(usuario: UsuarioIdiky, modulo: ModuloIdiky): boolean {
   return nivelEn(usuario, modulo) !== '-'
 }
 
 /**
- * PN-29 — Si puede hacer algo en el módulo (crear, pedir, cambiar, atender).
+ * RN-478 — Si puede hacer algo en el módulo (crear, pedir, cambiar, atender).
  * `V`, `s` y el soporte son de solo lectura: el soporte escribe solo con motivo (ADR-0034).
  */
 export function cambiaEnModulo(usuario: UsuarioIdiky, modulo: ModuloIdiky): boolean {
@@ -122,7 +122,7 @@ export function cambiaEnModulo(usuario: UsuarioIdiky, modulo: ModuloIdiky): bool
   return ['G', 'S', 'Prep', 'Mod', 'Atn', 'Ley', 'Pod'].includes(nivel)
 }
 
-/** PN-29 — Cada sección de la consola y el módulo de la tabla que la gobierna. */
+/** RN-478 — Cada sección de la consola y el módulo de la tabla que la gobierna. */
 const MODULO_DE_RUTA_CONSOLA: Array<[prefijo: string, modulo: ModuloIdiky]> = [
   ['/admin/cartera/paz-y-salvo', 'paz_y_salvo'],
   ['/admin/cartera/certificados', 'paz_y_salvo'],
@@ -143,17 +143,17 @@ const MODULO_DE_RUTA_CONSOLA: Array<[prefijo: string, modulo: ModuloIdiky]> = [
   ['/admin/porteria', 'minuta'],
 ]
 
-/** PN-29 — El módulo de una ruta de la consola; el tablero no tiene (lo ven todos). */
+/** RN-478 — El módulo de una ruta de la consola; el tablero no tiene (lo ven todos). */
 export function moduloDeRutaConsola(ruta: string): ModuloIdiky | null {
   return MODULO_DE_RUTA_CONSOLA.find(([prefijo]) => ruta === prefijo || ruta.startsWith(`${prefijo}/`))?.[1] ?? null
 }
 
-/** PN-29 — El Administrador Copropiedad y el Delegado tienen todo; el tablero completo es de ellos. */
+/** RN-478 — El Administrador Copropiedad y el Delegado tienen todo; el tablero completo es de ellos. */
 export function esAdministracionPlena(usuario: UsuarioIdiky): boolean {
   return usuario === 'administrador' || usuario === 'delegado'
 }
 
-/** PN-29 — Los nombres con que se muestran, los de la tabla de Mary. */
+/** RN-478 — Los nombres con que se muestran, los de la tabla de Mary. */
 export const NOMBRE_USUARIO: Record<UsuarioIdiky, string> = {
   administrador_idiky: 'Administrador Idiky',
   administrador: 'Administrador Copropiedad',
@@ -175,7 +175,7 @@ export const NOMBRE_USUARIO: Record<UsuarioIdiky, string> = {
   familiar: 'Familiar o acompañante',
 }
 
-/** PN-29 — Cada pantalla de ALICE y el módulo de la tabla que la gobierna. */
+/** RN-478 — Cada pantalla de ALICE y el módulo de la tabla que la gobierna. */
 const MODULO_DE_RUTA_APP: Array<[prefijo: string, modulo: ModuloIdiky]> = [
   ['/app/cuenta', 'cartera'],
   ['/app/procesos', 'cartera'],
@@ -198,18 +198,18 @@ const MODULO_DE_RUTA_APP: Array<[prefijo: string, modulo: ModuloIdiky]> = [
   ['/app/edificio/objetos', 'correspondencia'],
 ]
 
-/** PN-29 — El módulo de una pantalla de ALICE; el inicio, la unidad, el perfil y el directorio no tienen. */
+/** RN-478 — El módulo de una pantalla de ALICE; el inicio, la unidad, el perfil y el directorio no tienen. */
 export function moduloDeRutaApp(ruta: string): ModuloIdiky | null {
   return MODULO_DE_RUTA_APP.find(([prefijo]) => ruta === prefijo || ruta.startsWith(`${prefijo}/`))?.[1] ?? null
 }
 
-/** PN-29 — Si la pestaña «Solicitudes» de ALICE se muestra: si se ve alguna de sus tres partes. */
+/** RN-478 — Si la pestaña «Solicitudes» de ALICE se muestra: si se ve alguna de sus tres partes. */
 export function veSolicitudes(usuario: UsuarioIdiky): boolean {
   return veModulo(usuario, 'reservas') || veModulo(usuario, 'pqrs') || veModulo(usuario, 'paz_y_salvo')
 }
 
 /**
- * PN-29 — Las zonas cuyas reservas ve el usuario: el **piscinero, solo la piscina** (Mary,
+ * RN-478 — Las zonas cuyas reservas ve el usuario: el **piscinero, solo la piscina** (Mary,
  * 2026-11-26); los demás, todas las que su nivel le deja ver.
  */
 export function zonasQueVe<T extends { piscina?: boolean }>(usuario: UsuarioIdiky, zonas: T[]): T[] {

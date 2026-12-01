@@ -70,7 +70,7 @@ export function ReservasPage() {
   const [acepta, setAcepta] = useState(false)
   /** RN-126 — Los invitados, un nombre por renglón. */
   const [invitadosTexto, setInvitadosTexto] = useState('')
-  // PN-21 — Parqueadero de visitantes: la placa y a quién se espera.
+  // RN-470 — Parqueadero de visitantes: la placa y a quién se espera.
   const [placaVisitante, setPlacaVisitante] = useState('')
   const [visitanteEsperado, setVisitanteEsperado] = useState('')
   /** RN-126 — La reserva cuya lista de invitados se está editando. */
@@ -414,7 +414,7 @@ export function ReservasPage() {
             </span>
           </div>
 
-          {/* PN-21 — En el parqueadero de visitantes, la placa que portería espera. */}
+          {/* RN-470 — En el parqueadero de visitantes, la placa que portería espera. */}
           {zonaElegida.parqueaderoVisitantes && (
             <div className="fila-campos">
               <div className="campo">

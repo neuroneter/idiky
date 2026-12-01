@@ -35,7 +35,7 @@ export function CorrespondenciaPage() {
   const [creando, setCreando] = useState(false)
   const [entregando, setEntregando] = useState<string | null>(null)
   const [recibidoPor, setRecibidoPor] = useState('')
-  // PN-36 — Quién de la unidad se lo lleva; vacío es «otra persona» (nombre y documento).
+  // RN-485 — Quién de la unidad se lo lleva; vacío es «otra persona» (nombre y documento).
   const [quienRecibe, setQuienRecibe] = useState('')
   const [formulario, setFormulario] = useState({
     unidadId: '',
@@ -72,7 +72,7 @@ export function CorrespondenciaPage() {
     }
   }
 
-  // PN-36 — Las personas de la unidad del envío: se escoge a quien se lo lleva.
+  // RN-485 — Las personas de la unidad del envío: se escoge a quien se lo lleva.
   const envio = entregando ? registros.find((r) => r.id === entregando) : undefined
   const deLaUnidad = envio
     ? sel
@@ -260,7 +260,7 @@ export function CorrespondenciaPage() {
           descripcion="Queda constancia de quién lo recibió y cuándo."
           onCerrar={cerrarEntrega}
         >
-          {/* PN-36 — Se escoge a la persona de la unidad; si lo recoge otra, nombre y documento. */}
+          {/* RN-485 — Se escoge a la persona de la unidad; si lo recoge otra, nombre y documento. */}
           <span className="subtitulo">¿Quién se lo lleva?</span>
           <div className="lista lista--compacta" role="radiogroup" aria-label="Quién se lo lleva" style={{ margin: 'var(--e2) 0' }}>
             {deLaUnidad.map(({ residencia, persona }) => (

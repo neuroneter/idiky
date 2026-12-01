@@ -1,11 +1,11 @@
 /**
- * PN-24 — Antes de la asamblea: documentos para leer y preguntas de los
+ * RN-473 — Antes de la asamblea: documentos para leer y preguntas de los
  * propietarios (CU-A-12, CU-R-20; Mary, 2026-11-23).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('las preguntas se reciben mientras la asamblea está convocada y solo del propietario (PN-24)', async ({ page }) => {
+test('las preguntas se reciben mientras la asamblea está convocada y solo del propietario (RN-473)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')
@@ -23,7 +23,7 @@ test('las preguntas se reciben mientras la asamblea está convocada y solo del p
   expect(r.corta).not.toBeNull()
 })
 
-test('la propietaria pregunta, la administradora publica un documento y responde (PN-24)', async ({ page }) => {
+test('la propietaria pregunta, la administradora publica un documento y responde (RN-473)', async ({ page }) => {
   await entrarComo(page, /Maria Camila Restrepo/)
   await page.goto('/#/app/asambleas/asa-ordinaria-anual')
   const antes = page.locator('.tarjeta', { has: page.locator('.titulo-seccion', { hasText: 'Antes de la asamblea' }) })

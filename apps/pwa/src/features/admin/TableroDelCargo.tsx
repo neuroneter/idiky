@@ -1,5 +1,5 @@
 /**
- * PN-29 — El inicio de la consola para quien no es el Administrador ni el Delegado (tabla de Mary,
+ * RN-478 — El inicio de la consola para quien no es el Administrador ni el Delegado (tabla de Mary,
  * 2026-11-26): qué secciones le tocan y si en cada una puede cambiar o solo ver.
  * Doc: docs/recursos/roles-de-alice.md §4 bis
  */
@@ -37,7 +37,7 @@ export function TableroDelCargo() {
 
   return (
     <div className="pila">
-      {/* PN-32 — Aseo, Mantenimiento y el Piscinero: lo primero, registrar la novedad (desde el celular). */}
+      {/* RN-481 — Aseo, Mantenimiento y el Piscinero: lo primero, registrar la novedad (desde el celular). */}
       <RegistrarNovedadDelPersonal />
       <NovedadesDelPersonal soloMias />
       <div className="tarjeta">

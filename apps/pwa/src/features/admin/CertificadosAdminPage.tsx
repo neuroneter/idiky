@@ -1,6 +1,6 @@
 /**
  * CU-R-46 (por la administración) — El certificado de pagos del año para quien
- * lo pide en persona o no usa la app (PN-14). El mismo documento que genera el
+ * lo pide en persona o no usa la app (RN-463). El mismo documento que genera el
  * propietario: numerado, con código y congelado al emitirlo.
  */
 
@@ -24,7 +24,7 @@ export function CertificadosAdminPage() {
   const [anio, setAnio] = useState<number | null>(null)
   const [viendo, setViendo] = useState<string | null>(null)
   if (!sesion) return null
-  // PN-29 — El Auxiliar Administrativo prepara; el administrador o el delegado aprueba.
+  // RN-478 — El Auxiliar Administrativo prepara; el administrador o el delegado aprueba.
   const usuario = sel.usuarioDeSesion(bd, sesion)
   const prepara = nivelEn(usuario, 'paz_y_salvo') === 'Prep'
   const aprueba = esAdministracionPlena(usuario)
@@ -78,7 +78,7 @@ export function CertificadosAdminPage() {
         </button>
       </div>
 
-      {/* PN-29 — Lo que preparó el auxiliar: lo aprueba el administrador o el delegado. */}
+      {/* RN-478 — Lo que preparó el auxiliar: lo aprueba el administrador o el delegado. */}
       {porAprobar.length > 0 && (
         <div className="tarjeta tarjeta--alerta">
           <strong>Por aprobar</strong>

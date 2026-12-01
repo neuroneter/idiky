@@ -1,5 +1,5 @@
 /**
- * CU-A-39 — Acuerdos de pago, del lado de la administración (PN-19).
+ * CU-A-39 — Acuerdos de pago, del lado de la administración (RN-468).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-39
  *
  * Mary, 2026-11-20: «hay que crear en la parametrización si en el edificio es

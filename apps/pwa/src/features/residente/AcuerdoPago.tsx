@@ -1,5 +1,5 @@
 /**
- * CU-A-39 (lado del propietario) — Proponer un acuerdo de pago y seguirlo (PN-19).
+ * CU-A-39 (lado del propietario) — Proponer un acuerdo de pago y seguirlo (RN-468).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-39
  *
  * Solo aparece si el edificio permite acuerdos y hay algo vencido. Se ofrece en
@@ -35,7 +35,7 @@ export function AcuerdoPago() {
   const [nota, setNota] = useState('')
   if (!sesion?.unidadActivaId) return null
   const unidadId = sesion.unidadActivaId
-  // PN-20 — Solo para el propietario o el arrendatario.
+  // RN-469 — Solo para el propietario o el arrendatario.
   if (!decideEnLaUnidad(sel.rolEnUnidad(bd, sesion.personaId, unidadId))) return null
   const config = sel.copropiedad(bd, sesion.copropiedadId)?.acuerdosPago
   const enCurso = (bd.acuerdosPago ?? []).find((a) => a.unidadId === unidadId && acuerdoEnCurso(a))

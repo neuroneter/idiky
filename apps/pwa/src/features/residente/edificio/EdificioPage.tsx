@@ -57,7 +57,7 @@ export function EdificioPage() {
           </Link>
         ))}
       </div>
-      {/* PN-28 — Quién está en el consejo, el comité y la revisoría fiscal. */}
+      {/* RN-477 — Quién está en el consejo, el comité y la revisoría fiscal. */}
       <CargosVigentes modo="residente" />
     </div>
   )

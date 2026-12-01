@@ -1,5 +1,5 @@
 /**
- * CU-R-37 — Ver las cuentas claras del edificio (PN-03).
+ * CU-R-37 — Ver las cuentas claras del edificio (RN-452).
  * Doc: docs/casos-de-uso/residente.md#cu-r-37
  *
  * En lenguaje de propietario: cuánto entró, en qué se gastó y cuánto hay en el

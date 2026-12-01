@@ -342,7 +342,7 @@
   }
 }
 
-/* PN-39 — En el celular, el menú de la portería muestra las cinco secciones a la vez, con el ícono
+/* RN-488 — En el celular, el menú de la portería muestra las cinco secciones a la vez, con el ícono
    encima de un nombre corto: nada queda escondido a la derecha (Mary, 2026-12-01). */
 .lateral__texto-corto {
   display: none;
@@ -1129,7 +1129,7 @@
   padding: var(--e1) 0;
 }
 
-/* PN-36 — La persona escogida al entregar un paquete (Mary, 2026-12-01). */
+/* RN-485 — La persona escogida al entregar un paquete (Mary, 2026-12-01). */
 .tarjeta--seleccionada {
   border: 1px solid var(--color-acento);
   background: var(--color-acento-suave);
@@ -1138,7 +1138,7 @@
   color: var(--color-acento);
 }
 
-/* ------------------------------------------------ PN-37 · Proyectar la asamblea */
+/* ------------------------------------------------ RN-486 · Proyectar la asamblea */
 /* Se ve en el video beam del salón: fondo de la marca, letra grande, alto contraste, sin menú. */
 .proyeccion {
   min-height: 100vh;
@@ -1285,7 +1285,7 @@
   border-radius: 2px;
 }
 
-/* PN-39 — Los vehículos y las mascotas de la unidad, en la tarjeta del residente de la portería. */
+/* RN-488 — Los vehículos y las mascotas de la unidad, en la tarjeta del residente de la portería. */
 .rostro__extras {
   display: flex;
   flex-wrap: wrap;

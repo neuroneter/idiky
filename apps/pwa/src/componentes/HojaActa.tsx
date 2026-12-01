@@ -95,7 +95,7 @@ export function HojaActa({
   quorumMinimo: number
   /** Si esta acta aclara otra, la original — para citarla. */
   actaOriginal?: Acta
-  /** PN-28 — Los cargos y las postulaciones, para decir quién quedó elegido. */
+  /** RN-477 — Los cargos y las postulaciones, para decir quién quedó elegido. */
   cargos?: CargoElegido[]
   postulaciones?: Postulacion[]
 }) {
@@ -306,7 +306,7 @@ export function HojaActa({
                   ? 'Por ser una decisión de contenido económico, cada voto se ponderó por el coeficiente de la unidad (Ley 675 de 2001, artículo 37).'
                   : 'Conforme al reglamento, la decisión se contó por coeficiente.'}
             </p>
-            {/* PN-28 — En una elección, el acta dice quién quedó, no «se aprueba». */}
+            {/* RN-477 — En una elección, el acta dice quién quedó, no «se aprueba». */}
             {punto.eleccion ? (
               (() => {
                 const puestos = puestosDe(punto)

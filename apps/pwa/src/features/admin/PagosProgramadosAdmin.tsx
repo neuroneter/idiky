@@ -1,5 +1,5 @@
 /**
- * CU-R-36 · PN-02 — Los pagos programados, vistos por la administración.
+ * CU-R-36 · RN-451 — Los pagos programados, vistos por la administración.
  *
  * Para saber cuánto va a entrar solo cada mes y de qué unidades. Solo se ve:
  * el pago programado lo deja y lo cambia el propietario o el arrendatario.

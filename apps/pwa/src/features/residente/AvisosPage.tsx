@@ -1,5 +1,5 @@
 /**
- * CU-R-48 — Elegir por dónde y de qué me avisan (PN-16).
+ * CU-R-48 — Elegir por dónde y de qué me avisan (RN-465).
  * Doc: docs/casos-de-uso/residente.md#cu-r-48
  *
  * WhatsApp, mensaje de texto, correo o solo la app; y qué temas quiere. Lo que

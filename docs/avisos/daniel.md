@@ -60,7 +60,7 @@ pregúntale cuándo lo lleva a BOB y al middleware.
 
 Mary dejó la tabla **completa y obligatoria** en
 [`recursos/roles-de-alice.md`](../recursos/roles-de-alice.md) (con el Excel al lado) y ya está aplicada
-en la maqueta (`apps/pwa/src/dominio/permisos.ts`, PN-29). Hay que llevarla al **catálogo y la matriz
+en la maqueta (`apps/pwa/src/dominio/permisos.ts`, RN-478). Hay que llevarla al **catálogo y la matriz
 de BOB y del middleware** (cambia RN-333, RN-366, RN-367 y RN-398) y avisarle a Justo: ALICE se rige
 por ella. Cualquier cambio se le pregunta a Mary (`CLAUDE.md`, §3).
 
@@ -96,18 +96,18 @@ Cuando esté en BOB y el middleware, márcalo ✅ con la fecha.
    administración escoge hasta verificar el quórum (por defecto), hasta el día anterior o de 1 a 15 días
    antes; con la asamblea instalada no se da ni se revoca. La Ley 675 no fija plazo (lo dice el
    reglamento; confirmarlo con el abogado).
-2. **PN-30, votar en la asamblea:** vota la unidad que quedó en la asistencia (la del quórum), por sí o
+2. **RN-479, votar en la asamblea:** vota la unidad que quedó en la asistencia (la del quórum), por sí o
    por su apoderado; quien no tiene celular vota en la sala y la administración registra su voto.
-3. **PN-31, dar poder con un toque:** desde el inicio de ALICE, a quien se lo dio la vez pasada o a
+3. **RN-480, dar poder con un toque:** desde el inicio de ALICE, a quien se lo dio la vez pasada o a
    quien vive con él; la administración ve cuánto coeficiente viene asegurado con poderes.
-4. **PN-32, novedades del personal:** Aseo, Mantenimiento y el Piscinero registran sus novedades en la
+4. **RN-481, novedades del personal:** Aseo, Mantenimiento y el Piscinero registran sus novedades en la
    misma minuta del edificio, desde el celular; Mantenimiento solo ve las PQRS de daños y las atiende.
 
 El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
 
 ---
 
-### M5. La portería mejorada en la maqueta (PN-35, PN-36) — ⏳ abierto (2026-12-01)
+### M5. La portería mejorada en la maqueta (RN-484, RN-485) — ⏳ abierto (2026-12-01)
 
 **Qué hizo Mary en la maqueta** (`apps/pwa`, 2026-12-01; acordó con Jeimy que la portería le toca a ella).
 Para que ALICE (Justo) y BLOKY / el middleware (Daniel) lo tengan en cuenta:
@@ -115,18 +115,18 @@ Para que ALICE (Justo) y BLOKY / el middleware (Daniel) lo tengan en cuenta:
 1. **El turno, en el orden en que trabaja el portero** (`features/porteria/TurnoPage.tsx`): arriba «Llegó un
    visitante» y «Llegó un paquete», con lo pendiente adentro del botón, y «¿De quién es esta placa?»; luego quién
    está adentro, lo de hoy, lo sin entregar y las reservas; la minuta y el cierre, al final.
-2. **PN-35 — Los trabajadores de una obra entran y salen por la portería** (`HoyEnElEdificio.tsx`): «Entró» y
+2. **RN-484 — Los trabajadores de una obra entran y salen por la portería** (`HoyEnElEdificio.tsx`): «Entró» y
    «Salió» por cada trabajador del permiso de obra; quedan en «Adentro ahora» y en la minuta del turno (T-150 ya
    tiene el turno y la minuta en el middleware: falta el ingreso del trabajador).
-3. **PN-36 — Al entregar un paquete se escoge quién de la unidad se lo lleva**, u «Otra persona» con nombre y
+3. **RN-485 — Al entregar un paquete se escoge quién de la unidad se lo lleva**, u «Otra persona» con nombre y
    documento (`CorrespondenciaPage.tsx`; nuevo `Correspondencia.recibidoPorPersonaId`).
 4. **En el celular, las tablas de la portería se vuelven tarjetas** (`.tabla--apilable` en `estilos/base.css`).
 
-Detalle de las reglas en `docs/05-modelo-de-datos.md` (PN-35, PN-36; número provisional hasta que Daniel le
+Detalle de las reglas en `docs/05-modelo-de-datos.md` (RN-484, RN-485; número provisional hasta que Daniel le
 asigne a Mary su rango, T-55). **No se tocó** qué hace la portería con un visitante sin pase: espera la respuesta
 a la propuesta de Justo (`propuesta-justo-facultades-y-visitantes.md`).
 
-**Para Daniel:** llevar PN-35 y PN-36 al middleware y a la portería de BLOKY cuando toque.
+**Para Daniel:** llevar RN-484 y RN-485 al middleware y a la portería de BLOKY cuando toque.
 
 ### M4. Datos de prueba de reservas y PQRS para BLOKY Dev — ⏳ abierto (2026-12-01)
 
@@ -149,11 +149,11 @@ Mary revisó lo que mostraste de BLOKY y decidió (detalle en `docs/recursos/rol
   minutos (RN-371), la autorización va por días y franja de horas, sin días de la semana (RN-392), celular y
   documento obligatorios al crear a cualquiera, y Mantenimiento con toda la bandeja de PQRS (RN-380).
 - **Se agrega a BLOKY:** cargar **a mano** a los del consejo, el comité y el revisor fiscal al empezar el
-  contrato con una copropiedad, además de la elección (PN-28 en `docs/05`).
+  contrato con una copropiedad, además de la elección (RN-477 en `docs/05`).
 - **Cambia en BLOKY (decisión 18 de Mary):** en BLOKY (RN-370) el «Residente» (para Mary, el **Familiar o
   acompañante**: «Residente» es una marca, no un usuario) crea invitados. **Mary decidió que no**: *«el
   familiar no puede crear visitantes»*. Al visitante lo crean solo el Propietario y el Arrendatario.
-- **Hecho en la maqueta:** el celular se registra con su país, Colombia por defecto (PN-34), como ya lo hace BLOKY.
+- **Hecho en la maqueta:** el celular se registra con su país, Colombia por defecto (RN-483), como ya lo hace BLOKY.
 
 ## 1. Identificadores on-chain = `hashIdentidad` (RN-298) — ✅ hecho en código (2026-10-23); ⏳ redeploy Amoy
 

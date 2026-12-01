@@ -1,10 +1,10 @@
 /**
- * CU-R-49 — Objetos perdidos (PN-17).
+ * CU-R-49 — Objetos perdidos (RN-466).
  */
 
 import { entrarComo, expect, test } from './base'
 
-test('se registra, se reclama con señas, se entrega; la baja solo pasado el plazo y sin reclamos (PN-17)', async ({ page }) => {
+test('se registra, se reclama con señas, se entrega; la baja solo pasado el plazo y sin reclamos (RN-466)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')

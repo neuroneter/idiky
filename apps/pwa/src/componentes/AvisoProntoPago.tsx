@@ -1,5 +1,5 @@
 /**
- * CU-R-35 · PN-01 — El aviso del descuento por pronto pago, para el propietario.
+ * CU-R-35 · RN-450 — El aviso del descuento por pronto pago, para el propietario.
  *
  * Se dice en positivo —«te ahorras»—, nunca como castigo al que paga después
  * (docs/08-convenciones.md §6 bis). Si hay una cuota que todavía lo gana, se dice

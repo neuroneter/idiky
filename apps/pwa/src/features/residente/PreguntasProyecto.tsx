@@ -26,7 +26,7 @@ export function PreguntasProyecto({ proyecto }: { proyecto: Proyecto }) {
   const unidadId = sesion.unidadActivaId
 
   const preguntas = preguntasVisibles(proyecto, sesion.personaId)
-  // PN-20 — Pregunta el propietario o el arrendatario; los demás leen las respuestas.
+  // RN-469 — Pregunta el propietario o el arrendatario; los demás leen las respuestas.
   const pregunta = decideEnLaUnidad(sel.rolEnUnidad(bd, sesion.personaId, unidadId))
   const motivo = motivoPreguntaInvalida(texto)
 

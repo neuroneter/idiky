@@ -1,5 +1,5 @@
 /**
- * CU-A-36 — Cuidar los clasificados del edificio (PN-08).
+ * CU-A-36 — Cuidar los clasificados del edificio (RN-457).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-36
  *
  * La administración no aprueba cada aviso: retira, con respeto y con motivo,

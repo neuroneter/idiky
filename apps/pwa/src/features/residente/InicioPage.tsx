@@ -39,7 +39,7 @@ export function InicioPage() {
 
   const unidadId = sesion.unidadActivaId
   const unidad = sel.unidad(bd, unidadId)
-  // PN-29 — Cada perfil ve solo lo que le toca (tabla de Mary, 2026-11-26).
+  // RN-478 — Cada perfil ve solo lo que le toca (tabla de Mary, 2026-11-26).
   const usuario = sel.usuarioDeSesion(bd, sesion)
   const ve = (modulo: ModuloIdiky) => veModulo(usuario, modulo)
   const cuotas = sel.cuotasDeUnidad(bd, unidadId)
@@ -110,9 +110,9 @@ export function InicioPage() {
 
       {/* T-46 — Un poder que me dieron y espera mi respuesta (RN-217). */}
       <PoderesPorAceptar />
-      {/* PN-28 — Si la asamblea lo eligió, que acepte el cargo. */}
+      {/* RN-477 — Si la asamblea lo eligió, que acepte el cargo. */}
       <MisCargosPorAceptar />
-      {/* PN-31 — Si no puede ir a la asamblea, que dé su poder con un toque. */}
+      {/* RN-480 — Si no puede ir a la asamblea, que dé su poder con un toque. */}
       {ve('asambleas') && <PoderEnUnToque />}
       <PermanentesPorAceptar />
 
@@ -178,7 +178,7 @@ export function InicioPage() {
         </div>
       </Link>
 
-      {/* PN-18 — Con varias propiedades, todas a un toque. */}
+      {/* RN-467 — Con varias propiedades, todas a un toque. */}
       {propiedades.length > 1 && (
         <Link to="/app/propiedades" className="tarjeta tarjeta--accion tarjeta--plana">
           <div className="fila">

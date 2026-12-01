@@ -1,5 +1,5 @@
 /**
- * CU-A-32 — Publicar las cuentas claras del mes (PN-03).
+ * CU-A-32 — Publicar las cuentas claras del mes (RN-452).
  * Doc: docs/casos-de-uso/administrador.md#cu-a-32
  *
  * Hoy se escriben a mano; con backend saldrán de la contable de Jeimy (T-52).

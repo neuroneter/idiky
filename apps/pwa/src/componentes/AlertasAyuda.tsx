@@ -1,5 +1,5 @@
 /**
- * CU-R-43 — Los pedidos de ayuda, para portería y la administración (PN-09).
+ * CU-R-43 — Los pedidos de ayuda, para portería y la administración (RN-458).
  *
  * Arriba de la pantalla de portería, mientras haya uno sin atender. «Voy en
  * camino» le avisa al residente que alguien lo vio; «Atendida» lo cierra.

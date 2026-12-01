@@ -45,7 +45,7 @@ export function ReservasSeccionAdmin() {
   const { bd } = useDatos()
   const { sesion } = useSesion()
   const { pathname } = useLocation()
-  // PN-29 — El piscinero solo ve las reservas y el calendario de la piscina: ni el informe ni las zonas.
+  // RN-478 — El piscinero solo ve las reservas y el calendario de la piscina: ni el informe ni las zonas.
   const piscinero = !!sesion && sel.usuarioDeSesion(bd, sesion) === 'piscinero'
   if (piscinero && (pathname.startsWith('/admin/reservas/informe') || pathname.startsWith('/admin/reservas/zonas'))) {
     return (
@@ -96,7 +96,7 @@ export function ReservasAdminPage() {
   if (!sesion) return null
 
   const hoy = hoyISO()
-  // PN-29 — El piscinero, solo la piscina.
+  // RN-478 — El piscinero, solo la piscina.
   const zonasVisibles = new Set(zonasQueVe(sel.usuarioDeSesion(bd, sesion), sel.zonasDe(bd, sesion.copropiedadId)).map((z) => z.id))
   const reservas = sel.reservasDeCopropiedad(bd, sesion.copropiedadId).filter((reserva) => zonasVisibles.has(reserva.zonaId)).filter((reserva) => {
     if (filtro === 'pendientes') return reserva.estado === 'solicitada'

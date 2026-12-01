@@ -1,5 +1,5 @@
 /**
- * CU-R-36 — Programar el pago de mi cuota (PN-02).
+ * CU-R-36 — Programar el pago de mi cuota (RN-451).
  * Doc: docs/casos-de-uso/residente.md#cu-r-36
  *
  * El propietario elige el día y el medio, y la cuota de administración de cada
@@ -27,7 +27,7 @@ export function PagoProgramado() {
   const [medio, setMedio] = useState<MedioProgramado>(actual?.medio ?? 'pse')
   if (!sesion?.unidadActivaId) return null
   const unidadId = sesion.unidadActivaId
-  // PN-20 — Solo para el propietario o el arrendatario.
+  // RN-469 — Solo para el propietario o el arrendatario.
   if (!decideEnLaUnidad(sel.rolEnUnidad(bd, sesion.personaId, unidadId))) return null
   const motivo = motivoPagoProgramadoInvalido(Number(dia))
 
