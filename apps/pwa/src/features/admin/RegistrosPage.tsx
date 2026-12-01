@@ -78,7 +78,7 @@ export function RegistrosPage() {
         <div className="columna">
           <span className="subtitulo">
             El administrador registra al primer propietario de cada unidad. Los demás propietarios,
-            arrendatarios y temporales los registra ese propietario desde su app (RN-63).
+            arrendatarios y temporales los registra ese propietario desde su app.
             {sinPropietario.length === 0
               ? ' Hoy todas las unidades tienen propietario: si se vende una, inhabilita al anterior en Unidades y registra aquí al nuevo.'
               : ` ${sinPropietario.length === 1 ? 'Hay 1 unidad' : `Hay ${sinPropietario.length} unidades`} sin propietario.`}
@@ -220,7 +220,7 @@ export function RegistrosPage() {
       {enCurso.length > 0 && (
         <p className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>
           La administración ve todos los registros de la copropiedad, pero solo autoriza los que
-          creó: los de una unidad los autoriza su propietario (RN-59).
+          creó: los de una unidad los autoriza su propietario.
         </p>
       )}
 

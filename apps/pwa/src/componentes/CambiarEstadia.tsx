@@ -77,8 +77,7 @@ export function CambiarEstadia({
       )}
       {esperaAlPropietario && (
         <p className="ayuda-campo" style={{ color: 'var(--color-alerta)' }}>
-          Son más de {DIAS_SIN_APROBACION_DEL_PROPIETARIO} días: el cambio queda esperando que el propietario lo apruebe
-          (RN-60). Le llega un aviso.
+          Son más de {DIAS_SIN_APROBACION_DEL_PROPIETARIO} días: el cambio queda esperando que el propietario lo apruebe. Le llega un aviso.
         </p>
       )}
       <button

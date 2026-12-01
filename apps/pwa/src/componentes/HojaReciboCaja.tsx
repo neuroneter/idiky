@@ -55,7 +55,7 @@ export function HojaReciboCaja({
         <p>
           <strong>ANULADO</strong> el {formatearFechaHora(pago.fechaAnulacion ?? '')}
           {pago.motivoAnulacion ? `: ${pago.motivoAnulacion}` : ''}. Este recibo no vale como soporte
-          de pago (RN-78).
+          de pago.
         </p>
       )}
 
@@ -103,7 +103,7 @@ export function HojaReciboCaja({
       </p>
 
       <footer className="hoja-documento__pie">
-        Recibo de caja {pago.recibo ?? 'sin número'} · consecutivo único (RN-77) ·{' '}
+        Recibo de caja {pago.recibo ?? 'sin número'} · consecutivo único ·{' '}
         {anulado ? 'anulado' : 'vigente'} · generado con Idiky
       </footer>
     </article>

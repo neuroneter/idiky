@@ -912,7 +912,7 @@ export function faltaParaPrepararVotacion(parametros: {
     return 'Hay dos opciones iguales.'
   }
   if (parametros.contenidoEconomico === undefined) {
-    return 'Escoge si la decisión es de contenido económico: de eso depende cómo se cuentan los votos (RN-211).'
+    return 'Escoge si la decisión es de contenido económico: de eso depende cómo se cuentan los votos.'
   }
   return undefined
 }
@@ -5095,7 +5095,7 @@ export function calendarioOrdinaria(p: {
         id: 'citacion',
         fecha: ultimaCitacion,
         titulo: 'Último día para citar',
-        detalle: 'La ordinaria se cita con al menos 15 días calendario de antelación (RN-33).',
+        detalle: 'La ordinaria se cita con al menos 15 días calendario de antelación.',
         fuente: 'Ley 675 de 2001, art. 39',
         estado: estado(!!ordinaria, ultimaCitacion),
       },
@@ -5119,7 +5119,7 @@ export function calendarioOrdinaria(p: {
         id: 'acta',
         fecha: sumarDiasHabiles(baseActa, 20),
         titulo: 'El acta, a disposición de los propietarios',
-        detalle: 'Veinte días hábiles después de la reunión (CU-A-20).',
+        detalle: 'Veinte días hábiles después de la reunión.',
         fuente: 'Ley 675 de 2001, art. 47',
         estado: estado(!!acta && actaCongelada(acta), sumarDiasHabiles(baseActa, 20)),
       },

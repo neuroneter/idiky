@@ -316,7 +316,7 @@ export function PersonasPage() {
           esta pantalla y no puede registrar residentes, y merece saber por qué. */}
       {miRol !== 'propietario' && (
         <p className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>
-          Registrar propietarios y arrendatarios es del propietario de la unidad (RN-60).{' '}
+          Registrar propietarios y arrendatarios es del propietario de la unidad.{' '}
           {miRol === 'arrendatario'
             ? 'Tú puedes registrar a tu familia y a tus visitas.'
             : miRol === 'familiar' && !soyMenor

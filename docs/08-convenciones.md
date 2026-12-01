@@ -231,6 +231,11 @@ documentos—:
   «mora»; el propietario, «valor adeudado» y «pendiente desde el …», sin rojo (`ChipCuota
   paraPropietario`, `pendienteDesde`).
 
+**Sin códigos internos en pantalla** (Mary, 2026-12-01). Lo que lee una persona —propietario, residente,
+portería o administración: textos, avisos y mensajes de error— **no muestra** «(RN-60)», «(CU-A-18)» ni otro
+identificador: esos son para los desarrolladores y van en los **comentarios** del código. Si sirve citar la ley,
+se cita la ley («Ley 675 de 2001, art. 46»). En la maqueta lo verifica `residente-celular.spec.ts`.
+
 ## 7. Definición de "terminado"
 
 Una funcionalidad está terminada cuando:

@@ -55,7 +55,7 @@ export function CatalogoMultasPage() {
           <span className="subtitulo">
             Aquí se traslada al sistema lo que ya dicen el reglamento, el manual de convivencia o
             un acta. La administración parametriza; las multas las define la asamblea o esos
-            documentos (RN-38, RN-49).
+            documentos.
           </span>
         </div>
         <button className="boton boton--primario" onClick={() => setCreando(true)}>
@@ -103,7 +103,7 @@ export function CatalogoMultasPage() {
                 }
               />
               <p className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>
-                Una multa inhabilitada no se borra (RN-40): las que se impusieron con ella la
+                Una multa inhabilitada no se borra: las que se impusieron con ella la
                 siguen citando.
               </p>
             </div>

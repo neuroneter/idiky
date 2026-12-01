@@ -608,7 +608,7 @@ export function PagosPage() {
                   placeholder="Por que se anula este recibo"
                 />
                 <span className="ayuda-campo">
-                  El recibo no se borra: queda anulado y el saldo vuelve a las cuotas (RN-78).
+                  El recibo no se borra: queda anulado y el saldo vuelve a las cuotas.
                 </span>
               </div>
               <button
