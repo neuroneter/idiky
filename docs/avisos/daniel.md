@@ -150,7 +150,9 @@ Mary revisó lo que mostraste de BLOKY y decidió (detalle en `docs/recursos/rol
   documento obligatorios al crear a cualquiera, y Mantenimiento con toda la bandeja de PQRS (RN-380).
 - **Se agrega a BLOKY:** cargar **a mano** a los del consejo, el comité y el revisor fiscal al empezar el
   contrato con una copropiedad, además de la elección (RN-477 en `docs/05`).
-- **Cambia en BLOKY (decisión 18 de Mary):** en BLOKY (RN-370) el «Residente» (para Mary, el **Familiar o
+- **Actualizado el 2026-12-01 (decisión 19, RN-489):** *todos los familiares invitan*, como dijiste; reemplaza
+  la decisión 18 de abajo. BLOKY ya no tiene que quitarle eso a su «Residente». Queda pendiente tu aclaración del
+  pase QR sin app y el umbral de 10 entradas. ~~**Cambia en BLOKY (decisión 18 de Mary):** en BLOKY (RN-370) el «Residente» (para Mary, el **Familiar o
   acompañante**: «Residente» es una marca, no un usuario) crea invitados. **Mary decidió que no**: *«el
   familiar no puede crear visitantes»*. Al visitante lo crean solo el Propietario y el Arrendatario.
 - **Hecho en la maqueta:** el celular se registra con su país, Colombia por defecto (RN-483), como ya lo hace BLOKY.

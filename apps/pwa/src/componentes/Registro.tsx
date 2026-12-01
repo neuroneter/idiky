@@ -60,7 +60,7 @@ export const CATEGORIAS: Record<CategoriaRegistro, { texto: string; ayuda: strin
   },
   familiar: {
     texto: 'Familiar o acompañante',
-    ayuda: 'Vive con el propietario o el arrendatario (pareja, hijos, padres) o viene ciertos días (empleada, niñera). No vota ni registra a nadie.',
+    ayuda: 'Vive con el propietario o el arrendatario (pareja, hijos, padres) o viene ciertos días (empleada, niñera). No vota. Si es mayor de edad, invita visitas de un día.',
   },
   visitante: {
     texto: 'Visitante',
@@ -285,7 +285,7 @@ export function FormularioRegistro({
       descripcion={
         conSoportes
           ? 'Después de crearlo, la persona adjunta sus fotos desde su teléfono y tú autorizas.'
-          : 'Queda autorizado de una vez, con su código para la portería.'
+          : 'Queda autorizado de una vez: le llega la invitación al celular y entra con el pase de su app.'
       }
       onCerrar={alCerrar}
     >
@@ -524,7 +524,7 @@ export function FormularioRegistro({
             <span className="ayuda-campo">
               {pedirFotos
                 ? 'La persona las sube desde su teléfono y tú autorizas; ahí recibe su código.'
-                : 'Sin fotos, sale con su código para la portería de una vez.'}
+                : 'Sin fotos, queda autorizado de una vez y le llega la invitación al celular.'}
             </span>
           </div>
         )}

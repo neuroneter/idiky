@@ -10,7 +10,8 @@ import { Link } from 'react-router-dom'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
-import { crearVisitante, revocarVisitante } from '../../datos/repositorio'
+import { crearRegistroPersona, crearVisitante, revocarVisitante } from '../../datos/repositorio'
+import { FormularioRegistro } from '../../componentes/Registro'
 import { NOMBRES_DIAS, estadoRealVisitante, hoyISO, puedeInhabilitar, sumarDias } from '../../dominio/reglas'
 import { formatearFecha } from '../../utilidades/formato'
 import { Modal } from '../../componentes/Modal'
@@ -29,10 +30,14 @@ export function VisitantesPage() {
   const [placa, setPlaca] = useState('')
   const [desde, setDesde] = useState(hoyISO())
   const [hasta, setHasta] = useState(sumarDias(hoyISO(), 1))
+  // RN-489 — El familiar o acompañante invita visitas de un día desde aquí: «Personas de la unidad»
+  // no es de su perfil (Mary, 2026-12-01).
+  const [invitando, setInvitando] = useState(false)
 
   if (!sesion) return null
 
   const visitantes = sel.visitantesDeUnidad(bd, sesion.unidadActivaId)
+  const esFamiliar = sel.rolEnUnidad(bd, sesion.personaId, sesion.unidadActivaId) === 'familiar'
   const visitanteEnDetalle = visitantes.find((visitante) => visitante.id === verCodigo)
 
   async function autorizar() {
@@ -78,13 +83,42 @@ export function VisitantesPage() {
           (RN-57, RN-59), y eso es el mismo tramite que el de cualquier persona.
           Tener dos formas de meter gente a la unidad era tener una con soportes y
           otra sin ellos. */}
-      <Link
-        to="/app/unidad/personas?nuevo=visitante"
-        className="boton boton--primario boton--bloque"
-      >
-        <Icono nombre="mas" tamano={16} />
-        Autorizar visitante
-      </Link>
+      {esFamiliar ? (
+        <button className="boton boton--primario boton--bloque" onClick={() => setInvitando(true)}>
+          <Icono nombre="mas" tamano={16} />
+          Autorizar visitante
+        </button>
+      ) : (
+        <Link
+          to="/app/unidad/personas?nuevo=visitante"
+          className="boton boton--primario boton--bloque"
+        >
+          <Icono nombre="mas" tamano={16} />
+          Autorizar visitante
+        </Link>
+      )}
+
+      {invitando && (
+        <FormularioRegistro
+          categorias={['visitante']}
+          categoriaInicial="visitante"
+          soloDeUnDia
+          alCerrar={() => setInvitando(false)}
+          alCrear={async (datos) => {
+            const creado = await ejecutar(
+              (base) =>
+                crearRegistroPersona(base, {
+                  ...datos,
+                  copropiedadId: sesion.copropiedadId,
+                  unidadId: sesion.unidadActivaId!,
+                  creadoPor: sesion.personaId,
+                }),
+              'Listo: le llegó la invitación al celular.',
+            )
+            if (creado) setInvitando(false)
+          }}
+        />
+      )}
 
       {visitantes.length === 0 ? (
         <EstadoVacio

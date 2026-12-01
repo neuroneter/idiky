@@ -90,7 +90,7 @@ const FILAS: Record<UsuarioIdiky, string> = {
   inmobiliaria:          '-   -   S   S   S   -   s   Pod Pod S   S   V   S   s   -   S   V   -   -   -',
   operador:              '-   -   S   -   -   -   -   -   -   S   S   V   S   s   -   -   V   S   -   s',
   visitante:             '-   -   -   -   -   -   -   -   -   -   -   Par s   -   -   -   -   Par -   -',
-  familiar:              '-   -   -   -   -   -   V   -   -   -   -   V   s   s   -   -   V   S   S   s',
+  familiar:              '-   -   -   -   -   -   V   -   -   -   -   V   S   s   -   -   V   S   S   s',
 }
 
 const MATRIZ: Record<UsuarioIdiky, Record<ModuloIdiky, Nivel>> = Object.fromEntries(

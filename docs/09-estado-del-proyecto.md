@@ -214,6 +214,14 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-01 · Mary + IA (Claude) · Todos los familiares invitan (RN-489, decisión 19)
+
+Mary confirmó lo que anotó Daniel: está de acuerdo con los casos A a E de la propuesta de Justo y **todos los familiares
+invitan**. Reemplaza la decisión 18. El familiar o acompañante mayor de edad crea visitas de un día desde «Visitantes»
+(`features/residente/VisitantesPage.tsx`); las retiran quien las creó, el propietario o el arrendatario
+(`datos/selectores.ts`). Tabla de roles y Excel actualizados (`docs/recursos/roles-de-alice.*`). **Pendiente:** el pase
+QR sin app y el umbral de 10 entradas, cuando Daniel lo aclare.
+
 ### 2026-12-01 · Mary + IA (Claude) · Renumeración: PN-01 … PN-39 → RN-450 … RN-488 (T-55)
 
 Daniel le asignó a Mary **RN-450 … RN-519**, **CU-R-50 … CU-R-79**, **CU-A-50 … CU-A-79** y **T-200 … T-239**.
