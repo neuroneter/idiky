@@ -48,6 +48,9 @@ BLOKY Dev:**
    [`propuesta-justo-facultades-y-visitantes.md`](./propuesta-justo-facultades-y-visitantes.md) Caso D. Mientras no
    respondas, ALICE **no inventa** ese perfil.
 
+> **2026-12-01 (Mary):** lo habló con Daniel y Justo; **acordaron que ellos responden** la propuesta (5 a 8).
+> Mientras tanto siguen vigentes las decisiones 10 y 18 y no se construye nada de esto.
+
 6–8. **Paquete de propuestas de Justo (2026-11-28)** —
    [`propuesta-justo-facultades-y-visitantes.md`](./propuesta-justo-facultades-y-visitantes.md).
 
