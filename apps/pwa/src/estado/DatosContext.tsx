@@ -71,6 +71,22 @@ export function ProveedorDatos({ children }: { children: ReactNode }) {
     }
   }, [fijarBd])
 
+  // PN-37 — Si otra ventana del demo cambia los datos (la administradora registra una llegada o cierra
+  // una votación), esta los toma: así la pantalla que se proyecta en el salón se actualiza sola.
+  // Se lee lo guardado sin volver a guardar, para que dos ventanas no se respondan sin fin.
+  useEffect(() => {
+    const alCambiar = (evento: StorageEvent) => {
+      if (evento.key !== 'idiky.demo.bd' || !evento.newValue) return
+      try {
+        fijarBd(JSON.parse(evento.newValue) as BaseDatos)
+      } catch {
+        // Si no se puede leer, se queda con lo que tenía.
+      }
+    }
+    window.addEventListener('storage', alCambiar)
+    return () => window.removeEventListener('storage', alCambiar)
+  }, [fijarBd])
+
   const mostrarAviso = useCallback((texto: string, tipo: TipoAviso = 'info') => {
     setAviso({ texto, tipo })
   }, [])

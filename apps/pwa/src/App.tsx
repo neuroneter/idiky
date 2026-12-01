@@ -52,6 +52,7 @@ import { ComunicadosAdminPage } from './features/admin/ComunicadosAdminPage'
 import { ProyectosAdminPage } from './features/admin/ProyectosAdminPage'
 import { CorrespondenciaPage as CorrespondenciaGestionPage } from './features/porteria/CorrespondenciaPage'
 import { TurnoPage } from './features/porteria/TurnoPage'
+import { ProyectarAsamblea } from './features/admin/ProyectarAsamblea'
 import { ValidarVisitantePage } from './features/porteria/ValidarVisitantePage'
 import { ResidentesPage } from './features/porteria/ResidentesPage'
 import { AvisoVersionNueva } from './componentes/AvisoVersionNueva'
@@ -150,6 +151,16 @@ export function App() {
         <Route path="edificio/clasificados" element={<ClasificadosPage />} />
         <Route path="edificio/objetos" element={<ObjetosPage />} />
       </Route>
+
+      {/* PN-37 — La asamblea en el video beam del salón: pantalla completa, sin el menú de la consola. */}
+      <Route
+        path="/proyectar/:asambleaId"
+        element={
+          <Protegida rol="admin">
+            <ProyectarAsamblea />
+          </Protegida>
+        }
+      />
 
       {/* Consola de administracion — CU-A-xx */}
       <Route
