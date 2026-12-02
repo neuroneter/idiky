@@ -456,6 +456,12 @@ mantenimiento y jardinería → Mantenimiento; administración y secretaría →
 > el propietario** (`403 solo_propietario`). Para cambiarla: **`PUT …/unidades/:unidadId/residencias/:rid/marca`**
 > `{ marca }` → `{ residencias }` (pide `mi_unidad: editar`; a un propietario o a un arrendatario, solo el propietario).
 >
+> **RN-407 (2026-12-02), comunicados dirigidos.** `GET …/comunicados` ya llega filtrado: un comunicado dirigido a una torre
+> o a un piso solo se le entrega a quien está en una de esas unidades (y a la Administración y el equipo). Cada comunicado
+> trae **`para`**: `null` si es para toda la copropiedad, o `{ estructuraId, piso }` (`piso: null` = toda la torre), para
+> que ALICE pueda decir «para tu piso». Marcar leído uno que no le llega responde `404`. La app no los dirige: se publican
+> dirigidos solo desde BLOKY.
+>
 > **RN-406 (2026-12-02), la Inmobiliaria y el Operador.** (1) La `inmobiliaria` trae ahora `asambleas: ["ver"]`: ve lo
 > que ve el propietario; para votar necesita su poder. (2) En la portería: si la unidad está **ocupada** (arrendatario o
 > huésped de varios días vigente), `…/pase` de la inmobiliaria o del operador responde **`403 unidad_ocupada`** con el

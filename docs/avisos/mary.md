@@ -10,6 +10,26 @@
 
 
 
+
+## El comunicado a un piso ya existe en BLOKY — ⏳ tres cosas para que confirmes (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pregúntale las tres cosas.
+
+Tu casilla de los dúplex necesitaba algo que no existía: mandar un comunicado a un solo piso. Daniel pidió incluirlo y
+quedó como **RN-407** (`docs/05`), ya en BLOKY Dev:
+
+- En Comunicados, al publicar, hay un campo **«Para»**: toda la copropiedad (lo de siempre), una torre, o un piso.
+- Al elegir un piso aparece tu casilla **«Incluir los dúplex que también ocupan este piso»**, marcada de entrada.
+- En la app solo lo ven las personas de esas unidades, además de la administración y el equipo.
+
+**Tres cosas que decidió Daniel y que tú puedes cambiar:**
+
+1. Que también se pueda dirigir a **una torre completa**, no solo a un piso.
+2. Que lo vean **todos los de la unidad** que hoy ven la cartelera (propietario, arrendatario, familiares, empleado del hogar).
+3. Que lo envíen solo quienes hoy publican comunicados; **la portería no**.
+
+La maqueta todavía no lo tiene.
+
 ## La propuesta de Justo quedó respondida — ✅ las tres ya están en tu tabla: decisiones 20, 21 y 22 (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas.

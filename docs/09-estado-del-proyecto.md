@@ -113,6 +113,18 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · El comunicado dirigido a una torre o a un piso (T-177, RN-407)
+
+- **Por qué:** la casilla de dúplex que Mary definió para los avisos «por piso» no tenía dónde ir: los comunicados iban
+  siempre a toda la copropiedad. Daniel pidió incluirlo y aprobó la propuesta.
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `39c057c`; BLOKY Dev `28d898f.bloky-39c057c`; migración de copropiedad 034): el
+  destino del comunicado en el middleware (torre, piso, incluir dúplex), el filtro de la cartelera de la app, y en BLOKY
+  el campo «Para» con la casilla y la etiqueta de a quién fue y cuántas unidades alcanzó.
+- **Probado en BLOKY Dev** («Pruebas IDIKY»): un comunicado a Interior 1, piso 5, salió como «Solo Interior 1 · piso 5 · 4
+  unidades»; se anuló al terminar. Pruebas del middleware en verde, con un caso nuevo. **No se probó** lo que ve un
+  residente en ALICE, ni con un dúplex real (la copropiedad de pruebas no tiene ninguno; lo cubre la prueba automática).
+- **Qué sigue:** que Mary confirme tres decisiones de Daniel (aviso en su página) y lo lleve a la maqueta.
+
 ### 2026-12-02 · Daniel + IA · La Inmobiliaria en asambleas y en la portería (T-176, RN-406); el comunicado a un piso queda por definir (T-177)
 
 - **Qué se hizo** (`Bloky-Idiky`, `develop` `5f39c17`; BLOKY Dev `f2947ff.bloky-5f39c17`; migración común 027): la

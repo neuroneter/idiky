@@ -10,6 +10,11 @@
 ---
 
 
+## Comunicados dirigidos a una torre o a un piso — ⏳ opcional en ALICE (2026-12-02)
+
+T-177, RN-407. **No tienes que cambiar nada para que funcione:** el middleware ya filtra la cartelera. Si quieres, usa el
+campo nuevo `para` de cada comunicado (`null` o `{ estructuraId, piso }`) para mostrar «para tu torre» o «para tu piso».
+
 ## La inmobiliaria ve la asamblea; inmobiliaria y operador en la portería — ⏳ para mostrar en ALICE (2026-12-02)
 
 T-176, RN-406 (decisiones 23 y 25 de Mary), en BLOKY Dev:
