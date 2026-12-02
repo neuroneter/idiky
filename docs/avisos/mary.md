@@ -18,6 +18,16 @@
 
 
 
+## «Varias zonas en un mismo piso»: creemos que ya se puede — ⏳ para que lo pruebes (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pídele que lo pruebe.
+
+En tus pruebas del 30 de noviembre pediste varias zonas en un mismo piso, con el ejemplo de **recepción y parqueaderos
+juntos**. Desde el 1 de diciembre, en BLOKY Dev → **Construye**, al tocar un piso puedes sumarle parqueaderos y además
+crear ahí mismo una recepción, un gimnasio u otro espacio; un piso admite varios.
+
+**Para ti:** pruébalo con ese caso. Si era eso, se cierra. Si esperabas otra cosa, cuéntale a Daniel qué y con un ejemplo.
+
 ## Carro, mascota y búsqueda por placa ya están en BLOKY — ⏳ para que lo pruebes (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas.

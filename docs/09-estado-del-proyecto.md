@@ -123,7 +123,8 @@ Daniel decidió que los registran el residente y la administración. `Bloky-Idik
 - **Probado en «Pruebas IDIKY»:** sin placa lo rechaza, la placa repetida lo rechaza, y se registró y retiró un vehículo de
   prueba desde la pantalla. **No probado con sesión real:** las rutas de ALICE.
 - **Avisos** a Justo (pantallas) y a Mary (para que lo pruebe, y la pregunta del carro compartido).
-- **Sigue sin construir:** varias zonas en un mismo piso (T-193).
+- **Varias zonas en un mismo piso (T-193):** revisado después; el caso que pidió Mary (recepción y parqueaderos juntos) ya
+  se puede desde el 2026-12-01. No se construyó nada: queda para que ella lo pruebe.
 
 ### 2026-12-02 · Daniel + IA · Paquetes, tasas de septiembre y octubre, y la idea de la asamblea con tiempos (T-189 a T-193)
 
