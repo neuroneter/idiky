@@ -177,12 +177,11 @@ personal autorizado para ingresar, el ingreso de domicilios, el horario de los t
 9. **Si es vivienda de interés social o prioritario de 5 o menos unidades**, porque ahí la asamblea, el fondo y las
    expensas tienen reglas propias.
 
-**Lo que no debería poder cambiar:**
-
-- El **voto por unidad** en las decisiones no económicas de un edificio de vivienda.
-- La **base del quórum** (coeficientes o unidades): la fijan la ley y la Corte según el tipo de edificio y de decisión.
-  Lo que sí configura es **subirlo**, si su reglamento lo exige.
-- Los **topes de mayoría** de la ley (ninguna por encima del 70 %).
+**El edificio decide; IDIKY informa** (Daniel, 2026-12-02; reemplaza la lista de «lo que no debería poder cambiar»):
+*«hay cosas que legalmente no logramos resolver… tenemos que permitir que sea el edificio quien configure todas estas
+particularidades… de acuerdo a como su abogado o revisor fiscal se los recomienda; igualmente ofreceremos información»*.
+Ninguna de estas opciones queda bloqueada: cada una trae lo que sugiere la norma, y el edificio puede escoger otra cosa
+dejando quién se lo recomendó. El detalle está en el §11.
 
 ---
 
@@ -311,3 +310,43 @@ sentencias»*.
 |---|---|---|
 | 2026-12-02 | Daniel + IA | Primera lectura. Encontrado: el art. 25 fue modificado por la Ley 2079 de 2021; tres proyectos de reforma en trámite, ninguno aprobado |
 | 2026-12-02 | Daniel + IA | Segunda lectura: siete sentencias, la Ley 2079 y los decretos. Encontrado: la **C-738 de 2002** lleva el quórum y la mayoría a **unidades** en lo no económico de vivienda, y deja subirlos por reglamento hasta el 70 % |
+
+---
+
+## 11. La página de configuración del edificio
+
+**Decisión de producto (Daniel, 2026-12-02).** Una página de BLOKY donde la administración configura todo lo de este
+documento. IDIKY no decide por el edificio: **sugiere, explica y deja registro**.
+
+### 11.1 Principios
+
+1. **Todo es configurable.** Ninguna opción se bloquea por lo que IDIKY entiende de la norma: hay puntos sin resolver
+   (el edificio mixto, la mayoría calificada por unidades) y cada edificio tiene su reglamento y su abogado.
+2. **Cada opción muestra lo que sugiere la norma** para ese tipo de edificio, marcada como «Sugerido», con su ícono de
+   información y sus citas (§9). Un edificio nuevo nace con lo sugerido.
+3. **Si el edificio escoge distinto a lo sugerido,** la opción queda marcada «Distinto a lo sugerido» y pide **quién lo
+   recomendó** (abogado, revisor fiscal, asamblea o reglamento), su nombre, y deja **adjuntar el soporte** (el concepto,
+   el acta o el artículo del reglamento). IDIKY no lo impide: lo deja escrito.
+4. **Nada se pierde.** Cada cambio guarda quién lo hizo, cuándo, qué había antes y el soporte. Una asamblea o una cuota ya
+   calculadas **conservan la configuración con la que se hicieron**: cambiar la página no reescribe lo pasado.
+5. **Solo la configura quien tenga el permiso** (por defecto, el Administrador y el Delegado).
+6. **Cuando cambie una norma** (revisión del §10), las opciones afectadas avisan a la administración que lo sugerido
+   cambió, sin tocar lo que el edificio tenía escogido.
+
+### 11.2 Las secciones
+
+| Sección | Qué se configura | Lo sugerido sale de |
+|---|---|---|
+| **Tipo de edificio** | Vivienda, comercial o mixto; si es VIS o VIP de 5 o menos unidades | El reglamento (BLOKY lo propone al leerlo) |
+| **Coeficientes** | El coeficiente de cada unidad y que sumen 100 %; el motivo y el soporte de cada cambio | El reglamento; art. 28 para cambiarlos |
+| **Asambleas y voto** | Cómo se cuenta el voto en decisiones económicas y en las que no lo son; la base del quórum (coeficientes o unidades) para cada una; el quórum y las mayorías, si el reglamento pide más (hasta el 70 %); en mixto, cómo se hace la distinción | Arts. 25, 37, 45 y 46; sentencias C-522 y C-738 de 2002 |
+| **Sectores y módulos** | Los sectores, las unidades de cada uno, el módulo de cada unidad (cada sector suma 100 %) y qué gastos son de cada sector | El reglamento; arts. 3 y 31 |
+| **Cuotas y mora** | La exención del ascensor, unidad por unidad; el interés de mora; el fondo de imprevistos (porcentaje y si está suspendido); si se publica la lista de morosos y dónde | Arts. 29, 30 y 35; sentencia C-328 de 2019 |
+
+### 11.3 Lo que falta para construirla
+
+- Que Mary la revise como pantalla (ella define cómo se ve y la lleva a la maqueta).
+- Las preguntas del §5 que siguen abiertas: si los sectores los propone BLOKY al leer el reglamento, y el orden frente
+  a las asambleas.
+- Con Jeimy: cómo llega a la contable la cuota por sector y el fondo de imprevistos.
+- El permiso nuevo en la matriz de roles, y las reglas `RN-…` del rango de integración.
