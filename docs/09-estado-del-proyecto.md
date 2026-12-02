@@ -113,6 +113,14 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · Varios propietarios, cuenta el primer voto: regla escrita, sin código (T-178, RN-408)
+
+- **Qué se hizo:** la decisión 28 de Mary quedó como RN-408 en `docs/05`, atada a RN-308 y RN-365. **No se escribió
+  código:** el middleware no tiene votaciones ni asambleas (T-106), y una función sin nadie que la llame no prueba nada.
+- **Qué sigue:** se construye con las asambleas. De las decisiones de Mary quedan tres que esperan a Daniel: el apoderado
+  residente o no (27, cambia RN-365), el pase QR sin app (22, faltan duración y conteo) y los nombres por dentro (26, hay
+  que coordinarla con Justo).
+
 ### 2026-12-02 · Daniel + IA · El comunicado dirigido a una torre o a un piso (T-177, RN-407)
 
 - **Por qué:** la casilla de dúplex que Mary definió para los avisos «por piso» no tenía dónde ir: los comunicados iban
