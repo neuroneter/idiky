@@ -140,7 +140,14 @@ Daniel pidió revisar la norma para decidir qué debe poder configurar la admini
   tenga, avísale a Daniel y él carga los datos.
 - **Sigue pendiente** que le digas a Daniel con cuál de tus dos usuarios te quedas («Mary Bermudez» o «Mary»).
 
-## Daniel quiere hablar contigo del pase sin app y el celular — ⏳ para conversar (2026-12-02)
+## Daniel quiere hablar contigo del pase sin app y el celular — ✅ Mary dio el visto bueno; ⏳ falta tu tabla y la maqueta (2026-12-02)
+
+**✅ Mary (2026-12-02, se lo dijo a Daniel): de acuerdo con todo, incluida la forma de entregar el QR** (se pide el
+celular, llega por WhatsApp con un enlace, y la página pide el documento antes de mostrarlo).
+
+**Lo que te queda a ti, Mary:** tu tabla (decisión 22) y la maqueta (RN-491) todavía dicen «nombre y documento, y lo
+comparte quien invita». Hay que ponerlas al día. Y una cosa que no quedó dicha: si quien invita **no tiene el celular**
+del visitante, Daniel entiende que entonces no hay pase sin app; dile si lo ves distinto.
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas. Es un tema para que hable con Daniel; no cambies la
 maqueta todavía.

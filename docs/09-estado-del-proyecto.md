@@ -113,6 +113,14 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · Mary da el visto bueno al pase sin app por WhatsApp (T-180, RN-409)
+
+Daniel cuenta que Mary aceptó todo lo que se le preguntó, incluida la forma de entregar el QR. **T-180 queda aprobada
+y por construir**: celular del visitante, enlace por WhatsApp, documento antes de ver el QR. Se anotó en RN-409
+(`docs/05`), en el tablero y en las páginas de avisos de Mary, Justo y Daniel (M10). **No se construyó nada.** Quedan
+sin respuesta expresa: quien invita sin tener el celular del visitante, cuál usuario de Mary se conserva y el
+calendario con avisos. La tabla de Mary (decisión 22) y la maqueta (RN-491) las pone al día ella.
+
 ### 2026-12-02 · Mary + IA · Quién ve las multas (decisión 29, RN-416)
 
 - **Qué se decidió** (Mary): la lista de multas del reglamento la ven **todos** en ALICE; la multa impuesta a una

@@ -60,9 +60,12 @@ de PQRS**. Esas dos no se tocan; por eso no sirve un «buscar y reemplazar».
 **Lo que hay que acordar contigo:** si te sirve este orden, cuándo puedes hacer el paso 2, y si ALICE ya usa los ids de
 rol `seguridad` o `secretaria` en algún lado que no vimos.
 
-## ⚠️ No construyas todavía la pantalla del pase QR sin app — en revisión (2026-12-02)
+## ⚠️ No construyas todavía la pantalla del pase QR sin app — ✅ ya se decidió; ⏳ falta el middleware (2026-12-02)
 
-Daniel está revisando cómo se entrega el QR (T-180, `docs/11`). **Lo que va a cambiar:** al invitar sin app se pedirá el
+**Decidido (2026-12-02):** Mary dio el visto bueno a lo que propuso Daniel. Queda como dice abajo. El middleware todavía
+no lo tiene (T-180): cuando esté, este aviso te dirá el contrato. Hasta entonces, la espera sigue.
+
+Daniel revisó cómo se entrega el QR (T-180, `docs/11`). **Lo que cambia:** al invitar sin app se pedirá el
 **celular** del visitante, y el QR ya no lo comparte quien invita: IDIKY se lo manda al visitante por **WhatsApp**, con un
 enlace a la página de IDIKY, que le pide su documento antes de mostrar el QR y le ofrece descargar la app.
 
