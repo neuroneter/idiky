@@ -126,6 +126,20 @@ coeficiente y un acta que resista revisión.
   `docs/avisos/daniel.md` (M6).
 - **Qué sigue:** nada de Mary en estos dos temas.
 
+### 2026-12-02 · Daniel + IA · Las demás normas, consultadas: el quórum por unidades (T-182)
+
+- **Qué se leyó:** siete sentencias de la Corte Constitucional sobre la Ley 675 (C-738, C-318 y C-488 de 2002; C-153,
+  C-376 y C-782 de 2004; C-328 de 2019), los arts. 42 a 46 de la Ley 2079 de 2021, lo que derogó el Código General del
+  Proceso, la Ley 428 de 1998 (derogada) y el Decreto 1060 de 2009. Quedó en `docs/24` §1.3 bis y §8.
+- **El hallazgo que corrige a IDIKY:** la **C-738 de 2002** (fundamento 14) dice que en vivienda, para las decisiones no
+  económicas, **el quórum y la mayoría se cuentan en unidades**, no en coeficientes, y que el reglamento puede subirlos
+  hasta el 70 %. RN-28 y RN-211 decían «el quórum sigue siendo por coeficiente»: aviso a Mary para revisarlas.
+- **Otros:** los residentes no propietarios tienen derecho a pedir y a ser oídos (C-318); la lista de morosos circula solo
+  dentro de la copropiedad (C-328 de 2019); el Decreto 768 de 2025 no reforma la Ley 675 (es de convivencia y policía,
+  visto solo en fuentes no oficiales).
+- **Sigue sin leer:** el Decreto 1077 de 2015, el texto oficial del Decreto 768, la orientación contable directa, las
+  normas tributarias y de dónde se toma el interés bancario corriente.
+
 ### 2026-12-02 · Daniel + IA · El marco legal, citado: íconos de información y revisión periódica (T-182)
 
 - **Por qué:** Daniel pidió no quedarse con el resumen: un marco claro y citado, íconos de información que citen la norma

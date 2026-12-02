@@ -86,6 +86,19 @@ personal autorizado para ingresar, el ingreso de domicilios, el horario de los t
 | Segunda convocatoria | Tercer día hábil siguiente, 8:00 p. m.; decide con un número plural de propietarios, **cualquiera que sea el porcentaje de coeficientes** | 41 |
 | Reunión no presencial | Vale si se puede probar, con *«el quórum requerido para el respectivo caso»*; debe quedar prueba inequívoca de quién comunica, qué y a qué hora | 42 |
 
+### 1.3 bis Lo que han dicho las sentencias (leídas el 2026-12-02)
+
+| Sentencia | Qué resolvió | Qué implica para IDIKY |
+|---|---|---|
+| **C-522 de 2002** (M. P. Jaime Córdoba Triviño) | El voto por coeficiente (art. 37) vale en vivienda *«sólo para las decisiones de contenido económico»* | Cada votación dice si es económica; en vivienda, lo no económico es un voto por unidad |
+| **C-738 de 2002** (M. P. Marco Gerardo Monroy Cabra, 11 de septiembre de 2002), fundamento 14 | Declaró exequible el art. 45 **en los términos de ese fundamento**: en copropiedades de vivienda, para las decisiones **no económicas**, el quórum y las mayorías del art. 45 se entienden **en unidades y no en coeficientes**. El quórum para sesionar es *«más de la mitad de las unidades»* y la mayoría, *«la mitad más uno de los votos correspondientes [a] las unidades presentes o representadas en la reunión»*. El reglamento puede subir quórum y mayorías, entre ese mínimo y el **máximo del 70 %** | **Cambia lo que se tenía:** el quórum **no es siempre por coeficiente**. En vivienda, una decisión no económica necesita quórum y mayoría **por unidades**. Y el quórum y la mayoría son **configurables hacia arriba** según el reglamento, hasta el 70 % |
+| **C-318 de 2002** | Exequibles varios artículos *«bajo el entendido de que los moradores no propietarios… podrán ejercer ante las autoridades internas… el derecho de petición, así como el de ser oídos en las decisiones que puedan afectarlos»*; y al sancionar a un no propietario se le garantiza la defensa | Arrendatarios y demás residentes pueden radicar peticiones (PQRS) y deben ser oídos; las sanciones llevan descargos |
+| **C-488 de 2002** | Las normas de **orden público** de la Ley 675 se aplican aunque el reglamento viejo no se haya actualizado | Si el reglamento contradice una norma imperativa, manda la ley |
+| **C-153 de 2004** | Exequible el interés de mora del art. 30 | El tope de una vez y media el bancario corriente está firme |
+| **C-376 de 2004** | Exequible el paz y salvo ante notario (art. 29) | El paz y salvo de IDIKY tiene respaldo |
+| **C-782 de 2004** | Exequibles el numeral 3 del art. 25 y la definición del art. 3 sobre contribuir por coeficiente *«sin perjuicio de las que se determinen por módulos de contribución»* | Repartir por coeficiente y por módulos está firme |
+| **C-328 de 2019** (M. P. Cristina Pardo Schlesinger, 24 de julio de 2019) | Exequible publicar a los morosos (art. 30) y el numeral 1 del art. 59: se permite *«una circulación restringida de los datos personales semiprivados»* de quienes incumplen | La lista de morosos se muestra **solo dentro de la copropiedad**, nunca a visitantes ni a terceros |
+
 ### 1.4 Las expensas y la mora
 
 | Tema | Qué dice | Artículo |
@@ -106,14 +119,19 @@ personal autorizado para ingresar, el ingreso de domicilios, el horario de los t
 
 ### 2.1 En las votaciones
 
-- **El quórum es siempre por coeficiente.** No depende del tipo de decisión ni del tipo de edificio.
+- **El quórum no es siempre por coeficiente** (corregido el 2026-12-02 al leer la C-738 de 2002). En **vivienda**, para una
+  decisión **no económica**, el quórum es más de la mitad **de las unidades** y la mayoría, la mitad más uno de las unidades
+  presentes o representadas. Para las económicas, y en edificios comerciales, es por coeficiente. Una misma asamblea de
+  vivienda puede necesitar los dos conteos, según el punto.
+- **El reglamento puede exigir más**, pero no menos: quórum y mayorías se pueden subir hasta el 70 %; por encima se
+  tiene por no escrito (art. 45).
 - **El voto depende de dos cosas:** el tipo de edificio y si la decisión es económica (tabla de §1.3).
 - **Los módulos de contribución no cambian el voto.** La ley los crea para repartir gastos. No se encontró norma que diga
   que los gastos de un sector los votan solo los propietarios de ese sector; algunos reglamentos lo establecen (**para el
   abogado**).
-- Cuando se vota por unidad, las mayorías se miden en unidades: la simple sobre las representadas en la sesión y la
-  calificada sobre las del edificio. Es la consecuencia lógica de la sentencia, no su letra (**para el abogado**; ya
-  anotado en RN-211).
+- Cuando se vota por unidad, la mayoría simple se mide sobre las unidades presentes o representadas: **lo dice la C-738 de
+  2002**. Para la **calificada del 70 %** (art. 46), la sentencia habla de un máximo del 70 % de *«coeficientes o
+  propietarios»*, pero no desarrolla el art. 46: que sea el 70 % de las unidades del edificio sigue **para el abogado**.
 
 ### 2.2 En los pagos
 
@@ -154,6 +172,7 @@ personal autorizado para ingresar, el ingreso de domicilios, el horario de los t
 5. **Qué gastos son de cada sector**, para armar la cuota.
 6. **Las unidades exentas del ascensor.**
 7. **El interés de mora**, si la asamblea aprobó uno menor al legal.
+7 bis. **El quórum y las mayorías de su reglamento**, cuando exige más que el mínimo legal (hasta el 70 %).
 8. **El fondo de imprevistos:** su porcentaje (1 % o más) y si su cobro está suspendido.
 9. **Si es vivienda de interés social o prioritario de 5 o menos unidades**, porque ahí la asamblea, el fondo y las
    expensas tienen reglas propias.
@@ -161,7 +180,8 @@ personal autorizado para ingresar, el ingreso de domicilios, el horario de los t
 **Lo que no debería poder cambiar:**
 
 - El **voto por unidad** en las decisiones no económicas de un edificio de vivienda.
-- El **quórum por coeficiente**.
+- La **base del quórum** (coeficientes o unidades): la fijan la ley y la Corte según el tipo de edificio y de decisión.
+  Lo que sí configura es **subirlo**, si su reglamento lo exige.
 - Los **topes de mayoría** de la ley (ninguna por encima del 70 %).
 
 ---
@@ -193,6 +213,11 @@ del §8.
 - **Ley 675 de 2001**, con notas de vigencia: <https://normas.cra.gov.co/Gestor/Docs/ley_0675_2001.htm> (Gestor Normativo de
   la CRA). Publicada en el Diario Oficial 44.509 del 4 de agosto de 2001.
 - **Sentencia C-522 de 2002**, Corte Constitucional: <https://www.corteconstitucional.gov.co/relatoria/2002/c-522-02.htm>
+- **Sentencia C-738 de 2002**: <https://www.corteconstitucional.gov.co/relatoria/2002/C-738-02.htm>
+- **Sentencias C-318 y C-488 de 2002; C-153, C-376 y C-782 de 2004; C-328 de 2019**: en la misma relatoría, por año y
+  número (por ejemplo <https://www.corteconstitucional.gov.co/relatoria/2019/c-328-19.htm>)
+- **Decreto 1060 de 2009**: <https://normas.cra.gov.co/Gestor/Docs/decreto_1060_2009.htm> · **Ley 428 de 1998** (derogada):
+  <https://normas.cra.gov.co/Gestor/Docs/ley_0428_1998.htm>
 - **Ley 2079 de 2021**, arts. 42 a 46 (modifican los arts. 8, 25, 29, 35 y 36 de la Ley 675):
   <https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=160946>
 - Ministerio de Vivienda, copropiedades de uso mixto: <https://www.minvivienda.gov.co/concepto_juridico/copropiedades-de-uso-mixto>
@@ -205,20 +230,19 @@ del §8.
 
 Ninguna de estas se ha leído todavía. Se listan para no quedarse solo con la Ley 675.
 
-| Norma | Por qué importa | Estado |
+| Norma | Qué es | Estado al 2026-12-02 |
 |---|---|---|
-| **Ley 2079 de 2021**, arts. 42 a 46 | Ya cambió los arts. 8, 25, 29, 35 y 36. Falta leer su texto directo y los decretos que la desarrollan | Vista solo por las notas de vigencia |
-| **Ley 1564 de 2012** (Código General del Proceso), art. 626 | Derogó partes de la Ley 675 sobre impugnación de decisiones y solución de conflictos. Importa para los plazos de las actas | Por leer |
-| **Ley 428 de 1998** (unidades inmobiliarias cerradas) | La Corte la cita como antecedente de «un voto por cada unidad privada» | Por leer |
-| **Sentencias C-738 de 2002 y C-328 de 2019**, y **Ley 1581 de 2012** (datos personales) | La publicación de morosos (art. 30) frente al habeas data: qué puede mostrar IDIKY y a quién | Por leer |
-| **Sentencias C-318 de 2002, C-488 de 2002, C-153 de 2004, C-376 de 2004** | Otras revisiones de la Ley 675 (quórum, unidades cerradas, paz y salvo) | Por leer |
-| **Decreto 1060 de 2009** | Reglamenta apartes de la Ley 675 | Por leer |
-| **Decreto 768 de 2025** | Una fuente lo menciona como norma reciente sobre propiedad horizontal | **Sin verificar que exista con ese alcance** |
-| **Certificación del interés bancario corriente** (Superintendencia Financiera) | Es la base del interés de mora (art. 30); cambia cada periodo | Por definir de dónde lo toma IDIKY |
-| **Normas contables** (Decreto 2420 de 2015 y la orientación del Consejo Técnico de la Contaduría para copropiedades) | Cómo se llevan las cuentas por sector y el fondo de imprevistos | Por leer, con Jeimy |
-| **Normas tributarias** (Ley 1607 de 2012 y el Estatuto Tributario para copropiedades comerciales o mixtas) | Las comerciales y mixtas tienen reglas distintas a las de vivienda | Por leer, con Jeimy |
-| **Conceptos del Ministerio de Vivienda** | Interpretan casos concretos (uso mixto, ascensores, módulos) | Dos leídos |
-| **El reglamento de cada copropiedad** | La ley remite a él en casi todo: coeficientes, sectores, módulos, mayorías | Lo lee BLOKY al dar de alta |
+| **Ley 2079 de 2021**, arts. 42 a 46 | Adicionó parágrafos a los arts. 8, 25, 29, 35 y 36 de la Ley 675, casi todos para VIS y VIP de 5 o menos unidades (asamblea, expensas, fondo y administrador potestativos) | **Leída.** Falta ver si tiene decretos que la desarrollen |
+| **Ley 1564 de 2012** (Código General del Proceso), art. 626, literal c | Derogó apartes de los arts. **49** (impugnación de decisiones), **58** (solución de conflictos) y **62** (impugnación de sanciones) de la Ley 675 | **Vista por las notas de vigencia.** Falta leer cómo quedó el plazo para impugnar un acta |
+| **Ley 428 de 1998** (unidades inmobiliarias cerradas) | La Corte la cita como antecedente de «un voto por cada unidad privada» | **Derogada** por el art. 87 de la Ley 675. Solo antecedente |
+| **Sentencias** C-738, C-318 y C-488 de 2002; C-153, C-376 y C-782 de 2004; C-328 de 2019 | Revisiones de la Ley 675 | **Leídas** (§1.3 bis) |
+| **Ley 1581 de 2012** (datos personales) | Marco del habeas data que aplicó la C-328 de 2019 | Leída solo a través de la sentencia. **Falta** para el tratamiento de datos de IDIKY en general |
+| **Decreto 1060 de 2009** (hoy compilado en el Decreto 1077 de 2015) | Reglamenta los arts. 3, 19 y 32: la copropiedad puede **explotar económicamente los bienes comunes**, y lo que reciba se destina a las expensas | **Visto.** Falta leerlo en el Decreto 1077 de 2015, que es el vigente |
+| **Decreto 768 de 2025** | Según fuentes secundarias, **no reforma la Ley 675**: reglamenta el Código de Seguridad y Convivencia (Ley 1801 de 2016) para la propiedad horizontal, sobre conflictos de convivencia ante alcaldes e inspectores | **Solo fuentes no oficiales.** No toca coeficientes ni voto. Falta el texto oficial |
+| **Orientación Técnica 15 del Consejo Técnico de la Contaduría** (marco del Decreto 2420 de 2015) | Contabilidad de las copropiedades; el fondo de imprevistos se reconoce como activo de uso restringido. No es norma, es referencia profesional | Vista por conceptos. **Falta** leerla directa y ver si trata los sectores. Con Jeimy |
+| **Normas tributarias** (Ley 1607 de 2012; Estatuto Tributario para copropiedades comerciales o mixtas) | Las comerciales y mixtas tributan distinto | **Por leer**, con Jeimy |
+| **Certificación del interés bancario corriente** (Superintendencia Financiera) | Base del interés de mora (art. 30); cambia cada periodo | **Por definir** de dónde lo toma IDIKY |
+| **El reglamento de cada copropiedad** | La ley remite a él: coeficientes, sectores, módulos, quórum y mayorías más altos | Lo lee BLOKY al dar de alta |
 
 ### Reformas en trámite (al 2026-12-02)
 
@@ -259,7 +283,9 @@ sentencias»*.
 | Cambiar un coeficiente | Solo la asamblea, con el 70 %, y en cuatro casos | Ley 675, art. 28 |
 | Voto en decisiones no económicas | Por qué en vivienda es un voto por unidad y no se puede cambiar | Ley 675, arts. 25 (num. 2) y 37; sentencia C-522 de 2002 |
 | Decisión económica o no | Cómo distinguirlas, con los ejemplos de la Corte | Sentencia C-522 de 2002, consideraciones 25 y 26 |
-| Quórum | Más de la mitad de los coeficientes; segunda convocatoria | Ley 675, arts. 41 y 45 |
+| Quórum | Más de la mitad de los coeficientes, o de las unidades en decisiones no económicas de vivienda; que el reglamento puede subirlo; segunda convocatoria | Ley 675, arts. 41 y 45; sentencia C-738 de 2002, fundamento 14 |
+| Morosos | Que la lista circula solo dentro de la copropiedad | Ley 675, art. 30; sentencia C-328 de 2019 |
+| Peticiones de quienes no son propietarios | Que arrendatarios y residentes pueden pedir y ser oídos | Sentencia C-318 de 2002 |
 | Mayoría calificada | Los diez casos del 70 % y que no hay mayoría más alta | Ley 675, arts. 45 y 46 |
 | Sectores y módulos de contribución | Qué son, que solo aplican en comercial o mixto, y que cada sector gasta solo en lo suyo | Ley 675, arts. 3 y 31 |
 | Exención del ascensor | Qué unidades de primer piso no lo pagan y cuándo | Ley 675, art. 29, par. 3 |
@@ -284,3 +310,4 @@ sentencias»*.
 | Fecha | Quién | Resultado |
 |---|---|---|
 | 2026-12-02 | Daniel + IA | Primera lectura. Encontrado: el art. 25 fue modificado por la Ley 2079 de 2021; tres proyectos de reforma en trámite, ninguno aprobado |
+| 2026-12-02 | Daniel + IA | Segunda lectura: siete sentencias, la Ley 2079 y los decretos. Encontrado: la **C-738 de 2002** lleva el quórum y la mayoría a **unidades** en lo no económico de vivienda, y deja subirlos por reglamento hasta el 70 % |

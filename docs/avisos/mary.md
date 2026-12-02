@@ -16,6 +16,25 @@
 
 
 
+
+## El quórum de las decisiones no económicas: la Corte dice que es por unidades — ⏳ para que revises RN-28 y RN-211 (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas; no cambies la maqueta hasta que ella y Daniel lo decidan.
+
+Al leer las sentencias sobre la Ley 675 salió una que toca dos reglas tuyas. La **sentencia C-738 de 2002** (fundamento 14)
+dice que, en un conjunto de **vivienda**, para las decisiones **no económicas**:
+
+- **El quórum es más de la mitad de las unidades**, no de los coeficientes.
+- **La mayoría es la mitad más uno de las unidades** presentes o representadas.
+- El reglamento puede pedir más, hasta el 70 %.
+
+Hoy RN-211 dice *«el quórum sigue siendo por coeficiente»* y RN-28 lo mide siempre en coeficientes. Para las decisiones
+económicas eso sigue bien; para las no económicas de vivienda habría que contarlo en unidades. Una misma asamblea puede
+necesitar los dos conteos. El detalle y la cita están en [`docs/24`](../24-coeficientes-modulos-y-voto.md) §1.3 bis.
+
+Y una cosa útil para tus PQRS: la **C-318 de 2002** dice que los residentes que no son propietarios tienen derecho a pedir
+y a ser oídos por la administración.
+
 ## Tu regla del voto (RN-211): dos cosas que salieron al leer la ley — ⏳ para que la revises (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas; no cambies la maqueta hasta que ella lo decida.
