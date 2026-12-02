@@ -13,6 +13,20 @@
 
 
 
+## La agenda de la reunión, para mostrarla en ALICE — ⏳ para construir en ALICE (2026-12-02)
+
+Las reuniones y asambleas ya tienen **agenda con tiempos** en el middleware (T-198, RN-423 a RN-425, en BLOKY Dev). BLOKY ya la
+muestra; falta ALICE. Nada de lo que ALICE usa hoy cambia.
+
+- **Lo nuevo en `GET /api/c/:id/reuniones`:** cada reunión trae `clase` (`reunion`, `asamblea_ordinaria` o
+  `asamblea_extraordinaria`) y `agenda` (los puntos, con `titulo`, `minutos`, `estado`, `seVota` y `fijo`).
+- **El tablero:** `GET /api/c/:id/reuniones/:rid/agenda` devuelve `agenda`, `tablero` (puntos cumplidos, el punto que va con lo
+  que lleva y lo que tenía, lo que falta, `finEstimado`, `finPrevisto`, `retrasoMin`) y `ahora` (la hora del middleware: los
+  relojes se calculan con esa, no con la del celular). BLOKY lo pide cada 5 segundos.
+- **Qué mostrar:** los puntos cumplidos, el reloj del punto que va (en rojo si se pasó) y la hora estimada de terminar. En
+  ALICE es solo para ver: conducir la agenda se hace desde BLOKY.
+- La idea completa (la palabra, el salón, las votaciones) está en [`docs/26`](../26-asamblea-con-agenda-y-tiempos.md).
+
 ## Que la sesión de la app se renueve sola — ⏳ para construir en ALICE (2026-12-02)
 
 Hoy ALICE no llama a `POST /api/app/sesion/renovar`, así que a los 30 días la persona tiene que volver a entrar con código.

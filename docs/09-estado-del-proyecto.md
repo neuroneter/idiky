@@ -113,6 +113,18 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · La agenda con tiempos y su tablero (T-198, RN-423 a RN-425)
+
+- **Daniel aceptó la propuesta de `docs/26` como está** y pidió empezar por la parte 1.
+- **Hecho y probado en BLOKY Dev** (`Bloky-Idiky` `develop` `7b9cd7e`): una reunión dice qué es (reunión, asamblea ordinaria o
+  extraordinaria) y lleva su agenda con el tiempo de cada punto; la asamblea trae cuatro pasos fijos. El tablero
+  (`apps/bloky/src/features/reuniones/TableroAgenda.tsx`) lo ven todos; quien conduce pasa al siguiente punto, extiende,
+  aplaza y retoma. Reglas en `reglas.ts` (`motivoAgendaInvalida`, `conducirAgenda`, `tableroDeAgenda`), migración `042`.
+- **Probado** con una asamblea extraordinaria de prueba en «Pruebas IDIKY» (quedó terminada). **No probado:** con una persona
+  que no conduce, ni desde ALICE.
+- **Falta:** las partes 2 a 5 (la palabra, quórum y votaciones, el salón, el acta); la agenda en la citación; ALICE (aviso a
+  Justo). **Del rango de tareas de integración queda solo T-199:** hay que pedirle otro a Daniel.
+
 ### 2026-12-02 · Daniel + IA · La propuesta de la asamblea con agenda y tiempos (T-190)
 
 - **Solo documento, sin código ni reglas nuevas:** [`docs/26`](./26-asamblea-con-agenda-y-tiempos.md) pasó de idea a propuesta.

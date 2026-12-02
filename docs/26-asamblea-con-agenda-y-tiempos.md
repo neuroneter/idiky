@@ -1,6 +1,7 @@
 # La asamblea con agenda y tiempos
 
-> **Estado:** **propuesta** (2026-12-02, T-190), sobre la idea de Daniel del mismo día. **Sin decidir ni construir.**
+> **Estado:** propuesta del 2026-12-02 (T-190). **Daniel la aceptó como está ese mismo día** (las cinco preguntas del §6) y
+> **la parte 1 —la agenda y el tablero— ya está construida en BLOKY Dev** (T-198, RN-423 a RN-425). Lo demás, sin construir.
 > Las reglas de la asamblea son de Mary: esto se acuerda con ella antes de volverse regla. Se construye sobre las
 > reuniones con video (T-106, CU-B-15) y sobre las reglas de asamblea que ya existen en la maqueta (RN-211 a RN-220,
 > RN-472 a RN-480, RN-486).
@@ -123,7 +124,7 @@ Máximos propuestos por defecto. Los configura la Administración al citar y se 
 
 | Parte | Qué trae | De qué depende |
 |---|---|---|
-| 1. La agenda | Armar la agenda con tiempos al programar; conducirla (siguiente, extender, aplazar); el tablero que ven todos y la hora estimada de fin | De nada nuevo: se monta sobre las reuniones que ya existen. **Se puede empezar ya** |
+| 1. La agenda | Armar la agenda con tiempos al programar; conducirla (siguiente, extender, aplazar); el tablero que ven todos y la hora estimada de fin | ✅ **Construida en BLOKY Dev (T-198).** Falta que la agenda vaya en la citación, verla en ALICE y en la pantalla del salón. «Pasar a votar» llega con las votaciones (parte 3) |
 | 2. La palabra | La fila, el cronómetro, el pitido y los máximos | La app (Justo) para pedir la palabra; cerrar el micrófono necesita lo pendiente de las reuniones con video (T-106) |
 | 3. El quórum y las votaciones dentro de la agenda | Instalar con quórum, votar cada punto, el resultado a la vista | Asistencia y votaciones, que todavía no existen en el middleware (T-106, RN-211 a RN-216) |
 | 4. El salón | Quien acompaña, la palabra y el voto en sala | Las partes 2 y 3 |
@@ -131,7 +132,7 @@ Máximos propuestos por defecto. Los configura la Administración al citar y se 
 
 ## 6. Lo que hay que decidir
 
-**Con Daniel:**
+**Con Daniel** (✅ aceptadas las cinco el 2026-12-02, como están propuestas):
 
 1. ¿Se acepta la separación de **pasos fijos y pasos sugeridos**, y los cuatro fijos?
 2. Cuando un punto se pasa: ¿**decide quien preside** (lo propuesto) o se corta solo?
