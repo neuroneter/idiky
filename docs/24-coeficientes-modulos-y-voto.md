@@ -369,6 +369,19 @@ Las cinco secciones están en BLOKY Dev (RN-411 a RN-414):
 **Decisiones tomadas al construir, para confirmar:** la tasa de mora propia se guarda **por mes** (Jeimy); la mayoría
 calificada avisa si no es 70 %; el cobro del fondo y la publicación de morosos no traen sugerencia.
 
+### 11.2 quater El interés de mora de la ley, mes a mes (2026-12-02, T-186, RN-415)
+
+- **Cómo funciona la norma:** el artículo 30 de la Ley 675 fija la mora en una vez y media el interés bancario corriente.
+  Ese interés lo certifica la Superintendencia Financiera **cada mes** (antes era por trimestre), en efectivo anual, por
+  resolución; el que aplica es el de «crédito de consumo y ordinario». Ejemplo comprobado: para noviembre de 2026, 18,89 %
+  (Resolución 1707 de 2026), que da un tope de 28,34 % efectivo anual, cerca de 2,10 % mensual.
+- **Quién lo registra:** IDIKY, en BOB, una vez al mes, con el enlace o el archivo de la resolución. El edificio no escribe
+  nada: lo ve en su configuración si aplica «el de la ley».
+- **Historia:** las tasas no se borran y cada corrección deja su rastro. Cuando haya cartera, cada interés liquidado
+  guardará la tasa y la resolución con que se calculó.
+- **Fuente:** <https://www.superfinanciera.gov.co/> (certificaciones del interés bancario corriente). **Entra a la revisión
+  periódica del §10** que el enlace siga vivo; el valor de cada mes es tarea mensual de IDIKY, no de esa revisión.
+
 ### 11.3 Lo que falta para construirla
 
 - Que Mary la revise como pantalla (ella define cómo se ve y la lleva a la maqueta). **Ya puede verla completa.**

@@ -12,8 +12,15 @@
 
 En BLOKY Dev la administración ya puede dejar dicho cómo funciona su edificio (`docs/24` §11). Tres cosas tocan lo tuyo:
 
-1. **Interés de mora.** El edificio escoge «el de la ley» (una vez y media el bancario corriente) o «uno menor, aprobado
-   por la asamblea», y escribe su tasa **por mes**. ¿Está bien por mes, o debe ser efectiva anual?
+1. **Interés de mora.** El edificio escoge «el de la ley» o «uno menor, aprobado por la asamblea».
+   - **El de la ley** es una vez y media el interés bancario corriente, que la Superintendencia Financiera certifica
+     **cada mes** en efectivo anual. IDIKY lo va a registrar mes a mes en BOB, con su resolución (RN-415 en `docs/05`), y
+     BLOKY lo lleva a un mes con la fórmula del equivalente, no dividiendo entre 12. Preguntas de Daniel:
+     **(a)** ¿la mora se liquida con la tasa de **cada mes** en que corre, de modo que una cuota atrasada cuatro meses usa
+     cuatro tasas? **(b)** ¿el interés va solo sobre la cuota atrasada, nunca sobre intereses anteriores? **(c)** ¿está
+     bien el equivalente mensual, o en la práctica se divide entre 12?
+   - **El menor:** el edificio escribe su tasa **por mes**. ¿Está bien por mes, o debe ser efectiva anual, como la
+     certifica la Superintendencia?
 2. **Fondo de imprevistos.** Se guarda el porcentaje (1 % o más) y si la asamblea suspendió su cobro. ¿Cómo debe llegar
    eso a la cuota y a la contabilidad?
 3. **Sectores y módulos** (edificios comerciales o mixtos). Cada sector tiene sus unidades y sus módulos, y la ley dice

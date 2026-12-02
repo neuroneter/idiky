@@ -126,6 +126,23 @@ coeficiente y un acta que resista revisión.
   `docs/avisos/daniel.md` (M6).
 - **Qué sigue:** nada de Mary en estos dos temas.
 
+### 2026-12-02 · Daniel + IA · La tasa de mora de cada mes, en BOB y a la vista en BLOKY (T-186, RN-415)
+
+- **Por qué:** al ver «El de la ley» en la configuración, Daniel pidió que BLOKY muestre cuánto es y con qué resolución,
+  que IDIKY lo administre fácil desde BOB, que el edificio pueda ver la resolución (enlace o archivo), que la frase sirva
+  después para los soportes de pago, y que quede historia para atender reclamos.
+- **Lo que se comprobó de la norma:** el interés bancario corriente se certifica **cada mes**, no por año, en efectivo
+  anual (noviembre de 2026: 18,89 %, Resolución 1707 de 2026; tope de mora 28,34 %). La de diciembre no se encontró.
+- **Qué se hizo:** en `BOB-Idiky` (`develop` `e958dd4`, **sin publicar**), el catálogo «Tasas de mora» con su regla y su
+  lectura para el middleware; en `Bloky-Idiky` (`develop` `11470c3`; BLOKY Dev `2bd138c.bloky-11470c3`), la lectura con
+  respaldo, el archivo de la resolución servido por el middleware, la frase y la tarjeta «El interés de la ley en
+  <mes>» en Cuotas y mora.
+- **Probado:** las reglas de BOB contra Strapi real (77 de 77), incluido que no se borra, que el mes no cambia y que cada
+  corrección guarda lo anterior; las pruebas del middleware («Todo paso», con un caso nuevo); y en BLOKY Dev la tarjeta
+  en su estado «IDIKY todavía no ha registrado la tasa de diciembre de 2026». **No probado de punta a punta** con una tasa
+  real ni con un archivo: falta publicar BOB.
+- **Qué sigue:** publicar BOB (lo decide Daniel), registrar noviembre y diciembre, y las preguntas a Jeimy (aviso 4).
+
 ### 2026-12-02 · Daniel + IA · La configuración del edificio, completa (T-185, RN-411 a RN-414)
 
 - **Por qué:** Daniel pidió hacer lo que faltaba de la página de configuración sin esperar las reuniones con Mary y Jeimy.
