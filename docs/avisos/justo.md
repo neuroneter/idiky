@@ -25,6 +25,8 @@ Daniel pidió que los residentes vean en ALICE las multas de su edificio y entie
   impone y si generan intereses.
 - Es información del edificio, no las multas de una unidad. Todavía no hay multas impuestas ni valores en pesos.
 - Dónde va en el menú lo define Mary: pregúntale antes de ubicarla.
+- **Quién la ve** (Mary, 2026-12-02, decisión 29): la lista, **todos**. Cuando lleguen las multas impuestas a una
+  unidad, esas las ve **solo el propietario**.
 
 ## Los nombres por dentro (decisión 26 de Mary) — ⏳ para acordar la fecha contigo (2026-12-02)
 

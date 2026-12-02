@@ -113,6 +113,13 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Mary + IA · Quién ve las multas (decisión 29, RN-416)
+
+- **Qué se decidió** (Mary): la lista de multas del reglamento la ven **todos** en ALICE; la multa impuesta a una
+  unidad, **solo el propietario**. Quedó en `docs/recursos/roles-de-alice.md` (y su Excel), RN-416 (`docs/05`), y en
+  los avisos de Daniel (M9) y Justo.
+- **Qué sigue:** Mary dice en qué parte de la app va la lista de multas.
+
 ### 2026-12-02 · Mary + IA · El voto en el edificio mixto: de acuerdo a la norma (RN-211)
 
 - **Qué se decidió** (Mary): en el edificio mixto, las decisiones no económicas se votan **de acuerdo a la norma**

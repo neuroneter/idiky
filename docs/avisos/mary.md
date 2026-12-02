@@ -29,6 +29,7 @@ fijo— y los residentes las leen en ALICE. La ley pone un tope: cada multa, has
 **Para ti:**
 
 1. **¿Quién las ve en ALICE?** Hoy las ve quien puede ver la cartelera. ¿Está bien, o cambia por rol? Va a tu tabla.
+   — **✅ Mary (2026-12-02, decisión 29):** la lista del reglamento, **todos**; la multa impuesta a una unidad, **solo el propietario**.
 2. **¿En qué parte de la app van?** ¿Junto al manual de convivencia, en la cartelera, en otra parte?
 
 Todavía no se le impone una multa a nadie: eso llegará con la cartera.
