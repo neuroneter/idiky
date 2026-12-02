@@ -352,9 +352,27 @@ En BLOKY Dev, como RN-410 y T-184: la pantalla «Configuración» con las seccio
 determinó?» y el historial. Las otras tres secciones aparecen como «pronto». **El catálogo del §9 ya tiene su primera
 versión en código:** la revisión periódica (§10) lo actualiza ahí.
 
+### 11.2 ter La página completa (2026-12-02, T-185)
+
+Las cinco secciones están en BLOKY Dev (RN-411 a RN-414):
+
+| Sección | Qué quedó | Qué no hace todavía |
+|---|---|---|
+| **Asambleas y voto** | Voto en lo económico y en lo no económico; base del quórum en lo no económico; quórum, mayoría para decidir y mayoría calificada, en porcentaje; dos fichas que solo explican (qué es una decisión económica, y la segunda convocatoria). Lo sugerido sale del tipo de edificio; en mixto no se sugiere | Nadie lo usa: no hay asambleas en BLOKY (T-106). En mixto solo se escoge «por unidad» o «por coeficiente» para todo el edificio: no hay una forma de votar distinta para vivienda y para comercio |
+| **Sectores y módulos** | Crear, renombrar y retirar sectores; las unidades de cada uno con su módulo; aviso si no suman 100 % | No hay presupuesto por sector ni reparte gastos: «qué gastos cubre» es un texto |
+| **Cuotas y mora** | Interés de mora (el de la ley o uno menor, con su tasa por mes); fondo de imprevistos (porcentaje y si se cobra); publicar a quienes están en mora; unidades que no pagan el ascensor | No calcula intereses ni cuotas: llega con la cartera |
+| **Coeficientes** | Se agregó «Proponer por área privada» (art. 26) | Parqueaderos y depósitos se proponen igual que las demás unidades; el reglamento puede ponderarlos distinto |
+
+**Citas nuevas en el catálogo, verificadas el 2026-12-02 contra el texto:** Ley 675, arts. 29 (par. 3), 30, 31, 35, 37, 41,
+45 y 46; sentencias C-522 de 2002, C-738 de 2002 (fundamento 14) y C-328 de 2019.
+
+**Decisiones tomadas al construir, para confirmar:** la tasa de mora propia se guarda **por mes** (Jeimy); la mayoría
+calificada avisa si no es 70 %; el cobro del fondo y la publicación de morosos no traen sugerencia.
+
 ### 11.3 Lo que falta para construirla
 
-- Que Mary la revise como pantalla (ella define cómo se ve y la lleva a la maqueta).
+- Que Mary la revise como pantalla (ella define cómo se ve y la lleva a la maqueta). **Ya puede verla completa.**
+- Que las asambleas y la cartera **lean** esta configuración, guardando con cada asamblea o cuota la que regía (§11.1, 4).
 - Las preguntas del §5 que siguen abiertas: si los sectores los propone BLOKY al leer el reglamento, y el orden frente
   a las asambleas.
 - Con Jeimy: cómo llega a la contable la cuota por sector y el fondo de imprevistos.

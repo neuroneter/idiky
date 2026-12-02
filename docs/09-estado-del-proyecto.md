@@ -126,6 +126,26 @@ coeficiente y un acta que resista revisión.
   `docs/avisos/daniel.md` (M6).
 - **Qué sigue:** nada de Mary en estos dos temas.
 
+### 2026-12-02 · Daniel + IA · La configuración del edificio, completa (T-185, RN-411 a RN-414)
+
+- **Por qué:** Daniel pidió hacer lo que faltaba de la página de configuración sin esperar las reuniones con Mary y Jeimy.
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `d66731c`; BLOKY Dev `4f14c9b.bloky-d66731c`; migración de copropiedad 037):
+  las secciones **Asambleas y voto**, **Sectores y módulos** y **Cuotas y mora**; lo sugerido de cada ajuste sale del tipo
+  de edificio; los porcentajes por fuera de lo que deja la ley se avisan y no se impiden; sectores con sus unidades y
+  módulos; unidades que no pagan el ascensor; y la propuesta de coeficientes por área privada. Todas las citas nuevas se
+  comprobaron contra el texto de la ley y de las sentencias antes de entrar al catálogo.
+- **Probado en BLOKY Dev** («Pruebas IDIKY»): la marca de vivienda de interés social (quedó en «No»); el voto con su
+  sugerencia «para vivienda» y el aviso «Distinto a lo sugerido»; un quórum de 80 avisa y uno de 60,5 se guardó (se
+  devolvió a 50); un sector de prueba con dos unidades, que avisó 99,5 % y luego sumó 100 %, y **se retiró**; una unidad
+  marcada sin ascensor y devuelta; la propuesta por área (519 unidades, suma 100) **sin guardarla**; y los rechazos
+  (nombre repetido, módulo en 0, sector que no existe). Pruebas automáticas: «Todo paso», con un caso nuevo.
+- **Lo que quedó distinto en «Pruebas IDIKY»:** guardados el quórum (50), el interés de mora (el de la ley), una tasa
+  propia de prueba (1,5, que no se usa mientras el interés sea el de la ley) y el fondo (1). Un ajuste guardado se cambia,
+  pero no vuelve a «sin definir». El historial tiene las pruebas.
+- **No probado:** una copropiedad sin unidades (la sesión no tiene acceso a Edificio Cocora).
+- **Qué sigue:** la revisión de Mary (pantalla) y de Jeimy (mora, fondo, cuentas por sector); que las asambleas y la
+  cartera lean esta configuración cuando existan; el edificio mixto, para el abogado.
+
 ### 2026-12-02 · Daniel + IA · La configuración del edificio, primera parte: tipo y coeficientes (T-184, RN-410)
 
 - **Qué se hizo** (`Bloky-Idiky`, `develop` `2b60f35`; BLOKY Dev `79acbf4.bloky-2b60f35`; migración de copropiedad 036): el

@@ -17,7 +17,25 @@
 
 
 
-## La configuración del edificio ya tiene su primera parte en BLOKY — ⏳ para que la pruebes (2026-12-02)
+## La configuración del edificio ya está completa en BLOKY — ⏳ para que la pruebes (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pídele su opinión como pantalla.
+
+Daniel pidió terminar las tres secciones que faltaban. En BLOKY Dev, «Mi copropiedad» → **Configuración**:
+
+- **Asambleas y voto:** cómo se vota lo que es de plata y lo que no, cómo se cuenta el quórum, y los porcentajes de
+  quórum y mayorías. Lo que sugiere la norma cambia según el tipo de edificio; en mixto no sugiere nada.
+- **Sectores y módulos:** se crean los sectores y se le pone a cada unidad su módulo.
+- **Cuotas y mora:** interés de mora, fondo de imprevistos, si se publica a quienes deben, y qué unidades no pagan el
+  ascensor.
+- En **Coeficientes** hay un botón nuevo, «Proponer por área privada».
+
+Nada de esto cambia todavía una votación ni una cuota: es lo que el edificio deja dicho (RN-411 a RN-414 en `docs/05`).
+
+**Para ti:** ¿se entiende cada opción? ¿Qué cambiarías? Y dos cosas de tus reglas: RN-211 dice que en mixto «lo escoge la
+administración», y aquí quedó así; RN-28 frente al quórum por unidades sigue pendiente.
+
+## (Anterior) La primera parte de la configuración — ✅ reemplazado por el aviso de arriba (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pídele su opinión como pantalla.
 

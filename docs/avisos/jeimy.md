@@ -6,6 +6,21 @@
 
 ---
 
+## 4. La configuración del edificio en BLOKY: tres preguntas para ti — ⏳ para conversar (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Jeimy en palabras sencillas. No cambia la contable hoy.
+
+En BLOKY Dev la administración ya puede dejar dicho cómo funciona su edificio (`docs/24` §11). Tres cosas tocan lo tuyo:
+
+1. **Interés de mora.** El edificio escoge «el de la ley» (una vez y media el bancario corriente) o «uno menor, aprobado
+   por la asamblea», y escribe su tasa **por mes**. ¿Está bien por mes, o debe ser efectiva anual?
+2. **Fondo de imprevistos.** Se guarda el porcentaje (1 % o más) y si la asamblea suspendió su cobro. ¿Cómo debe llegar
+   eso a la cuota y a la contabilidad?
+3. **Sectores y módulos** (edificios comerciales o mixtos). Cada sector tiene sus unidades y sus módulos, y la ley dice
+   que su plata solo se gasta en ese sector. ¿Cómo se llevan las cuentas separadas por sector?
+
+Hoy BLOKY solo guarda estas decisiones: no calcula intereses ni cuotas.
+
 ## 3. Lo que cambió hoy en IDIKY y te puede tocar — ℹ️ para saber (2026-11-21)
 
 Nada de esto cambia la contable hoy, pero si construyes algo con personas (terceros, propietarios):
