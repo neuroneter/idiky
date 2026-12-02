@@ -138,7 +138,12 @@ coeficiente y un acta que resista revisión.
   el Decreto 159 de 2026. Reglas de BOB, 86 de 86; pruebas del middleware, «Todo paso» con un caso nuevo; en BLOKY Dev la
   sección Multas responde bien sin salario registrado.
 - **No probado:** de punta a punta, porque el catálogo de BOB no está publicado.
-- **Qué sigue:** publicar BOB (lo decide Daniel) y registrar el salario de 2026.
+- **Publicado después, a pedido de Daniel (2026-12-02):** BOB **0.6.5** (`main` `09102ac`, `v0.6.5`); BOB Dev
+  `abe41bd.gestion-09102ac`, con respaldo previo; arrancó sin errores, la base pasó a 60 tablas y siguen las 2 tasas, las
+  8 copropiedades y los 5 contratos. Registrado en el panel el **salario mínimo de 2026**: $ 1.750.905, Decreto 159 de
+  2026 (el 1469 de 2025 quedó en las notas). **Visto de punta a punta en BLOKY Dev:** una multa de prueba de 5 salarios
+  diarios mostró «Hoy son $ 291.818 en 2026…» y el salario con su enlace; la multa se retiró.
+- **Qué sigue:** registrar el salario de 2027 cuando salga el decreto, a fin de diciembre.
 
 ### 2026-12-02 · Daniel + IA · Las multas del edificio (T-187, RN-416)
 

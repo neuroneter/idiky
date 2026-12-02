@@ -178,14 +178,14 @@ ajuste sin explicación, sin cita con enlace o con un código interno en sus tex
   propuesta por área (519 unidades, suma 100) sin guardarla; el voto con su sugerencia «para vivienda»; un quórum de 80
   que avisa y uno de 60,5 que se guardó y se devolvió a 50; un sector con dos unidades, creado y retirado; una unidad sin
   ascensor, marcada y devuelta; una multa creada, cambiada a 3 cuotas (avisa el tope) y retirada.
-- De punta a punta con BOB: las tasas de noviembre y diciembre de 2026 registradas en BOB Dev y vistas en BLOKY Dev.
+- De punta a punta con BOB (versión 0.6.5): las tasas de noviembre y diciembre de 2026 y el salario mínimo de 2026,
+  registrados en BOB Dev y vistos en BLOKY Dev (una multa de 5 salarios diarios mostró $ 291.818).
 
 **No probado:**
 
 - Una copropiedad sin unidades.
 - Cargar el archivo de una resolución en BOB y abrirlo desde BLOKY (las tasas quedaron con enlace).
 - La lectura de multas desde ALICE con un residente real.
-- El salario mínimo de punta a punta: su catálogo de BOB **no está publicado** (ver §9).
 
 **Lo que quedó guardado en «Pruebas IDIKY»:** tipo Vivienda, vivienda de interés social «No», quórum 50, interés «el de la
 ley», una tasa propia de prueba de 1,5 (sin efecto), fondo 1 %. Un ajuste guardado se cambia, pero no vuelve a «sin
@@ -195,7 +195,7 @@ definir».
 
 | Qué | De quién depende |
 |---|---|
-| **Publicar en BOB el catálogo «Salario mínimo»** (está en `develop` de `BOB-Idiky`) y registrar el de 2026 | El sí de Daniel para desplegar BOB |
+| Registrar el **salario mínimo de 2027** cuando salga el decreto, a fin de diciembre | IDIKY |
 | Que las **asambleas** usen el voto, el quórum y las mayorías | T-106 |
 | Que la **cartera** use la mora, el fondo, los sectores, el ascensor y las multas, y guarde con cada cobro la tasa y la resolución | Cartera en BLOKY; Jeimy |
 | **Imponer** una multa a una unidad (requerimiento, descargos, decisión, cobro) | Cartera; Mary |
@@ -229,4 +229,5 @@ en unidades; si los gastos de un sector los votan solo sus propietarios; si una 
 - BLOKY muestra primero las unidades de **primer piso** para el ascensor, pero no marca ninguna.
 - Se registró en BOB Dev la tasa de **diciembre de 2026** además de la de noviembre, porque es el mes en curso.
 - Sobre el salario mínimo de 2026 ($ 1.750.905): lo fijó el Decreto 1469 de 2025 y lo volvió a fijar el Decreto 159 de
-  2026 tras una orden judicial. **Cuál de los dos se cita lo decide quien lo registre**; por eso la norma es un campo.
+  2026 tras una orden judicial. Se registró con el **Decreto 159 de 2026** y el otro quedó en las notas; se puede
+  corregir en BOB y queda el rastro.
