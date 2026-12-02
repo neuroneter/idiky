@@ -126,6 +126,24 @@ coeficiente y un acta que resista revisión.
   `docs/avisos/daniel.md` (M6).
 - **Qué sigue:** nada de Mary en estos dos temas.
 
+### 2026-12-02 · Daniel + IA · Las multas del edificio (T-187, RN-416)
+
+- **Por qué:** Daniel notó que faltaban las multas: se crean en salarios mínimos diarios, en un canon de administración o
+  en un valor fijo; los residentes deben verlas y entenderlas en ALICE; deben poder entrar al cálculo de la
+  administración; y hay que definir si generan intereses.
+- **Lo que se leyó en la ley** (`docs/24` §1.5): arts. 58 a 62 de la Ley 675. Las multas son por obligaciones **no
+  pecuniarias**, con requerimiento escrito previo; cada una hasta **2 veces** la cuota mensual del infractor y sumadas
+  hasta **10**; las impone la asamblea o el consejo. La ley **no** habla de salarios mínimos ni dice que causen intereses.
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `50e4389`; BLOKY Dev `af111db.bloky-50e4389`; migración de copropiedad 038):
+  la sección «Multas» de la configuración, con el catálogo, sus tres formas de cálculo, el aviso del tope, quién las
+  impone y si generan intereses (sin sugerencia); y la lectura para ALICE.
+- **Probado en BLOKY Dev** («Pruebas IDIKY»): crear una multa en salarios, cambiarla a 3 cuotas (avisa que pasa el tope
+  y la guarda), nombre repetido y base inválida rechazados, y **se retiró**; quedó en el historial. Pruebas automáticas:
+  «Todo paso», con un caso nuevo. **No probado:** la ruta de ALICE con un residente (con la sesión de BLOKY responde 401,
+  como debe).
+- **Qué sigue:** ALICE (Justo), dónde y quién las ve (Mary), contabilidad e intereses (Jeimy y abogado), el salario
+  mínimo del año, e **imponer** multas cuando haya cartera.
+
 ### 2026-12-02 · Daniel + IA · La tasa de mora de cada mes, en BOB y a la vista en BLOKY (T-186, RN-415)
 
 - **Por qué:** al ver «El de la ley» en la configuración, Daniel pidió que BLOKY muestre cuánto es y con qué resolución,

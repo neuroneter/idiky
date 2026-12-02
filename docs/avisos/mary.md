@@ -17,6 +17,22 @@
 
 
 
+
+## Las multas del edificio — ⏳ dos preguntas para ti (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas.
+
+Daniel pidió una sección **Multas** en la configuración de BLOKY (RN-416): la administración escribe las multas de su
+reglamento —por qué se imponen y cómo se calculan: en salarios mínimos diarios, en cuotas de administración o un valor
+fijo— y los residentes las leen en ALICE. La ley pone un tope: cada multa, hasta 2 veces la cuota mensual de la unidad.
+
+**Para ti:**
+
+1. **¿Quién las ve en ALICE?** Hoy las ve quien puede ver la cartelera. ¿Está bien, o cambia por rol? Va a tu tabla.
+2. **¿En qué parte de la app van?** ¿Junto al manual de convivencia, en la cartelera, en otra parte?
+
+Todavía no se le impone una multa a nadie: eso llegará con la cartera.
+
 ## La configuración del edificio ya está completa en BLOKY — ⏳ para que la pruebes (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pídele su opinión como pantalla.

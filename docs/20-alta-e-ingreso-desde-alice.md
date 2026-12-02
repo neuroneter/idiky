@@ -506,6 +506,14 @@ mantenimiento y jardinería → Mantenimiento; administración y secretaría →
 > las fechas (`desde` = `hasta` → `no_residente`; si no, `temporal`), ignora la `marca` que llegue al invitar, y
 > `PUT …/residencias/:rid/marca` de un visitante responde `422`. El arrendatario ya puede invitar por varios días.
 >
+> **RN-416 (2026-12-02), las multas del edificio.** `GET /api/app/c/:copropiedadId/multas` (lo ve quien puede ver la
+> cartelera; si no, `403 sin_permiso`). Devuelve `multas`: cada una con `nombre`, `conducta` (por qué se impone, escrito
+> para el residente), `comoSeCalcula` (la frase lista: «5 salarios mínimos diarios legales vigentes», «Una cuota de
+> administración mensual de la unidad», «$ 150.000 (valor fijo)»), `base`, `cantidad` y `reglamento` (el artículo, o
+> `null`). Además `quienImpone` (`asamblea`, `consejo` o `null`), `generanIntereses` (`true`, `false` o `null` si el
+> edificio no lo ha dicho), y dos textos para mostrar tal cual: `tope` y `antes`. Es el catálogo del edificio: **no trae
+> las multas de una unidad** (todavía no existen). Si la lista viene vacía, el edificio no ha escrito ninguna.
+>
 > **RN-489 (2026-12-01), todos los familiares invitan.** El `familiar` trae ahora `visitantes: ["ver","crear","eliminar"]`
 > en sus permisos: ALICE le muestra «Invitar» igual que al propietario. Si en esa unidad es **solo** familiar, el
 > middleware le pone dos límites en `POST …/invitados` y responde **`403 familiar_no_invita`** con el `mensaje` listo para

@@ -113,6 +113,33 @@ personal autorizado para ingresar, el ingreso de domicilios, el horario de los t
 | **Fondo de imprevistos** | Obligatorio: recargo **no inferior al 1 %** del presupuesto anual de gastos comunes. La asamblea puede suspender su cobro cuando llegue al **50 %** del presupuesto ordinario del año. Una cuota extraordinaria adicional solo se aprueba si el fondo no alcanza. Potestativo en VIS o VIP de 5 o menos unidades | 35 |
 | Unidades inmobiliarias cerradas | Su reglamento fija cuotas periódicas de administración y sostenimiento; el propietario responde solidariamente por las obligaciones y sanciones de quienes habitan su inmueble | 78, 79 |
 
+### 1.5 Las multas y sanciones (leído el 2026-12-02)
+
+| Tema | Qué dice | Artículo |
+|---|---|---|
+| Para qué son | Para el incumplimiento de **obligaciones no pecuniarias** de la ley o del reglamento, por propietarios, tenedores o terceros por los que respondan. No son para quien debe plata: eso es mora (art. 30) | 59 |
+| Antes de sancionar | *«previo requerimiento escrito»*, con plazo para que la persona se ajuste | 59 |
+| Qué sanciones hay | (1) Publicar la lista de infractores en el edificio; (2) **multas sucesivas**; (3) restringir el uso de bienes comunes **no esenciales** (salón comunal, zonas de recreación). Nunca los esenciales | 59 |
+| **Tope de cada multa** | *«no podrán ser superiores, cada una, a dos (2) veces el valor de las expensas necesarias mensuales, a cargo del infractor, a la fecha de su imposición»* | 59, num. 2 |
+| **Tope de todas** | *«sumadas no podrán exceder de diez (10) veces las expensas necesarias mensuales a cargo del infractor»* | 59, num. 2 |
+| Quién las impone | La asamblea, o el consejo de administración *«cuando se haya creado y en el reglamento… se le haya atribuido esta facultad»* | 60 |
+| Cómo | Con el procedimiento del reglamento, *«consultando el debido proceso, el derecho de defensa y contradicción e impugnación»*; se valoran intención, atenuantes, proporcionalidad, gravedad, daño y reincidencia | 60 |
+| Qué debe traer el reglamento | Las conductas sancionables, la sanción de cada una y su duración razonable | 60, par. |
+| Quién las hace efectivas | El administrador | 61 |
+| Impugnación | El propietario sancionado puede impugnar. (El plazo de un mes que traía el artículo fue derogado por la Ley 1564 de 2012) | 62 |
+| Comité de convivencia | *«en ningún caso podrá imponer sanciones»* | 58, par. 2 |
+
+**Lo que la ley no dice** (y por eso el edificio lo configura):
+
+- **No habla de salarios mínimos ni de valores fijos.** El único tope es en veces la cuota mensual del infractor. Un
+  reglamento puede expresar la multa en salarios mínimos diarios o en pesos, pero al imponerla no puede pasar de 2 cuotas
+  de esa unidad: una misma multa de 5 salarios diarios puede ser válida para un apartamento grande y exceder el tope en
+  un parqueadero.
+- **No dice que la multa cause intereses de mora.** El art. 30 fija el interés para *«el retardo en el cumplimiento del
+  pago de expensas»*. Si una multa sin pagar genera intereses, y a qué tasa, es **para el abogado**; IDIKY no sugiere nada.
+- **No leído todavía:** la jurisprudencia sobre los arts. 59 y 60, y el Código Nacional de Seguridad y Convivencia (Ley
+  1801 de 2016), cuyas multas son de la Policía, no de la copropiedad.
+
 ---
 
 ## 2. Cómo impacta
@@ -381,6 +408,12 @@ calificada avisa si no es 70 %; el cobro del fondo y la publicación de morosos 
   guardará la tasa y la resolución con que se calculó.
 - **Fuente:** <https://www.superfinanciera.gov.co/> (certificaciones del interés bancario corriente). **Entra a la revisión
   periódica del §10** que el enlace siga vivo; el valor de cada mes es tarea mensual de IDIKY, no de esa revisión.
+
+### 11.2 quinquies Las multas (2026-12-02, T-187, RN-416)
+
+Sección nueva, **Multas**: lo que dice la ley (§1.5), el catálogo de multas del edificio con sus tres formas de cálculo,
+quién las impone y si generan intereses. Los residentes las leen en ALICE. Lo que **no** hace: imponer una multa a una
+unidad ni sumarla a la cuota; eso llega con la cartera, y necesita el valor del salario mínimo de cada año.
 
 ### 11.3 Lo que falta para construirla
 

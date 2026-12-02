@@ -26,7 +26,14 @@ En BLOKY Dev la administración ya puede dejar dicho cómo funciona su edificio 
 3. **Sectores y módulos** (edificios comerciales o mixtos). Cada sector tiene sus unidades y sus módulos, y la ley dice
    que su plata solo se gasta en ese sector. ¿Cómo se llevan las cuentas separadas por sector?
 
-Hoy BLOKY solo guarda estas decisiones: no calcula intereses ni cuotas.
+4. **Multas** (RN-416). La administración ya puede escribir las multas de su reglamento: en salarios mínimos diarios,
+   en cuotas de administración o un valor fijo. La ley las limita a 2 veces la cuota mensual de la unidad cada una, y a
+   10 veces sumadas. Preguntas de Daniel: **(a)** ¿con qué cuenta se registra una multa, y va en el mismo recibo de la
+   cuota o aparte? **(b)** ¿una multa sin pagar genera intereses de mora? La ley solo habla de intereses para las
+   expensas; el edificio lo puede configurar. **(c)** el salario mínimo diario, ¿lo tomamos como la treintava parte del
+   mensual del año en que se impone la multa?
+
+Hoy BLOKY solo guarda estas decisiones: no calcula intereses, cuotas ni multas.
 
 ## 3. Lo que cambió hoy en IDIKY y te puede tocar — ℹ️ para saber (2026-11-21)
 

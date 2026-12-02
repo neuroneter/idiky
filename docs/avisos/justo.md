@@ -12,6 +12,19 @@
 
 
 
+
+## Las multas del edificio: una pantalla nueva de solo lectura — ⏳ para mostrar en ALICE (2026-12-02)
+
+Daniel pidió que los residentes vean en ALICE las multas de su edificio y entiendan por qué se imponen y cómo se calculan
+(RN-416, T-187; ya está en BLOKY Dev).
+
+- `GET /api/app/c/:copropiedadId/multas`. Contrato en `docs/20` §5.
+- Muestra de cada una: el nombre, `conducta` y `comoSeCalcula` (ya viene escrita; no la armes en la app).
+- Muestra también los textos `tope` y `antes` (el tope de la ley y el derecho a defenderse) y, si vienen, quién las
+  impone y si generan intereses.
+- Es información del edificio, no las multas de una unidad. Todavía no hay multas impuestas ni valores en pesos.
+- Dónde va en el menú lo define Mary: pregúntale antes de ubicarla.
+
 ## Los nombres por dentro (decisión 26 de Mary) — ⏳ para acordar la fecha contigo (2026-12-02)
 
 Mary pidió que los nombres del sistema sean los de su tabla: `invitado` → **`visitante`**, `seguridad` → **`porteria`**,
