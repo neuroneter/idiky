@@ -890,6 +890,9 @@ textarea {
   .tabla--apilable thead {
     display: none;
   }
+  .tabla--apilable {
+    min-width: 0 !important;
+  }
   .tabla--apilable,
   .tabla--apilable tbody,
   .tabla--apilable tr,

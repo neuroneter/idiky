@@ -120,7 +120,7 @@ export function CalendarioZonasPage() {
       ) : (
         <div className="tarjeta" style={{ padding: 0 }}>
           <div className="contenedor-tabla">
-            <table className="tabla" style={{ tableLayout: 'fixed', minWidth: 760 }}>
+            <table className="tabla" data-sin-apilar style={{ tableLayout: 'fixed', minWidth: 760 }}>
               <thead>
                 <tr>
                   <th style={{ width: 96 }}>Turno</th>
