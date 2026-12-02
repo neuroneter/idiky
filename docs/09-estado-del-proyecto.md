@@ -118,7 +118,7 @@ coeficiente y un acta que resista revisión.
 - **Qué se decidió** (Mary): la lista de multas del reglamento la ven **todos** en ALICE; la multa impuesta a una
   unidad, **solo el propietario**. Quedó en `docs/recursos/roles-de-alice.md` (y su Excel), RN-416 (`docs/05`), y en
   los avisos de Daniel (M9) y Justo.
-- **Qué sigue:** Mary dice en qué parte de la app va la lista de multas.
+- **Dónde va** (Mary): en ALICE, junto al manual de convivencia, en «Tu edificio».
 
 ### 2026-12-02 · Mary + IA · El voto en el edificio mixto: de acuerdo a la norma (RN-211)
 
