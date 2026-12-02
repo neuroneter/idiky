@@ -141,7 +141,15 @@ coeficiente y un acta que resista revisión.
   corrección guarda lo anterior; las pruebas del middleware («Todo paso», con un caso nuevo); y en BLOKY Dev la tarjeta
   en su estado «IDIKY todavía no ha registrado la tasa de diciembre de 2026». **No probado de punta a punta** con una tasa
   real ni con un archivo: falta publicar BOB.
-- **Qué sigue:** publicar BOB (lo decide Daniel), registrar noviembre y diciembre, y las preguntas a Jeimy (aviso 4).
+- **Publicado después, a pedido de Daniel (2026-12-02):** BOB **0.6.4** (`main` `8a117d8`, `v0.6.4`); BOB Dev
+  `b571999.gestion-8a117d8`, con respaldo previo; arrancó sin errores y la base pasó de 58 a 59 tablas, con sus 8
+  copropiedades y 5 contratos. Registradas en el panel las tasas de **noviembre** (18,89 %, Resolución 1707 de 2026) y
+  **diciembre de 2026** (19,51 %, Resolución 1908 de 2026), leídas de la página de la Superintendencia; los topes que
+  calculó BOB (28,34 % y 29,27 %) coinciden con la usura que publica la entidad. **Visto de punta a punta en BLOKY Dev:**
+  la tarjeta muestra diciembre, su resolución con enlace, la frase y noviembre entre los anteriores. **No probado:**
+  cargar el archivo de una resolución y abrirlo desde BLOKY. En el panel el decimal se escribe con coma (la ayuda se
+  corrigió en `develop`, sale en la próxima versión).
+- **Qué sigue:** quién en IDIKY registra la tasa cada mes, y las preguntas a Jeimy (aviso 4).
 
 ### 2026-12-02 · Daniel + IA · La configuración del edificio, completa (T-185, RN-411 a RN-414)
 
