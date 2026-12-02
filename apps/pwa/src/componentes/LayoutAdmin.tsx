@@ -3,6 +3,7 @@
  * CU-A-01 … CU-A-09 se renderizan dentro del <Outlet>.
  */
 
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useDatos } from '../estado/DatosContext'
 import { useSesion } from '../estado/SesionContext'
@@ -61,10 +62,41 @@ const TITULOS: Record<string, string> = {
   '/admin/edificio': 'Información del edificio',
 }
 
+/**
+ * Mary, 2026-12-01 — En el celular, cada tabla de la consola se vuelve una tarjeta por fila: cada celda lleva
+ * el nombre de su columna (`data-etiqueta`, tomado del encabezado) y la clase `tabla--apilable` hace el resto.
+ * Se hace aquí, una vez para todas las pantallas, y se repite cuando el contenido cambia.
+ */
+function etiquetarTablas(raiz: HTMLElement) {
+  // El calendario de reservas es una cuadrícula de horas: se queda como tabla deslizable (`data-sin-apilar`).
+  for (const tabla of raiz.querySelectorAll<HTMLTableElement>('table.tabla:not([data-sin-apilar])')) {
+    tabla.classList.add('tabla--apilable')
+    const titulos = [...tabla.querySelectorAll('thead th')].map((th) => th.textContent?.trim() ?? '')
+    for (const fila of tabla.querySelectorAll('tbody tr')) {
+      ;[...fila.children].forEach((celda, i) => {
+        const titulo = titulos[i]
+        if (titulo && celda.getAttribute('data-etiqueta') !== titulo) celda.setAttribute('data-etiqueta', titulo)
+      })
+    }
+  }
+}
+
 export function LayoutAdmin() {
   const { bd, reiniciarDemo } = useDatos()
   const { sesion, cerrar, cambiarCopropiedad } = useSesion()
   const { pathname } = useLocation()
+  // Mary, 2026-12-01 — En el celular y la tableta, el menú se abre con un botón y muestra todas las secciones.
+  const [menuAbierto, setMenuAbierto] = useState(false)
+  useEffect(() => setMenuAbierto(false), [pathname])
+  const contenido = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const raiz = contenido.current
+    if (!raiz) return
+    etiquetarTablas(raiz)
+    const observador = new MutationObserver(() => etiquetarTablas(raiz))
+    observador.observe(raiz, { childList: true, subtree: true })
+    return () => observador.disconnect()
+  }, [])
 
   if (!sesion) return null
 
@@ -93,7 +125,7 @@ export function LayoutAdmin() {
               className="lateral__edificio"
               value={sesion.copropiedadId}
               onChange={(e) => cambiarCopropiedad(e.target.value)}
-              style={{ marginTop: 'var(--e2)', width: '100%', borderRadius: 'var(--radio-sm)', padding: '0.35rem 0.5rem' }}
+              style={{ marginTop: 'var(--e2)', width: '100%', borderRadius: 'var(--radio-sm)', padding: '0.35rem 0.5rem', color: 'var(--color-texto)', background: 'var(--color-superficie)' }}
             >
               {edificios.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -106,7 +138,18 @@ export function LayoutAdmin() {
           )}
         </div>
 
-        <nav className="lateral__nav">
+        <button
+          type="button"
+          className="lateral__menu-boton"
+          aria-expanded={menuAbierto}
+          aria-controls="menu-consola"
+          onClick={() => setMenuAbierto(!menuAbierto)}
+        >
+          <Icono nombre={menuAbierto ? 'cerrar' : 'tablero'} tamano={18} />
+          <span>{menuAbierto ? 'Cerrar el menú' : `Menú · ${secciones.find((s) => (s.exacta ? pathname === s.ruta : pathname.startsWith(s.ruta)))?.texto ?? 'Secciones'}`}</span>
+        </button>
+
+        <nav id="menu-consola" className={`lateral__nav lateral__nav--consola${menuAbierto ? ' lateral__nav--abierto' : ''}`}>
           {secciones.map((seccion) => (
             <NavLink
               key={seccion.ruta}
@@ -141,7 +184,7 @@ export function LayoutAdmin() {
           </div>
         </header>
 
-        <div className="consola__contenido">
+        <div className="consola__contenido" ref={contenido}>
           {!permitida ? (
             <div className="tarjeta">
               <strong>Esta sección no es para tu perfil</strong>

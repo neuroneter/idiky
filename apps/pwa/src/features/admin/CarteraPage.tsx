@@ -66,6 +66,7 @@ export function CarteraSeccionAdmin() {
 }
 
 export function CarteraPage() {
+  const [ajustesAbiertos, setAjustesAbiertos] = useState(() => typeof window === 'undefined' || !window.matchMedia?.('(max-width: 860px)').matches)
   const { bd, ejecutar, cargando } = useDatos()
   const { sesion } = useSesion()
   const [filtro, setFiltro] = useState<Filtro>('todas')
@@ -151,6 +152,14 @@ export function CarteraPage() {
 
   return (
     <>
+      {/* Mary, 2026-12-01 — Los ajustes de la cartera, juntos y plegables: en el celular empiezan cerrados para
+          que lo primero sea quién debe; en el escritorio, abiertos como siempre. */}
+      <details className="ajustes-cartera" open={ajustesAbiertos} onToggle={(e) => setAjustesAbiertos((e.target as HTMLDetailsElement).open)}>
+        <summary>
+          <strong>Ajustes de la cartera</strong>
+          <span className="subtitulo">Interés de mora, cuota automática, vencimiento, recordatorios, pronto pago y acuerdos</span>
+        </summary>
+        <div className="pila" style={{ marginTop: 'var(--e3)' }}>
       {/* RN-42, CU-A-25 — Si este edificio cobra interés de mora. La tasa la fija la ley. */}
       <InteresMora />
 
@@ -162,6 +171,8 @@ export function CarteraPage() {
       <RecordatoriosPago />
       <ProntoPagoTarjeta />
       <AcuerdosPagoAdmin />
+        </div>
+      </details>
       <PagosProgramadosAdmin />
 
       <div className="fila">

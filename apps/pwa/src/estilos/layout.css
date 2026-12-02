@@ -1315,3 +1315,53 @@
   font-weight: 700;
   color: var(--color-acento);
 }
+
+/* Mary, 2026-12-01 — El menú de la consola en el celular y la tableta: un botón «Menú» que muestra todas las
+   secciones en una rejilla, en vez de una fila que escondía la mayoría a la derecha. En el escritorio no cambia. */
+.lateral__menu-boton {
+  display: none;
+}
+@media (max-width: 860px) {
+  .lateral__menu-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e2);
+    min-height: 44px;
+    padding: 0 var(--e3);
+    border-radius: var(--radio-completo);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--color-texto-inverso);
+    font-weight: 600;
+    align-self: flex-start;
+  }
+  .lateral__nav--consola {
+    display: none;
+  }
+  .lateral__nav--consola.lateral__nav--abierto {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--e2);
+    overflow: visible;
+  }
+  .lateral__nav--consola.lateral__nav--abierto .lateral__enlace {
+    min-height: 44px;
+  }
+}
+
+
+/* Mary, 2026-12-01 — Los ajustes de la cartera, plegables. */
+.ajustes-cartera {
+  background: var(--color-superficie);
+  border-radius: var(--radio-lg, 20px);
+  padding: var(--e4);
+  box-shadow: var(--sombra-1, none);
+}
+.ajustes-cartera > summary {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  justify-content: center;
+}

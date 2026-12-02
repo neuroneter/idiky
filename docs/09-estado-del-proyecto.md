@@ -306,6 +306,16 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-02 · Mary + IA (Claude) · La consola del administrador en el celular
+
+- **Botón «Menú»** (`componentes/LayoutAdmin.tsx`): en el celular y la tableta, el menú muestra todas las secciones
+  en una rejilla (antes, una fila que escondía la mayoría) y se cierra al escoger una. En el escritorio no cambia.
+- **Ajustes de la cartera plegados** (`features/admin/CarteraPage.tsx`): interés, cuota automática, vencimiento,
+  recordatorios, pronto pago y acuerdos en «Ajustes de la cartera»; en el celular empiezan cerrados.
+- **Tablas como tarjetas** en toda la consola: `LayoutAdmin` le pone a cada celda el nombre de su columna; el
+  calendario de reservas se queda como cuadrícula deslizable (`data-sin-apilar`).
+- El selector de edificio de arriba ya se lee. 171 pruebas pasan.
+
 ### 2026-12-02 · Mary + IA (Claude) · Las decisiones 20 a 22, en el demo (RN-490 a RN-492)
 
 - **RN-490 — Con arriendo vigente, el propietario no ve ni crea visitantes** (`VisitantesPage`, `PersonasPage`, `InicioPage`,
