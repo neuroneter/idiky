@@ -1,6 +1,6 @@
 import type { UsuarioIdiky } from '../dominio/permisos'
 import type { RolResidencia, Sesion } from '../dominio/tipos'
-import { TEXTO_AREA_NOVEDAD, unidadArrendada } from '../dominio/reglas'
+import { TEXTO_AREA_NOVEDAD, unidadArrendada, unidadRecibeComunicado } from '../dominio/reglas'
 /**
  * Selectores: consultas puras sobre la base de datos en memoria.
  *
@@ -268,6 +268,12 @@ export function comunicadosVigentes(bd: BaseDatos, copropiedadId: string): Comun
       if (a.fijado !== b.fijado) return a.fijado ? -1 : 1
       return b.fechaPublicacion.localeCompare(a.fechaPublicacion)
     })
+}
+
+/** RN-493 — Los comunicados vigentes que le llegan a una unidad: los del edificio, los de su torre y los de su piso. */
+export function comunicadosParaUnidad(bd: BaseDatos, copropiedadId: string, unidadId?: string): Comunicado[] {
+  const u = unidadId ? unidad(bd, unidadId) : undefined
+  return comunicadosVigentes(bd, copropiedadId).filter((c) => !c.destino || (!!u && unidadRecibeComunicado(u, c.destino)))
 }
 
 export function correspondenciaDeUnidad(bd: BaseDatos, unidadId?: string): Correspondencia[] {

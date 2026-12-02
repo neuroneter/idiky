@@ -332,6 +332,15 @@ el catálogo, la fila del familiar y que no queda ninguna residencia con el rol 
 quién inactiva al familiar. **El rango RN-350…399 se agotó**: hace falta uno nuevo. Dos preguntas a Mary en su página de
 avisos (§7).
 
+### 2026-12-02 · Mary + IA (Claude) · Los dúplex y los avisos por piso, en el demo (RN-403, RN-493)
+
+- **Dúplex (RN-403 de Daniel):** `Unidad.otrosPisos` y `otraEntrada`; el número sigue siendo el del piso de entrada.
+  En el demo, el **501 de la Torre 2** sube al piso 6. Se ve en Unidades («Dúplex · también piso 6») y en «Mi unidad»;
+  la administración lo corrige en la ficha (`features/admin/PisosDeUnidad.tsx`).
+- **RN-493 — Avisos por torre o por piso:** «Para quién» en Comunicados; al piso, la casilla «Incluir los dúplex que
+  también ocupan este piso», marcada. Cada propietario ve en su cartelera solo lo que le llega. Semilla v58.
+- 175 pruebas pasan.
+
 ### 2026-12-02 · Mary + IA (Claude) · La consola del administrador en el celular
 
 - **Botón «Menú»** (`componentes/LayoutAdmin.tsx`): en el celular y la tableta, el menú muestra todas las secciones

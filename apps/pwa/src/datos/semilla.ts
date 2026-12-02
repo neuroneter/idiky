@@ -76,7 +76,7 @@ import { hoyISO, numeroRecibo, sumarDias, vencimientoDelPeriodo } from '../domin
 // 36 — vehículos y mascotas de las unidades (CU-R-15, RN-230, RN-231).
 // 37 — el directorio de teléfonos útiles y el consejo de administración (CU-R-17, RN-232, RN-233).
 // 38 — portería: turnos, ingresos y novedades; un turno de ayer cerrado con su entrega (RN-234 a RN-237).
-export const VERSION_ESQUEMA = 57
+export const VERSION_ESQUEMA = 58
 
 const COPROPIEDAD_ID = 'cop-1'
 
@@ -125,6 +125,8 @@ const unidades: Unidad[] = [
     area,
     coeficiente,
     parqueaderos: [`P-${String(i + 1).padStart(2, '0')}`],
+    // RN-403 — El 501 de la Torre 2 es dúplex: entra por el piso 5 y sube al 6 (Mary, 2026-12-02).
+    ...(idUnidad(torre, numero) === 'uni-torre2-501' ? { otrosPisos: [6] } : {}),
   })),
   // CU-A-15 — El segundo edificio que administra Olga (Mary, 2026-11-23).
   ...[['101', 25], ['102', 25], ['201', 25], ['202', 25]].map(([numero, coeficiente]) => ({
@@ -1011,6 +1013,21 @@ function construirProyectos(): Proyecto[] {
 function construirComunicados(): Comunicado[] {
   const hoy = hoyISO()
   return [
+    // RN-493 — Un aviso a un piso, con sus dúplex: le llega también al 501, que sube al piso 6.
+    {
+      id: 'com-piso-6',
+      copropiedadId: COPROPIEDAD_ID,
+      titulo: 'Revisión de tuberías en el piso 6 de la Torre 2',
+      cuerpo:
+        'El jueves, de 9:00 a. m. a 12:00 m., el plomero revisa las tuberías del piso 6 de la Torre 2 por una filtración. Puede haber cortes de agua cortos en ese piso.',
+      categoria: 'mantenimiento',
+      fijado: false,
+      fechaPublicacion: `${sumarDias(hoy, -1)}T15:00:00.000Z`,
+      vigenteHasta: sumarDias(hoy, 5),
+      autor: 'Administración',
+      leidoPor: [],
+      destino: { alcance: 'piso', torre: 'Torre 2', piso: 6, incluirDuplex: true },
+    },
     {
       id: 'com-1',
       copropiedadId: COPROPIEDAD_ID,

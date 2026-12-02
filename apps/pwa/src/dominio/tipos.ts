@@ -162,6 +162,13 @@ export interface Unidad {
    */
   correccionesCoeficiente?: CorreccionCoeficiente[]
   parqueaderos: string[]
+  /**
+   * RN-403 — Los dúplex (Daniel, 2026-12-01; Mary, 2026-12-02). El número de la unidad sale del piso de su
+   * **entrada principal** (501 es piso 5); `otrosPisos` son los demás que ocupa (hasta tres, seguidos) y
+   * `otraEntrada`, el piso de su segunda puerta, si tiene. Es información: no cambia coeficiente, cartera ni voto.
+   */
+  otrosPisos?: number[]
+  otraEntrada?: number
 }
 
 export interface Persona {
@@ -833,7 +840,14 @@ export interface Comunicado {
   leidoPor: string[]
   /** Si lo genero un avance de proyecto (RN-101): desde la cartelera se llega al tablero. */
   proyectoId?: string
+  /** RN-493 — A quién va: todo el edificio (sin `destino`), una torre o un piso (Mary, 2026-12-02). */
+  destino?: DestinoComunicado
 }
+
+/** RN-493 — Para quién es un comunicado. En un piso, con o sin los dúplex que también lo ocupan. */
+export type DestinoComunicado =
+  | { alcance: 'torre'; torre: string }
+  | { alcance: 'piso'; torre: string; piso: number; incluirDuplex: boolean }
 
 // ---------------------------------------------------------------------------
 // Correspondencia

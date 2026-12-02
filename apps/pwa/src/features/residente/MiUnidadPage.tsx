@@ -11,7 +11,7 @@ import { Link } from 'react-router-dom'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
-import { etiquetaUnidad, pesoDelVoto, periodoActual, sumaCoeficientes } from '../../dominio/reglas'
+import { etiquetaUnidad, pesoDelVoto, periodoActual, sumaCoeficientes, textoDuplex } from '../../dominio/reglas'
 import { capitalizar, formatearDinero, formatearPeriodo } from '../../utilidades/formato'
 import { Icono } from '../../componentes/Icono'
 import { BotonVolver } from '../../componentes/BotonVolver'
@@ -63,6 +63,8 @@ export function MiUnidadPage() {
         </div>
         <span className="subtitulo">
           {etiquetaUnidad(unidad)} · {unidad.area} m² · {capitalizar(unidad.tipo)}
+          {/* RN-403 — Si es dúplex, se dice. */}
+          {textoDuplex(unidad) ? ` · ${textoDuplex(unidad)}` : ''}
           {miRol ? ` · Como ${miRol}` : ''}
         </span>
       </div>
