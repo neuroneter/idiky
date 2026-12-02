@@ -113,6 +113,21 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · El quórum y las votaciones de la asamblea (T-240, RN-429 a RN-434)
+
+- **Hecho y probado en BLOKY Dev** (`Bloky-Idiky` `develop` `678acfa`, BLOKY Dev `a5194d1.bloky-678acfa`): la tercera parte de
+  [`docs/26`](./26-asamblea-con-agenda-y-tiempos.md). Tablas nuevas `asistencia_reunion`, `votacion` y `voto` (migración `044`);
+  rutas en `reuniones/asamblea.ts`; reglas puras en `reglas.ts`; en BLOKY, `Asamblea.tsx` dentro del tablero de la agenda.
+- **El quórum y los votos se cuentan con lo que el edificio escogió en su configuración** (RN-411): es lo primero que la usa
+  para calcular. Si el edificio no ha escogido cómo se vota lo no económico (los mixtos), esa votación no se abre y lo dice.
+- **Probado en «Pruebas IDIKY»** con una asamblea de prueba, que quedó terminada: 49,88 % no instala, 50,19 % sí; no se pasa
+  del punto del quórum sin instalar; no se cambia de punto ni se termina con una votación abierta; el segundo voto de una
+  unidad se rechaza; resultado por coeficiente y por unidad; anular y repetir. Detalle en la fila T-240 de `docs/11`.
+- **No probado:** registrar la llegada y votar como propietario desde su cuenta, dos propietarios de una misma unidad, ni ALICE.
+- **El rango de tareas:** Daniel dijo «T-200 a T-239», pero ese bloque ya es de Mary; se tomó **T-240 a T-279**.
+- **Falta:** los poderes en el middleware (hoy el apoderado solo entra registrado en el salón), la segunda convocatoria, la
+  mora, las elecciones, la unanimidad, el tiempo máximo de cada votación, y las partes 4 (el salón) y 5 (el acta).
+
 ### 2026-12-02 · Daniel + IA · La palabra: fila, cronómetro y máximos (T-199, RN-426 a RN-428)
 
 - **Hecho y probado en BLOKY Dev** (`Bloky-Idiky` `develop` `3303033`): los máximos de la palabra se fijan al programar; en el

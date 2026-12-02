@@ -25,6 +25,12 @@ muestra; falta ALICE. Nada de lo que ALICE usa hoy cambia.
   relojes se calculan con esa, no con la del celular). BLOKY lo pide cada 5 segundos.
 - **Qué mostrar:** los puntos cumplidos, el reloj del punto que va (en rojo si se pasó) y la hora estimada de terminar. En
   ALICE es solo para ver: conducir la agenda se hace desde BLOKY.
+- **El quórum y las votaciones (T-240, RN-429 a RN-434):** en una asamblea la misma respuesta trae `asamblea`: `quorum`
+  (`porcentaje`, `exigido`, `hay`, `motivo`), `instalada`, `misUnidades` (con `presente`) y `votaciones` (con `estado`,
+  `opciones`, `votaron`, `presentes`, `misVotos` y, cerrada, `resultado`). Registrar la llegada:
+  `POST …/reuniones/:rid/asistencia/llegar`. Votar: `POST …/reuniones/:rid/votaciones/:vid/votar` con `{opcion, unidadId?}`;
+  si la unidad ya votó responde 409 con quién lo hizo. Las dos piden solo el permiso de ver reuniones. **No se ha probado con
+  un propietario de verdad:** si falla desde ALICE, avisa.
 - **La palabra (T-199, RN-426 a RN-428):** la misma respuesta trae `palabra`: `hablando` (quién, `restoSeg`, `totalSeg`),
   `fila`, `usadasEnPunto`, `reglas` y `noPuedoPedir` (el motivo, o null). Para pedirla: `POST …/reuniones/:rid/palabra/pedir`;
   para salir de la fila: `…/palabra/desistir`. Las dos piden solo el permiso de ver reuniones. A los 5 segundos del final la app

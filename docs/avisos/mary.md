@@ -78,6 +78,12 @@ toda asamblea tenga un salón físico con una pantalla. Son tus reglas: Daniel q
 los puntos, así que se proponen cuatro pasos que no se pueden saltar (quórum, presidente y secretario, orden del día y
 cierre) y el resto sugerido. **Daniel la aceptó y la primera parte ya se puede ver en BLOKY Dev** (T-198): en «Reuniones», al programar, se escoge si es
 reunión o asamblea y se arma la agenda con tiempos; cada una tiene su tablero, con la fila de la palabra y su reloj (T-199).
+**También están ya el quórum y las votaciones (T-240):** el propietario registra su llegada, quien conduce registra a quien
+llega al salón, la asamblea se instala solo con quórum, y cada punto que se vota tiene su votación con el resultado a la vista.
+Sigue tus reglas (un voto por unidad y cuenta el primero, el quórum queda guardado al instalar, no se cierra con votaciones
+abiertas, el voto «en sala»). **Lo que todavía no hace:** los poderes (el apoderado solo entra registrado en el salón), la
+segunda convocatoria, la mora, las elecciones y la unanimidad. Y una cosa para que la mires: en la mayoría corriente, quien
+está presente y no vota cuenta en el total, así que una opción necesita más de la mitad de lo presente, no de lo votado.
 Hoy la palabra la pide cualquiera que pueda entrar a la reunión. **Tres preguntas para ti** (§6 del documento): cómo se escogen el presidente y el secretario
 de la asamblea, quién puede acompañar en el salón, y si el arrendatario puede pedir la palabra.
 

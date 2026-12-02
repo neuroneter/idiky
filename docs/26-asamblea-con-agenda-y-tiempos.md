@@ -1,8 +1,8 @@
 # La asamblea con agenda y tiempos
 
 > **Estado:** propuesta del 2026-12-02 (T-190). **Daniel la aceptó como está ese mismo día** (las cinco preguntas del §6) y
-> **las partes 1 y 2 —la agenda con su tablero, y la palabra— ya están construidas en BLOKY Dev** (T-198, RN-423 a RN-425; T-199,
-> RN-426 a RN-428). Lo demás, sin construir.
+> **las partes 1 a 3 —la agenda con su tablero, la palabra, y el quórum y las votaciones— ya están construidas en BLOKY Dev**
+> (T-198, RN-423 a RN-425; T-199, RN-426 a RN-428; T-240, RN-429 a RN-434). El salón y el acta, sin construir.
 > Las reglas de la asamblea son de Mary: esto se acuerda con ella antes de volverse regla. Se construye sobre las
 > reuniones con video (T-106, CU-B-15) y sobre las reglas de asamblea que ya existen en la maqueta (RN-211 a RN-220,
 > RN-472 a RN-480, RN-486).
@@ -127,8 +127,8 @@ Máximos propuestos por defecto. Los configura la Administración al citar y se 
 |---|---|---|
 | 1. La agenda | Armar la agenda con tiempos al programar; conducirla (siguiente, extender, aplazar); el tablero que ven todos y la hora estimada de fin | ✅ **Construida en BLOKY Dev (T-198).** Falta que la agenda vaya en la citación, verla en ALICE y en la pantalla del salón. «Pasar a votar» llega con las votaciones (parte 3) |
 | 2. La palabra | La fila, el cronómetro, el pitido y los máximos | ✅ **Construida en BLOKY Dev (T-199).** Falta pedirla desde la app (Justo) y cerrar el micrófono en el video (T-106). Hoy la pide cualquiera que pueda entrar a la reunión: lo del arrendatario espera a Mary |
-| 3. El quórum y las votaciones dentro de la agenda | Instalar con quórum, votar cada punto, el resultado a la vista | Asistencia y votaciones, que todavía no existen en el middleware (T-106, RN-211 a RN-216) |
-| 4. El salón | Quien acompaña, la palabra y el voto en sala | Las partes 2 y 3 |
+| 3. El quórum y las votaciones dentro de la agenda | Instalar con quórum, votar cada punto, el resultado a la vista | ✅ **Construida en BLOKY Dev (T-240).** Ya trae el registro en el salón y el voto «en sala» de la parte 4. Faltan los poderes (hoy el apoderado solo entra por el salón), la segunda convocatoria, la mora, las elecciones y votar desde la app (Justo) |
+| 4. El salón | Quien acompaña, la palabra y el voto en sala | Las partes 2 y 3, ya hechas: hoy todo eso lo hace quien conduce. Falta la persona que acompaña (pregunta 7, de Mary), la entrada con QR y la pantalla para proyectar |
 | 5. El acta | El borrador con todo lo que guardó la agenda | Las partes 1 a 3 |
 
 ## 6. Lo que hay que decidir
