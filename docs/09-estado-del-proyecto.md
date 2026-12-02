@@ -125,7 +125,7 @@ Construido en `Bloky-Idiky` (rama `feature/t180-pase-por-whatsapp`, unida a `dev
 - **Probado en Dev** con una invitación sembrada a mano en «Pruebas IDIKY» (no se envió ningún WhatsApp): enlace que no
   existe, documento equivocado, documento correcto con puntos, bloqueo al quinto intento, y la página en el navegador.
 - **No probado:** el envío real del WhatsApp, invitar y reenviar desde ALICE (no tiene la pantalla), y el QR leído por la
-  portería. El QR dibujado no lo vi: falta que Daniel lo abra con su documento.
+  portería. El QR dibujado lo abrió Daniel con su documento y lo confirmó; la invitación de prueba quedó finalizada.
 - **Documentos:** RN-418 y la nota en RN-409 (`docs/05`), el contrato en `docs/20` §5, ADR-0037, y los avisos de Justo
   (ya puede construir), Mary y Daniel (M10).
 
