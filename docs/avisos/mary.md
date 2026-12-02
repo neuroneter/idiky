@@ -37,7 +37,7 @@ quedó como **RN-407** (`docs/05`), ya en BLOKY Dev:
 **Tres cosas que decidió Daniel y que tú puedes cambiar:**
 
 1. Que también se pueda dirigir a **una torre completa**, no solo a un piso. — **✅ Mary: sí (2026-12-02).**
-2. Que lo vean **todos los de la unidad** que hoy ven la cartelera (propietario, arrendatario, familiares, empleado del hogar).
+2. Que lo vean **todos los de la unidad** que hoy ven la cartelera (propietario, arrendatario, familiares, empleado del hogar). — **✅ Mary: sí (2026-12-02).**
 3. Que lo envíen solo quienes hoy publican comunicados; **la portería no**.
 
 ~~La maqueta todavía no lo tiene.~~ **Ya está en la maqueta (2026-12-02, RN-493):** con torre, piso y la casilla; lo ven todos
