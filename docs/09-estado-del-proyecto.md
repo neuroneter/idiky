@@ -126,6 +126,21 @@ coeficiente y un acta que resista revisión.
   `docs/avisos/daniel.md` (M6).
 - **Qué sigue:** nada de Mary en estos dos temas.
 
+### 2026-12-02 · Daniel + IA · Coeficientes, módulos de contribución y voto: la base para configurar el edificio (T-182)
+
+- **Por qué:** al planear las asambleas, Daniel señaló que el voto por unidad o por coeficiente depende de cada edificio y
+  pidió revisar la norma, incluidos los módulos de contribución y su efecto en votaciones y pagos.
+- **Qué se hizo:** [`docs/24`](./24-coeficientes-modulos-y-voto.md), con lo que dice la Ley 675 (arts. 25 a 31, 37, 45 y 46)
+  y la sentencia C-522 de 2002, cómo impacta, qué tiene IDIKY y qué debería configurar la administración. **Sin reglas
+  nuevas ni código.**
+- **Lo principal:** la administración **no escoge libremente** el voto: en vivienda, lo no económico es por unidad; en
+  comercial, por coeficiente; solo el mixto se configura. Los **módulos de contribución** aplican solo en comercial o
+  mixto y reparten gastos por sector; no cambian el voto. Ni los módulos ni la exención del ascensor existen todavía en
+  IDIKY.
+- **No confirmado:** el texto literal de la parte resolutiva de la sentencia y las definiciones del artículo 3. Tres
+  puntos quedan para el abogado.
+- **Qué sigue:** las siete preguntas del §5 (Daniel, Mary, Jeimy y el abogado).
+
 ### 2026-12-02 · Daniel + IA · BLOKY sin códigos en pantalla y pendientes sueltos (T-181)
 
 - **Qué se hizo** (`Bloky-Idiky`, `develop` `8515e19`; BLOKY Dev `d27e075.bloky-8515e19`): sin códigos internos en lo que

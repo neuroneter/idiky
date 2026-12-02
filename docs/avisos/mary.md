@@ -14,6 +14,22 @@
 
 
 
+
+## Coeficientes, módulos de contribución y voto: Daniel quiere definirlo contigo — ⏳ para conversar (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas; no cambies la maqueta todavía.
+
+Daniel pidió revisar la norma para decidir qué debe poder configurar la administración. Quedó en
+[`docs/24`](../24-coeficientes-modulos-y-voto.md). Lo que te toca:
+
+- **Tu regla del voto (RN-211) coincide con lo encontrado** y no cambia: vivienda por unidad en lo no económico,
+  comercial por coeficiente, mixto lo escoge la administración.
+- **Hay dos cosas que la maqueta no tiene:** los **módulos de contribución** (en edificios comerciales o mixtos, los gastos
+  de un sector los pagan solo las unidades de ese sector) y que **las unidades de primer piso no pagan el mantenimiento
+  del ascensor** cuando no lo necesitan.
+- **Preguntas para ti** (§5 del documento): en un edificio mixto, qué opciones se le dan a la administración; y si la
+  exención del ascensor la marca la administración unidad por unidad.
+
 ## Torres del Parque y Cocora ya tienen contrato: ya los puedes usar — ⏳ para que los pruebes (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas, apenas abra la sesión.
