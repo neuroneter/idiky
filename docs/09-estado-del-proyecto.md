@@ -113,6 +113,18 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · El puesto de portería en BLOKY (T-197, RN-422)
+
+- **Qué pidió Daniel:** que el portero, que está en la recepción con un computador, entre a BLOKY y tenga una sola pantalla para
+  su trabajo minuto a minuto: conteos, validar un ingreso, anotar paquetes, todo rápido.
+- **Hecho y probado en BLOKY Dev:** «Puesto de portería» (`Bloky-Idiky/apps/bloky/src/features/porteria/Puesto.tsx`). Registra con
+  las **mismas operaciones de la portería de ALICE**, que ahora aceptan también la sesión de BLOKY solo en esas rutas
+  (`esRutaDelPuestoDePorteria`, RN-422) y con el permiso del módulo «Portería» de BLOKY. El middleware suma los conteos del día
+  y la lista de unidades (`src/porteria/rutas.ts`). «Portería» sigue siendo la consulta de la Administración.
+- **Cambia una regla:** antes, en BLOKY la portería solo se consultaba. Ahora se registra desde la app o desde BLOKY (RN-422).
+- **Falta:** darle al rol Portería el módulo «Portería» de BLOKY en BOB (hoy solo lo tienen Administrador y Delegado); probar un
+  ingreso real con pase o documento; la cámara del computador para el QR. Aviso a Mary (su maqueta tiene la portería en la app).
+
 ### 2026-12-02 · Daniel + IA · La lista ordenada y los paquetes en la Portería de BLOKY (T-194)
 
 - **La lista de lo que sigue quedó ordenada** en el tablero ([`docs/11`](./11-tablero-de-trabajo.md), «Orden de trabajo»): lo que se

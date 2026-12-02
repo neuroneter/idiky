@@ -18,6 +18,18 @@
 
 
 
+## El portero también trabaja desde BLOKY, en el computador de la recepción — ⏳ para que sepas y lo pruebes (2026-12-02)
+
+Daniel pidió que quien está en la recepción tenga en BLOKY una sola pantalla para su trabajo: el **puesto de portería**. Ya
+está en BLOKY Dev. Tiene los conteos del día, validar un ingreso (QR del pase, documento, o buscar por nombre, unidad o placa),
+«entró» y «salió», recibir y entregar paquetes, el turno y sus novedades.
+
+- **No cambia tus reglas:** son las mismas de la portería de la app (turno, minuta, pase, paquetes). Lo que se registra en un
+  lado se ve en el otro. La app sigue sirviendo igual, por ejemplo para quien hace ronda.
+- **Sí cambia una cosa:** antes en BLOKY la portería solo se consultaba; ahora también se registra.
+- **Qué necesitamos de ti:** que lo mires y digas si le falta o le sobra algo para el trabajo real de un portero. Y si quieres
+  que tu maqueta lo muestre.
+
 ## «Varias zonas en un mismo piso»: creemos que ya se puede — ⏳ para que lo pruebes (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pídele que lo pruebe.
