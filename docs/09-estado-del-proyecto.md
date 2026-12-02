@@ -113,6 +113,23 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · Paquetes, tasas de septiembre y octubre, y la idea de la asamblea con tiempos (T-189 a T-193)
+
+Daniel respondió punto por punto la lista de pendientes.
+
+- **Paquetes (T-189, RN-419, RN-420), en el middleware y en BLOKY Dev:** la portería corrige la unidad de un paquete mal
+  asignado; quien lo recibe acepta a satisfacción o deja una nota; el paquete que no aparece lleva la novedad de la unidad
+  y de la portería, y si no se resuelve sigue la PQRS. Migración `040`. **No probado con sesión real** (rutas de ALICE).
+- **Pase sin app:** la lista de la unidad ya dice si el WhatsApp salió, si la visita lo abrió y si se bloqueó.
+- **BOB Dev:** registradas como historia las tasas de mora de **septiembre** (Res. 1260 de 2026) y **octubre** (Res. 1472 de
+  2026), con el enlace a la Superintendencia. Ya hay cuatro meses.
+- **Edificio mixto:** Daniel aclara que la pantalla deja escoger y muestra la norma, como está. No se cambia.
+- **Salario mínimo:** sin recordatorio automático; se actualiza a mano en BOB.
+- **Escrito y sin construir:** la asamblea con agenda y tiempos ([`docs/26`](./26-asamblea-con-agenda-y-tiempos.md), T-190);
+  los trabajadores de obra en la portería (T-191, por definir); carro, mascota y placa (T-192) y varias zonas en un piso
+  (T-193), aprobados por Daniel.
+- **Avisos:** a Justo (paquetes y el estado del pase) y a Mary (paquetes, asambleas, portería y mixto).
+
 ### 2026-12-02 · Daniel + IA · El pase sin app llega por WhatsApp (T-180, RN-418, ADR-0037)
 
 Construido en `Bloky-Idiky` (rama `feature/t180-pase-por-whatsapp`, unida a `develop`) y desplegado en BLOKY Dev.

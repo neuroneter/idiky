@@ -469,7 +469,8 @@ mantenimiento y jardinería → Mantenimiento; administración y secretaría →
 >   forma normal, con celular.
 > - **Reenviar:** `POST …/residencias/:rid/pase-sin-app/reenviar` (sin cuerpo) → `{ paseSinApp }` igual. Cada envío estrena
 >   enlace y desbloquea el anterior; `409 pase_usado` si ya entró, `409 vencido` si pasó el día. **Ya no existe**
->   `GET …/pase-sin-app`. En la lista de la unidad cada residencia trae `sinApp` y `paseUsado`.
+>   `GET …/pase-sin-app`. En la lista de la unidad cada residencia sin app trae además **`paseSinApp: { enviadoA, enviado,
+>   visto, bloqueado }`** (o `null`): si el WhatsApp salió, si la visita ya abrió su pase y si el enlace se bloqueó. Y trae `sinApp` y `paseUsado`.
 > - **Lo que ve la visita** (no es de ALICE): la página `/pase/<copropiedad>/<código>`, que le pide su documento y le
 >   muestra el QR. Si se equivoca 5 veces, el enlace se bloquea hasta que quien invita lo reenvíe.
 > - **Portería:** el QR se manda a `…/porteria/validar` igual que cualquier pase. La ficha trae `sinApp` y un veredicto
@@ -650,10 +651,16 @@ residencia **vigente hoy** en esa unidad (invitado o quien vive). ALICE pinta `p
 | Ruta | Qué hace |
 |---|---|
 | `GET …` | Lo de la unidad: lo que espera en portería y lo entregado («Entregado a X, según portería») |
-| `POST …/:id/recibido` | **«Recibido»** (RN-103): una sola vez (`409 ya_confirmada`), cualquiera de la unidad. Si portería no lo había entregado, la confirmación vale como entrega (CU-R-11 A1) |
+| `POST …/:id/recibido` | **«Recibido»** (RN-103, RN-419): una sola vez (`409 ya_confirmada`), cualquiera de la unidad. Si portería no lo había entregado, la confirmación vale como entrega (CU-R-11 A1). **Cuerpo opcional `{ conforme, nota }`:** sin cuerpo se recibe a satisfacción; con `conforme: false` la `nota` es obligatoria (5 a 500 letras): qué encontró (dañado, abierto…) |
+| `GET` y `POST …/unidades/:unidadId/correspondencia/:id/novedades` | **«No aparece»** (RN-420), desde la unidad: `POST { texto }` deja la novedad; `GET` trae `{ novedades: [{ de, texto, por, en }], siguientePaso }`. `siguientePaso` llega con texto cuando la portería cerró sin encontrarlo: ofrece ir a PQRS. `409 cerrada` si ya quedó en «no apareció» |
+| `POST …/correspondencia/:id/reasignar` | **Portería** (RN-419): `{ unidadId, motivo? }` cambia la unidad de un paquete mal asignado, solo mientras esté en portería (`409 ya_entregada`, `409 misma_unidad`) |
+| `GET` y `POST …/correspondencia/:id/novedades` | **Portería** (RN-420): ve lo que escribió la unidad y deja la suya (`{ texto }`) |
+| `POST …/correspondencia/:id/novedades/cerrar` | **Portería** (RN-420): `{ como: "aparecio" \| "no_aparecio" }` (`409 sin_novedad` si no había una abierta) |
 
 Cada registro trae: `id, unidadId, unidad, tipo, remitente, observaciones, estado, recibidaEn, recibidaPor, entregadaEn,
-entregadaA, entregadaPor, confirmadaEn, confirmadaPor`. En la minuta del turno aparecen como `paquete_recibido` y
+entregadaA, entregadaPor, confirmadaEn, confirmadaPor`, y desde RN-419 y RN-420: `conforme` (true, false o null si no se ha
+confirmado), `notaDeRecepcion`, `reasignada`, `novedad` (`ninguna`, `abierta`, `aparecio`, `no_aparecio`), `noApareceDesde`
+y `novedadCerradaEn`. En la minuta del turno aparecen como `paquete_recibido` y
 `paquete_entregado` (§5b). **Todavía no:** el aviso al residente cuando llega algo (notificación).
 
 ## 5d. Cartelera y comunicados (CU-A-08, CU-R-09; RN-15, RN-374 a RN-377; T-152)

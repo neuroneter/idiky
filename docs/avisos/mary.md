@@ -18,6 +18,38 @@
 
 
 
+## Daniel definió cómo se entrega un paquete y qué pasa si no aparece — ⏳ para que lo lleves a la maqueta (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas. Toca su regla de «quién se lleva el paquete» (RN-485).
+
+Daniel lo definió así (RN-419 y RN-420 en `docs/05`), y ya está en el middleware:
+
+- La portería registra el paquete y lo asigna a una unidad. **Si lo asignó mal, solo la portería le cambia la unidad.**
+- **La entrega la cierra quien lo reclama, desde su app:** dice que llegó bien, o deja una nota de lo que encontró (dañado,
+  abierto). La portería ve esa nota.
+- **Si el paquete nunca se registró:** PQRS a la administración.
+- **Si se registró y al ir por él no aparece:** la unidad y la portería dejan la novedad sobre ese paquete. Si la portería
+  no lo resuelve, el paso siguiente es la PQRS.
+
+**Para ti:** en la maqueta, la portería escoge quién de la unidad se lo lleva (RN-485). ¿Se mantiene eso además de la
+aceptación desde la app? Háblalo con Daniel.
+
+## Daniel quiere asambleas con agenda y tiempos — ⏳ para conversar (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas; no cambies la maqueta todavía.
+
+Está escrito en [`docs/26`](../26-asamblea-con-agenda-y-tiempos.md): los pasos obligatorios, la agenda con el tiempo de cada
+punto a la vista de todos, un máximo de intervenciones y de manos levantadas, un pitido cuando faltan 5 segundos, y que
+toda asamblea tenga un salón físico con una pantalla. Son tus reglas: Daniel quiere definirlo contigo.
+
+## Otras tres cosas de la portería — ⏳ para que sepas (2026-12-02)
+
+- **Trabajadores de una obra** (tu RN-484): Daniel dice que hay que ver cómo manejarlo; en el producto todavía no existen
+  los permisos de obra.
+- **Carro, mascota y búsqueda por placa** (tu RN-488): Daniel está de acuerdo; falta construirlo.
+- **El voto en el edificio mixto:** Daniel aclara lo que hablaron: la pantalla de BLOKY **deja escoger y muestra lo que dice
+  la norma**, como ya está. No se cambia.
+
 ## Las multas del edificio — ✅ respondidas las dos (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas.

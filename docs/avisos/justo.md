@@ -13,6 +13,23 @@
 
 
 
+## Paquetes: recibir a satisfacción, corregir la unidad y «no aparece» — ⏳ para construir en ALICE (2026-12-02)
+
+T-189, RN-419 y RN-420 (definido por Daniel). Ya está en el middleware de BLOKY Dev; contrato en `docs/20` §5c.
+
+- **Residente, al recibir:** «Recibido» ahora puede llevar `{ conforme, nota }`. Ofrece dos botones: «Llegó bien» y «Llegó
+  con un problema» (pide la nota: dañado, abierto, incompleto). Sin cuerpo sigue funcionando como hoy.
+- **Residente, «Fui por mi paquete y no aparece»:** deja la novedad y ve lo que responde la portería. Si la portería cierra
+  sin encontrarlo, llega `siguientePaso`: llévalo a crear una PQRS.
+- **Portería:** «Cambiar de unidad» en un paquete que sigue en portería; ver la nota de quien lo recibió; ver y responder
+  la novedad, y cerrarla como «apareció» o «no apareció».
+- **No lo probé con una sesión real:** avísame lo que encuentres.
+
+## El pase sin app: la lista ya dice si salió y si lo vieron — ⏳ opcional en ALICE (2026-12-02)
+
+En la lista de la unidad, cada invitación sin app trae `paseSinApp: { enviadoA, enviado, visto, bloqueado }`. Sirve para
+mostrar «Enviado», «Ya lo abrió» o «Se bloqueó: reenvíalo» junto al botón Reenviar.
+
 ## Las multas del edificio: una pantalla nueva de solo lectura — ⏳ para mostrar en ALICE (2026-12-02)
 
 Daniel pidió que los residentes vean en ALICE las multas de su edificio y entiendan por qué se imponen y cómo se calculan

@@ -135,8 +135,8 @@ procesos sancionatorios solo para el propietario.
 Mary, sobre RN-211 y la pregunta 2 de `docs/24` §5: **«para edificios mixtos de acuerdo a la norma»**. En mixto no es
 una elección libre de la administración: se hace la distinción al votar que pide la C-522 de 2002. Cómo se aplica a
 las unidades de vivienda y a las comerciales sigue siendo para el abogado. Ya está en RN-211 (`docs/05`) y en `docs/24`
-§5. **Para BLOKY:** la configuración de «Asambleas y voto» en mixto no debería ofrecer «por unidad» o «por coeficiente»
-como elección libre para todo el edificio. La maqueta no cambia hasta que el abogado diga cómo.
+§5. **Para BLOKY (aclarado por Daniel el 2026-12-02, hablado con Mary):** la configuración **deja escoger y muestra lo que
+dice la norma**, como ya está construida. No se cambia. La maqueta no cambia hasta que el abogado diga cómo.
 
 ### M7. Lo nuevo de Mary del 1 y 2 de diciembre, para BLOKY y ALICE — ⏳ abierto (2026-12-02)
 
