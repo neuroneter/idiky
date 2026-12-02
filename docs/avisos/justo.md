@@ -10,6 +10,17 @@
 ---
 
 
+
+## ⚠️ No construyas todavía la pantalla del pase QR sin app — en revisión (2026-12-02)
+
+Daniel está revisando cómo se entrega el QR (T-180, `docs/11`). **Lo que va a cambiar:** al invitar sin app se pedirá el
+**celular** del visitante, y el QR ya no lo comparte quien invita: IDIKY se lo manda al visitante por **WhatsApp**, con un
+enlace a la página de IDIKY, que le pide su documento antes de mostrar el QR y le ofrece descargar la app.
+
+- **Espera** con la pantalla de «invitar sin app» y con dibujar o compartir el QR en ALICE.
+- **Sí vale** lo de la portería: el veredicto `pase_usado` y validar el QR como cualquier pase no cambian.
+- **Para hablar contigo:** en producción el WhatsApp irá por el servicio oficial; Evolution queda para desarrollo.
+
 ## El pase QR sin app ya está en el middleware — ⏳ para construir en ALICE (2026-12-02)
 
 T-179, RN-409: lo último de tu propuesta (caso E). Daniel lo definió así: **un día y una entrada**, se cuenta **por

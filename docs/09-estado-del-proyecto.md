@@ -126,6 +126,16 @@ coeficiente y un acta que resista revisión.
   `docs/avisos/daniel.md` (M6).
 - **Qué sigue:** nada de Mary en estos dos temas.
 
+### 2026-12-02 · Daniel · El pase sin app se revisa: con celular y por WhatsApp (T-180)
+
+- **Por qué:** al ver que RN-409 deja personas sin celular en el directorio, Daniel lo revisó desde el negocio: el
+  celular es el contacto para más adelante y un posible usuario.
+- **Qué definió** (detalle en T-180, `docs/11`): celular al invitar; WhatsApp con enlace a la página de IDIKY; la página
+  pide el documento antes de mostrar el QR y ofrece descargar la app; anular y volver a crear si hubo error; servicio
+  oficial de WhatsApp en producción (Evolution solo en desarrollo). **No se construyó nada:** falta cerrar con Mary qué
+  pasa cuando no se tiene el celular del visitante, y la página web de IDIKY todavía no existe.
+- **Qué queda de T-179:** sigue en BLOKY Dev sin uso (ALICE no lo tiene). Se le avisó a Justo que espere con esa pantalla.
+
 ### 2026-12-02 · Daniel + IA · El pase QR sin app de la visita ocasional (T-179, RN-409)
 
 - **Qué se decidió** (Daniel): el QR vale **un día y una entrada**; las entradas sin app se cuentan **por documento en

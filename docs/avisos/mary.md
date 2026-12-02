@@ -12,6 +12,23 @@
 
 
 
+
+## Daniel quiere hablar contigo del pase sin app y el celular — ⏳ para conversar (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas. Es un tema para que hable con Daniel; no cambies la
+maqueta todavía.
+
+Daniel entiende por qué definiste la visita ocasional con nombre y documento, sin celular. Le preocupa el negocio: sin
+celular IDIKY pierde el contacto con esa persona y un posible usuario. **Lo que propone** (T-180, `docs/11`):
+
+- Al invitar sin app **se pide el celular** del visitante.
+- IDIKY le manda un **WhatsApp con un enlace**: ahí ve su QR, sin instalar nada ni registrarse, y si quiere descarga la app.
+- La página **le pide su documento** antes de mostrar el QR, por si el mensaje llegó a un número equivocado; y quien invita
+  puede anular la invitación y crear otra.
+
+**Lo que quiere resolver contigo:** ¿qué pasa cuando quien invita **no tiene el celular** del visitante (un domiciliario,
+un técnico)? Daniel cree que pasa poco y cada vez menos.
+
 ## El pase QR sin app ya está en BLOKY — ✅ la maqueta quedó igual (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pregúntale si ajusta su maqueta.
