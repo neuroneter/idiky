@@ -511,7 +511,9 @@ mantenimiento y jardinería → Mantenimiento; administración y secretaría →
 > para el residente), `comoSeCalcula` (la frase lista: «5 salarios mínimos diarios legales vigentes», «Una cuota de
 > administración mensual de la unidad», «$ 150.000 (valor fijo)»), `base`, `cantidad` y `reglamento` (el artículo, o
 > `null`). Además `quienImpone` (`asamblea`, `consejo` o `null`), `generanIntereses` (`true`, `false` o `null` si el
-> edificio no lo ha dicho), y dos textos para mostrar tal cual: `tope` y `antes`. Es el catálogo del edificio: **no trae
+> edificio no lo ha dicho), y dos textos para mostrar tal cual: `tope` y `antes`. **RN-417:** cada multa trae además
+> `enPesosHoy` (la frase lista, solo en las de salarios mínimos y si IDIKY ya registró el salario del año; si no, `null`)
+> y la respuesta trae `salarioMinimo` (`anio`, `valorMensual`, `valorDiario`, `norma`, `enlace`, o `null`). Es el catálogo del edificio: **no trae
 > las multas de una unidad** (todavía no existen). Si la lista viene vacía, el edificio no ha escrito ninguna.
 >
 > **RN-489 (2026-12-01), todos los familiares invitan.** El `familiar` trae ahora `visitantes: ["ver","crear","eliminar"]`

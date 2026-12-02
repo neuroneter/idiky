@@ -20,6 +20,7 @@ Daniel pidió que los residentes vean en ALICE las multas de su edificio y entie
 
 - `GET /api/app/c/:copropiedadId/multas`. Contrato en `docs/20` §5.
 - Muestra de cada una: el nombre, `conducta` y `comoSeCalcula` (ya viene escrita; no la armes en la app).
+- Si la multa trae `enPesosHoy`, muéstralo debajo: dice cuánto vale hoy en pesos y con qué salario mínimo.
 - Muestra también los textos `tope` y `antes` (el tope de la ley y el derecho a defenderse) y, si vienen, quién las
   impone y si generan intereses.
 - Es información del edificio, no las multas de una unidad. Todavía no hay multas impuestas ni valores en pesos.

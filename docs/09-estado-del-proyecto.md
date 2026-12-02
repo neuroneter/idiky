@@ -126,6 +126,20 @@ coeficiente y un acta que resista revisión.
   `docs/avisos/daniel.md` (M6).
 - **Qué sigue:** nada de Mary en estos dos temas.
 
+### 2026-12-02 · Daniel + IA · El salario mínimo del año y el documento del módulo de Configuración (T-188, RN-417)
+
+- **Por qué:** las multas en salarios mínimos no se podían mostrar en pesos; y Daniel pidió dejar documentado todo lo
+  hecho con la configuración del edificio.
+- **Qué se hizo:** en `BOB-Idiky` (`develop` `bb258f4`, **sin publicar**), el catálogo «Salario mínimo» —uno por año, con
+  su norma, su enlace o archivo, el diario calculado y el rastro de correcciones—; en `Bloky-Idiky` (`develop` `a7541a7`;
+  BLOKY Dev `a1c11e7.bloky-a7541a7`), su lectura y la frase «cuánto vale hoy» en las multas, para BLOKY y para ALICE. Y
+  **[`25-configuracion-del-edificio.md`](./25-configuracion-del-edificio.md)**: el mapa completo del módulo.
+- **Lo que se comprobó:** el salario mínimo de 2026 es $ 1.750.905; lo fijó el Decreto 1469 de 2025 y lo volvió a fijar
+  el Decreto 159 de 2026. Reglas de BOB, 86 de 86; pruebas del middleware, «Todo paso» con un caso nuevo; en BLOKY Dev la
+  sección Multas responde bien sin salario registrado.
+- **No probado:** de punta a punta, porque el catálogo de BOB no está publicado.
+- **Qué sigue:** publicar BOB (lo decide Daniel) y registrar el salario de 2026.
+
 ### 2026-12-02 · Daniel + IA · Las multas del edificio (T-187, RN-416)
 
 - **Por qué:** Daniel notó que faltaban las multas: se crean en salarios mínimos diarios, en un canon de administración o

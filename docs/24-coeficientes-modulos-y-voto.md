@@ -1,6 +1,10 @@
 # 24 — Coeficientes, módulos de contribución y voto: qué configura la administración
 
-> **Estado:** 🟡 **borrador para definir** (Daniel + IA, 2026-12-02). Todavía **no hay reglas `RN-…` nuevas ni código**:
+> **Actualización (2026-12-02, más tarde):** la página ya se construyó (RN-410 a RN-417, T-184 a T-188). Este documento
+> queda como **el marco legal**; el mapa de lo construido está en
+> [`25-configuracion-del-edificio.md`](./25-configuracion-del-edificio.md).
+>
+> **Estado original:** 🟡 **borrador para definir** (Daniel + IA, 2026-12-02). Entonces **no había reglas `RN-…` nuevas ni código**:
 > este documento reúne lo que dice la norma y lo que IDIKY ya tiene, para decidir qué debe poder configurar la
 > administración en BLOKY. Cuando Daniel y Mary lo cierren, se convierte en reglas (rango de integración) y casos de uso.
 >
