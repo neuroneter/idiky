@@ -12,7 +12,7 @@
 
 
 
-## El pase QR sin app ya está en BLOKY — ⏳ dos diferencias con tu maqueta (2026-12-02)
+## El pase QR sin app ya está en BLOKY — ✅ la maqueta quedó igual (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pregúntale si ajusta su maqueta.
 
@@ -22,6 +22,8 @@ diferencias con la maqueta:**
 
 1. **El QR sirve para un día y una sola entrada.** En la maqueta vale mientras la autorización esté vigente.
 2. **A la entrada 10 no se genera el QR:** el aviso le sale a quien invita, no a la portería.
+
+**✅ Mary (2026-12-02): «sí, ajusta el demo a BLOKY».** La maqueta ya hace las dos cosas (RN-491).
 
 ## El comunicado a un piso ya existe en BLOKY — ✅ Mary confirmó las tres (2026-12-02)
 

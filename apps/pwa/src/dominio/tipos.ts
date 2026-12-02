@@ -2028,6 +2028,8 @@ export interface IngresoVisitante {
   entradaEn: FechaHoraISO
   salidaEn?: FechaHoraISO
   registradoPor: string
+  /** RN-491 — Entró con el pase sin app: ese pase ya quedó usado (sirve para una sola entrada). */
+  paseSinApp?: true
 }
 
 /** RN-236 — Una novedad que el portero escribe en su turno. No se borra. */

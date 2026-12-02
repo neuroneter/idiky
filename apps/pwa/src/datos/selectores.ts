@@ -770,6 +770,11 @@ export function visitanteTieneApp(bd: BaseDatos, visitante: Pick<Visitante, 'per
   return !!visitante.personaVisitanteId && bd.perfilesDemo.some((p) => p.personaId === visitante.personaVisitanteId)
 }
 
+/** RN-491 — Si el pase sin app de esta visita ya se usó: sirve para una sola entrada. */
+export function paseSinAppUsado(bd: BaseDatos, visitanteId: string): boolean {
+  return (bd.ingresos ?? []).some((i) => i.visitanteId === visitanteId && i.paseSinApp)
+}
+
 /** RN-491 — Cuántas veces ha entrado esta persona (por su documento) al edificio. */
 export function entradasDeDocumento(bd: BaseDatos, copropiedadId: string, documento: string): number {
   const limpio = documento.replace(/[.\s]/g, '')

@@ -5519,28 +5519,46 @@ export function codigoPase(visitanteId: string, emitidoMs: number): string {
 
 /**
  * RN-491 — **El pase sin app de la visita ocasional** (Mary, 2026-12-02; decisión 22; propuesta de Justo, caso E).
- * Quien invita le comparte un QR, como la entrada a un concierto: no cambia y vale mientras la autorización esté
- * vigente. En el producto lo firma el middleware; la firma del demo no es criptografía.
+ * Quien invita le comparte un QR, como la entrada a un concierto. Igual que en BLOKY (RN-409 de Daniel; Mary
+ * ajustó la maqueta el 2026-12-02): **no cambia, vale solo el día de la visita y sirve para una sola entrada**.
+ * Si sale y vuelve, se le crea otra visita. En el producto lo firma el middleware; la firma del demo no es
+ * criptografía.
  */
-export function codigoPaseSinApp(visitanteId: string): string {
-  return `IDIKY|VISITA|${visitanteId}|${firmaDemo(`${visitanteId}|visita|demo`)}`
+export function codigoPaseSinApp(visitanteId: string, dia: FechaISO): string {
+  return `IDIKY|VISITA|${visitanteId}|${dia}|${firmaDemo(`${visitanteId}|${dia}|visita|demo`)}`
+}
+
+/** RN-491 — El día para el que se genera el pase: hoy, o el primer día de la visita si todavía no empieza. */
+export function diaDelPaseSinApp(visitante: { vigenciaDesde: FechaISO }, hoy: FechaISO = hoyISO()): FechaISO {
+  return visitante.vigenciaDesde > hoy ? visitante.vigenciaDesde : hoy
 }
 
 /** RN-491 — Desde la entrada número 10, la visita entra con su cuenta de ALICE. */
 export const ENTRADAS_SIN_APP = 10
 
-/** RN-491 — Si ya no puede entrar sin app: con 9 entradas, la siguiente sería la 10. */
-export function motivoPideApp(entradasPrevias: number): string | null {
+/**
+ * RN-491 — Si ya no puede entrar sin app: con 9 entradas, la siguiente sería la 10. Como en BLOKY (RN-409), el
+ * aviso le sale **a quien invita**, que ya no recibe el QR; la portería solo lo confirma si la persona llega.
+ */
+export function motivoPideApp(entradasPrevias: number, para: 'invita' | 'porteria' = 'porteria'): string | null {
   if (entradasPrevias < ENTRADAS_SIN_APP - 1) return null
-  return `Ya entró ${entradasPrevias} veces con el pase sin app: desde la entrada ${ENTRADAS_SIN_APP} entra con su app de IDIKY. Pídele que se registre.`
+  return para === 'invita'
+    ? `Ya entró ${entradasPrevias} veces sin app: desde la entrada ${ENTRADAS_SIN_APP} entra con su app de IDIKY. Invítala con su celular para que se registre.`
+    : `Ya entró ${entradasPrevias} veces sin app: desde la entrada ${ENTRADAS_SIN_APP} entra con su app de IDIKY. Pídele que se registre.`
 }
 
 /** RN-371, RN-491 — Lee un pase: el visitante si la firma cuadra y no ha vencido; si no, el motivo. */
-export function leerPase(texto: string, ahoraMs: number): { visitanteId: string; sinApp?: boolean } | { motivo: string } | null {
+export function leerPase(
+  texto: string,
+  ahoraMs: number,
+  hoy: FechaISO = hoyISO(),
+): { visitanteId: string; sinApp?: boolean } | { motivo: string } | null {
   const partes = texto.trim().split('|')
-  if (partes.length === 4 && partes[0] === 'IDIKY' && partes[1] === 'VISITA') {
-    const [, , visitanteId, firma] = partes
-    if (firmaDemo(`${visitanteId}|visita|demo`) !== firma) return { motivo: 'Ese pase no es válido.' }
+  if (partes.length === 5 && partes[0] === 'IDIKY' && partes[1] === 'VISITA') {
+    const [, , visitanteId, dia, firma] = partes
+    if (firmaDemo(`${visitanteId}|${dia}|visita|demo`) !== firma) return { motivo: 'Ese pase no es válido.' }
+    if (dia < hoy) return { motivo: 'Ese pase era para otro día y ya venció: quien la invita debe crearle otra visita.' }
+    if (dia > hoy) return { motivo: `Ese pase es para el ${dia}: todavía no vale.` }
     return { visitanteId, sinApp: true }
   }
   if (partes.length !== 5 || partes[0] !== 'IDIKY' || partes[1] !== 'PASE') return null

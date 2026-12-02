@@ -79,8 +79,13 @@ export function ValidarVisitantePage() {
     visitante && estado === 'activo' && !sel.visitanteTieneApp(bd, visitante)
       ? motivoPideApp(sel.entradasDeDocumento(bd, visitante ? (sel.unidad(bd, visitante.unidadId)?.copropiedadId ?? '') : '', visitante.documento))
       : null
+  // RN-491 — El pase sin app sirve para una sola entrada (como RN-409 en BLOKY: veredicto «pase usado»).
+  const conPaseSinApp = !!pase && 'sinApp' in pase && !!pase.sinApp
+  const usado = !!visitante && conPaseSinApp && sel.paseSinAppUsado(bd, visitante.id)
   const veredicto = estado
-    ? pideApp
+    ? usado
+      ? { pasa: false, titulo: 'Pase ya usado', razon: 'Ese pase sirve para una sola entrada. Si vuelve, quien la invita le crea otra visita.' }
+      : pideApp
       ? { pasa: false, titulo: 'Desde ahora, con su app', razon: pideApp }
       : fuera
       ? { pasa: false, titulo: 'Fuera de horario', razon: `Su autorización es de ${visitante!.horaDesde} a ${visitante!.horaHasta}. No registres la entrada.` }
@@ -194,7 +199,7 @@ export function ValidarVisitantePage() {
           </div>
 
           {/* RN-235 — Con el código válido, se registra la entrada: queda en la minuta. */}
-          {veredicto.pasa && <RegistrarEntrada visitante={visitante} />}
+          {veredicto.pasa && <RegistrarEntrada visitante={visitante} conPaseSinApp={conPaseSinApp} />}
         </div>
       )}
 
@@ -251,7 +256,7 @@ function VigentesHoy() {
 }
 
 /** RN-235 — Marcar «Entró»: a pie o en vehículo, con placa. Solo con el turno abierto. */
-function RegistrarEntrada({ visitante }: { visitante: Visitante }) {
+function RegistrarEntrada({ visitante, conPaseSinApp }: { visitante: Visitante; conPaseSinApp: boolean }) {
   const { bd, ejecutar, cargando } = useDatos()
   const { sesion } = useSesion()
   const [forma, setForma] = useState<FormaIngreso>(visitante.placa ? 'vehicular' : 'peatonal')
@@ -299,6 +304,7 @@ function RegistrarEntrada({ visitante }: { visitante: Visitante }) {
                     visitanteId: visitante.id,
                     forma,
                     placa,
+                    conPaseSinApp,
                   }),
                 `Entrada de ${visitante.nombre} registrada.`,
               )
