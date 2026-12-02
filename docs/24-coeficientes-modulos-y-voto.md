@@ -11,6 +11,11 @@
 > **No es un concepto legal.** Es una lectura de la norma para diseñar el producto. Los puntos marcados **«para el
 > abogado»** se confirman antes de construir.
 >
+> **Verificado contra el texto el 2026-12-02:** los artículos 3, 25 a 31, 35, 37, 39, 41, 42, 45, 46, 78 y 79 de la Ley 675
+> se leyeron en una compilación con notas de vigencia (Gestor Normativo de la CRA), y la parte resolutiva de la sentencia
+> C-522 de 2002 en la relatoría de la Corte Constitucional. Las citas entre comillas son literales. **Lo que falta por
+> consultar está en el §8**; la revisión periódica, en el §10.
+>
 > **Relacionados:** RN-05, RN-19, RN-27, RN-28, RN-29, RN-74, RN-211, RN-308, RN-365, RN-408 · T-106 · T-182
 
 ---
@@ -23,7 +28,8 @@
 
 | Tema | Qué dice | Artículo |
 |---|---|---|
-| Para qué sirve | El reglamento fija el coeficiente de cada unidad, y ese coeficiente determina **tres cosas**: la proporción de sus derechos sobre los bienes comunes, su **porcentaje de participación en la asamblea** y su **índice de contribución a las expensas** (cuotas ordinarias y extraordinarias), *salvo cuando se usen módulos de contribución* | 25 |
+| Para qué sirve | El reglamento fija el coeficiente de cada unidad, y ese coeficiente determina **tres cosas**: (1) la proporción de sus derechos sobre los bienes comunes; (2) *«el porcentaje de participación en la asamblea general de propietarios, **salvo en los casos en que se exija votación nominal**»*; (3) el índice con que contribuye a las expensas, mediante cuotas ordinarias y extraordinarias, *«salvo cuando estas se determinen de acuerdo con los módulos de contribución en la forma señalada en el reglamento»* | 25, **modificado por el art. 43 de la Ley 2079 de 2021** |
+| Vivienda de interés social pequeña | En edificios o conjuntos **VIS o VIP de 5 o menos unidades**, conformar la asamblea es **potestativo**; si no se conforma, el reglamento dice cómo se decide | 25, par. 1 (Ley 2079 de 2021) |
 | Cómo se calcula en vivienda | Con base en el **área privada construida** de cada unidad frente al área privada total. El área privada libre y los parqueaderos y depósitos pueden ponderarse según el reglamento | 26 |
 | Cómo se calcula en comercial o mixto | Desde un valor inicial que pondere **área privada, destinación y características**; no tiene que coincidir con el valor comercial | 27 |
 | Cuándo se cambia | La asamblea, con el **70 % de los coeficientes**, y solo por: error aritmético o parámetros no tenidos en cuenta, unidades nuevas, extinción parcial, o cambio de destinación | 28 |
@@ -32,10 +38,10 @@
 
 | Tema | Qué dice | Artículo |
 |---|---|---|
-| Qué son | Índices que fijan la participación de los propietarios en las expensas de los bienes y servicios comunes cuyo uso y goce corresponde **a una parte o sector** del edificio o conjunto | 3 (definición) |
+| Qué son | *«Índices que establecen la participación porcentual de los propietarios de bienes de dominio particular, en las expensas causadas en relación con los bienes y servicios comunes cuyo uso y goce corresponda a una parte o sector determinado del edificio o conjunto **de uso comercial o mixto**»* | 3 (definición) |
 | Cuándo aplican | En edificios o conjuntos de **uso comercial o mixto**. Su reglamento debe prever la **sectorización** de los bienes y servicios que no son de uso y goce general | 31 |
 | Quién paga | Las expensas de cada sector las pagan **los propietarios de las unidades de ese sector**, según su módulo | 31 |
-| Destinación | Los recursos de cada sector *«solo podrán sufragar las erogaciones inherentes a su destinación específica»*: la plata de un sector no se gasta en otro | 31 |
+| Presupuesto y destinación | Los recursos de cada sector *«se precisarán dentro del presupuesto anual»* y *«solo podrán sufragar las erogaciones inherentes a su destinación específica»*: cada sector tiene su renglón en el presupuesto y su plata no se gasta en otro | 31 |
 | Si el reglamento no los trae | Hay que **reformar el reglamento** en asamblea para incluirlos (concepto del Ministerio de Vivienda) | 38 |
 
 En un conjunto **solo de vivienda** la ley no contempla módulos de contribución: todo se reparte por coeficiente.
@@ -50,18 +56,35 @@ En un conjunto **solo de vivienda** la ley no contempla módulos de contribució
 | Tope | Ninguna decisión, salvo la extinción, puede exigir más del 70 %; lo contrario es nulo | 45 |
 | Valor del voto | *«El voto de cada propietario equivaldrá al porcentaje del coeficiente de copropiedad del respectivo bien privado»* | 37 |
 
-**La condición de la Corte Constitucional (sentencia C-522 de 2002).** Dejó vigente el voto por coeficiente, pero **en los
-inmuebles destinados a vivienda** solo para las **decisiones de contenido económico**. En las demás, **un voto por cada
-unidad privada**.
+**La condición de la Corte Constitucional (sentencia C-522 de 2002, M. P. Jaime Córdoba Triviño, 10 de julio de 2002).**
+El numeral segundo de su parte resolutiva declara exequible el párrafo 2 del artículo 37 *«en el entendido que cuando se
+trate de inmuebles destinados a vivienda, el voto de cada propietario equivaldrá al porcentaje de coeficiente de propiedad
+del respectivo bien privado, sólo para las decisiones de contenido económico conforme a lo expresado en la parte motiva»*.
+(Un auto posterior corrigió «parágrafo» por «párrafo».) En la parte motiva: las demás decisiones *«se regirán por la regla
+un voto por cada unidad privada»*, y las asambleas *«de los inmuebles de tipo mixto (de vivienda y comerciales) deberán
+hacer la respectiva distinción al momento de votar»*.
+
+**La Ley 2079 de 2021 lo llevó al texto de la ley:** desde entonces el artículo 25 dice que el coeficiente da el
+porcentaje de participación en la asamblea *«salvo en los casos en que se exija votación nominal»*.
 
 | Tipo de edificio | Decisión económica | Decisión no económica |
 |---|---|---|
 | **Vivienda** | Coeficiente | **Un voto por unidad** |
 | **Comercial** | Coeficiente | Coeficiente |
-| **Mixto** | Coeficiente | Hay que distinguir según su reglamento (**para el abogado**) |
+| **Mixto** | Coeficiente | **Hay que hacer la distinción al votar** (lo dice la Corte). No es una elección libre de la administración: cómo se aplica a las unidades de vivienda y a las comerciales de un mismo edificio es **para el abogado**. Ojo: RN-211 hoy dice «mixto: lo escoge la administración»; hay que revisarla contra esto |
 
-«Económica» es la que compromete el patrimonio: cuotas, presupuesto, obras, mejoras. «No económica»: mascotas, uso de
-ascensores y zonas comunes, control de acceso, horarios de trasteos o del salón.
+**Qué es económica y qué no, según la Corte** (consideraciones 25 y 26): económicas son las asignaciones de derechos y
+obligaciones *«de tipo económico como las enumeradas en el Capítulo V»* de la ley. No lo son las que definen la
+convivencia; sus ejemplos: la tenencia de mascotas, el uso de los ascensores y parques, el acceso a los apartamentos, el
+personal autorizado para ingresar, el ingreso de domicilios, el horario de los trasteos y el uso del salón comunal.
+
+| Otros puntos de la asamblea | Qué dice | Artículo |
+|---|---|---|
+| Reunión ordinaria | Al menos una vez al año; convoca el administrador con **no menos de 15 días calendario** | 39 |
+| Convocatoria extraordinaria | La pueden pedir propietarios que representen **la quinta parte de los coeficientes** | 39 |
+| Morosos en la convocatoria | *«La convocatoria contendrá una relación de los propietarios que adeuden contribuciones a las expensas comunes»* | 39, par. 2 |
+| Segunda convocatoria | Tercer día hábil siguiente, 8:00 p. m.; decide con un número plural de propietarios, **cualquiera que sea el porcentaje de coeficientes** | 41 |
+| Reunión no presencial | Vale si se puede probar, con *«el quórum requerido para el respectivo caso»*; debe quedar prueba inequívoca de quién comunica, qué y a qué hora | 42 |
 
 ### 1.4 Las expensas y la mora
 
@@ -69,8 +92,13 @@ ascensores y zonas comunes, control de acceso, horarios de trasteos o del salón
 |---|---|---|
 | Quién responde | El propietario; es **solidario con el tenedor** en las ordinarias, y el nuevo propietario con el anterior por lo no pagado. El notario exige paz y salvo | 29 |
 | Aunque no use | Se paga aunque no se ocupe la unidad o no se use el servicio | 29, par. 2 |
-| **Ascensor en primer piso** | En edificios **residenciales y de oficinas**, las unidades de primer piso **no pagan** el mantenimiento, la reparación ni la reposición de los ascensores cuando no los necesitan para llegar a su parqueadero, depósito, otros bienes privados o bienes comunes de uso general | 29, par. 3 |
-| Mora | Interés de **una vez y media el bancario corriente**, salvo que la asamblea fije uno menor | 30 |
+| Varios dueños | Si la unidad es de dos o más personas, **cada una responde por el total** de las expensas | 29, par. 1 |
+| **Ascensor en primer piso** | En edificios **residenciales y de oficinas**, las unidades de primer piso **no pagan** el mantenimiento, la reparación ni la reposición de los ascensores *«cuando para acceder a su parqueadero, depósito, a otros bienes de uso privado, o a bienes comunes de uso y goce general, no exista servicio de ascensor»*. **Se aplica a otros edificios cuando su reglamento lo prevea** | 29, par. 3 |
+| VIS pequeña | En VIS o VIP de 5 o menos unidades, la asamblea decide qué expensas asumen los copropietarios | 29, par. 4 (Ley 2079 de 2021) |
+| Mora | Intereses *«equivalentes a una y media veces el interés bancario corriente»* certificado, salvo que la asamblea fije **uno inferior** | 30 |
+| Publicar a los morosos | Se puede, solo *«en lugares donde no exista tránsito constante de visitantes»*; el acta de la asamblea incluye a los propietarios en mora | 30 |
+| **Fondo de imprevistos** | Obligatorio: recargo **no inferior al 1 %** del presupuesto anual de gastos comunes. La asamblea puede suspender su cobro cuando llegue al **50 %** del presupuesto ordinario del año. Una cuota extraordinaria adicional solo se aprueba si el fondo no alcanza. Potestativo en VIS o VIP de 5 o menos unidades | 35 |
+| Unidades inmobiliarias cerradas | Su reglamento fija cuotas periódicas de administración y sostenimiento; el propietario responde solidariamente por las obligaciones y sanciones de quienes habitan su inmueble | 78, 79 |
 
 ---
 
@@ -95,6 +123,8 @@ ascensores y zonas comunes, control de acceso, horarios de trasteos o del salón
 - **Cuotas extraordinarias:** por coeficiente (RN-05), o por módulo si el gasto es de un sector.
 - **Ascensor:** la parte del presupuesto que es mantenimiento de ascensores no se les cobra a las unidades exentas de
   primer piso; se reparte entre las demás.
+- **Fondo de imprevistos:** toda cuota lleva un recargo de al menos el 1 % (art. 35); la administración configura el
+  porcentaje y si la asamblea suspendió su cobro.
 - **Contabilidad:** cada sector necesita sus cuentas separadas, porque sus recursos no se pueden mezclar. Toca la
   aplicación contable (Jeimy) cuando se construya.
 
@@ -124,6 +154,9 @@ ascensores y zonas comunes, control de acceso, horarios de trasteos o del salón
 5. **Qué gastos son de cada sector**, para armar la cuota.
 6. **Las unidades exentas del ascensor.**
 7. **El interés de mora**, si la asamblea aprobó uno menor al legal.
+8. **El fondo de imprevistos:** su porcentaje (1 % o más) y si su cobro está suspendido.
+9. **Si es vivienda de interés social o prioritario de 5 o menos unidades**, porque ahí la asamblea, el fondo y las
+   expensas tienen reglas propias.
 
 **Lo que no debería poder cambiar:**
 
@@ -147,18 +180,107 @@ ascensores y zonas comunes, control de acceso, horarios de trasteos o del salón
 
 ---
 
-## 6. Lo que no se pudo confirmar
+## 6. Lo que ya quedó confirmado y lo que no
 
-- El **texto literal de la parte resolutiva de la C-522 de 2002**: se leyeron sus consideraciones iniciales; el resto se
-  tiene por resúmenes, que coinciden entre sí y con lo que Mary verificó el 2026-10-02.
-- Las **definiciones del artículo 3** se tomaron de un concepto del Ministerio de Vivienda, no del texto de la ley.
-- Las cuotas en **unidades inmobiliarias cerradas** (arts. 78 a 80) no se alcanzaron a leer.
+**Confirmado contra el texto (2026-12-02):** los artículos citados de la Ley 675 con sus modificaciones, y la parte
+resolutiva y la motivación de la C-522 de 2002.
+
+**No confirmado:** las notas de jurisprudencia de cada artículo (la compilación consultada las carga aparte), y todo lo
+del §8.
 
 ## 7. Fuentes
 
-- Ley 675 de 2001, artículos 25 a 31, 37, 45 y 46: <https://leyes.co/el_regimen_de_propiedad_horizontal/31.htm> (texto por
-  artículo; no es el diario oficial) y <https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/ley_0675_2001.pdf>
-- Sentencia C-522 de 2002, Corte Constitucional: <https://www.corteconstitucional.gov.co/relatoria/2002/c-522-02.htm>
+- **Ley 675 de 2001**, con notas de vigencia: <https://normas.cra.gov.co/Gestor/Docs/ley_0675_2001.htm> (Gestor Normativo de
+  la CRA). Publicada en el Diario Oficial 44.509 del 4 de agosto de 2001.
+- **Sentencia C-522 de 2002**, Corte Constitucional: <https://www.corteconstitucional.gov.co/relatoria/2002/c-522-02.htm>
+- **Ley 2079 de 2021**, arts. 42 a 46 (modifican los arts. 8, 25, 29, 35 y 36 de la Ley 675):
+  <https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=160946>
 - Ministerio de Vivienda, copropiedades de uso mixto: <https://www.minvivienda.gov.co/concepto_juridico/copropiedades-de-uso-mixto>
 - Ministerio de Vivienda, ascensores y primer piso:
   <https://minvivienda.gov.co/sites/default/files/conceptos_juridicos/consulta-2024ee0036445-mantenimiento-de-bienes-comunes-ascensores.pdf>
+
+---
+
+## 8. Otras normas que hay que consultar
+
+Ninguna de estas se ha leído todavía. Se listan para no quedarse solo con la Ley 675.
+
+| Norma | Por qué importa | Estado |
+|---|---|---|
+| **Ley 2079 de 2021**, arts. 42 a 46 | Ya cambió los arts. 8, 25, 29, 35 y 36. Falta leer su texto directo y los decretos que la desarrollan | Vista solo por las notas de vigencia |
+| **Ley 1564 de 2012** (Código General del Proceso), art. 626 | Derogó partes de la Ley 675 sobre impugnación de decisiones y solución de conflictos. Importa para los plazos de las actas | Por leer |
+| **Ley 428 de 1998** (unidades inmobiliarias cerradas) | La Corte la cita como antecedente de «un voto por cada unidad privada» | Por leer |
+| **Sentencias C-738 de 2002 y C-328 de 2019**, y **Ley 1581 de 2012** (datos personales) | La publicación de morosos (art. 30) frente al habeas data: qué puede mostrar IDIKY y a quién | Por leer |
+| **Sentencias C-318 de 2002, C-488 de 2002, C-153 de 2004, C-376 de 2004** | Otras revisiones de la Ley 675 (quórum, unidades cerradas, paz y salvo) | Por leer |
+| **Decreto 1060 de 2009** | Reglamenta apartes de la Ley 675 | Por leer |
+| **Decreto 768 de 2025** | Una fuente lo menciona como norma reciente sobre propiedad horizontal | **Sin verificar que exista con ese alcance** |
+| **Certificación del interés bancario corriente** (Superintendencia Financiera) | Es la base del interés de mora (art. 30); cambia cada periodo | Por definir de dónde lo toma IDIKY |
+| **Normas contables** (Decreto 2420 de 2015 y la orientación del Consejo Técnico de la Contaduría para copropiedades) | Cómo se llevan las cuentas por sector y el fondo de imprevistos | Por leer, con Jeimy |
+| **Normas tributarias** (Ley 1607 de 2012 y el Estatuto Tributario para copropiedades comerciales o mixtas) | Las comerciales y mixtas tienen reglas distintas a las de vivienda | Por leer, con Jeimy |
+| **Conceptos del Ministerio de Vivienda** | Interpretan casos concretos (uso mixto, ascensores, módulos) | Dos leídos |
+| **El reglamento de cada copropiedad** | La ley remite a él en casi todo: coeficientes, sectores, módulos, mayorías | Lo lee BLOKY al dar de alta |
+
+### Reformas en trámite (al 2026-12-02)
+
+No se encontró evidencia de que el Congreso haya aprobado una reforma a la Ley 675. Hay proyectos en curso; **ninguno es
+ley**, y no se construye sobre ellos:
+
+- **Proyecto de ley 146 de 2025** (acumulado con el 067 de 2025): reforma amplia. Según Congreso Visible, aprobado en primer
+  debate en abril de 2026.
+- **Proyecto de ley 076 de 2026, Senado:** asambleas virtuales y mixtas.
+- **Proyecto de ley 057 de 2026, Cámara:** transparencia y rendición de cuentas.
+
+El estado se confirma en la Gaceta del Congreso. Si alguno se aprueba, cambia este documento y los textos de los íconos.
+
+---
+
+## 9. Los íconos de información en las pantallas de configuración
+
+**Regla de producto (Daniel, 2026-12-02):** *«cuando construyamos las configuraciones necesitamos colocar íconos de
+información que al clicar aperturen popups que expliquen cada configuración citando las leyes, normas, conceptos,
+sentencias»*.
+
+1. **Cada configuración de este documento lleva un ícono de información.** Al tocarlo se abre una ventana con: qué hace
+   esa configuración, en palabras sencillas; **la norma que la respalda**, con su artículo y una cita corta; el enlace a
+   la fuente; y **la fecha en que se verificó**.
+2. **Se cita la norma, no un código interno.** «Ley 675 de 2001, art. 31», nunca «RN-…» (convención de `docs/08` §6 bis).
+3. **Lo que no se puede cambiar también se explica:** si una opción está fija, el ícono dice por qué y cita la norma.
+4. **Los textos viven en un solo lugar,** un catálogo en el middleware con una entrada por configuración, para que la
+   revisión periódica (§10) los actualice sin tocar las pantallas. Cada entrada: identificador, título, explicación,
+   lista de citas (norma, artículo, cita, enlace) y fecha de verificación.
+5. **Si una cita no está verificada, no se muestra.** Mejor un ícono sin cita que una cita equivocada.
+
+**El catálogo inicial** (lo que ya se puede citar):
+
+| Configuración | Qué explica el ícono | Citas |
+|---|---|---|
+| Tipo de edificio | Vivienda, comercial o mixto, y qué cambia con cada uno | Ley 675 de 2001, art. 3 (definiciones) |
+| Coeficientes | Qué son y para qué tres cosas sirven; cómo se calculan | Ley 675, arts. 3, 25, 26 y 27 |
+| Cambiar un coeficiente | Solo la asamblea, con el 70 %, y en cuatro casos | Ley 675, art. 28 |
+| Voto en decisiones no económicas | Por qué en vivienda es un voto por unidad y no se puede cambiar | Ley 675, arts. 25 (num. 2) y 37; sentencia C-522 de 2002 |
+| Decisión económica o no | Cómo distinguirlas, con los ejemplos de la Corte | Sentencia C-522 de 2002, consideraciones 25 y 26 |
+| Quórum | Más de la mitad de los coeficientes; segunda convocatoria | Ley 675, arts. 41 y 45 |
+| Mayoría calificada | Los diez casos del 70 % y que no hay mayoría más alta | Ley 675, arts. 45 y 46 |
+| Sectores y módulos de contribución | Qué son, que solo aplican en comercial o mixto, y que cada sector gasta solo en lo suyo | Ley 675, arts. 3 y 31 |
+| Exención del ascensor | Qué unidades de primer piso no lo pagan y cuándo | Ley 675, art. 29, par. 3 |
+| Interés de mora | El tope legal y que la asamblea puede bajarlo | Ley 675, art. 30 |
+| Publicar morosos | Dónde se puede y dónde no | Ley 675, arts. 30 y 39 (par. 2) |
+| Fondo de imprevistos | El mínimo del 1 % y cuándo se suspende | Ley 675, art. 35 |
+| VIS o VIP de 5 o menos unidades | Qué es potestativo para ellas | Ley 675, arts. 25, 29 y 35 (Ley 2079 de 2021) |
+
+---
+
+## 10. La revisión periódica
+
+**Regla (Daniel, 2026-12-02):** al menos **dos veces por semestre** se revisa si cambió alguna de estas normas.
+
+- **Cuándo:** el primer día de febrero, mayo, agosto y noviembre.
+- **Qué se revisa:** si la Ley 675 fue modificada; el estado de los proyectos de reforma del §8; sentencias nuevas de la
+  Corte Constitucional sobre la Ley 675; conceptos nuevos del Ministerio de Vivienda; y que los enlaces del §7 sigan vivos.
+- **Qué produce:** un aviso a Daniel en [`avisos/daniel.md`](./avisos/daniel.md) con lo que cambió y lo que habría que
+  ajustar aquí y en el catálogo del §9. **No cambia reglas ni textos por su cuenta.**
+- **Registro:** cada revisión deja su fecha en la tabla de abajo.
+
+| Fecha | Quién | Resultado |
+|---|---|---|
+| 2026-12-02 | Daniel + IA | Primera lectura. Encontrado: el art. 25 fue modificado por la Ley 2079 de 2021; tres proyectos de reforma en trámite, ninguno aprobado |

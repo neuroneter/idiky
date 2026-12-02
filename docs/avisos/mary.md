@@ -15,6 +15,22 @@
 
 
 
+
+## Tu regla del voto (RN-211): dos cosas que salieron al leer la ley — ⏳ para que la revises (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas; no cambies la maqueta hasta que ella lo decida.
+
+Al verificar el texto de la ley para [`docs/24`](../24-coeficientes-modulos-y-voto.md) salieron dos cosas que tocan RN-211:
+
+1. **El edificio mixto.** RN-211 dice «mixto: lo escoge la administración». La Corte (C-522 de 2002) dice que las asambleas
+   de inmuebles mixtos *«deberán hacer la respectiva distinción al momento de votar»*. No es una elección libre. Cómo se
+   aplica cuando en el mismo edificio hay vivienda y comercio queda para el abogado.
+2. **La ley ya lo dice.** Desde la Ley 2079 de 2021, el artículo 25 de la Ley 675 dice que el coeficiente da la
+   participación en la asamblea *«salvo en los casos en que se exija votación nominal»*. Sirve para citarlo en la pantalla.
+
+Además, Daniel definió que **toda configuración con respaldo legal lleva un ícono de información** que cita la norma
+(`docs/08` §6; catálogo en `docs/24` §9). Vale también para la maqueta.
+
 ## Coeficientes, módulos de contribución y voto: Daniel quiere definirlo contigo — ⏳ para conversar (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas; no cambies la maqueta todavía.

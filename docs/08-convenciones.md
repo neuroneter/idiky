@@ -236,6 +236,14 @@ portería o administración: textos, avisos y mensajes de error— **no muestra*
 identificador: esos son para los desarrolladores y van en los **comentarios** del código. Si sirve citar la ley,
 se cita la ley («Ley 675 de 2001, art. 46»). En la maqueta lo verifica `residente-celular.spec.ts`.
 
+**Toda configuración con respaldo legal lleva su ícono de información** (Daniel, 2026-12-02). En las pantallas donde la
+administración configura algo que sale de una norma (tipo de edificio, coeficientes, voto, módulos de contribución, mora,
+fondo de imprevistos…), cada opción tiene un ícono que abre una ventana con: qué hace, en palabras sencillas; **la ley,
+norma, concepto o sentencia** que la respalda, con artículo, cita corta y enlace; y la fecha en que se verificó. Los
+textos viven en un solo catálogo, no en cada pantalla, y **una cita sin verificar no se muestra**. El catálogo y la
+**revisión de normas, al menos dos veces por semestre**, están en
+[`docs/24`](./24-coeficientes-modulos-y-voto.md) §9 y §10.
+
 ## 7. Definición de "terminado"
 
 Una funcionalidad está terminada cuando:

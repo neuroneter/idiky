@@ -126,6 +126,20 @@ coeficiente y un acta que resista revisión.
   `docs/avisos/daniel.md` (M6).
 - **Qué sigue:** nada de Mary en estos dos temas.
 
+### 2026-12-02 · Daniel + IA · El marco legal, citado: íconos de información y revisión periódica (T-182)
+
+- **Por qué:** Daniel pidió no quedarse con el resumen: un marco claro y citado, íconos de información que citen la norma
+  en cada configuración, y una revisión al menos dos veces por semestre.
+- **Qué se hizo:** se leyó el texto de la Ley 675 con sus notas de vigencia y la parte resolutiva de la C-522 de 2002;
+  `docs/24` quedó con citas literales, la lista de normas que faltan por consultar (§8), el catálogo de los íconos (§9) y
+  la revisión periódica (§10). La convención de los íconos, en `docs/08`. Una tarea programada hace la revisión en
+  febrero, mayo, agosto y noviembre.
+- **Hallazgos que corrigen lo de antes:** el art. 25 fue modificado por la Ley 2079 de 2021 («salvo en los casos en que
+  se exija votación nominal»); en edificio mixto la Corte exige distinguir al votar, no es elección de la administración
+  (aviso a Mary por RN-211); el fondo de imprevistos del 1 % (art. 35) también debe configurarse; la exención del ascensor
+  se extiende a otros edificios si su reglamento lo dice.
+- **Reformas:** tres proyectos en trámite en el Congreso; ninguno aprobado.
+
 ### 2026-12-02 · Daniel + IA · Coeficientes, módulos de contribución y voto: la base para configurar el edificio (T-182)
 
 - **Por qué:** al planear las asambleas, Daniel señaló que el voto por unidad o por coeficiente depende de cada edificio y
