@@ -13,6 +13,19 @@
 
 
 
+
+## Torres del Parque y Cocora ya tienen contrato: ya los puedes usar — ⏳ para que los pruebes (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas, apenas abra la sesión.
+
+- **Lo que te pasó en BOB** (no te aparecían servicios) no era un error: esas dos copropiedades no tenían contrato, y los
+  servicios se agregan dentro del contrato. **Daniel ya los creó** en BOB Dev: cada una con «Hasta 150 unidades» por 12
+  meses y «5 reuniones al mes». Entra a BLOKY Dev con Torres del Parque o con Cocora y revisa que ya veas los servicios.
+- **Tus datos de prueba de reservas y PQRS todavía no están en Edificio Cocora:** esa copropiedad no tiene edificio ni
+  unidades, y el archivo los necesita. **Arma el edificio en BLOKY** (Mi copropiedad) y genera las unidades; apenas las
+  tenga, avísale a Daniel y él carga los datos.
+- **Sigue pendiente** que le digas a Daniel con cuál de tus dos usuarios te quedas («Mary Bermudez» o «Mary»).
+
 ## Daniel quiere hablar contigo del pase sin app y el celular — ⏳ para conversar (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas. Es un tema para que hable con Daniel; no cambies la
