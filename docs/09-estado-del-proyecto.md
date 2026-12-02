@@ -124,7 +124,12 @@ coeficiente y un acta que resista revisión.
   `Porteria.tsx`). Sin reglas ni migraciones nuevas: lee lo que dejó T-189.
 - **Probado** con dos paquetes de ejemplo sembrados en «Pruebas IDIKY» (remitente «Prueba T-194»); quedaron entregados y con la
   novedad cerrada. **No probado:** el recorrido completo desde ALICE (las pantallas son de Justo).
-- **Sigue:** T-195 (códigos de ingreso en la base) y la propuesta de la asamblea (T-190).
+- **T-195, hecho y comprobado en BLOKY Dev.** Los códigos de ingreso que genera el middleware (WhatsApp y correo) ya no viven en
+  la memoria del servicio: van al repositorio (`src/acceso/codigos.ts`; migración común `028`, tabla `codigo_ingreso`), guardados
+  como huellas. Un reinicio o un despliegue ya no le daña el código a quien está entrando. El del SMS lo sigue guardando Twilio.
+  Comprobado en Dev con un destino inventado, generando en un proceso y verificando en otro. **No probado** con un ingreso real.
+- **Sigue:** T-196 (la sesión de la app se renueva sola) y la propuesta de la asamblea (T-190). Daniel debe decir si se
+  construyen los objetos perdidos de la portería.
 
 ### 2026-12-02 · Daniel + IA · Los vehículos de la unidad y la búsqueda por placa (T-192, RN-421)
 
