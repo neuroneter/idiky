@@ -30,7 +30,7 @@ import { PermanentesPorAceptar, PoderesPorAceptar } from './PoderesPorAceptar'
 import { MisCargosPorAceptar } from '../../componentes/CargosDelEdificio'
 import { PoderEnUnToque } from '../../componentes/PoderEnUnToque'
 import { MiPase } from '../../componentes/MiPase'
-import { veModulo, type ModuloIdiky } from '../../dominio/permisos'
+import { veModulo, veMultasImpuestas, type ModuloIdiky } from '../../dominio/permisos'
 
 export function InicioPage() {
   const { bd } = useDatos()
@@ -344,7 +344,7 @@ export function InicioPage() {
 
       {/* Proceso sancionatorio — CU-R-29. Va antes que la correspondencia
           porque el paquete espera y el plazo no. */}
-      {ve('cartera') && procesosPorResponder.length > 0 && (
+      {ve('cartera') && veMultasImpuestas(usuario) && procesosPorResponder.length > 0 && (
         <div className="pila">
           <div className="encabezado-seccion">
             <h2>Te toca responder</h2>

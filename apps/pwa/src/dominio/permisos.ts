@@ -208,6 +208,16 @@ export function moduloDeRutaApp(ruta: string): ModuloIdiky | null {
   return MODULO_DE_RUTA_APP.find(([prefijo]) => ruta === prefijo || ruta.startsWith(`${prefijo}/`))?.[1] ?? null
 }
 
+/**
+ * RN-494 — **Las multas impuestas las ve solo el propietario** (Mary, 2026-12-02, decisión 29: *«las multas las ve
+ * quien las tiene»*). La lista de multas del reglamento la ven todos, junto al manual de convivencia; los procesos
+ * sancionatorios de la unidad, solo su propietario: no el arrendatario, la inmobiliaria ni los familiares, aunque la
+ * falta la haya cometido otro de la unidad.
+ */
+export function veMultasImpuestas(usuario: UsuarioIdiky): boolean {
+  return usuario === 'propietario'
+}
+
 /** RN-478 — Si la pestaña «Solicitudes» de ALICE se muestra: si se ve alguna de sus tres partes. */
 export function veSolicitudes(usuario: UsuarioIdiky): boolean {
   return veModulo(usuario, 'reservas') || veModulo(usuario, 'pqrs') || veModulo(usuario, 'paz_y_salvo')
