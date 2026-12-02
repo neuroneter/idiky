@@ -18,7 +18,7 @@
 
 
 
-## Las multas del edificio — ⏳ dos preguntas para ti (2026-12-02)
+## Las multas del edificio — ✅ respondidas las dos (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas.
 
@@ -31,6 +31,7 @@ fijo— y los residentes las leen en ALICE. La ley pone un tope: cada multa, has
 1. **¿Quién las ve en ALICE?** Hoy las ve quien puede ver la cartelera. ¿Está bien, o cambia por rol? Va a tu tabla.
    — **✅ Mary (2026-12-02, decisión 29):** la lista del reglamento, **todos**; la multa impuesta a una unidad, **solo el propietario**.
 2. **¿En qué parte de la app van?** ¿Junto al manual de convivencia, en la cartelera, en otra parte?
+   — **✅ Mary (2026-12-02): junto al manual de convivencia**, en «Tu edificio».
 
 Todavía no se le impone una multa a nadie: eso llegará con la cartera.
 

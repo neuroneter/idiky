@@ -24,7 +24,7 @@ Daniel pidió que los residentes vean en ALICE las multas de su edificio y entie
 - Muestra también los textos `tope` y `antes` (el tope de la ley y el derecho a defenderse) y, si vienen, quién las
   impone y si generan intereses.
 - Es información del edificio, no las multas de una unidad. Todavía no hay multas impuestas ni valores en pesos.
-- Dónde va en el menú lo define Mary: pregúntale antes de ubicarla.
+- **Dónde va** (Mary, 2026-12-02): **junto al manual de convivencia**, en «Tu edificio».
 - **Quién la ve** (Mary, 2026-12-02, decisión 29): la lista, **todos**. Cuando lleguen las multas impuestas a una
   unidad, esas las ve **solo el propietario**.
 

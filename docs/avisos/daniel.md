@@ -113,12 +113,12 @@ El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
 
 ---
 
-### M9. Las multas: quién las ve — ✅ respondido; ⏳ falta dónde van en la app (2026-12-02)
+### M9. Las multas: quién las ve y dónde van — ✅ respondido (2026-12-02)
 
 Mary, sobre RN-416 (decisión 29 de su tabla): *«las multas las ve quien las tiene»*. **La lista del reglamento** la
 ven **todos** en ALICE, como hoy. **La multa que se le imponga a una unidad** (cuando llegue con la cartera) la ve
-**solo el propietario**, no el arrendatario ni los familiares. Ya está en RN-416 (`docs/05`). Falta que diga en qué
-parte de la app va la lista (Justo lo espera).
+**solo el propietario**, no el arrendatario ni los familiares. Ya está en RN-416 (`docs/05`). **Dónde va:** en ALICE, **junto al manual
+de convivencia**, en «Tu edificio» (ya se lo dije a Justo).
 
 ### M8. El voto en el edificio mixto: de acuerdo a la norma — ✅ respondido (2026-12-02)
 
