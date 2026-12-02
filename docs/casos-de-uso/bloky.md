@@ -961,7 +961,7 @@ RN-365; los colaboradores entran con su celular (RN-323) y su ficha (RN-350), de
 
 **Lo que queda abierto:** el correo con código y el cambio de celular o correo en ALICE (T-143, Justo); los países en ALICE
 (T-146); en Dev, las dos «Mary» que comparten celular (por eso aún no hay índice único de celular en la base); conciliar con
-Mary el apoderado externo y el peso del voto (RN-365, aviso a Mary §4). *Resueltos el 2026-11-21:* quién vota (T-127), el
+Mary el peso del voto (RN-365, aviso a Mary §4; el apoderado externo quedó aceptado el 2026-12-02, decisión 27). *Resueltos el 2026-11-21:* quién vota (T-127), el
 consejo vinculado a sus residentes (T-126).
 
 **Estado:** 🟡 BLOKY Dev (2026-11-05): en «Unidades», crear al administrador de cada unidad, bloquearlo y retirarlo (T-121, T-122); **2026-11-21:** la composición de cada unidad, filtros, resumen y ficha con historial (RN-348, RN-349, T-141, `6634b5a.bloky-e5640b7`); el ingreso de ALICE y la gestión de la unidad en el middleware (T-124, docs/20). **2026-11-21 (tarde):** documento obligatorio con revisión previa y celular único (T-142), países y «Otro país», editar antes

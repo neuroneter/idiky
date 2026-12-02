@@ -113,6 +113,12 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel · El apoderado puede ser residente o no (decisión 27 de Mary, aceptada; RN-365)
+
+- **Qué se decidió:** Daniel aceptó la decisión 27 de Mary. RN-365 ya no limita el apoderado a residentes de la misma
+  copropiedad: vale el externo (RN-30) y el de otra copropiedad (RN-217). Sin código: depende de las asambleas (T-106).
+- **Sigue abierto con Mary:** si el voto pesa por coeficiente o por unidad.
+
 ### 2026-12-02 · Daniel + IA · Varios propietarios, cuenta el primer voto: regla escrita, sin código (T-178, RN-408)
 
 - **Qué se hizo:** la decisión 28 de Mary quedó como RN-408 en `docs/05`, atada a RN-308 y RN-365. **No se escribió

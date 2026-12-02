@@ -730,8 +730,9 @@ e informe de uso (CU-A-29, CU-A-30).
 **Pendiente (T-124, segunda parte):** las rutas de [docs/18](./18-reuniones-con-video.md) aceptarán también el token de ALICE:
 `GET /api/c/:id/reuniones` y `POST /api/c/:id/reuniones/:rid/entrar` (con `Authorization: Bearer`). El rol en la reunión sale
 de la persona en esa copropiedad (ADR-0030). **Quién vota (RN-365, decidido el 2026-11-21):** el propietario —el
-administrador de la unidad que crea la Administración— o el **apoderado** que él elija (el arrendatario u otro residente de la
-misma copropiedad). Falta conciliar con Mary el apoderado externo y el peso del voto ([`avisos/mary.md`](./avisos/mary.md) §4).
+administrador de la unidad que crea la Administración— o el **apoderado** que él elija, que **puede ser residente o no** (decisión 27 de Mary, aceptada por Daniel el 2026-12-02): el
+arrendatario, otro residente, un externo o alguien de otra copropiedad. Si la unidad tiene varios propietarios, cuenta el
+primer voto (RN-408). Falta conciliar con Mary el peso del voto ([`avisos/mary.md`](./avisos/mary.md) §4).
 
 ## 7. Errores
 

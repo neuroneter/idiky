@@ -253,6 +253,8 @@ Daniel decidió cómo se crean los residentes en BLOKY y ALICE
   definir con Daniel cómo se marca, en BLOKY, a un arrendatario que agrega el propietario, para que no
   vote (RN-51).
 
+  **✅ Daniel, 2026-12-02:** aceptó tu decisión 27. El apoderado puede ser residente o no residente; RN-365 ya lo dice así.
+
   **Daniel, 2026-11-21 (RN-365):** *quien vota siempre es el propietario o el apoderado por el propietario, que puede ser
   el arrendatario u otro residente del mismo edificio o conjunto, al que él le quiera dar el poder.* Así, los que el
   propietario agrega desde ALICE no votan salvo que él les dé el poder. **Para ti:** tu RN-30 deja que el apoderado sea
