@@ -113,6 +113,19 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · La propuesta de la asamblea con agenda y tiempos (T-190)
+
+- **Solo documento, sin código ni reglas nuevas:** [`docs/26`](./26-asamblea-con-agenda-y-tiempos.md) pasó de idea a propuesta.
+- **Hallazgo:** la Ley 675 de 2001 (arts. 37 a 49, leídos ese día) **no fija el orden de los puntos** de una asamblea. Exige
+  quórum (art. 45), que en la extraordinaria no se decida por fuera del orden del día (art. 39) y un acta firmada por presidente
+  y secretario con asistentes y votos (art. 47).
+- **Se propone:** cuatro pasos fijos y una plantilla de pasos sugeridos; la agenda con tiempos, a la vista de todos, con la hora
+  estimada de fin; si un punto se pasa, decide quien preside; máximos de la palabra con pitido a los 5 segundos; y el salón con
+  una persona que acompaña. Construcción en cinco partes; la primera (la agenda) no depende de nada nuevo.
+- **Falta:** las decisiones de Daniel (§6), acordarla con Mary, y dos preguntas para el abogado (si salón más video es «no
+  presencial» para el 70 %, y dónde se aprueban los máximos de la palabra). Sin verificar: la frase del art. 39 sobre el fin de
+  la reunión ordinaria.
+
 ### 2026-12-02 · Daniel + IA · El puesto de portería en BLOKY (T-197, RN-422)
 
 - **Qué pidió Daniel:** que el portero, que está en la recepción con un computador, entre a BLOKY y tenga una sola pantalla para

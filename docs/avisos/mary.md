@@ -74,6 +74,11 @@ Está escrito en [`docs/26`](../26-asamblea-con-agenda-y-tiempos.md): los pasos 
 punto a la vista de todos, un máximo de intervenciones y de manos levantadas, un pitido cuando faltan 5 segundos, y que
 toda asamblea tenga un salón físico con una pantalla. Son tus reglas: Daniel quiere definirlo contigo.
 
+**Ya hay una propuesta escrita (2026-12-02), todavía sin decidir.** Lo que más te toca: la ley no dice en qué orden van
+los puntos, así que se proponen cuatro pasos que no se pueden saltar (quórum, presidente y secretario, orden del día y
+cierre) y el resto sugerido. **Tres preguntas para ti** (§6 del documento): cómo se escogen el presidente y el secretario
+de la asamblea, quién puede acompañar en el salón, y si el arrendatario puede pedir la palabra.
+
 ## Otras tres cosas de la portería — ⏳ para que sepas (2026-12-02)
 
 - **Trabajadores de una obra** (tu RN-484): Daniel dice que hay que ver cómo manejarlo; en el producto todavía no existen
