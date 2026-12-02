@@ -23,7 +23,7 @@ diferencias con la maqueta:**
 1. **El QR sirve para un día y una sola entrada.** En la maqueta vale mientras la autorización esté vigente.
 2. **A la entrada 10 no se genera el QR:** el aviso le sale a quien invita, no a la portería.
 
-## El comunicado a un piso ya existe en BLOKY — ⏳ tres cosas para que confirmes (2026-12-02)
+## El comunicado a un piso ya existe en BLOKY — ✅ Mary confirmó las tres (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pregúntale las tres cosas.
 
@@ -38,7 +38,7 @@ quedó como **RN-407** (`docs/05`), ya en BLOKY Dev:
 
 1. Que también se pueda dirigir a **una torre completa**, no solo a un piso. — **✅ Mary: sí (2026-12-02).**
 2. Que lo vean **todos los de la unidad** que hoy ven la cartelera (propietario, arrendatario, familiares, empleado del hogar). — **✅ Mary: sí (2026-12-02).**
-3. Que lo envíen solo quienes hoy publican comunicados; **la portería no**.
+3. Que lo envíen solo quienes hoy publican comunicados; **la portería no**. — **✅ Mary: sí (2026-12-02).**
 
 ~~La maqueta todavía no lo tiene.~~ **Ya está en la maqueta (2026-12-02, RN-493):** con torre, piso y la casilla; lo ven todos
 los de la unidad, y la portería no publica comunicados.
