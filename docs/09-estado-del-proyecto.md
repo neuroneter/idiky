@@ -113,6 +113,18 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · Los vehículos de la unidad y la búsqueda por placa (T-192, RN-421)
+
+Daniel decidió que los registran el residente y la administración. `Bloky-Idiky` `develop` `7c42766`, desplegado en BLOKY Dev.
+
+- **Middleware:** tabla `vehiculo` (migración `041`), rutas del residente, de la Administración y la consulta de la
+  portería (`…/porteria/residentes`), que busca por unidad, nombre o placa.
+- **BLOKY:** sección «Vehículos» en la ficha de la unidad.
+- **Probado en «Pruebas IDIKY»:** sin placa lo rechaza, la placa repetida lo rechaza, y se registró y retiró un vehículo de
+  prueba desde la pantalla. **No probado con sesión real:** las rutas de ALICE.
+- **Avisos** a Justo (pantallas) y a Mary (para que lo pruebe, y la pregunta del carro compartido).
+- **Sigue sin construir:** varias zonas en un mismo piso (T-193).
+
 ### 2026-12-02 · Daniel + IA · Paquetes, tasas de septiembre y octubre, y la idea de la asamblea con tiempos (T-189 a T-193)
 
 Daniel respondió punto por punto la lista de pendientes.

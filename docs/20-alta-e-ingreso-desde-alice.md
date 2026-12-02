@@ -633,6 +633,15 @@ residencia **vigente hoy** en esa unidad (invitado o quien vive). ALICE pinta `p
 - Hay **un turno abierto a la vez** por copropiedad; salir de la app no lo cierra. La Administración lee la minuta (tiene `porteria: ver`).
 - Los paquetes recibidos y entregados en el turno entran a la minuta (§5c). **Todavía no:** visitante recurrente y el cierre Merkle (D7/D8).
 
+## 5b bis. Vehículos de la unidad y residentes para la portería (RN-421; T-192)
+
+| Ruta | Qué hace |
+|---|---|
+| `GET …/unidades/:unidadId/vehiculos` | Los vehículos vigentes de mi unidad: `{ vehiculos: [{ id, tipo, placa, color, marca }] }` (`mi_unidad: ver`) |
+| `POST …/unidades/:unidadId/vehiculos` | `{ tipo, placa, color, marca? }`; `tipo` es `carro`, `moto`, `bicicleta` u `otro`. Carro y moto exigen placa. `422 invalido`, `409 placa_registrada` (ya está en esta u otra unidad) (`mi_unidad: crear`) |
+| `POST …/unidades/:unidadId/vehiculos/:vid/retirar` | Lo retira; no se borra (`mi_unidad: editar`) |
+| `GET …/porteria/residentes?texto=` | **Portería:** `{ total, unidades: [{ unidadId, unidad, personas: [{ nombre, rol, marca }], mascotas: [{ nombre, especie }], vehiculos: [{ tipo, placa, color, marca }] }] }`. `texto` busca por unidad, nombre o placa (con o sin guion). Hasta 40 unidades por consulta. Sin documentos ni celulares (`porteria: ver`) |
+
 ## 5c. Correspondencia (CU-P-01, CU-R-11; RN-25, RN-52, RN-103; T-151)
 
 > **En BLOKY Dev desde el 2026-11-23** (`bloky-a0dffb4`). Módulo `correspondencia` de la matriz: Seguridad y Secretaría

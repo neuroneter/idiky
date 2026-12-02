@@ -18,6 +18,16 @@
 
 
 
+## Carro, mascota y búsqueda por placa ya están en BLOKY — ⏳ para que lo pruebes (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas.
+
+Tu regla de «Residentes» de la portería (RN-488) ya está en el producto (RN-421). En BLOKY Dev, en **Unidades**, abre una
+unidad: hay una sección **Vehículos** para registrar y retirar. Daniel decidió que los registran **el residente desde la
+app y la administración desde BLOKY**. La portería los verá en la app cuando Justo haga la pantalla.
+
+**Para ti:** una placa solo puede estar en una unidad del edificio. ¿Está bien, o hay casos de un carro compartido?
+
 ## Daniel definió cómo se entrega un paquete y qué pasa si no aparece — ⏳ para que lo lleves a la maqueta (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas. Toca su regla de «quién se lleva el paquete» (RN-485).
@@ -46,7 +56,7 @@ toda asamblea tenga un salón físico con una pantalla. Son tus reglas: Daniel q
 
 - **Trabajadores de una obra** (tu RN-484): Daniel dice que hay que ver cómo manejarlo; en el producto todavía no existen
   los permisos de obra.
-- **Carro, mascota y búsqueda por placa** (tu RN-488): Daniel está de acuerdo; falta construirlo.
+- **Carro, mascota y búsqueda por placa** (tu RN-488): ya está construido (aviso de arriba).
 - **El voto en el edificio mixto:** Daniel aclara lo que hablaron: la pantalla de BLOKY **deja escoger y muestra lo que dice
   la norma**, como ya está. No se cambia.
 

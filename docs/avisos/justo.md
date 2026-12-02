@@ -13,6 +13,16 @@
 
 
 
+## Vehículos de la unidad y «Residentes» de la portería con búsqueda por placa — ⏳ para construir en ALICE (2026-12-02)
+
+T-192, RN-421 (RN-488 de Mary). Ya está en el middleware de BLOKY Dev; contrato en `docs/20` §5b bis.
+
+- **Mi unidad:** una sección «Vehículos» para registrar (tipo, placa, color, marca opcional) y retirar. La administración
+  también los registra desde BLOKY, así que pueden aparecer algunos que el residente no creó.
+- **Portería:** `GET …/porteria/residentes?texto=` trae por unidad las personas (con su tipo y su marca), las mascotas y los
+  vehículos. Busca por unidad, nombre o placa.
+- **No lo probé con una sesión real** de residente ni de portería: avísame lo que encuentres.
+
 ## Paquetes: recibir a satisfacción, corregir la unidad y «no aparece» — ⏳ para construir en ALICE (2026-12-02)
 
 T-189, RN-419 y RN-420 (definido por Daniel). Ya está en el middleware de BLOKY Dev; contrato en `docs/20` §5c.
