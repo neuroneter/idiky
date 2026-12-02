@@ -226,25 +226,30 @@ test('sin ascensores en el edificio, no se preguntan ni se eligen (RN-459)', asy
   await expect(page.getByRole('button', { name: 'Agregar ascensor' })).toHaveCount(0)
 })
 
-test('la visita ocasional entra con un pase sin app; desde la entrada 10, con su app (RN-491)', async ({ page }) => {
+test('la visita ocasional entra con un pase sin app de un día y una entrada; desde la 10, con su app (RN-491, RN-409)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const reglas = await import('/src/dominio/reglas.ts')
-    const pase = reglas.codigoPaseSinApp('vis-2')
+    const hoy = reglas.hoyISO()
+    const pase = reglas.codigoPaseSinApp('vis-2', hoy)
     return {
-      lee: reglas.leerPase(pase, Date.now()),
-      // No vence: vale mientras la autorización esté vigente.
-      despues: reglas.leerPase(pase, Date.now() + 10 * 864e5),
-      alterado: reglas.leerPase(pase.replace('vis-2', 'vis-1'), Date.now()),
+      lee: reglas.leerPase(pase, Date.now(), hoy),
+      // Vale solo el día de la visita.
+      despues: reglas.leerPase(pase, Date.now(), '2099-01-01'),
+      antes: reglas.leerPase(pase, Date.now(), '2000-01-01'),
+      alterado: reglas.leerPase(pase.replace('vis-2', 'vis-1'), Date.now(), hoy),
       nueve: reglas.motivoPideApp(8),
       diez: reglas.motivoPideApp(9),
+      diezInvita: reglas.motivoPideApp(9, 'invita'),
     }
   })
   expect(r.lee).toEqual({ visitanteId: 'vis-2', sinApp: true })
-  expect(r.despues).toEqual({ visitanteId: 'vis-2', sinApp: true })
+  expect(r.despues).toEqual({ motivo: expect.stringMatching(/ya venció/) })
+  expect(r.antes).toEqual({ motivo: expect.stringMatching(/todavía no vale/) })
   expect(r.alterado).toEqual({ motivo: expect.any(String) })
   expect(r.nueve).toBeNull()
   expect(r.diez).toMatch(/entrada 10/)
+  expect(r.diezInvita).toMatch(/Invítala con su celular/)
 
   // Quien invita ve el QR para compartir de la visita que no tiene app.
   await entrarComo(page, /Maria Camila Restrepo/)
@@ -263,19 +268,37 @@ test('la visita ocasional entra con un pase sin app; desde la entrada 10, con su
   await page.goto('/#/app/visitantes')
   await page.locator('.tarjeta', { hasText: 'Laura De Visita' }).getByRole('button', { name: 'Ver' }).click()
   await expect(page.getByRole('dialog').locator('svg[data-qr]')).toBeVisible()
+  await expect(page.getByRole('dialog').getByText(/para una sola entrada/)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Compartir el pase' })).toBeVisible()
 
-  // La portería: con 9 entradas previas, ya no entra sin app.
-  const motivo = await page.evaluate(async (visitanteId) => {
+  // La portería: el pase sin app sirve una sola vez; y con 9 entradas previas, ya no entra sin app.
+  const res = await page.evaluate(async (visitanteId) => {
     const repo = await import('/src/datos/repositorio.ts')
     let bd = await repo.cargar()
     bd = (await repo.abrirTurno(bd, { copropiedadId: 'cop-1', personaId: 'per-porteria' })).bd
-    for (let i = 0; i < 9; i++) {
-      bd = (await repo.registrarEntrada(bd, { copropiedadId: 'cop-1', personaId: 'per-porteria', visitanteId, forma: 'peatonal' })).bd
+    const base = { copropiedadId: 'cop-1', personaId: 'per-porteria', visitanteId, forma: 'peatonal' as const }
+    bd = (await repo.registrarEntrada(bd, { ...base, conPaseSinApp: true })).bd
+    const salir = async () => {
       const ing = bd.ingresos!.find((x) => x.visitanteId === visitanteId && !x.salidaEn)!
       bd = (await repo.registrarSalida(bd, { copropiedadId: 'cop-1', personaId: 'per-porteria', ingresoId: ing.id })).bd
     }
-    return repo.registrarEntrada(bd, { copropiedadId: 'cop-1', personaId: 'per-porteria', visitanteId, forma: 'peatonal' }).then(() => 'ok', (e) => e.message)
+    await salir()
+    const usado = await repo.registrarEntrada(bd, { ...base, conPaseSinApp: true }).then(() => 'ok', (e) => e.message)
+    for (let i = 0; i < 8; i++) {
+      bd = (await repo.registrarEntrada(bd, base)).bd
+      await salir()
+    }
+    const diez = await repo.registrarEntrada(bd, base).then(() => 'ok', (e) => e.message)
+    localStorage.setItem('idiky.demo.bd', JSON.stringify(bd))
+    return { usado, diez }
   }, id)
-  expect(motivo).toMatch(/desde la entrada 10/)
+  expect(res.usado).toMatch(/ya se usó/)
+  expect(res.diez).toMatch(/desde la entrada 10/)
+
+  // A quien invita ya no se le genera el QR: se le dice que la invite con su celular.
+  await page.reload()
+  await page.goto('/#/app/visitantes')
+  await page.locator('.tarjeta', { hasText: 'Laura De Visita' }).getByRole('button', { name: 'Ver' }).click()
+  await expect(page.getByRole('dialog').getByText('Ya no se le genera el pase sin app')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Compartir el pase' })).toHaveCount(0)
 })

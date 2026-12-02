@@ -113,6 +113,19 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Mary + IA · La maqueta queda igual a BLOKY en el pase QR sin app y en los avisos por piso (RN-491, RN-409, RN-407)
+
+- **Qué se hizo:** Mary confirmó las tres cosas del comunicado a una torre o a un piso (RN-407): también a una torre
+  completa, lo ven todos los de la unidad, y lo publican solo quienes hoy publican comunicados (la portería no). La
+  maqueta ya funcionaba así (RN-493). Y pidió ajustar el pase sin app a BLOKY (RN-409): el QR **vale solo el día de la
+  visita y para una sola entrada** (en la portería, «Pase ya usado»), y **desde la entrada 10 no se genera**: a quien
+  invita se le dice que la invite con su celular.
+- **Dónde:** `apps/pwa/src/dominio/reglas.ts` (`codigoPaseSinApp` con el día, `diaDelPaseSinApp`, `leerPase`,
+  `motivoPideApp`), `datos/selectores.ts` (`paseSinAppUsado`), `datos/repositorio.ts` (`registrarEntrada` con
+  `conPaseSinApp`), `componentes/PaseSinApp.tsx`, `features/porteria/ValidarVisitantePage.tsx`. Las respuestas, en
+  `docs/avisos/daniel.md` (M6).
+- **Qué sigue:** nada de Mary en estos dos temas.
+
 ### 2026-12-02 · Daniel + IA · El pase QR sin app de la visita ocasional (T-179, RN-409)
 
 - **Qué se decidió** (Daniel): el QR vale **un día y una entrada**; las entradas sin app se cuentan **por documento en

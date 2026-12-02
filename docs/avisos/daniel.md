@@ -185,6 +185,8 @@ Lo que pediste en su página de avisos, ya en su tabla (`docs/recursos/roles-de-
 
 **RN-407 (comunicado a una torre o a un piso), respuesta de Mary (2026-12-02):** 1. dirigirlo a una torre completa — **sí**; 2. lo ven todos los de la unidad — **sí**; 3. lo envían solo quienes hoy publican comunicados, la portería no — **sí**. RN-407 queda como la definiste.
 
+**RN-409 (pase QR sin app), respuesta de Mary (2026-12-02):** ajustar la maqueta a BLOKY — **sí**. Ya está: el QR vale solo el día de la visita y para una sola entrada (en la portería, «Pase ya usado»), y desde la entrada 10 no se genera: a quien invita se le dice que la invite con su celular (RN-491 en `apps/pwa`).
+
 ### M5. La portería mejorada en la maqueta (RN-484, RN-485) — ⏳ abierto (2026-12-01)
 
 **Qué hizo Mary en la maqueta** (`apps/pwa`, 2026-12-01; acordó con Jeimy que la portería le toca a ella).

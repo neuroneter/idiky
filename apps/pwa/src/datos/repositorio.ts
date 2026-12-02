@@ -285,7 +285,7 @@ import { baseDeVoto, contarVotacion, elegidosDeEleccion, motivoPuestosInvalidos,
 import type { CargoElegido } from '../dominio/tipos'
 import { leerCodigoAsistencia, motivoPostulacionInvalida, motivoRecordatoriosAsambleaInvalidos, poderVigente, recordatorioAsambleaQueToca, recordatoriosAsambleaDe, textoRecordatorioAsamblea, motivoPreguntaAsambleaInvalida, postulacionesVigentes, textoRespuestaAsamblea } from '../dominio/reglas'
 import type { CargoEleccion, Postulacion, PreguntaAsamblea } from '../dominio/tipos'
-import { entradasDeDocumento, responsablesDeRegistro, responsablesDeVisita, responsablesDelVinculo, unidadTienePropietario, visitanteTieneApp } from './selectores'
+import { entradasDeDocumento, paseSinAppUsado, responsablesDeRegistro, responsablesDeVisita, responsablesDelVinculo, unidadTienePropietario, visitanteTieneApp } from './selectores'
 
 /** Resultado de una operacion: base de datos actualizada + lo que se creo. */
 export interface Resultado<T> {
@@ -4470,7 +4470,15 @@ export async function cerrarTurno(
 /** RN-235 — Entra un visitante con su código válido: peatonal o vehicular, con placa. */
 export async function registrarEntrada(
   bdActual: BaseDatos,
-  parametros: { copropiedadId: string; personaId: string; visitanteId: string; forma: FormaIngreso; placa?: string },
+  parametros: {
+    copropiedadId: string
+    personaId: string
+    visitanteId: string
+    forma: FormaIngreso
+    placa?: string
+    /** RN-491 — Entra con el pase sin app que le compartieron: sirve para una sola entrada. */
+    conPaseSinApp?: boolean
+  },
 ): Promise<Resultado<IngresoVisitante>> {
   await esperar()
   const bd = clonar(bdActual)
@@ -4486,6 +4494,9 @@ export async function registrarEntrada(
   if (!visitanteTieneApp(bd, visitante)) {
     const motivo = motivoPideApp(entradasDeDocumento(bd, parametros.copropiedadId, visitante.documento))
     if (motivo) throw new ErrorDeNegocio(motivo)
+  }
+  if (parametros.conPaseSinApp && paseSinAppUsado(bd, visitante.id)) {
+    throw new ErrorDeNegocio('Ese pase ya se usó: sirve para una sola entrada. Si vuelve, quien la invita le crea otra visita.')
   }
   const placa = parametros.forma === 'vehicular' ? normalizarPlaca(parametros.placa ?? visitante.placa ?? '') : undefined
   if (parametros.forma === 'vehicular' && (!placa || placa.length < 5)) {
@@ -4503,6 +4514,7 @@ export async function registrarEntrada(
     ...(placa ? { placa } : {}),
     entradaEn: ahoraISO(),
     registradoPor: parametros.personaId,
+    ...(parametros.conPaseSinApp ? { paseSinApp: true as const } : {}),
   }
   bd.ingresos = [...(bd.ingresos ?? []), ingreso]
   return persistir(bd, ingreso)
