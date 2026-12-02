@@ -77,7 +77,8 @@ toda asamblea tenga un salón físico con una pantalla. Son tus reglas: Daniel q
 **Ya hay una propuesta escrita (2026-12-02), todavía sin decidir.** Lo que más te toca: la ley no dice en qué orden van
 los puntos, así que se proponen cuatro pasos que no se pueden saltar (quórum, presidente y secretario, orden del día y
 cierre) y el resto sugerido. **Daniel la aceptó y la primera parte ya se puede ver en BLOKY Dev** (T-198): en «Reuniones», al programar, se escoge si es
-reunión o asamblea y se arma la agenda con tiempos; cada una tiene su tablero. **Tres preguntas para ti** (§6 del documento): cómo se escogen el presidente y el secretario
+reunión o asamblea y se arma la agenda con tiempos; cada una tiene su tablero, con la fila de la palabra y su reloj (T-199).
+Hoy la palabra la pide cualquiera que pueda entrar a la reunión. **Tres preguntas para ti** (§6 del documento): cómo se escogen el presidente y el secretario
 de la asamblea, quién puede acompañar en el salón, y si el arrendatario puede pedir la palabra.
 
 ## Otras tres cosas de la portería — ⏳ para que sepas (2026-12-02)

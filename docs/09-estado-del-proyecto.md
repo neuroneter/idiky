@@ -113,6 +113,16 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · La palabra: fila, cronómetro y máximos (T-199, RN-426 a RN-428)
+
+- **Hecho y probado en BLOKY Dev** (`Bloky-Idiky` `develop` `3303033`): los máximos de la palabra se fijan al programar; en el
+  tablero se pide la palabra, se ve la fila y el reloj de quien habla; quien conduce la da, la termina, la extiende 30 segundos
+  una vez y anota a alguien del salón. Al acabarse el tiempo se pierde la palabra sola (se calcula al leer: no hay un proceso
+  aparte). Reglas en `reglas.ts` (`conducirPalabra`, `palabraAlDia`, `motivoNoPideLaPalabra`), migración `043`.
+- **Pedir la palabra pide solo el permiso de ver reuniones** (como «Entrar»): es de quien asiste, no de quien programa.
+- **No probado:** el pitido, dos personas a la vez, ni desde ALICE. **Falta:** el micrófono en el video (T-106), ALICE, y la
+  respuesta de Mary sobre el arrendatario. **El rango de tareas de integración (T-160 … T-199) se agotó:** falta otro.
+
 ### 2026-12-02 · Daniel + IA · La agenda con tiempos y su tablero (T-198, RN-423 a RN-425)
 
 - **Daniel aceptó la propuesta de `docs/26` como está** y pidió empezar por la parte 1.

@@ -25,6 +25,10 @@ muestra; falta ALICE. Nada de lo que ALICE usa hoy cambia.
   relojes se calculan con esa, no con la del celular). BLOKY lo pide cada 5 segundos.
 - **Qué mostrar:** los puntos cumplidos, el reloj del punto que va (en rojo si se pasó) y la hora estimada de terminar. En
   ALICE es solo para ver: conducir la agenda se hace desde BLOKY.
+- **La palabra (T-199, RN-426 a RN-428):** la misma respuesta trae `palabra`: `hablando` (quién, `restoSeg`, `totalSeg`),
+  `fila`, `usadasEnPunto`, `reglas` y `noPuedoPedir` (el motivo, o null). Para pedirla: `POST …/reuniones/:rid/palabra/pedir`;
+  para salir de la fila: `…/palabra/desistir`. Las dos piden solo el permiso de ver reuniones. A los 5 segundos del final la app
+  debería sonar; al llegar a cero, el middleware ya da la palabra por perdida.
 - La idea completa (la palabra, el salón, las votaciones) está en [`docs/26`](../26-asamblea-con-agenda-y-tiempos.md).
 
 ## Que la sesión de la app se renueve sola — ⏳ para construir en ALICE (2026-12-02)
