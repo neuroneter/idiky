@@ -126,6 +126,17 @@ coeficiente y un acta que resista revisión.
   `docs/avisos/daniel.md` (M6).
 - **Qué sigue:** nada de Mary en estos dos temas.
 
+### 2026-12-02 · Daniel + IA · La configuración del edificio, primera parte: tipo y coeficientes (T-184, RN-410)
+
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `2b60f35`; BLOKY Dev `79acbf4.bloky-2b60f35`; migración de copropiedad 036): el
+  catálogo de ajustes con sus citas en el middleware, las rutas de configuración (solo Administrador y Delegado), y la
+  pantalla «Configuración» con Tipo de edificio y Coeficientes, el ícono de información, la nota opcional y el historial.
+- **Probado en BLOKY Dev** («Pruebas IDIKY»): se abrió la norma del tipo de edificio, se guardó **Vivienda** (quedó así),
+  se cambió el coeficiente de una unidad, avisó que la suma pasaba a 100,0001 %, se guardó y se devolvió: la suma volvió a
+  100 % y quedaron los dos cambios en el historial. Pruebas del middleware en verde, con un caso nuevo.
+- **No probado:** la marca de vivienda de interés social, ni la pantalla con una copropiedad sin unidades.
+- **Qué sigue:** las otras tres secciones; que Mary la revise como pantalla (aviso en su página).
+
 ### 2026-12-02 · Daniel · El edificio configura; IDIKY informa: la página de configuración (T-183)
 
 - **Qué se decidió:** como hay puntos que la norma no resuelve, **ninguna opción legal se bloquea**. Una página de BLOKY

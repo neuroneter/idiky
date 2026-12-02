@@ -17,6 +17,21 @@
 
 
 
+## La configuración del edificio ya tiene su primera parte en BLOKY — ⏳ para que la pruebes (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pídele su opinión como pantalla.
+
+En BLOKY Dev, en «Mi copropiedad», hay una ficha nueva: **Configuración**. Por ahora tiene dos secciones:
+
+- **Tipo de edificio:** vivienda, comercial o mixto, y si es vivienda de interés social de 5 o menos unidades.
+- **Coeficientes:** el de cada unidad, cuánto suman y cuánto falta o sobra para 100 %.
+
+Cada opción tiene un ícono **i** que abre lo que dice la norma, con su cita y la fecha en que se verificó; y un campo
+opcional «¿Cómo se determinó?». Si los coeficientes no suman 100 %, avisa pero deja guardar. Está en `docs/05` como RN-410.
+
+**Para ti:** ¿así se entiende? ¿Le cambiarías algo antes de hacer las otras tres secciones (asambleas y voto, sectores y
+módulos, cuotas y mora)?
+
 ## La página de configuración del edificio: Daniel quiere que la revises — ⏳ para conversar (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas; no la construyas en la maqueta hasta que ella lo decida.

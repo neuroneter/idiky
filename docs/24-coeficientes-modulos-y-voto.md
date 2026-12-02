@@ -345,6 +345,13 @@ documento. IDIKY no decide por el edificio: **sugiere, explica y deja registro**
 | **Sectores y módulos** | Los sectores, las unidades de cada uno, el módulo de cada unidad (cada sector suma 100 %) y qué gastos son de cada sector | El reglamento; arts. 3 y 31 |
 | **Cuotas y mora** | La exención del ascensor, unidad por unidad; el interés de mora; el fondo de imprevistos (porcentaje y si está suspendido); si se publica la lista de morosos y dónde | Arts. 29, 30 y 35; sentencia C-328 de 2019 |
 
+### 11.2 bis Lo que ya está construido (2026-12-02)
+
+En BLOKY Dev, como RN-410 y T-184: la pantalla «Configuración» con las secciones **Tipo de edificio** y **Coeficientes**, el
+ícono de información con las citas del catálogo del middleware (`dominio/configuracion.ts`), la nota opcional «¿Cómo se
+determinó?» y el historial. Las otras tres secciones aparecen como «pronto». **El catálogo del §9 ya tiene su primera
+versión en código:** la revisión periódica (§10) lo actualiza ahí.
+
 ### 11.3 Lo que falta para construirla
 
 - Que Mary la revise como pantalla (ella define cómo se ve y la lleva a la maqueta).
