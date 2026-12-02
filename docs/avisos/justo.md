@@ -60,20 +60,23 @@ de PQRS**. Esas dos no se tocan; por eso no sirve un «buscar y reemplazar».
 **Lo que hay que acordar contigo:** si te sirve este orden, cuándo puedes hacer el paso 2, y si ALICE ya usa los ids de
 rol `seguridad` o `secretaria` en algún lado que no vimos.
 
-## ⚠️ No construyas todavía la pantalla del pase QR sin app — ✅ ya se decidió; ⏳ falta el middleware (2026-12-02)
+## El pase sin app ahora llega por WhatsApp: ya está en el middleware — ⏳ para construir en ALICE (2026-12-02)
 
-**Decidido (2026-12-02):** Mary dio el visto bueno a lo que propuso Daniel. Queda como dice abajo. El middleware todavía
-no lo tiene (T-180): cuando esté, este aviso te dirá el contrato. Hasta entonces, la espera sigue.
+T-180, RN-418. Mary dio el visto bueno y ya está en BLOKY Dev. **Ya puedes construir la pantalla**, con este cambio frente
+a lo que tenías de T-179:
 
-Daniel revisó cómo se entrega el QR (T-180, `docs/11`). **Lo que cambia:** al invitar sin app se pedirá el
-**celular** del visitante, y el QR ya no lo comparte quien invita: IDIKY se lo manda al visitante por **WhatsApp**, con un
-enlace a la página de IDIKY, que le pide su documento antes de mostrar el QR y le ofrece descargar la app.
+- **Al invitar sin app se pide el celular** de la visita (`celular`, además de nombre y documento).
+- **ALICE ya no dibuja ni comparte el QR.** La respuesta trae `paseSinApp: { residenciaId, enviadoA, whatsapp }`: muestra
+  «Le enviamos el pase por WhatsApp al celular `enviadoA`». Si `whatsapp` es `fallo`, ofrece **Reenviar**.
+- **Reenviar:** `POST …/residencias/:rid/pase-sin-app/reenviar`. Ya **no existe** `GET …/pase-sin-app`.
+- **Lo demás no cambia:** `conApp: true`, `409 pide_app`, y en la portería el mismo `validar` con el veredicto `pase_usado`.
+- La visita abre el enlace, escribe su documento y ve el QR en una página de IDIKY (hoy vive en BLOKY).
+- Contrato completo en `docs/20` §5.
+- **No lo probé de punta a punta** (no hay pantalla que invite todavía): cuando lo conectes, avísame lo que encuentres.
+- **Para hablar contigo:** el mensaje sale hoy por Evolution, desde tu número. Para producción hace falta el servicio
+  oficial de WhatsApp.
 
-- **Espera** con la pantalla de «invitar sin app» y con dibujar o compartir el QR en ALICE.
-- **Sí vale** lo de la portería: el veredicto `pase_usado` y validar el QR como cualquier pase no cambian.
-- **Para hablar contigo:** en producción el WhatsApp irá por el servicio oficial; Evolution queda para desarrollo.
-
-## El pase QR sin app ya está en el middleware — ⏳ para construir en ALICE (2026-12-02)
+## (Anterior) El pase QR sin app ya está en el middleware — ✅ reemplazado en parte por el aviso de arriba (2026-12-02)
 
 T-179, RN-409: lo último de tu propuesta (caso E). Daniel lo definió así: **un día y una entrada**, se cuenta **por
 documento en toda la copropiedad**, y **a las 10 entradas no se genera** el QR. En BLOKY Dev:

@@ -456,17 +456,22 @@ mantenimiento y jardinería → Mantenimiento; administración y secretaría →
 > el propietario** (`403 solo_propietario`). Para cambiarla: **`PUT …/unidades/:unidadId/residencias/:rid/marca`**
 > `{ marca }` → `{ residencias }` (pide `mi_unidad: editar`; a un propietario o a un arrendatario, solo el propietario).
 >
-> **RN-409 (2026-12-02), el pase QR sin app.**
+> **RN-409 y RN-418 (2026-12-02), el pase sin app, que llega por WhatsApp.**
 > - **Invitar sin app:** `POST …/unidades/:unidadId/invitados` con **`sinApp: true`**, `nombre`, `tipoDocumento`,
->   `numeroDocumento` y `desde` = `hasta` (un día; `horaDesde`/`horaHasta` opcionales). **No va `celular`.** Con varios días
->   responde `422`. Valen los límites de siempre (`403 familiar_no_invita`, `403 arriendo_vigente`).
-> - **La respuesta** (`201`) trae **`paseSinApp: { residenciaId, pase, venceEn }`**: dibuja `pase` como QR y deja compartirlo
->   como imagen. No cambia y vale hasta `venceEn` (el final del día de la visita), para **una sola entrada**.
+>   `numeroDocumento`, **`celular`** (y `paisCelular` si no es el del edificio) y `desde` = `hasta` (un día;
+>   `horaDesde`/`horaHasta` opcionales). Sin celular o con varios días responde `422`. Valen los límites de siempre
+>   (`403 familiar_no_invita`, `403 arriendo_vigente`). Si el envío por WhatsApp no está configurado: `503 sin_whatsapp`.
+> - **La respuesta** (`201`) trae **`paseSinApp: { residenciaId, enviadoA, whatsapp }`**: `enviadoA` es el celular con el
+>   medio tapado, para mostrarlo; `whatsapp` es `enviado` o `fallo`. **Ya no llega el QR: ALICE no lo dibuja ni lo comparte.**
+>   Con `fallo` la invitación quedó creada: ofrece «Reenviar».
 > - **Si la persona ya tiene ALICE**, no llega `paseSinApp` sino **`conApp: true`**: dile a quien invita que esa persona entra
 >   con su app. **Si ya entró 10 veces sin app:** **`409 pide_app`** con el `mensaje` y `entradas`; ofrécele invitarla de la
 >   forma normal, con celular.
-> - **Volver a compartir:** `GET …/residencias/:rid/pase-sin-app` devuelve el mismo objeto; `409 pase_usado` si ya entró,
->   `409 vencido` si pasó el día. En la lista de la unidad cada residencia trae `sinApp` y `paseUsado`.
+> - **Reenviar:** `POST …/residencias/:rid/pase-sin-app/reenviar` (sin cuerpo) → `{ paseSinApp }` igual. Cada envío estrena
+>   enlace y desbloquea el anterior; `409 pase_usado` si ya entró, `409 vencido` si pasó el día. **Ya no existe**
+>   `GET …/pase-sin-app`. En la lista de la unidad cada residencia trae `sinApp` y `paseUsado`.
+> - **Lo que ve la visita** (no es de ALICE): la página `/pase/<copropiedad>/<código>`, que le pide su documento y le
+>   muestra el QR. Si se equivoca 5 veces, el enlace se bloquea hasta que quien invita lo reenvíe.
 > - **Portería:** el QR se manda a `…/porteria/validar` igual que cualquier pase. La ficha trae `sinApp` y un veredicto
 >   nuevo, **`pase_usado`** (ya entró con él: no se registra otra entrada). Al registrar la entrada el pase queda usado.
 >

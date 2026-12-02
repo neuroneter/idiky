@@ -113,14 +113,14 @@ El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
 
 ---
 
-### M10. El pase sin app por WhatsApp: Mary dio el visto bueno — ✅ respondido; ⏳ por construir (2026-12-02)
+### M10. El pase sin app por WhatsApp: Mary dio el visto bueno — ✅ respondido y construido en BLOKY Dev (2026-12-02)
 
 Daniel, 2026-12-02: *«Mary me dio el ok en todo lo preguntado, incluyendo la manera del manejo del QR»*. Queda
 aprobado T-180 como lo definiste: se pide el celular del visitante, IDIKY le manda el enlace por WhatsApp, la página
 pide el documento antes de mostrar el QR, y quien invita puede anular y crear otra. **Sin responder de forma
 expresa:** qué pasa si quien invita no tiene el celular (se anotó «sin celular no hay pase sin app»); cuál de los dos
-usuarios de Mary se conserva; cómo quiere el calendario con avisos; y Cocora sigue sin unidades. **Falta:** construir
-T-180 en el middleware, y que Mary ponga al día su tabla (decisión 22) y la maqueta (RN-491).
+usuarios de Mary se conserva; cómo quiere el calendario con avisos; y Cocora sigue sin unidades. **Construido el mismo día (RN-418, T-180).** **Falta:** las
+pantallas de ALICE (Justo), y que Mary ponga al día su tabla (decisión 22) y la maqueta (RN-491).
 
 ### M9. Las multas: quién las ve y dónde van — ✅ respondido (2026-12-02)
 

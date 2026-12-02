@@ -113,6 +113,22 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · El pase sin app llega por WhatsApp (T-180, RN-418, ADR-0037)
+
+Construido en `Bloky-Idiky` (rama `feature/t180-pase-por-whatsapp`, unida a `develop`) y desplegado en BLOKY Dev.
+
+- **Middleware:** invitar sin app pide el celular; se le manda a la visita un WhatsApp con un enlace; la respuesta a ALICE
+  ya no trae el QR sino a qué celular se envió y si salió. Ruta nueva para reenviar (estrena enlace). Dos rutas sin sesión
+  para la página: una dice el edificio y el día, la otra entrega el QR si el documento coincide. A los 5 intentos se bloquea.
+  Migración `039-pase-por-whatsapp.sql`. Variable opcional `ALICE_URL_DESCARGA` para ofrecer la app en la página.
+- **App de BLOKY:** página `/pase/<copropiedad>/<código>`, sin sesión. Dibuja el QR con `qrcode-generator` (ADR-0037).
+- **Probado en Dev** con una invitación sembrada a mano en «Pruebas IDIKY» (no se envió ningún WhatsApp): enlace que no
+  existe, documento equivocado, documento correcto con puntos, bloqueo al quinto intento, y la página en el navegador.
+- **No probado:** el envío real del WhatsApp, invitar y reenviar desde ALICE (no tiene la pantalla), y el QR leído por la
+  portería. El QR dibujado no lo vi: falta que Daniel lo abra con su documento.
+- **Documentos:** RN-418 y la nota en RN-409 (`docs/05`), el contrato en `docs/20` §5, ADR-0037, y los avisos de Justo
+  (ya puede construir), Mary y Daniel (M10).
+
 ### 2026-12-02 · Daniel + IA · Mary da el visto bueno al pase sin app por WhatsApp (T-180, RN-409)
 
 Daniel cuenta que Mary aceptó todo lo que se le preguntó, incluida la forma de entregar el QR. **T-180 queda aprobada
