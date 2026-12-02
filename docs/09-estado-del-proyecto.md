@@ -126,6 +126,17 @@ coeficiente y un acta que resista revisión.
   `docs/avisos/daniel.md` (M6).
 - **Qué sigue:** nada de Mary en estos dos temas.
 
+### 2026-12-02 · Daniel + IA · BLOKY sin códigos en pantalla y pendientes sueltos (T-181)
+
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `8515e19`; BLOKY Dev `d27e075.bloky-8515e19`): sin códigos internos en lo que
+  lee una persona (17 textos de BLOKY y 11 mensajes del middleware); los días y el horario del empleado del hogar en la
+  ficha de la unidad; el botón «Cerrar el mapa» en su lugar (visto en BLOKY Dev).
+- **Nombres por dentro (decisión 26):** sin cambiar nada, quedó el inventario y la propuesta en tres pasos en la página
+  de avisos de Justo, para acordar la fecha con él.
+- **Datos de prueba en Edificio Cocora (M4):** no se cargaron: la copropiedad no tiene estructura ni unidades y el
+  archivo se niega sin ellas.
+- **Contratos de Torres del Parque y Cocora en BOB:** sin hacer; falta que Daniel diga qué servicios llevan.
+
 ### 2026-12-02 · Daniel · El pase sin app se revisa: con celular y por WhatsApp (T-180)
 
 - **Por qué:** al ver que RN-409 deja personas sin celular en el directorio, Daniel lo revisó desde el negocio: el

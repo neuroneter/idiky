@@ -11,6 +11,39 @@
 
 
 
+
+## Los nombres por dentro (decisión 26 de Mary) — ⏳ para acordar la fecha contigo (2026-12-02)
+
+Mary pidió que los nombres del sistema sean los de su tabla: `invitado` → **`visitante`**, `seguridad` → **`porteria`**,
+`secretaria` → **`auxiliar_administrativo`**. **No se ha cambiado nada.** Este es el inventario y la propuesta de Daniel
+para hacerlo sin dañar ALICE.
+
+**Dónde están hoy** (conteo del 2026-12-02):
+
+| Dónde | `invitado` | `seguridad` | `secretaria` |
+|---|---|---|---|
+| Middleware (`bloky-api/src`) | 95 veces en 19 archivos | 8 en 4 | 9 en 4 |
+| Sus pruebas | 34 | 6 | 9 |
+| BLOKY (`bloky/src`) | 29 en 6 archivos | 3 | 6 |
+| BOB | 1 | 0 | 0 |
+| ALICE (`develop` del 2026-11-24) | 20 líneas en 3 archivos, y la ruta `/invitados` | 2 | 0 |
+| Base de datos | el rol de cada visita en `residencia` (una por copropiedad) y su restricción; el catálogo de roles, los permisos (2 + 5 + 7 filas) y los roles asignados en el directorio | | |
+
+**Ojo con dos palabras que no son el rol:** `secretaria` es también un **cargo del equipo** y `seguridad` una **categoría
+de PQRS**. Esas dos no se tocan; por eso no sirve un «buscar y reemplazar».
+
+**Cómo se propone hacerlo, en tres pasos:**
+
+1. **El middleware entiende los dos nombres** (como ya se hizo con `conviviente` → `familiar`): acepta el viejo y el nuevo
+   al recibir, la base pasa al nombre nuevo con una migración, y agrega las rutas nuevas (`…/visitantes`) sin quitar
+   `…/invitados`. Sigue **respondiendo con el nombre viejo**. ALICE no nota nada.
+2. **ALICE cambia cuando puedas:** lee y envía los nombres nuevos. Un interruptor en el middleware (por versión de la
+   app) decide con cuál nombre responde.
+3. **Se retira el nombre viejo** cuando no quede ninguna versión de ALICE que lo use.
+
+**Lo que hay que acordar contigo:** si te sirve este orden, cuándo puedes hacer el paso 2, y si ALICE ya usa los ids de
+rol `seguridad` o `secretaria` en algún lado que no vimos.
+
 ## ⚠️ No construyas todavía la pantalla del pase QR sin app — en revisión (2026-12-02)
 
 Daniel está revisando cómo se entrega el QR (T-180, `docs/11`). **Lo que va a cambiar:** al invitar sin app se pedirá el

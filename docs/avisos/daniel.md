@@ -208,7 +208,11 @@ a la propuesta de Justo (`propuesta-justo-facultades-y-visitantes.md`).
 
 **Para Daniel:** llevar RN-484 y RN-485 al middleware y a la portería de BLOKY cuando toque.
 
-### M4. Datos de prueba de reservas y PQRS para BLOKY Dev — ⏳ abierto (2026-12-01)
+### M4. Datos de prueba de reservas y PQRS para BLOKY Dev — ⏳ abierto: Cocora no tiene unidades (2026-12-02)
+
+> **2026-12-02:** se intentó cargar en «Edificio Cocora» y **el archivo se negó, como debe**: esa copropiedad no tiene
+> estructura ni unidades todavía (0 elementos, 0 unidades). No se cargó nada. Primero hay que armar el edificio en BLOKY
+> (Mi copropiedad) y generar sus unidades; después se corre de nuevo.
 
 Mary pide reservas y PQRS de ejemplo para probar BLOKY. Quedaron en
 [`docs/recursos/bloky-datos-de-prueba-reservas-pqrs.sql`](../recursos/bloky-datos-de-prueba-reservas-pqrs.sql):
