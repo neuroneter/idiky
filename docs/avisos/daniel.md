@@ -183,6 +183,8 @@ Lo que pediste en su página de avisos, ya en su tabla (`docs/recursos/roles-de-
   operador entran como visitantes** si la unidad está arrendada o alquilada, y **con su propio pase** si está
   desocupada (decisión 25).
 
+**RN-407 (comunicado a una torre o a un piso), respuesta de Mary (2026-12-02):** 1. dirigirlo a una torre completa — **sí**. Los puntos 2 y 3, pendientes de su respuesta.
+
 ### M5. La portería mejorada en la maqueta (RN-484, RN-485) — ⏳ abierto (2026-12-01)
 
 **Qué hizo Mary en la maqueta** (`apps/pwa`, 2026-12-01; acordó con Jeimy que la portería le toca a ella).
