@@ -113,6 +113,19 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · La lista ordenada y los paquetes en la Portería de BLOKY (T-194)
+
+- **La lista de lo que sigue quedó ordenada** en el tablero ([`docs/11`](./11-tablero-de-trabajo.md), «Orden de trabajo»): lo que se
+  construye ya (T-194 a T-196 y, si Daniel lo confirma, objetos perdidos), lo que primero se propone y se decide (asamblea con
+  agenda y tiempos, reuniones con video, votaciones, obra, multas, servicios) y lo que espera a Jeimy, Mary, Justo o Daniel.
+- **T-194, hecho y visto en BLOKY Dev.** En «Portería» → «Correspondencia» la Administración ve cómo recibió la unidad cada paquete
+  (a satisfacción o con nota), los cambios de unidad que hizo la portería y el paquete que no aparece con todo lo que se ha
+  escrito y cómo se cerró. Filtros nuevos: «No aparecen» y «Recibidas con nota». Solo consulta (`src/porteria/rutas.ts`,
+  `Porteria.tsx`). Sin reglas ni migraciones nuevas: lee lo que dejó T-189.
+- **Probado** con dos paquetes de ejemplo sembrados en «Pruebas IDIKY» (remitente «Prueba T-194»); quedaron entregados y con la
+  novedad cerrada. **No probado:** el recorrido completo desde ALICE (las pantallas son de Justo).
+- **Sigue:** T-195 (códigos de ingreso en la base) y la propuesta de la asamblea (T-190).
+
 ### 2026-12-02 · Daniel + IA · Los vehículos de la unidad y la búsqueda por placa (T-192, RN-421)
 
 Daniel decidió que los registran el residente y la administración. `Bloky-Idiky` `develop` `7c42766`, desplegado en BLOKY Dev.
