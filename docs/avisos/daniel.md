@@ -113,6 +113,14 @@ El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
 
 ---
 
+### M8. El voto en el edificio mixto: de acuerdo a la norma — ✅ respondido (2026-12-02)
+
+Mary, sobre RN-211 y la pregunta 2 de `docs/24` §5: **«para edificios mixtos de acuerdo a la norma»**. En mixto no es
+una elección libre de la administración: se hace la distinción al votar que pide la C-522 de 2002. Cómo se aplica a
+las unidades de vivienda y a las comerciales sigue siendo para el abogado. Ya está en RN-211 (`docs/05`) y en `docs/24`
+§5. **Para BLOKY:** la configuración de «Asambleas y voto» en mixto no debería ofrecer «por unidad» o «por coeficiente»
+como elección libre para todo el edificio. La maqueta no cambia hasta que el abogado diga cómo.
+
 ### M7. Lo nuevo de Mary del 1 y 2 de diciembre, para BLOKY y ALICE — ⏳ abierto (2026-12-02)
 
 Todo está en `main` y en la maqueta publicada (`apps/pwa`). Las reglas, en `docs/05-modelo-de-datos.md`.

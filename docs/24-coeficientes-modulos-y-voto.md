@@ -221,7 +221,7 @@ y anotar cómo lo determinó. El detalle está en el §11.
 | # | Pregunta | Quién |
 |---|---|---|
 | 1 | ¿El tipo de edificio legal (vivienda, comercial, mixto) es el mismo «negocio» que BLOKY ya guarda, o es un dato aparte? | Daniel |
-| 2 | En **mixto**, ¿qué opciones se le ofrecen a la administración para las decisiones no económicas? | Mary + abogado |
+| 2 | En **mixto**, ¿qué opciones se le ofrecen a la administración para las decisiones no económicas? | Mary + abogado — **Mary (2026-12-02): «de acuerdo a la norma»**: se hace la distinción al votar que pide la C-522, no es elección libre; el cómo, el abogado |
 | 3 | ¿Los gastos de un sector los **votan** solo sus propietarios, o toda la asamblea? | Abogado |
 | 4 | ¿Los sectores y módulos se cargan a mano, o BLOKY los propone al leer el reglamento, como hace con los coeficientes? | Daniel |
 | 5 | La exención del ascensor: ¿la marca la administración unidad por unidad, o BLOKY la propone para el primer piso? | Daniel + Mary |

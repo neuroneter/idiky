@@ -113,6 +113,13 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Mary + IA · El voto en el edificio mixto: de acuerdo a la norma (RN-211)
+
+- **Qué se decidió** (Mary): en el edificio mixto, las decisiones no económicas se votan **de acuerdo a la norma**
+  (C-522 de 2002: la distinción al votar), no como elija la administración. Quedó en RN-211 (`docs/05`), `docs/24` §5 y
+  en el aviso M8 de `docs/avisos/daniel.md`.
+- **Qué sigue:** el abogado dice cómo se aplica a vivienda y comercio; hasta entonces la maqueta no cambia.
+
 ### 2026-12-02 · Mary + IA · La maqueta queda igual a BLOKY en el pase QR sin app y en los avisos por piso (RN-491, RN-409, RN-407)
 
 - **Qué se hizo:** Mary confirmó las tres cosas del comunicado a una torre o a un piso (RN-407): también a una torre

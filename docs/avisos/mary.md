@@ -102,7 +102,7 @@ y a ser oídos por la administración.
 
 Al verificar el texto de la ley para [`docs/24`](../24-coeficientes-modulos-y-voto.md) salieron dos cosas que tocan RN-211:
 
-1. **El edificio mixto.** RN-211 dice «mixto: lo escoge la administración». La Corte (C-522 de 2002) dice que las asambleas
+1. **El edificio mixto.** — **✅ Mary (2026-12-02): «para edificios mixtos de acuerdo a la norma».** RN-211 decía «mixto: lo escoge la administración». La Corte (C-522 de 2002) dice que las asambleas
    de inmuebles mixtos *«deberán hacer la respectiva distinción al momento de votar»*. No es una elección libre. Cómo se
    aplica cuando en el mismo edificio hay vivienda y comercio queda para el abogado.
 2. **La ley ya lo dice.** Desde la Ley 2079 de 2021, el artículo 25 de la Ley 675 dice que el coeficiente da la
