@@ -122,8 +122,10 @@ coeficiente y un acta que resista revisión.
   (`esRutaDelPuestoDePorteria`, RN-422) y con el permiso del módulo «Portería» de BLOKY. El middleware suma los conteos del día
   y la lista de unidades (`src/porteria/rutas.ts`). «Portería» sigue siendo la consulta de la Administración.
 - **Cambia una regla:** antes, en BLOKY la portería solo se consultaba. Ahora se registra desde la app o desde BLOKY (RN-422).
-- **Falta:** darle al rol Portería el módulo «Portería» de BLOKY en BOB (hoy solo lo tienen Administrador y Delegado); probar un
-  ingreso real con pase o documento; la cámara del computador para el QR. Aviso a Mary (su maqueta tiene la portería en la app).
+- **El permiso, dado (2026-12-02, con el sí de Daniel):** en BOB Dev, «Roles y permisos», el rol Portería tiene el módulo
+  «Portería» de BLOKY con ver, crear y editar (matriz versión 13; quedó en el registro de cambios con el usuario de Daniel).
+- **Falta:** entrar con una persona que tenga el rol Portería y ver que cae en el puesto; probar un ingreso real con pase o
+  documento; la cámara del computador para el QR. Aviso a Mary (su maqueta tiene la portería en la app).
 
 ### 2026-12-02 · Daniel + IA · La lista ordenada y los paquetes en la Portería de BLOKY (T-194)
 
