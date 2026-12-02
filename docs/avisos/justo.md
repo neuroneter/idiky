@@ -13,6 +13,18 @@
 
 
 
+## Que la sesión de la app se renueve sola — ⏳ para construir en ALICE (2026-12-02)
+
+Hoy ALICE no llama a `POST /api/app/sesion/renovar`, así que a los 30 días la persona tiene que volver a entrar con código.
+La ruta ya estaba; el 2026-12-02 se cambió para que sea segura con mala señal (T-196, en BLOKY Dev):
+
+- **Qué hace ahora:** devuelve `{ token, venceEn }`. Es **la misma sesión** con otros 30 días desde hoy. El token anterior **ya
+  no se cierra**: sigue sirviendo hasta su propia fecha. Antes se cerraba, y si la respuesta se perdía la persona quedaba afuera.
+- **Qué falta en ALICE:** al abrir la app, si al token guardado le quedan **menos de 15 días**, llamar la ruta y guardar el
+  token nuevo. Si falla por la red, seguir con el que había y reintentar la próxima vez. Si responde **401**, pedir el código.
+- No cambia nada más: «mis dispositivos» sigue mostrando una sola sesión por teléfono, y salir apaga todos sus tokens.
+- Contrato: [`docs/20`](../20-alta-e-ingreso-desde-alice.md) §2 y §3.
+
 ## Vehículos de la unidad y «Residentes» de la portería con búsqueda por placa — ⏳ para construir en ALICE (2026-12-02)
 
 T-192, RN-421 (RN-488 de Mary). Ya está en el middleware de BLOKY Dev; contrato en `docs/20` §5b bis.

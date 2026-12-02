@@ -121,7 +121,9 @@ Responde:
 ```
 
 - `token` va en **cada** llamada siguiente: `Authorization: Bearer <token>`. Dura 30 días; antes de que venza, ALICE pide otro
-  con `POST /api/app/sesion/renovar` (§3). Es solo de ALICE: no abre BLOKY, y la cookie de BLOKY no abre ALICE.
+  con `POST /api/app/sesion/renovar` (§3): **lo hace sola, sin que la persona lo note** (T-196). Recomendado: al abrir la app, si
+  al token le quedan menos de 15 días. Si la llamada falla por la señal, se sigue con el token que había y se reintenta después.
+  Si responde 401, la sesión venció o se cerró: se pide el código de nuevo. Es solo de ALICE: no abre BLOKY, y la cookie de BLOKY no abre ALICE.
 - `persona` trae también `hashIdentidad` y las dos billeteras (vacías hasta crearlas), para el alta en la cadena (T-129).
 - `documentoCompleto: false` → ALICE pide el documento antes de seguir (§2).
 - `lugares` es el listado de RN-326 (§4). `permisosVersion` dice qué versión de la matriz de permisos aplica (§4b).
@@ -295,7 +297,7 @@ celular/correo (M10) hasta que existan esas rutas.
 | `GET /api/app/yo` | La persona y sus `lugares` recalculados (útil al abrir la app); `persona.apariencia` puede ser `null` |
 | `GET /api/app/yo/apariencia` | La apariencia guardada, o `null` si aún no la armó (CU-R-34, RN-191) |
 | `PUT /api/app/yo/apariencia` | `{ "apariencia": { … } }` — valida RN-261 y guarda en el directorio (mismo campo que BLOKY) |
-| `POST /api/app/sesion/renovar` | Un token nuevo con otros 30 días (el anterior queda cerrado) |
+| `POST /api/app/sesion/renovar` | `{ token, venceEn }`: **la misma sesión**, con otros 30 días desde hoy y un token nuevo. El token anterior **no se cierra**: sigue sirviendo hasta su propia fecha, por si la respuesta se pierde (T-196, 2026-12-02; antes lo cerraba). Salir, o cerrar la sesión desde «mis dispositivos», apaga los dos |
 | `POST /api/app/salir` | Cierra la sesión |
 | `POST /api/app/cadena/alta` | Abre el alta de billeteras (§2b) |
 | `POST /api/app/cadena/alta/:id/firma` | Firma del teléfono → billeteras en el directorio |

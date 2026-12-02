@@ -128,8 +128,11 @@ coeficiente y un acta que resista revisión.
   la memoria del servicio: van al repositorio (`src/acceso/codigos.ts`; migración común `028`, tabla `codigo_ingreso`), guardados
   como huellas. Un reinicio o un despliegue ya no le daña el código a quien está entrando. El del SMS lo sigue guardando Twilio.
   Comprobado en Dev con un destino inventado, generando en un proceso y verificando en otro. **No probado** con un ingreso real.
-- **Sigue:** T-196 (la sesión de la app se renueva sola) y la propuesta de la asamblea (T-190). Daniel debe decir si se
-  construyen los objetos perdidos de la portería.
+- **T-196, la parte del middleware, hecha y comprobada en BLOKY Dev.** La ruta para renovar la sesión de ALICE ya existía, pero
+  la app no la usa y, al renovar, cerraba la sesión anterior (con mala señal la persona quedaba afuera). Ahora extiende la misma
+  sesión 30 días más y no cierra el token anterior (`sesion.ts` `renovarApp`, `extenderSesion` en el repositorio). Contrato en
+  `docs/20` §2 y §3; aviso a Justo para que ALICE la llame sola. **No probado** desde la app.
+- **Sigue:** la propuesta de la asamblea (T-190). Daniel debe decir si se construyen los objetos perdidos de la portería.
 
 ### 2026-12-02 · Daniel + IA · Los vehículos de la unidad y la búsqueda por placa (T-192, RN-421)
 
