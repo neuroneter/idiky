@@ -11,6 +11,18 @@
 
 
 
+
+## El pase QR sin app ya está en BLOKY — ⏳ dos diferencias con tu maqueta (2026-12-02)
+
+**Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pregúntale si ajusta su maqueta.
+
+Daniel definió lo que faltaba de tu decisión 22 y quedó como **RN-409** (`docs/05`). Coincide con tu RN-491 en lo
+principal (QR compartido, nombre y documento, cuenta de ALICE desde la entrada 10 contadas por documento). **Dos
+diferencias con la maqueta:**
+
+1. **El QR sirve para un día y una sola entrada.** En la maqueta vale mientras la autorización esté vigente.
+2. **A la entrada 10 no se genera el QR:** el aviso le sale a quien invita, no a la portería.
+
 ## El comunicado a un piso ya existe en BLOKY — ⏳ tres cosas para que confirmes (2026-12-02)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas y pregúntale las tres cosas.

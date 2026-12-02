@@ -10,6 +10,17 @@
 ---
 
 
+## El pase QR sin app ya está en el middleware — ⏳ para construir en ALICE (2026-12-02)
+
+T-179, RN-409: lo último de tu propuesta (caso E). Daniel lo definió así: **un día y una entrada**, se cuenta **por
+documento en toda la copropiedad**, y **a las 10 entradas no se genera** el QR. En BLOKY Dev:
+
+- Invitar con `sinApp: true`, nombre y documento (sin celular). Responde `paseSinApp` con el texto del QR: tú lo dibujas y
+  lo dejas compartir. Si la persona ya tiene ALICE llega `conApp: true`; si ya entró 10 veces, `409 pide_app`.
+- `GET …/residencias/:rid/pase-sin-app` para volver a compartirlo.
+- En la app de portería: mismo `validar`; veredicto nuevo `pase_usado`. Contrato en `docs/20` §5.
+- **No lo probé de punta a punta:** cuando lo conectes, avísame lo que encuentres.
+
 ## Comunicados dirigidos a una torre o a un piso — ⏳ opcional en ALICE (2026-12-02)
 
 T-177, RN-407. **No tienes que cambiar nada para que funcione:** el middleware ya filtra la cartelera. Si quieres, usa el

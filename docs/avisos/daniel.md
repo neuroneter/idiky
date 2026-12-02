@@ -156,8 +156,8 @@ Comunicados —edificio, torre o piso— y, al piso, la casilla «Incluir los d�
 
 > **Estado (2026-12-02):** construidas la 20 (T-175), 21 y 24 (T-174), 23 y 25 (T-176) y el aviso por piso (T-177).
 > Escritas como regla, a la espera de las asambleas (T-106): la 27 (aceptada, RN-365) y la 28 (RN-408).
-> **Faltan:** la 22 (pase QR: duración, cómo se cuentan las 10 entradas y qué pasa en la 11) y la 26 (nombres por dentro:
-> acordar fecha con Justo).
+> La 22 (pase QR sin app) quedó construida el 2026-12-02 (T-179, RN-409).
+> **Falta:** la 26 (nombres por dentro: acordar fecha con Justo).
 
 Lo que pediste en su página de avisos, ya en su tabla (`docs/recursos/roles-de-alice.md` y el Excel):
 

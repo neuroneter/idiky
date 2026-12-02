@@ -456,6 +456,20 @@ mantenimiento y jardinería → Mantenimiento; administración y secretaría →
 > el propietario** (`403 solo_propietario`). Para cambiarla: **`PUT …/unidades/:unidadId/residencias/:rid/marca`**
 > `{ marca }` → `{ residencias }` (pide `mi_unidad: editar`; a un propietario o a un arrendatario, solo el propietario).
 >
+> **RN-409 (2026-12-02), el pase QR sin app.**
+> - **Invitar sin app:** `POST …/unidades/:unidadId/invitados` con **`sinApp: true`**, `nombre`, `tipoDocumento`,
+>   `numeroDocumento` y `desde` = `hasta` (un día; `horaDesde`/`horaHasta` opcionales). **No va `celular`.** Con varios días
+>   responde `422`. Valen los límites de siempre (`403 familiar_no_invita`, `403 arriendo_vigente`).
+> - **La respuesta** (`201`) trae **`paseSinApp: { residenciaId, pase, venceEn }`**: dibuja `pase` como QR y deja compartirlo
+>   como imagen. No cambia y vale hasta `venceEn` (el final del día de la visita), para **una sola entrada**.
+> - **Si la persona ya tiene ALICE**, no llega `paseSinApp` sino **`conApp: true`**: dile a quien invita que esa persona entra
+>   con su app. **Si ya entró 10 veces sin app:** **`409 pide_app`** con el `mensaje` y `entradas`; ofrécele invitarla de la
+>   forma normal, con celular.
+> - **Volver a compartir:** `GET …/residencias/:rid/pase-sin-app` devuelve el mismo objeto; `409 pase_usado` si ya entró,
+>   `409 vencido` si pasó el día. En la lista de la unidad cada residencia trae `sinApp` y `paseUsado`.
+> - **Portería:** el QR se manda a `…/porteria/validar` igual que cualquier pase. La ficha trae `sinApp` y un veredicto
+>   nuevo, **`pase_usado`** (ya entró con él: no se registra otra entrada). Al registrar la entrada el pase queda usado.
+>
 > **RN-407 (2026-12-02), comunicados dirigidos.** `GET …/comunicados` ya llega filtrado: un comunicado dirigido a una torre
 > o a un piso solo se le entrega a quien está en una de esas unidades (y a la Administración y el equipo). Cada comunicado
 > trae **`para`**: `null` si es para toda la copropiedad, o `{ estructuraId, piso }` (`piso: null` = toda la torre), para

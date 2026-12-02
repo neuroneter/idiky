@@ -113,6 +113,20 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · El pase QR sin app de la visita ocasional (T-179, RN-409)
+
+- **Qué se decidió** (Daniel): el QR vale **un día y una entrada**; las entradas sin app se cuentan **por documento en
+  toda la copropiedad**; al llegar a **10 no se genera** el QR y hay que invitar a la persona con su celular.
+- **Qué se hizo** (`Bloky-Idiky`, `develop` `69cbcc1`; BLOKY Dev `7e62c67.bloky-69cbcc1`; migración de copropiedad 035):
+  invitar con nombre y documento, la persona sin celular en el directorio (`altaDeVisita`), el QR firmado, el conteo, y
+  la portería con el veredicto `pase_usado`.
+- **Comprobado:** pruebas del middleware en verde, con un caso nuevo (la regla, la firma del QR y su vencimiento, el alta
+  sin celular); la migración corrió en Dev. **No se probó de punta a punta:** nadie invitó ni entró con un QR real; ALICE
+  aún no lo tiene.
+- **Para tener presente:** es la primera vez que el directorio guarda personas **sin celular** (ajusta RN-367 y el punto
+  4 de RN-482 para la visita ocasional). La maqueta de Mary difiere en dos cosas (aviso en su página).
+- **Qué sigue:** ALICE (aviso a Justo). De las decisiones de Mary solo queda la 26, los nombres por dentro.
+
 ### 2026-12-02 · Daniel · El apoderado puede ser residente o no (decisión 27 de Mary, aceptada; RN-365)
 
 - **Qué se decidió:** Daniel aceptó la decisión 27 de Mary. RN-365 ya no limita el apoderado a residentes de la misma
