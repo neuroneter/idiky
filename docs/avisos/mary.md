@@ -28,7 +28,8 @@ quedó como **RN-407** (`docs/05`), ya en BLOKY Dev:
 2. Que lo vean **todos los de la unidad** que hoy ven la cartelera (propietario, arrendatario, familiares, empleado del hogar).
 3. Que lo envíen solo quienes hoy publican comunicados; **la portería no**.
 
-La maqueta todavía no lo tiene.
+~~La maqueta todavía no lo tiene.~~ **Ya está en la maqueta (2026-12-02, RN-493):** con torre, piso y la casilla; lo ven todos
+los de la unidad, y la portería no publica comunicados.
 
 ## La propuesta de Justo quedó respondida — ✅ las tres ya están en tu tabla: decisiones 20, 21 y 22 (2026-12-02)
 
