@@ -121,6 +121,40 @@ Máximos propuestos por defecto. Los configura la Administración al citar y se 
   celular (RN-479, «en sala»).
 - La asistencia del salón y la del video suman al mismo quórum, cada una marcada con su forma.
 
+### 4.5 Las preguntas que se votan (análisis del 2026-12-02, T-241)
+
+Daniel pidió terminar las votaciones antes de los poderes. **Ya construido:** el tiempo de cada votación, su ampliación de la
+mitad y el cierre al vencer (RN-435, RN-436), y la consulta para que ALICE encuentre la votación abierta (RN-437).
+
+**Cómo se clasifica una pregunta.** Hoy tiene dos datos: si es **económica** y su **mayoría**. Con eso y la configuración del
+edificio sale cómo se cuenta. Se propone un tercero, **a quiénes les corresponde**, y que la validez salga de los tres:
+
+| Dato de la pregunta | Opciones | Qué decide | Estado |
+|---|---|---|---|
+| Qué se decide | Económica · no económica | Si el voto pesa por coeficiente o por unidad, según lo que el edificio escogió | ✅ |
+| Con qué mayoría | Corriente · calificada · unanimidad | Sobre qué se mide y cuánto se exige | ✅ las dos primeras |
+| A quiénes les corresponde | Todo el edificio · un sector | Quién ve la pregunta en ALICE, quién puede votar y sobre qué total se mide | Propuesto |
+
+- **Un sector:** votan solo las unidades de ese sector (los de `docs/24` §11, RN-412). El voto pesa por el **módulo** de la
+  unidad en el sector si la decisión es económica, y uno por unidad si no. La mayoría se mide sobre las unidades del sector
+  que están en la asamblea.
+- **Cuándo es válida:** una pregunta es válida si, al cerrarse, están presentes más de la mitad de aquellos a quienes les
+  corresponde, medido como se cuenta esa pregunta. Así se aplica, pregunta por pregunta, lo que ya dice la configuración
+  (`quorum_no_economico`): en vivienda, lo no económico se mide en unidades. El resultado diría «válida» o «sin quórum para
+  esta decisión», además de quién ganó.
+- **La ley no dice que un sector vote solo** (`docs/24` §2.1 y pregunta 3 del §5: es del abogado; algunos reglamentos lo
+  traen). Como en toda la configuración: se ofrece, se avisa y no se impide.
+
+**Reuniones que no son asamblea.** En una asamblea, toda pregunta va atada a un punto de la agenda (ya es así). En una
+reunión corriente (consejo, comité) hoy no hay preguntas. Se propone permitirlas sin punto, con **un voto por persona** entre
+quienes tienen papel en la reunión y mayoría de los votos emitidos: es una consulta, no una decisión de asamblea.
+
+**El aviso al celular.** El middleware no tiene hoy con qué enviar avisos a la app. Hace falta: (1) escoger el servicio
+(lo usual en Flutter es Firebase Cloud Messaging, que también entrega en iPhone) y registrar un ADR; (2) que la cuenta y sus
+llaves las cree una persona, no la IA; (3) que ALICE registre el celular de cada persona al entrar; (4) que el middleware
+avise, al abrirse una pregunta, a los propietarios de las unidades a las que les corresponde. Mientras tanto ALICE puede
+preguntar cada pocos segundos por la consulta de respaldo, que ya existe.
+
 ## 5. Cómo se construiría, por partes
 
 | Parte | Qué trae | De qué depende |

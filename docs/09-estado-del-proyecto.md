@@ -113,6 +113,15 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-02 · Daniel + IA · El tiempo de cada votación y lo que falta para terminarlas (T-241, RN-435 a RN-437)
+
+- **Hecho y probado en BLOKY Dev** (`Bloky-Idiky` `develop` `b08d41e`, BLOKY Dev `19b1165.bloky-b08d41e`, migración `045`): cada
+  votación tiene su tiempo (1 a 30 minutos), una sola ampliación de la mitad, y se cierra y se cuenta sola al vencer. Consulta de
+  respaldo para ALICE: `GET …/reuniones/votaciones-activas`. «Ver la agenda» es un botón.
+- **Analizado y sin construir** ([`docs/26`](./26-asamblea-con-agenda-y-tiempos.md) §4.5): a quiénes les corresponde cada
+  pregunta y cuándo es válida; las preguntas en reuniones que no son asamblea; y el aviso al celular, para el que el middleware
+  no tiene todavía con qué enviar (haría falta un servicio de avisos, su ADR y que ALICE registre el celular).
+
 ### 2026-12-02 · Daniel + IA · El quórum y las votaciones de la asamblea (T-240, RN-429 a RN-434)
 
 - **Hecho y probado en BLOKY Dev** (`Bloky-Idiky` `develop` `678acfa`, BLOKY Dev `a5194d1.bloky-678acfa`): la tercera parte de

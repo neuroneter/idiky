@@ -31,6 +31,13 @@ muestra; falta ALICE. Nada de lo que ALICE usa hoy cambia.
   `POST …/reuniones/:rid/asistencia/llegar`. Votar: `POST …/reuniones/:rid/votaciones/:vid/votar` con `{opcion, unidadId?}`;
   si la unidad ya votó responde 409 con quién lo hizo. Las dos piden solo el permiso de ver reuniones. **No se ha probado con
   un propietario de verdad:** si falla desde ALICE, avisa.
+- **La votación abierta, para mostrarla en ALICE (T-241, RN-435 a RN-437):** `GET /api/c/:id/reuniones/votaciones-activas`
+  devuelve las votaciones abiertas en las que la persona es propietaria: `reunionId`, `tema`, `punto`, `id`, `pregunta`,
+  `opciones`, `venceEn`, `restoSeg`, `misVotos` (por unidad: `opcion` y `por` si ya votó) y `sinRegistrar` (unidades suyas que
+  no han registrado la llegada). Cada votación tiene tiempo y se cierra sola. **Daniel quiere además un aviso al celular**
+  cuando se abre una pregunta: el middleware todavía no tiene con qué enviarlo (`docs/26` §4.5). Para hablarlo con él: el
+  servicio de avisos y cómo registra ALICE el celular. Mientras tanto, ALICE puede consultar esa ruta cada pocos segundos
+  durante la asamblea.
 - **La palabra (T-199, RN-426 a RN-428):** la misma respuesta trae `palabra`: `hablando` (quién, `restoSeg`, `totalSeg`),
   `fila`, `usadasEnPunto`, `reglas` y `noPuedoPedir` (el motivo, o null). Para pedirla: `POST …/reuniones/:rid/palabra/pedir`;
   para salir de la fila: `…/palabra/desistir`. Las dos piden solo el permiso de ver reuniones. A los 5 segundos del final la app
