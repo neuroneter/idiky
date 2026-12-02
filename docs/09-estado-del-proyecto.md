@@ -135,7 +135,9 @@ coeficiente y un acta que resista revisión.
   de avisos de Justo, para acordar la fecha con él.
 - **Datos de prueba en Edificio Cocora (M4):** no se cargaron: la copropiedad no tiene estructura ni unidades y el
   archivo se niega sin ellas.
-- **Contratos de Torres del Parque y Cocora en BOB:** sin hacer; falta que Daniel diga qué servicios llevan.
+- **Contratos de Torres del Parque y Cocora en BOB Dev:** creados el 2026-12-02 con lo que confirmó Daniel: «Hasta 150
+  unidades» por 12 meses y «5 reuniones al mes» mes a mes, vigentes desde ese día. Era la causa de que a Mary no le
+  aparecieran servicios (incidencia 9 de sus pruebas).
 
 ### 2026-12-02 · Daniel · El pase sin app se revisa: con celular y por WhatsApp (T-180)
 
