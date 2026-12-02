@@ -274,6 +274,8 @@ import {
   motivoProntoPagoInvalido,
   respuestaDeUnidad,
 } from '../dominio/reglas'
+import { motivoPisosDeUnidadInvalidos, pisoDeUnidad, pisosDeUnidad } from '../dominio/reglas'
+import type { DestinoComunicado } from '../dominio/tipos'
 import { motivoPideApp, motivoFranjaInvalida, obraTrabajaHoy, propietarioCedeVisitantes, TEXTO_VISITANTES_DEL_ARRENDATARIO, unidadArrendada } from '../dominio/reglas'
 import { AREA_DEL_CARGO, motivoNovedadInvalida, TEXTO_AREA_NOVEDAD } from '../dominio/reglas'
 import { motivoFueraDePlazoPoder, motivoNoVotaSinAsistencia, motivoPlazoPoderesInvalido } from '../dominio/reglas'
@@ -1340,10 +1342,19 @@ export async function publicarComunicado(
     fijado: boolean
     vigenteHasta?: string
     autor: string
+    /** RN-493 — A quién va; sin destino, a todo el edificio. */
+    destino?: DestinoComunicado
   },
 ): Promise<Resultado<Comunicado>> {
   await esperar()
   const bd = clonar(bdActual)
+  if (parametros.destino) {
+    const deLaTorre = bd.unidades.filter((u) => u.copropiedadId === parametros.copropiedadId && u.torre === parametros.destino!.torre)
+    if (deLaTorre.length === 0) throw new ErrorDeNegocio('Escoge una torre del edificio.')
+    if (parametros.destino.alcance === 'piso' && !deLaTorre.some((u) => pisosDeUnidad(u).includes((parametros.destino as { piso: number }).piso))) {
+      throw new ErrorDeNegocio('En ese piso de la torre no hay unidades.')
+    }
+  }
   const comunicado: Comunicado = {
     id: nuevoId('com'),
     copropiedadId: parametros.copropiedadId,
@@ -1355,9 +1366,34 @@ export async function publicarComunicado(
     vigenteHasta: parametros.vigenteHasta,
     autor: parametros.autor,
     leidoPor: [],
+    ...(parametros.destino ? { destino: parametros.destino } : {}),
   }
   bd.comunicados.unshift(comunicado)
   return persistir(bd, comunicado)
+}
+
+/**
+ * RN-403 — La administración dice qué otros pisos ocupa un dúplex y si tiene otra entrada. Es información: no
+ * cambia coeficiente, cartera ni voto. Sin otros pisos, la unidad vuelve a ser de un solo piso.
+ */
+export async function configurarPisosDeUnidad(
+  bdActual: BaseDatos,
+  parametros: { unidadId: string; personaId: string; otrosPisos: number[]; otraEntrada?: number },
+): Promise<Resultado<Unidad>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const unidad = bd.unidades.find((u) => u.id === parametros.unidadId)
+  if (!unidad) throw new ErrorDeNegocio('Esa unidad no existe.')
+  if (!esAdministracion(bd, parametros.personaId, unidad.copropiedadId)) throw new ErrorDeNegocio('Los pisos de una unidad los dice la administración.')
+  const pisoMaximo = Math.max(...bd.unidades.filter((u) => u.copropiedadId === unidad.copropiedadId && u.torre === unidad.torre).map(pisoDeUnidad))
+  const otros = [...new Set(parametros.otrosPisos)].sort((a, b) => a - b)
+  const motivo = motivoPisosDeUnidadInvalidos({ pisoEntrada: pisoDeUnidad(unidad), otrosPisos: otros, otraEntrada: parametros.otraEntrada, pisoMaximo })
+  if (motivo) throw new ErrorDeNegocio(motivo)
+  if (otros.length) unidad.otrosPisos = otros
+  else delete unidad.otrosPisos
+  if (otros.length && parametros.otraEntrada !== undefined) unidad.otraEntrada = parametros.otraEntrada
+  else delete unidad.otraEntrada
+  return persistir(bd, unidad)
 }
 
 /**

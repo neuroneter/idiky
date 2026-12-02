@@ -20,6 +20,7 @@ import {
   estaEnMora,
   etiquetaUnidad,
   sumaCoeficientes,
+  textoDuplex,
 } from '../../dominio/reglas'
 import { capitalizar, formatearDinero, formatearFecha } from '../../utilidades/formato'
 import type { MotivoCierreVinculo, Residencia } from '../../dominio/tipos'
@@ -27,6 +28,7 @@ import { Modal } from '../../componentes/Modal'
 import { Icono } from '../../componentes/Icono'
 import { EstadoVacio } from '../../componentes/EstadoVacio'
 import { CorregirCoeficientes } from './CorregirCoeficientes'
+import { PisosDeUnidad } from './PisosDeUnidad'
 import { InmobiliariasPorRevisar } from './InmobiliariasPorRevisar'
 
 export function UnidadesPage() {
@@ -143,6 +145,8 @@ export function UnidadesPage() {
                   >
                     <td>
                       <strong>{etiquetaUnidad(unidad)}</strong>
+                      {/* RN-403 — El dúplex se ve en la lista. */}
+                      {textoDuplex(unidad) && <div className="subtitulo">{textoDuplex(unidad)}</div>}
                     </td>
                     <td className="suave">{capitalizar(unidad.tipo)}</td>
                     <td className="numerico suave">{unidad.area} m²</td>
@@ -199,6 +203,8 @@ export function UnidadesPage() {
           }}
         >
           <div className="pila">
+            {/* RN-403 — Los pisos que ocupa: un solo piso o dúplex. */}
+            <PisosDeUnidad key={unidadDetalle.id} unidad={unidadDetalle} />
             {/* RN-222 — Si el coeficiente se corrigió, de cuánto a cuánto y por qué. */}
             {(unidadDetalle.correccionesCoeficiente ?? []).length > 0 && (
               <div>

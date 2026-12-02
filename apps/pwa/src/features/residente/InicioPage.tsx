@@ -52,7 +52,7 @@ export function InicioPage() {
     .filter((cuota) => cuota.estado !== 'pagada')
     .sort((a, b) => a.fechaVencimiento.localeCompare(b.fechaVencimiento))[0]
 
-  const comunicados = sel.comunicadosVigentes(bd, sesion.copropiedadId)
+  const comunicados = sel.comunicadosParaUnidad(bd, sesion.copropiedadId, sesion.unidadActivaId)
   const destacado = comunicados[0]
   const proyectoEnMarcha = sel
     .proyectosDe(bd, sesion.copropiedadId)

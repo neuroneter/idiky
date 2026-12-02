@@ -60,6 +60,7 @@ import type {
   RolResidencia,
   TipoCuota,
   Unidad,
+  DestinoComunicado,
   Visitante,
   Votacion,
   Voto,
@@ -5592,4 +5593,69 @@ export function propietarioCedeVisitantes(rol: RolResidencia | undefined, arrend
 
 export const TEXTO_VISITANTES_DEL_ARRENDATARIO =
   'Tu unidad está arrendada: mientras dure el arriendo, los visitantes los maneja quien vive ahí.'
+
+// ---------------------------------------------------------------------------
+// Los dúplex — RN-403 (Daniel, 2026-12-01) y RN-493 (Mary, 2026-12-02)
+// ---------------------------------------------------------------------------
+
+/** RN-403 — El piso de la entrada principal: el que le da el número (501 → 5). */
+export function pisoDeUnidad(unidad: Pick<Unidad, 'numero'>): number {
+  const numero = Number(String(unidad.numero).replace(/\D/g, ''))
+  return Number.isFinite(numero) && numero >= 100 ? Math.floor(numero / 100) : 1
+}
+
+/** RN-403 — Todos los pisos que ocupa: el de la entrada y los demás. */
+export function pisosDeUnidad(unidad: Pick<Unidad, 'numero' | 'otrosPisos'>): number[] {
+  return [pisoDeUnidad(unidad), ...(unidad.otrosPisos ?? [])].sort((a, b) => a - b)
+}
+
+export function esDuplex(unidad: Pick<Unidad, 'otrosPisos'>): boolean {
+  return (unidad.otrosPisos?.length ?? 0) > 0
+}
+
+/** RN-403 — Cómo se dice: «Dúplex · también piso 6» (y su otra entrada, si tiene). */
+export function textoDuplex(unidad: Pick<Unidad, 'otrosPisos' | 'otraEntrada'>): string | null {
+  if (!unidad.otrosPisos?.length) return null
+  const pisos = unidad.otrosPisos.length === 1 ? `piso ${unidad.otrosPisos[0]}` : `pisos ${unidad.otrosPisos.join(' y ')}`
+  return `Dúplex · también ${pisos}${unidad.otraEntrada ? ` · otra entrada por el piso ${unidad.otraEntrada}` : ''}`
+}
+
+/**
+ * RN-403 — Los otros pisos de un dúplex: hasta tres, distintos del de la entrada, seguidos a él (hacia arriba o
+ * hacia abajo), y que existan en la torre (entre 1 y el piso más alto). La otra entrada, si hay, es uno de ellos.
+ */
+export function motivoPisosDeUnidadInvalidos(p: { pisoEntrada: number; otrosPisos: number[]; otraEntrada?: number; pisoMaximo: number }): string | null {
+  const otros = [...new Set(p.otrosPisos)].sort((a, b) => a - b)
+  if (otros.length > 3) return 'Un dúplex ocupa hasta tres pisos más que el de su entrada.'
+  if (otros.some((x) => x === p.pisoEntrada)) return 'El piso de la entrada ya es suyo: escoge los demás.'
+  if (otros.some((x) => x < 1 || x > p.pisoMaximo)) return `Ese piso no existe en la torre (del 1 al ${p.pisoMaximo}).`
+  const todos = [p.pisoEntrada, ...otros].sort((a, b) => a - b)
+  if (todos.some((x, i) => i > 0 && x !== todos[i - 1] + 1)) return 'Los pisos de un dúplex van seguidos al de su entrada.'
+  if (p.otraEntrada !== undefined && !otros.includes(p.otraEntrada)) return 'La otra entrada es uno de los otros pisos que ocupa.'
+  return null
+}
+
+/**
+ * RN-493 — **A quién le llega un comunicado** (Mary, 2026-12-02). Sin destino, a todo el edificio; a una torre, a
+ * sus unidades; a un piso, a las que tienen su entrada en ese piso y, **si se dejó marcada la casilla** «Incluir los
+ * dúplex que también ocupan este piso», también a los dúplex que lo ocupan (una inundación en el piso 6 afecta al
+ * 501 que sube al 6). La casilla viene marcada: se desmarca si el aviso es solo de la entrada (una puerta, un pasillo).
+ */
+export function unidadRecibeComunicado(
+  unidad: Pick<Unidad, 'torre' | 'numero' | 'otrosPisos'>,
+  destino: DestinoComunicado | undefined,
+): boolean {
+  if (!destino) return true
+  if (unidad.torre !== destino.torre) return false
+  if (destino.alcance === 'torre') return true
+  if (pisoDeUnidad(unidad) === destino.piso) return true
+  return destino.incluirDuplex && (unidad.otrosPisos ?? []).includes(destino.piso)
+}
+
+/** RN-493 — Cómo se dice a quién va. */
+export function textoDestino(destino: DestinoComunicado | undefined): string {
+  if (!destino) return 'Todo el edificio'
+  if (destino.alcance === 'torre') return destino.torre
+  return `${destino.torre} · piso ${destino.piso}${destino.incluirDuplex ? ' (con sus dúplex)' : ' (solo los que entran por ese piso)'}`
+}
 

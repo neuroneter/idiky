@@ -21,7 +21,7 @@ export function ComunicadosPage() {
 
   if (!sesion) return null
 
-  const comunicados = sel.comunicadosVigentes(bd, sesion.copropiedadId)
+  const comunicados = sel.comunicadosParaUnidad(bd, sesion.copropiedadId, sesion.unidadActivaId)
 
   function alternar(comunicadoId: string) {
     const desplegar = abierto !== comunicadoId

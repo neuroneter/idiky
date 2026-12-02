@@ -481,6 +481,10 @@ BLOKY y de ALICE que cite una PN se lee con esa tabla.
 
 **5. Datos de prueba:** las reservas y PQRS de ejemplo para **Edificio Cocora** siguen pendientes de cargar (aviso M4 de Daniel).
 
+**Agregado después (2026-12-02):** la **consola en el celular** (botón «Menú» con todas las secciones, ajustes de la
+cartera plegados y tablas como tarjetas) y los **dúplex y avisos por piso en la maqueta** (**RN-493**: «Para quién» en
+Comunicados —edificio, torre o piso— y, al piso, la casilla «Incluir los dúplex que también ocupan este piso», marcada).
+
 **Para ALICE, lo más tuyo:** RN-489 a RN-492, «Ahora se vota» y la explicación legal plegada, y nada de códigos en
 pantalla. Coordina con Daniel el orden.
 
