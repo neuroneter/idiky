@@ -1566,9 +1566,9 @@ borran, RN-61), y marca quiénes son del **consejo de administración**.
 
 > Mary, 2026-11-20: *«la idea es salir siendo competitivos»*; *«por favor implementar los puntos propuestos del 1 al 9»*. Lo que traen las apps de propiedad horizontal del mercado, con el trato de IDIKY (docs/08 §6 bis).
 
-**Flujo principal:** en **Tu edificio → Documentos**, agrupados por tipo, con su fecha; «Descargar». Los retirados no se ven (siguen guardados).
+**Flujo principal:** en **Tu edificio → Documentos**, agrupados por tipo, con su fecha; «Descargar». Los retirados no se ven (siguen guardados). Justo después del manual de convivencia, **«Multas del edificio»**: qué conducta se multa, cuánto vale, cuánto si se repite y de dónde sale (Mary, 2026-12-02; RN-494). Las multas impuestas a la unidad las ve solo el propietario.
 
-**Reglas:** RN-453. **Estado:** ✅ — `/app/edificio/documentos`.
+**Reglas:** RN-453, RN-494. **Estado:** ✅ — `/app/edificio/documentos`.
 
 ---
 

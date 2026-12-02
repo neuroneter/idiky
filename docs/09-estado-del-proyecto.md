@@ -119,6 +119,10 @@ coeficiente y un acta que resista revisión.
   unidad, **solo el propietario**. Quedó en `docs/recursos/roles-de-alice.md` (y su Excel), RN-416 (`docs/05`), y en
   los avisos de Daniel (M9) y Justo.
 - **Dónde va** (Mary): en ALICE, junto al manual de convivencia, en «Tu edificio».
+- **Ya en la maqueta (RN-494):** «Tu edificio» → Documentos muestra «Multas del edificio» justo después del manual
+  de convivencia; los procesos sancionatorios de la unidad (las multas impuestas) los ve solo el propietario.
+  Archivos: `apps/pwa/src/features/residente/edificio/DocumentosPage.tsx`, `dominio/permisos.ts` (`veMultasImpuestas`).
+  Prueba nueva: `pruebas/navegador/multas-edificio.spec.ts` (176 pasan).
 
 ### 2026-12-02 · Mary + IA · El voto en el edificio mixto: de acuerdo a la norma (RN-211)
 

@@ -8,6 +8,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
+import { veMultasImpuestas } from '../../dominio/permisos'
 import * as sel from '../../datos/selectores'
 import {
   abonadoDeCuota,
@@ -47,7 +48,10 @@ export function CuentaPage() {
   // cuota solo al quedar en firme (RN-39). Se enlazan desde aqui —que es donde
   // la persona viene a ver que debe— justamente para dejar claro que todavia no
   // debe eso (CU-R-29).
-  const procesosAbiertos = sel.sancionesDeUnidad(bd, sesion.unidadActivaId).filter(sancionEnCurso)
+  // RN-494 — Las multas impuestas las ve solo el propietario.
+  const procesosAbiertos = veMultasImpuestas(sel.usuarioDeSesion(bd, sesion))
+    ? sel.sancionesDeUnidad(bd, sesion.unidadActivaId).filter(sancionEnCurso)
+    : []
 
   const porConciliar = sel
     .pagosDeUnidad(bd, sesion.unidadActivaId)

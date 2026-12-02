@@ -18,7 +18,7 @@ import { Modal } from './Modal'
 import { OpcionesTamanoTexto } from './ControlTamanoTexto'
 import { AvisoGlobal } from './Aviso'
 import { biometria } from '../servicios/plataforma'
-import { NOMBRE_USUARIO, moduloDeRutaApp, veModulo, veSolicitudes } from '../dominio/permisos'
+import { NOMBRE_USUARIO, moduloDeRutaApp, veModulo, veMultasImpuestas, veSolicitudes } from '../dominio/permisos'
 
 /**
  * Cinco pestanas, que es el maximo que caben sin que el texto se parta.
@@ -116,7 +116,10 @@ export function LayoutResidente() {
     p.ruta === '/app/solicitudes' ? veSolicitudes(usuario) : !moduloDeRutaApp(p.ruta) || veModulo(usuario, moduloDeRutaApp(p.ruta)!),
   )
   const moduloActual = moduloDeRutaApp(pathname)
-  const permitida = !moduloActual || veModulo(usuario, moduloActual)
+  const permitida =
+    (!moduloActual || veModulo(usuario, moduloActual)) &&
+    // RN-494 — Los procesos sancionatorios (las multas impuestas), solo el propietario.
+    (!pathname.startsWith('/app/procesos') || veMultasImpuestas(usuario))
 
 
   return (
