@@ -181,7 +181,7 @@ personal autorizado para ingresar, el ingreso de domicilios, el horario de los t
 *«hay cosas que legalmente no logramos resolver… tenemos que permitir que sea el edificio quien configure todas estas
 particularidades… de acuerdo a como su abogado o revisor fiscal se los recomienda; igualmente ofreceremos información»*.
 Ninguna de estas opciones queda bloqueada: cada una trae lo que sugiere la norma, y el edificio puede escoger otra cosa
-dejando quién se lo recomendó. El detalle está en el §11.
+y anotar cómo lo determinó. El detalle está en el §11.
 
 ---
 
@@ -324,9 +324,11 @@ documento. IDIKY no decide por el edificio: **sugiere, explica y deja registro**
    (el edificio mixto, la mayoría calificada por unidades) y cada edificio tiene su reglamento y su abogado.
 2. **Cada opción muestra lo que sugiere la norma** para ese tipo de edificio, marcada como «Sugerido», con su ícono de
    información y sus citas (§9). Un edificio nuevo nace con lo sugerido.
-3. **Si el edificio escoge distinto a lo sugerido,** la opción queda marcada «Distinto a lo sugerido» y pide **quién lo
-   recomendó** (abogado, revisor fiscal, asamblea o reglamento), su nombre, y deja **adjuntar el soporte** (el concepto,
-   el acta o el artículo del reglamento). IDIKY no lo impide: lo deja escrito.
+3. **Si el edificio escoge distinto a lo sugerido,** la opción queda marcada «Distinto a lo sugerido» y aparece **un solo
+   campo de texto libre**: «¿Cómo se determinó?». Trae un texto de ejemplo que orienta la respuesta y se borra al tocar el
+   campo (por ejemplo, *«Lo aprobó la asamblea de marzo de 2026»* o *«Así lo dice el artículo 42 del reglamento»*). Es
+   opcional. **No se pide el nombre de quien lo recomendó ni se adjunta un concepto** (Daniel, 2026-12-02: *«parece que es
+   un compromiso legal»*): IDIKY no certifica ni recoge respaldos legales, solo deja la nota del edificio.
 4. **Nada se pierde.** Cada cambio guarda quién lo hizo, cuándo, qué había antes y el soporte. Una asamblea o una cuota ya
    calculadas **conservan la configuración con la que se hicieron**: cambiar la página no reescribe lo pasado.
 5. **Solo la configura quien tenga el permiso** (por defecto, el Administrador y el Delegado).

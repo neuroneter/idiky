@@ -24,10 +24,10 @@
 Daniel definió una página donde **el edificio configura todas sus particularidades legales** (tipo de edificio,
 coeficientes, voto y quórum, sectores y módulos, cuotas y mora), como se lo recomiende su abogado o su revisor fiscal.
 IDIKY muestra **lo que sugiere la norma**, lo explica con un ícono de información, y si el edificio escoge otra cosa le
-pide **quién lo recomendó** y el soporte. Está en [`docs/24`](../24-coeficientes-modulos-y-voto.md) §11.
+ofrece un campo de texto libre para anotar cómo lo determinó (sin nombres ni documentos adjuntos). Está en [`docs/24`](../24-coeficientes-modulos-y-voto.md) §11.
 
 **Lo que cambia para tu regla del voto (RN-211):** en vivienda, el voto por unidad en lo no económico deja de ser fijo.
-Sigue siendo lo sugerido y lo que trae un edificio nuevo, pero el edificio lo puede cambiar dejando quién se lo recomendó.
+Sigue siendo lo sugerido y lo que trae un edificio nuevo, pero el edificio lo puede cambiar y anotar cómo lo determinó.
 
 ## El quórum de las decisiones no económicas: la Corte dice que es por unidades — ⏳ para que revises RN-28 y RN-211 (2026-12-02)
 

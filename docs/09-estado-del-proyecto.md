@@ -130,7 +130,8 @@ coeficiente y un acta que resista revisión.
 
 - **Qué se decidió:** como hay puntos que la norma no resuelve, **ninguna opción legal se bloquea**. Una página de BLOKY
   deja que el edificio configure todo según su abogado o su revisor fiscal; IDIKY muestra lo sugerido con sus citas y, si
-  se escoge distinto, pide quién lo recomendó y el soporte. Queda historial, y lo ya hecho no se reescribe.
+  se escoge distinto, ofrece un campo de texto libre («¿Cómo se determinó?»), sin nombres ni conceptos adjuntos, para que
+  no parezca un compromiso legal. Queda historial, y lo ya hecho no se reescribe.
 - **Qué cambia:** la lista de «lo que no debería poder cambiar» de `docs/24` §4 se retiró; en RN-211 el voto por unidad en
   vivienda pasa de fijo a sugerido (aviso a Mary).
 - **Estado:** definida en `docs/24` §11, sin construir.
