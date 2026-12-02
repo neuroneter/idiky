@@ -148,20 +148,16 @@ BLOKY y de ALICE que cite una PN se lee con esa tabla.
 
 **5. Datos de prueba:** las reservas y PQRS de ejemplo para **Edificio Cocora** siguen pendientes de cargar (aviso M4).
 
-<<<<<<< Updated upstream
+**Agregado después (2026-12-02):** la **consola en el celular** (botón «Menú» con todas las secciones, ajustes de la
+cartera plegados y tablas como tarjetas) y los **dúplex y avisos por piso en la maqueta** (**RN-493**: «Para quién» en
+Comunicados —edificio, torre o piso— y, al piso, la casilla «Incluir los dúplex que también ocupan este piso», marcada).
+
 ### M6. Respuestas de Mary a la propuesta de Justo y a los dúplex — 🟡 casi todo hecho (2026-12-02)
 
 > **Estado (2026-12-02):** construidas la 20 (T-175), 21 y 24 (T-174), 23 y 25 (T-176) y el aviso por piso (T-177).
 > Escritas como regla, a la espera de las asambleas (T-106): la 27 (aceptada, RN-365) y la 28 (RN-408).
 > **Faltan:** la 22 (pase QR: duración, cómo se cuentan las 10 entradas y qué pasa en la 11) y la 26 (nombres por dentro:
 > acordar fecha con Justo).
-=======
-**Agregado después (2026-12-02):** la **consola en el celular** (botón «Menú» con todas las secciones, ajustes de la
-cartera plegados y tablas como tarjetas) y los **dúplex y avisos por piso en la maqueta** (**RN-493**: «Para quién» en
-Comunicados —edificio, torre o piso— y, al piso, la casilla «Incluir los dúplex que también ocupan este piso», marcada).
-
-### M6. Respuestas de Mary a la propuesta de Justo y a los dúplex — ⏳ abierto (2026-12-02)
->>>>>>> Stashed changes
 
 Lo que pediste en su página de avisos, ya en su tabla (`docs/recursos/roles-de-alice.md` y el Excel):
 
