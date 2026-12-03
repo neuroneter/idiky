@@ -131,11 +131,13 @@ RN-31, RN-217, RN-218, RN-220, RN-229, RN-308, RN-309, RN-365) y quedaron escrit
   quien conduce, y la llegada y el voto de un apoderado con cuenta. Los dos ajustes se cambiaron para probar y se
   devolvieron a «hasta el quórum» y «sin tope» (quedó guardado un máximo de 2 que no rige mientras esté «sin tope»).
 - **Sin probar:** dar el poder desde la app, aceptarlo y recibirlo: no hay un propietario de prueba con sesión.
-- **Decisiones tomadas al construir, para que Daniel y Mary las miren:** los poderes los gestiona **quien conduce la
-  asamblea** (anfitrión, suplentes, secretario), no cualquier Administrador o Delegado; del apoderado de fuera se guarda
+- **Quién gestiona los poderes** (Daniel, el mismo día: *«Toda la Administración»*): Administrador y Delegado, además de
+  quien conduce la asamblea. Desplegado (`develop` `ecf4dfa`); con pruebas automáticas, sin poder probar en Dev el caso de
+  un Administrador que no conduce.
+- **Decisiones tomadas al construir, para que Daniel y Mary las miren:** del apoderado de fuera se guarda
   **solo el nombre** (sin documento) y no usa la app; los días de anticipación van de **2 a 15** (1 es «el día anterior»).
 - **Queda para después:** el poder en foto, el apoderado permanente, la inmobiliaria con poder, dar poder con un toque.
-- `Bloky-Idiky` `develop` `f8f0bdf`; BLOKY Dev `f95ae4e.bloky-f8f0bdf`.
+- `Bloky-Idiky` `develop` `ecf4dfa`; BLOKY Dev `3025da7.bloky-ecf4dfa`.
 
 ### 2026-12-03 · Daniel + IA · Prueba en Dev de las votaciones por sector (T-242)
 
