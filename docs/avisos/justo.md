@@ -34,7 +34,9 @@ muestra; falta ALICE. Nada de lo que ALICE usa hoy cambia.
 - **El acta, para ALICE (T-244, RN-444 a RN-447):** `GET /api/c/:id/reuniones/:rid/acta` devuelve `acta` (número, estado,
   presidente, secretario, convocatoria, `aprobada`) y `contenido` (quórum, `asistentes`, `poderes`, y `orden` con el
   desarrollo y las `votaciones` de cada punto). A un propietario le responde solo cuando el acta está **aprobada**; antes,
-  403. Pide el permiso de ver reuniones. **Sin probar con un propietario de verdad.**
+  403. Pide el permiso de ver reuniones. **Sin probar con un propietario de verdad.** Con comisión verificadora (T-245),
+  a quien es miembro también le responde en borrador: `acta.comision` trae `soyVerificador`, `puedoRevisar` y `limite`, y
+  deja su revisión con `POST …/acta/revisar` y `{observacion?}`.
 - **Los poderes, para ALICE (T-243, RN-440 a RN-443):** `GET …/reuniones/:rid/agenda` trae en `asamblea.poderes` el plazo
   (`plazo`, `ultimoDia`, `cerrado`: el motivo si ya no se puede) y `mios`: los poderes que la persona dio o le dieron
   (`id`, `unidad`, `apoderado`, `estado`, `vigente`, `porAceptar`, `porRecibir`, `soyApoderado`). El propietario da el

@@ -82,8 +82,8 @@ reunión o asamblea y se arma la agenda con tiempos; cada una tiene su tablero, 
 llega al salón, la asamblea se instala solo con quórum, y cada punto que se vota tiene su votación con el resultado a la vista.
 Sigue tus reglas (un voto por unidad y cuenta el primero, el quórum queda guardado al instalar, no se cierra con votaciones
 abiertas, el voto «en sala»). **El acta ya está en BLOKY Dev (T-244), con tu regla:** sale de lo que guardó la agenda, se le escribe quién presidió, quién
-fue secretario, cómo se convocó y el desarrollo de cada punto, y aprobada toma su número y no se edita. Todavía no tiene la
-comisión verificadora ni el acta aclaratoria. **Los poderes ya están en BLOKY Dev (T-243), con tus reglas:** uno por unidad y por asamblea; lo registra quien conduce o lo
+fue secretario, cómo se convocó y el desarrollo de cada punto, y aprobada toma su número y no se edita. Ya tiene la comisión verificadora
+con su plazo (T-245), como la definiste; todavía no tiene el acta aclaratoria. **Los poderes ya están en BLOKY Dev (T-243), con tus reglas:** uno por unidad y por asamblea; lo registra quien conduce o lo
 da el propietario desde la app (lo acepta el apoderado y lo recibe la administración); con poder vigente vota el apoderado y no
 el propietario; el plazo y el tope se escogen en Configuración; se ve cuánto del edificio viene asegurado. **Para que lo mires:**
 del apoderado de fuera se guarda solo el nombre y vota en el salón; los días de anticipación van de 2 a 15; y todavía faltan el

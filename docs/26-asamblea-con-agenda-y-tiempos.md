@@ -163,7 +163,7 @@ preguntar cada pocos segundos por la consulta de respaldo, que ya existe.
 | 2. La palabra | La fila, el cronómetro, el pitido y los máximos | ✅ **Construida en BLOKY Dev (T-199).** Falta pedirla desde la app (Justo) y cerrar el micrófono en el video (T-106). Hoy la pide cualquiera que pueda entrar a la reunión: lo del arrendatario espera a Mary |
 | 3. El quórum y las votaciones dentro de la agenda | Instalar con quórum, votar cada punto, el resultado a la vista | ✅ **Construida en BLOKY Dev (T-240).** Ya trae el registro en el salón y el voto «en sala» de la parte 4. **Los poderes ya están (T-243):** se registran, tienen plazo y tope, y con poder vigente registra y vota el apoderado. Faltan la segunda convocatoria, la mora, las elecciones y votar desde la app (Justo) |
 | 4. El salón | Quien acompaña, la palabra y el voto en sala | Las partes 2 y 3, ya hechas: hoy todo eso lo hace quien conduce. Falta la persona que acompaña (pregunta 7, de Mary), la entrada con QR y la pantalla para proyectar |
-| 5. El acta | El borrador con todo lo que guardó la agenda | ✅ **Construida en BLOKY Dev (T-244).** Se genera de la asamblea terminada, se completa y se aprueba con su número. Faltan la comisión verificadora, el acta aclaratoria y leerla desde ALICE |
+| 5. El acta | El borrador con todo lo que guardó la agenda | ✅ **Construida en BLOKY Dev (T-244).** Se genera de la asamblea terminada, se completa y se aprueba con su número. Ya tiene la comisión verificadora con su plazo (T-245). Faltan el acta aclaratoria y leerla desde ALICE |
 
 ## 6. Lo que hay que decidir
 

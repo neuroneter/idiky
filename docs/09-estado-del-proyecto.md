@@ -113,6 +113,22 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-03 · Daniel + IA · La comisión verificadora del acta (T-245, RN-448, RN-449)
+
+Daniel: *«Comisión verificadora»*. Lleva a BLOKY las reglas que Mary definió en la maqueta (RN-93 y RN-95).
+
+- **Qué hace:** en el acta en borrador hay una tarjeta «Comisión verificadora (opcional)»: se escogen hasta 7 personas del
+  edificio y el día hasta el que tienen para revisar (no pasa de los 20 días hábiles del acta). Con comisión, el acta queda
+  «en verificación» y no se aprueba hasta que todas la revisen o el plazo venza.
+- **Quien revisa** ve el borrador y una tarjeta «Te pidieron revisar esta acta», con una observación opcional que queda escrita.
+- **Si el texto cambia después**, la revisión queda sin efecto y se pide de nuevo; no se borra. Guardar sin cambios no la toca.
+- **Vencido el plazo**, la comisión deja de detener el acta, ya no se reciben revisiones y el acta dice quién no revisó.
+- **Probado en «Pruebas IDIKY»** sobre el acta de «Prueba T-242», que **sigue en borrador** y quedó con una comisión de una
+  persona (quien prueba), ya revisada, y con una línea de desarrollo de prueba en el punto 1.
+- **Sin probar:** el plazo vencido en Dev, y un verificador que no sea de la Administración.
+- **El rango RN-400 … RN-449 quedó agotado:** la próxima regla de integración necesita un rango nuevo en `docs/11` §0.
+- `Bloky-Idiky` `develop` `bcb27bd`.
+
 ### 2026-12-03 · Daniel + IA · El acta de la asamblea (T-244, RN-444 a RN-447)
 
 Daniel: *«El acta»*. Es la parte 5 de `docs/26` y lleva a BLOKY lo que la maqueta ya tenía definido (RN-35).
