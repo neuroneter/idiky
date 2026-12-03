@@ -126,7 +126,8 @@ Daniel: *«Comisión verificadora»*. Lleva a BLOKY las reglas que Mary definió
 - **Probado en «Pruebas IDIKY»** sobre el acta de «Prueba T-242», que **sigue en borrador** y quedó con una comisión de una
   persona (quien prueba), ya revisada, y con una línea de desarrollo de prueba en el punto 1.
 - **Sin probar:** el plazo vencido en Dev, y un verificador que no sea de la Administración.
-- **El rango RN-400 … RN-449 quedó agotado:** la próxima regla de integración necesita un rango nuevo en `docs/11` §0.
+- **El rango RN-400 … RN-449 quedó agotado.** Daniel abrió el siguiente el mismo día: **RN-520 … RN-569** (RN-450 … RN-519
+  es de Mary), anotado en `docs/11` §0.
 - `Bloky-Idiky` `develop` `bcb27bd`.
 
 ### 2026-12-03 · Daniel + IA · El acta de la asamblea (T-244, RN-444 a RN-447)
