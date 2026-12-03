@@ -113,6 +113,25 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-03 · Daniel + IA · El acta de la asamblea (T-244, RN-444 a RN-447)
+
+Daniel: *«El acta»*. Es la parte 5 de `docs/26` y lleva a BLOKY lo que la maqueta ya tenía definido (RN-35).
+
+- **Qué hace:** en la tarjeta de una asamblea terminada hay un botón «Acta». Al generarla sale con lo que guardó la agenda:
+  clase de asamblea, quórum con que se instaló, orden del día con sus horas, quién intervino, cada votación con su resultado
+  y si fue válida, y en anexos los asistentes (unidad, coeficiente, calidad), los poderes y qué unidad votó qué.
+- **Lo que escribe una persona:** quién presidió, quién fue secretario, cómo se convocó y el desarrollo de cada punto.
+- **Aprobarla** pide presidente, secretario y convocatoria; toma el siguiente número del edificio y ya no se edita. Mientras
+  es borrador muestra hasta cuándo hay plazo (20 días hábiles, con los festivos de Colombia).
+- La preparan la Administración y quien condujo; aprobada, la puede leer quien puede entrar a la asamblea.
+- **Probado en «Pruebas IDIKY»:** generar, no generar dos veces, punto ajeno rechazado, aprobar incompleta rechazado, aprobar,
+  y editar o aprobar de nuevo rechazado. La de «Prueba T-243» quedó **aprobada como acta n.º 1** (no se deshace); la de
+  «Prueba T-242» quedó en borrador. Se miró en pantalla el borrador con su formulario y la hoja aprobada.
+- **Sin probar:** que un propietario la lea, imprimirla en papel y el acta de una asamblea que no se instaló.
+- **Queda para después:** la comisión verificadora, el acta aclaratoria, guardarla entre los documentos del edificio, leerla
+  desde ALICE. Y sigue abierta la pregunta a Mary de cómo se escogen el presidente y el secretario: hoy se escriben a mano.
+- `Bloky-Idiky` `develop` `fe82913`; BLOKY Dev `7586e68.bloky-fe82913`.
+
 ### 2026-12-03 · Daniel + IA · Los poderes de la asamblea (T-243, RN-440 a RN-443)
 
 Daniel: *«Sí, los poderes»*. Se llevaron al middleware las reglas de poderes que ya estaban definidas con Mary (RN-30,
