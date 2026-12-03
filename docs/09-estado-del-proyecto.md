@@ -113,6 +113,15 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-03 · Daniel + IA · A quiénes les corresponde cada votación y cuándo es válida (T-242, RN-438, RN-439)
+
+- **Construido y desplegado en BLOKY Dev** (`Bloky-Idiky` `develop` `98552b2`, BLOKY Dev `7016b6f.bloky-98552b2`, migración `046`):
+  una votación va a todo el edificio o a un sector; en un sector votan solo sus unidades y lo económico pesa por el módulo. Al
+  cerrarla se mide el quórum de esa decisión, en coeficientes o en unidades según la configuración: sin quórum no hay decisión.
+- **Sin probar en Dev todavía:** la sesión venció al cambiar el día. En «Pruebas IDIKY» no hay ningún sector vigente: la prueba
+  crea uno, lo usa y lo retira.
+- **Siguen sin decidir** (`docs/26` §4.5): las preguntas en reuniones que no son asamblea y el aviso al celular.
+
 ### 2026-12-02 · Daniel + IA · El tiempo de cada votación y lo que falta para terminarlas (T-241, RN-435 a RN-437)
 
 - **Hecho y probado en BLOKY Dev** (`Bloky-Idiky` `develop` `b08d41e`, BLOKY Dev `19b1165.bloky-b08d41e`, migración `045`): cada

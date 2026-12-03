@@ -133,7 +133,7 @@ edificio sale cómo se cuenta. Se propone un tercero, **a quiénes les correspon
 |---|---|---|---|
 | Qué se decide | Económica · no económica | Si el voto pesa por coeficiente o por unidad, según lo que el edificio escogió | ✅ |
 | Con qué mayoría | Corriente · calificada · unanimidad | Sobre qué se mide y cuánto se exige | ✅ las dos primeras |
-| A quiénes les corresponde | Todo el edificio · un sector | Quién ve la pregunta en ALICE, quién puede votar y sobre qué total se mide | Propuesto |
+| A quiénes les corresponde | Todo el edificio · un sector | Quién ve la pregunta en ALICE, quién puede votar y sobre qué total se mide | ✅ T-242 (RN-438); la validez, RN-439 |
 
 - **Un sector:** votan solo las unidades de ese sector (los de `docs/24` §11, RN-412). El voto pesa por el **módulo** de la
   unidad en el sector si la decisión es económica, y uno por unidad si no. La mayoría se mide sobre las unidades del sector
