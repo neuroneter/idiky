@@ -113,6 +113,19 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-03 · Daniel + IA · Prueba en Dev de las votaciones por sector (T-242)
+
+- **Probado en «Pruebas IDIKY»** con una asamblea extraordinaria de prueba (terminada) y un sector de prueba de 4 unidades
+  (módulos 40/30/20/10), **retirado al final**: no quedó ningún sector vigente.
+- Con las 4 unidades presentes: Sí 60 %, No 30 %, una sin votar → **decisión válida**, quórum 100 % medido en coeficientes.
+- Con 2 presentes (40 % del sector): el resultado dice **«No es válida: no había quórum»** y no hay opción ganadora.
+- El voto en salón de una unidad de fuera del sector se rechaza; la consulta de votaciones activas no le muestra la pregunta
+  a quien no tiene unidad en el sector; no se avanza de punto con la votación abierta.
+- **Corregido tras la prueba** (`Bloky-Idiky` `develop` `ba1966a`, desplegado): una votación cerrada ya no muestra el conteo
+  de unidades del sector (salía «0 unidades» al retirarse el sector) y el texto concuerda en singular.
+- **Sin probar:** un propietario votando desde su cuenta, y el formulario de preparar la votación en pantalla.
+- Van 5 de 55 reuniones de diciembre en esa copropiedad.
+
 ### 2026-12-03 · Daniel + IA · A quiénes les corresponde cada votación y cuándo es válida (T-242, RN-438, RN-439)
 
 - **Construido y desplegado en BLOKY Dev** (`Bloky-Idiky` `develop` `98552b2`, BLOKY Dev `7016b6f.bloky-98552b2`, migración `046`):
