@@ -113,6 +113,30 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-03 · Daniel + IA · Los poderes de la asamblea (T-243, RN-440 a RN-443)
+
+Daniel: *«Sí, los poderes»*. Se llevaron al middleware las reglas de poderes que ya estaban definidas con Mary (RN-30,
+RN-31, RN-217, RN-218, RN-220, RN-229, RN-308, RN-309, RN-365) y quedaron escritas para BLOKY como RN-440 a RN-443.
+
+- **Qué hace:** en la agenda de una asamblea hay una tarjeta «Poderes». Quien conduce registra el poder que le entregan
+  (a una persona del edificio o a alguien de fuera, por su nombre), lo revoca con motivo, y ve cuántas unidades y qué
+  porcentaje del edificio vienen asegurados. Quien llega al salón con el papel queda con su poder guardado.
+- **Con poder vigente registra y vota el apoderado**, desde su cuenta si es del edificio o en el salón si es de fuera;
+  al propietario que dio el poder no se le deja registrar ni votar esa unidad.
+- **Configuración → Asambleas** tiene dos ajustes nuevos: hasta cuándo se reciben los poderes (hasta el quórum, el día
+  anterior, o de 2 a 15 días antes) y cuántos puede tener una persona (sin tope, o de 1 a 50). Con la asamblea instalada
+  no se da ni se revoca ninguno. La cita de la ley (art. 37) se verificó contra el texto el 2026-12-03.
+- **Para ALICE** quedaron las rutas de dar, aceptar, no aceptar y revocar (`docs/avisos/justo.md`).
+- **Probado en «Pruebas IDIKY»** (asamblea «Prueba T-243», terminada; van 6 de 55 reuniones de diciembre): todo lo de
+  quien conduce, y la llegada y el voto de un apoderado con cuenta. Los dos ajustes se cambiaron para probar y se
+  devolvieron a «hasta el quórum» y «sin tope» (quedó guardado un máximo de 2 que no rige mientras esté «sin tope»).
+- **Sin probar:** dar el poder desde la app, aceptarlo y recibirlo: no hay un propietario de prueba con sesión.
+- **Decisiones tomadas al construir, para que Daniel y Mary las miren:** los poderes los gestiona **quien conduce la
+  asamblea** (anfitrión, suplentes, secretario), no cualquier Administrador o Delegado; del apoderado de fuera se guarda
+  **solo el nombre** (sin documento) y no usa la app; los días de anticipación van de **2 a 15** (1 es «el día anterior»).
+- **Queda para después:** el poder en foto, el apoderado permanente, la inmobiliaria con poder, dar poder con un toque.
+- `Bloky-Idiky` `develop` `f8f0bdf`; BLOKY Dev `f95ae4e.bloky-f8f0bdf`.
+
 ### 2026-12-03 · Daniel + IA · Prueba en Dev de las votaciones por sector (T-242)
 
 - **Probado en «Pruebas IDIKY»** con una asamblea extraordinaria de prueba (terminada) y un sector de prueba de 4 unidades

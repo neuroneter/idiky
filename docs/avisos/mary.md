@@ -81,7 +81,11 @@ reunión o asamblea y se arma la agenda con tiempos; cada una tiene su tablero, 
 **También están ya el quórum y las votaciones (T-240):** el propietario registra su llegada, quien conduce registra a quien
 llega al salón, la asamblea se instala solo con quórum, y cada punto que se vota tiene su votación con el resultado a la vista.
 Sigue tus reglas (un voto por unidad y cuenta el primero, el quórum queda guardado al instalar, no se cierra con votaciones
-abiertas, el voto «en sala»). **Lo que todavía no hace:** los poderes (el apoderado solo entra registrado en el salón), la
+abiertas, el voto «en sala»). **Los poderes ya están en BLOKY Dev (T-243), con tus reglas:** uno por unidad y por asamblea; lo registra quien conduce o lo
+da el propietario desde la app (lo acepta el apoderado y lo recibe la administración); con poder vigente vota el apoderado y no
+el propietario; el plazo y el tope se escogen en Configuración; se ve cuánto del edificio viene asegurado. **Para que lo mires:**
+del apoderado de fuera se guarda solo el nombre y vota en el salón; los días de anticipación van de 2 a 15; y todavía faltan el
+poder en foto, el apoderado permanente, la inmobiliaria y dar poder con un toque. **Lo que todavía no hace:** la
 segunda convocatoria, la mora, las elecciones y la unanimidad. Y una cosa para que la mires: en la mayoría corriente, quien
 está presente y no vota cuenta en el total, así que una opción necesita más de la mitad de lo presente, no de lo votado.
 Hoy la palabra la pide cualquiera que pueda entrar a la reunión. **Tres preguntas para ti** (§6 del documento): cómo se escogen el presidente y el secretario

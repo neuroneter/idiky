@@ -31,6 +31,16 @@ muestra; falta ALICE. Nada de lo que ALICE usa hoy cambia.
   `POST …/reuniones/:rid/asistencia/llegar`. Votar: `POST …/reuniones/:rid/votaciones/:vid/votar` con `{opcion, unidadId?}`;
   si la unidad ya votó responde 409 con quién lo hizo. Las dos piden solo el permiso de ver reuniones. **No se ha probado con
   un propietario de verdad:** si falla desde ALICE, avisa.
+- **Los poderes, para ALICE (T-243, RN-440 a RN-443):** `GET …/reuniones/:rid/agenda` trae en `asamblea.poderes` el plazo
+  (`plazo`, `ultimoDia`, `cerrado`: el motivo si ya no se puede) y `mios`: los poderes que la persona dio o le dieron
+  (`id`, `unidad`, `apoderado`, `estado`, `vigente`, `porAceptar`, `porRecibir`, `soyApoderado`). El propietario da el
+  poder con `POST …/reuniones/:rid/poderes/otorgar` y `{unidadId, apoderadoPersonaId}` (alguien del edificio: sale de
+  `GET …/reuniones/personas`) o `{unidadId, apoderadoNombre}` (alguien de fuera: no usa la app, vota en el salón). El
+  apoderado responde con `POST …/poderes/:pid/aceptar` o `…/declinar` (`{motivo?}`); el propietario lo quita con
+  `…/revocar` y `{motivo}`. Todas piden solo el permiso de ver reuniones y devuelven la vista de la agenda. Con poder
+  vigente, `misUnidades` trae la unidad con `calidad: "apoderado"`, y `llegar`, `votar` y `votaciones-activas` ya la
+  incluyen; al propietario que dio el poder no. **Sin probar con un propietario de verdad:** si falla, avisa.
+  Todavía no están el poder en foto, el apoderado permanente ni «dar poder con un toque».
 - **La votación abierta, para mostrarla en ALICE (T-241, RN-435 a RN-437):** `GET /api/c/:id/reuniones/votaciones-activas`
   devuelve las votaciones abiertas en las que la persona es propietaria: `reunionId`, `tema`, `punto`, `id`, `pregunta`,
   `opciones`, `venceEn`, `restoSeg`, `misVotos` (por unidad: `opcion` y `por` si ya votó) y `sinRegistrar` (unidades suyas que
