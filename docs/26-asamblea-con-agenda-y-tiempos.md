@@ -188,7 +188,13 @@ preguntar cada pocos segundos por la consulta de respaldo, que ya existe.
    2026-12-04), no la administración.
 8. Si el arrendatario puede pedir la palabra y cuándo. **Mary (2026-12-04): solo cuando tiene poder del propietario,
    o cuando lo citan para un tema específico** (por ejemplo, un caso de convivencia en el que es parte); en ese caso,
-   solo en ese punto. Sin poder ni citación, no pide la palabra.
+   solo en ese punto. **Y que se revise la norma, porque todo lo de asambleas debe regirse por ella: si no, pueden
+   impugnar el acta.** Revisado (2026-12-04): la asamblea la forman los propietarios o sus representantes (Ley 675,
+   art. 37), y solo ellos votan. Pero la **Corte Constitucional (C-318 de 2002)** dice que a quien reside sin ser
+   propietario no se le puede negar **ser oído antes de que se adopten las decisiones que puedan afectarlo**, y que el
+   reglamento no puede quitarle ese derecho; el Ministerio de Vivienda lo resume como **voz pero no voto**
+   (concepto 2024EE0038703). Así queda: **con poder, voz y voto; sin poder, voz (no voto) en los puntos que lo
+   afecten**, sea porque lo citaron o porque la decisión lo toca (por ejemplo, una regla para los arrendatarios).
 
 **Para el abogado:**
 
