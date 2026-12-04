@@ -50,7 +50,7 @@ app y la administración desde BLOKY**. La portería los verá en la app cuando 
 
 **Para ti:** una placa solo puede estar en una unidad del edificio. ¿Está bien, o hay casos de un carro compartido?
 
-## Daniel definió cómo se entrega un paquete y qué pasa si no aparece — ⏳ para que lo lleves a la maqueta (2026-12-02)
+## Daniel definió cómo se entrega un paquete y qué pasa si no aparece — ✅ Mary: «de acuerdo con Daniel»; ya en la maqueta (2026-12-04)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas. Toca su regla de «quién se lleva el paquete» (RN-485).
 

@@ -113,9 +113,9 @@ Máximos propuestos por defecto. Los configura la Administración al citar y se 
 
 ### 4.4 El salón
 
-- **Toda asamblea tiene un lugar físico**, que va en la citación junto con el enlace.
+- ~~**Toda asamblea tiene un lugar físico**, que va en la citación junto con el enlace.~~ **Mary (2026-12-04): «toda asamblea no tiene salón físico».** El salón, su pantalla y la persona que acompaña son solo para las asambleas **presenciales o mixtas**; una asamblea **virtual** no tiene salón.
 - En el salón hay **una pantalla** (la de proyectar, RN-486, con la agenda y los relojes) y **una persona que acompaña**,
-  nombrada por la Administración.
+  ~~nombrada por la Administración~~ **nombrada por la asamblea** (Mary, 2026-12-04).
 - Quien acompaña: registra la llegada con el QR (RN-474), **pide la palabra a nombre de quien está en el salón** (entra
   a la misma fila y con los mismos máximos; habla por el micrófono del salón) y registra el voto de quien no tiene
   celular (RN-479, «en sala»).
@@ -179,7 +179,13 @@ preguntar cada pocos segundos por la consulta de respaldo, que ya existe.
 
 6. Cómo se escogen el presidente y el secretario de la asamblea: ¿votación rápida, o se registra a quien la asamblea
    acepte? Y si el presidente de la asamblea es quien conduce la reunión con video (hoy lo hace el anfitrión).
-7. Quién puede ser la persona que acompaña en el salón.
+   **Mary (2026-12-04): los elige la asamblea al comienzo; son los primeros puntos de la reunión.** *«Cuando inicia
+   la asamblea se solicita quién se postula de secretario y quién de presidente»*: se piden postulaciones para cada
+   cargo y la asamblea elige entre los postulados. Y *«el presidente hace sus funciones de acuerdo a la
+   normatividad»*: dirige la reunión (da la palabra, somete a votación, declara lo decidido) y firma el acta.
+7. Quién puede ser la persona que acompaña en el salón. **Mary (2026-12-04): no toda asamblea tiene salón físico**
+   (solo las presenciales o mixtas); cuando hay salón, **a la persona que acompaña la nombra la asamblea** (Mary,
+   2026-12-04), no la administración.
 8. Si el arrendatario puede pedir la palabra y cuándo.
 
 **Para el abogado:**

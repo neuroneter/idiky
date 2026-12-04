@@ -936,6 +936,14 @@ export interface Correspondencia {
    */
   confirmadoPor?: string
   confirmadoEn?: FechaHoraISO
+  /** RN-419 — Cómo llegó, según quien lo recibió: bien, o con un problema y su nota (dañado, abierto, incompleto). */
+  recepcion?: 'bien' | 'con_problema'
+  notaRecepcion?: string
+  /** RN-419 — Si se asignó a la unidad equivocada, la portería la cambió: de cuál a cuál, quién y cuándo. */
+  cambiosUnidad?: Array<{ de: string; a: string; por: string; en: FechaHoraISO }>
+  /** RN-420 — El paquete registrado que no aparece: lo que dejan la unidad y la portería, y cómo se cerró. */
+  novedades?: Array<{ autor: 'unidad' | 'porteria'; personaId: string; texto: string; fecha: FechaHoraISO }>
+  novedadEstado?: 'abierta' | 'aparecio' | 'no_aparecio'
 }
 
 // ---------------------------------------------------------------------------

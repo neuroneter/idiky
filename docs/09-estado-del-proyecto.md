@@ -113,6 +113,19 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-04 · Mary + IA · Pase sin app por WhatsApp, paquetes como Daniel y respuestas de asambleas (RN-491, RN-418, RN-419, RN-420)
+
+- **Pase sin app:** Mary está de acuerdo en que **sin el celular de la visita no hay pase sin app**. La maqueta ya
+  lo hace como BLOKY (RN-418): IDIKY le envía a la visita un WhatsApp con un enlace; la página pide el documento
+  antes de mostrar el QR y se bloquea a los 5 equivocados; quien invita puede volver a enviarlo. Decisión 22 de su
+  tabla (y el Excel) al día. En `apps/pwa/src/componentes/PaseSinApp.tsx`.
+- **Paquetes:** *«de acuerdo con Daniel»* (RN-419, RN-420): la portería corrige la unidad con rastro; quien recibe
+  dice «llegó bien» o «con un problema» con nota; el que no aparece lleva la novedad de las dos partes y, si no
+  apareció, sigue la PQRS. Se mantiene RN-485 (quién se lo lleva). En `features/{residente,porteria}/CorrespondenciaPage.tsx`.
+- **Asambleas (`docs/26` §6):** el presidente y el secretario los elige la asamblea al comienzo; **no toda asamblea
+  tiene salón físico**; cuando hay salón, a quien acompaña **lo nombra la asamblea**.
+- Pruebas: `pruebas/navegador/paquetes.spec.ts` y la del pase en `permisos-qr.spec.ts` (180 pasan).
+
 ### 2026-12-04 · Mary + IA · Caso de convivencia, grupo 2: pruebas en el expediente, lo decidido no se reabre y la recusación (RN-497 a RN-499)
 
 - **Qué se hizo:** las **pruebas** (foto, video, documento, testimonio, con archivo) van en el expediente y el
