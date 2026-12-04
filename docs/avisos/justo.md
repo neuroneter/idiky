@@ -13,6 +13,20 @@
 
 
 
+
+## Jitsi: sala de espera, nombres fijos y asistencia — ⏳ escrito, falta desplegar (2026-12-03, T-246)
+
+Daniel pidió que la sala de espera, la cámara y el micrófono y la asistencia se manejen **desde Jitsi**. Cambia
+`Jitsi-Streaming-Idiky` (`develop`, `infra/jitsi/comun.env` e `idiky-eventos.cfg.lua`); nada de esto pide cambios en ALICE:
+
+- **El pase trae más cosas** en `context.user`: `lobby_bypass` (verdadero para todos menos los invitados), `copropiedad` y
+  `reunion`; y `context.room.lobby_autostart`. ALICE no tiene que leerlas: son para Jitsi.
+- **Toda sala nace con la sala de espera encendida.** Quien entra desde ALICE con su pase pasa directo. Solo esperan los
+  invitados externos, y los admite quien modera, en Jitsi.
+- **El nombre no se cambia dentro de la sala** (es el del pase) y **todos entran con el micrófono apagado**.
+- **Jitsi le avisa al middleware quién entra y quién sale** (módulo `event_sync`); BLOKY muestra esa asistencia.
+- **Para probar contigo:** que ALICE entre igual que antes después del despliegue de Jitsi.
+
 ## La agenda de la reunión, para mostrarla en ALICE — ⏳ para construir en ALICE (2026-12-02)
 
 Las reuniones y asambleas ya tienen **agenda con tiempos** en el middleware (T-198, RN-423 a RN-425, en BLOKY Dev). BLOKY ya la

@@ -113,6 +113,28 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-03 · Daniel + IA · La sala de espera y la asistencia, desde Jitsi (T-246, RN-520, RN-521)
+
+Daniel: *«Reuniones con video»* y, al ver que se pensaba una sala de espera propia, *«recuerda que esto se maneja desde la
+aplicación Jitsi»*. Se hizo así: Jitsi lleva la sala de espera, la cámara y el micrófono y la asistencia; el middleware
+solo le dice en el pase quién es cada quien y recibe los avisos.
+
+- **Sala de espera (RN-520):** la imagen de Jitsi ya trae los módulos. Toda sala nace con la sala de espera encendida;
+  pasan directo todos menos los invitados, que esperan hasta que quien modera los admite desde Jitsi.
+- **Cámara y micrófono (RN-315):** sin código. Todos entran con el micrófono apagado; para que se abra solo con permiso,
+  quien modera enciende «Moderación de audio y video» en la lista de participantes de Jitsi.
+- **Asistencia (RN-521):** Jitsi avisa al middleware quién entra y quién sale. En BLOKY, Reuniones → «Asistencia al
+  video» (Administración y quien conduce): hora de entrada, de salida, minutos y cuántas veces entró.
+- **Nombres fijos:** el nombre en la sala es el del pase; no se cambia adentro.
+- **En BLOKY Dev** (`7950e95.bloky-14e0a12`): el pase nuevo, la ruta de avisos (probada: sin token, 401; con token, 200) y
+  la pantalla. El token compartido lo creó `infra/jitsi/secretos.sh` en el servidor; nadie lo vio.
+- **Sin desplegar:** Jitsi (`Jitsi-Streaming-Idiky` `develop` `251b626`) y `infra/servidor/levantar.sh`. Reiniciar Jitsi
+  corta el video: espera el sí de Daniel. **Orden obligado:** primero `bloky` (ya está), después `jitsi`; al revés, todos
+  quedarían en la sala de espera porque el pase viejo no trae la marca.
+- **Sin probar:** nada de esto con una reunión real (que el anfitrión pase, que el invitado espere, que la asistencia se
+  anote, que ALICE entre igual). La tabla nueva solo se ha probado con su migración aplicada, sin filas.
+- **Falta de T-106:** los correos de citación.
+
 ### 2026-12-03 · Daniel + IA · La comisión verificadora del acta (T-245, RN-448, RN-449)
 
 Daniel: *«Comisión verificadora»*. Lleva a BLOKY las reglas que Mary definió en la maqueta (RN-93 y RN-95).

@@ -253,9 +253,19 @@ levantar_jitsi() {
   podman pod rm --force --ignore "$pod" >/dev/null
   podman pod create --name "$pod" --network slirp4netns:port_handler=slirp4netns \
     --publish "$IDIKY_HOST:$1:8090" --publish "$IDIKY_HOST:$2:$2/udp" >/dev/null
+  # T-246 (RN-521) — El aviso de asistencia al middleware: un archivo de configuracion de prosody, sin secretos, que
+  # se monta dentro de /config/conf.d (prosody incluye todo lo que hay ahi). Se copia fuera de la carpeta del
+  # despliegue por la misma razon que comun.env. Si el repo de Jitsi aun no lo trae, no se monta nada.
+  EVENTOS=""
+  if [ -f infra/jitsi/idiky-eventos.cfg.lua ]; then
+    install -m 644 infra/jitsi/idiky-eventos.cfg.lua "${XDG_CONFIG_HOME:-$HOME/.config}/idiky/jitsi-eventos.cfg.lua"
+    mkdir -p "$IDIKY_DATOS/jitsi/prosody/conf.d" 2>/dev/null || true
+    EVENTOS="--volume ${XDG_CONFIG_HOME:-$HOME/.config}/idiky/jitsi-eventos.cfg.lua:/config/conf.d/idiky-eventos.cfg.lua:ro"
+  fi
+  # shellcheck disable=SC2086
   podman create --pod "$pod" --name "$pod-prosody" --memory 192m --pids-limit 256 \
     --env-file "$COMUN" --env-file "$SECRETOS/jitsi.env" \
-    --volume "$IDIKY_DATOS/jitsi/prosody:/config" \
+    --volume "$IDIKY_DATOS/jitsi/prosody:/config" $EVENTOS \
     "docker.io/jitsi/prosody:$IDIKY_JITSI_VERSION" >/dev/null
   podman create --pod "$pod" --name "$pod-jicofo" --memory 384m --pids-limit 512 \
     --env-file "$COMUN" --env-file "$SECRETOS/jitsi.env" \

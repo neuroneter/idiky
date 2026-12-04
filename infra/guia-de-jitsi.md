@@ -15,6 +15,16 @@
 > en BLOKY, en la reunión, «Copiar invitación» junto a cada invitado. **No les envíes tu propio
 > enlace de «Entrar»**: entrarían con tu nombre, como moderadores, y vence a los 10 minutos.
 
+> **Desde T-246 (2026-12-03; por desplegar), tres cosas se manejan desde Jitsi:**
+> - **Sala de espera:** toda sala nace con ella encendida. Quien entra con «Entrar» (BLOKY o ALICE) pasa directo; **solo
+>   esperan los invitados externos**, y quien modera los admite en Jitsi (aviso «Alguien quiere unirse» o la lista de
+>   participantes).
+> - **Cámara y micrófono:** todos entran con el micrófono apagado. Para que se abra solo con permiso, quien modera abre la
+>   lista de participantes → «⋯» → **Moderación de audio y video**, y le pide activar el micrófono a quien tiene la palabra.
+> - **Asistencia:** Jitsi le avisa al middleware quién entra y quién sale; se ve en BLOKY → Reuniones → «Asistencia al video».
+>
+> El nombre de cada quien es el de su pase y no se cambia dentro de la sala. **Al desplegar: primero `bloky`, después `jitsi`.**
+
 ## 1. Entrar a una sala
 
 **`https://jitsi-dev.idiky.com/<nombre-de-la-sala>`**, por ejemplo
