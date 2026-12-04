@@ -7,10 +7,12 @@
  * de la cadena de custodia.
  */
 
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
-import { confirmarRecepcionCorrespondencia } from '../../datos/repositorio'
+import { confirmarRecepcionCorrespondencia, dejarNovedadCorrespondencia } from '../../datos/repositorio'
 import { puedeConfirmarRecepcion } from '../../dominio/reglas'
 import { Icono } from '../../componentes/Icono'
 import { formatearFechaHora } from '../../utilidades/formato'
@@ -22,6 +24,9 @@ import { ChipCorrespondencia } from '../../componentes/Etiquetas'
 export function CorrespondenciaPage() {
   const { bd, ejecutar, cargando } = useDatos()
   const { sesion } = useSesion()
+  // RN-419 — «Con un problema» abre la nota; RN-420 — «No aparece» abre la novedad.
+  const [abierto, setAbierto] = useState<{ id: string; que: 'problema' | 'novedad' } | null>(null)
+  const [nota, setNota] = useState('')
   if (!sesion) return null
 
   const registros = sel.correspondenciaDeUnidad(bd, sesion.unidadActivaId)
@@ -77,6 +82,54 @@ export function CorrespondenciaPage() {
                     Confirmaste que lo recibiste el {formatearFechaHora(registro.confirmadoEn)}
                   </span>
                 )}
+                {registro.recepcion === 'con_problema' && (
+                  <span className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>Dejaste esta nota: {registro.notaRecepcion}</span>
+                )}
+                {/* RN-420 — La novedad del paquete que no aparece: lo de la unidad y lo de la portería. */}
+                {(registro.novedades ?? []).map((n, i) => (
+                  <span key={i} className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>
+                    {n.autor === 'unidad' ? 'Tu unidad' : 'Portería'} ({formatearFechaHora(n.fecha)}): {n.texto}
+                  </span>
+                ))}
+                {registro.novedadEstado === 'no_aparecio' && (
+                  <span className="subtitulo">
+                    La portería dice que no apareció. El paso siguiente es una{' '}
+                    <Link to="/app/solicitudes/pqrs">PQRS a la administración</Link>.
+                  </span>
+                )}
+                {abierto?.id === registro.id && (
+                  <div className="campo" style={{ marginTop: 'var(--e2)' }}>
+                    <label htmlFor={`nota-${registro.id}`}>
+                      {abierto.que === 'problema' ? '¿Qué encontraste?' : '¿Qué pasó al ir por él?'}
+                    </label>
+                    <textarea
+                      id={`nota-${registro.id}`}
+                      value={nota}
+                      onChange={(e) => setNota(e.target.value)}
+                      placeholder={abierto.que === 'problema' ? 'La caja llegó abierta y falta un libro.' : 'Fui a portería y no lo encontraron.'}
+                    />
+                    <button
+                      className="boton boton--primario boton--pequeno"
+                      style={{ marginTop: 'var(--e2)' }}
+                      disabled={cargando}
+                      onClick={async () => {
+                        const hecho = await ejecutar(
+                          (base) =>
+                            abierto.que === 'problema'
+                              ? confirmarRecepcionCorrespondencia(base, { correspondenciaId: registro.id, personaId: sesion.personaId, recepcion: 'con_problema', nota })
+                              : dejarNovedadCorrespondencia(base, { correspondenciaId: registro.id, personaId: sesion.personaId, autor: 'unidad', texto: nota }),
+                          abierto.que === 'problema' ? 'Listo. La portería ve tu nota.' : 'Novedad enviada a la portería.',
+                        )
+                        if (hecho) {
+                          setAbierto(null)
+                          setNota('')
+                        }
+                      }}
+                    >
+                      Enviar
+                    </button>
+                  </div>
+                )}
               </div>
               <div className="columna" style={{ alignItems: 'flex-end', gap: 'var(--e2)' }}>
                 {registro.confirmadoEn ? (
@@ -98,12 +151,22 @@ export function CorrespondenciaPage() {
                             correspondenciaId: registro.id,
                             personaId: sesion.personaId,
                           }),
-                        'Listo. Queda registrado que lo recibiste.',
+                        'Listo. Queda registrado que llegó bien.',
                       )
                     }
                   >
                     <Icono nombre="check" tamano={14} />
-                    Recibido
+                    Llegó bien
+                  </button>
+                )}
+                {puedeConfirmarRecepcion(registro, bd.residencias, sesion.personaId) && (
+                  <button className="boton boton--pequeno" onClick={() => { setAbierto({ id: registro.id, que: 'problema' }); setNota('') }}>
+                    Con un problema
+                  </button>
+                )}
+                {registro.estado === 'en_porteria' && registro.novedadEstado !== 'abierta' && registro.novedadEstado !== 'no_aparecio' && (
+                  <button className="boton boton--pequeno" onClick={() => { setAbierto({ id: registro.id, que: 'novedad' }); setNota('') }}>
+                    No aparece
                   </button>
                 )}
               </div>

@@ -1704,7 +1704,13 @@ export async function entregarCorrespondencia(
  */
 export async function confirmarRecepcionCorrespondencia(
   bdActual: BaseDatos,
-  parametros: { correspondenciaId: string; personaId: string },
+  parametros: {
+    correspondenciaId: string
+    personaId: string
+    /** RN-419 — Llegó bien (lo de siempre) o con un problema, y entonces la nota es obligatoria. */
+    recepcion?: 'bien' | 'con_problema'
+    nota?: string
+  },
 ): Promise<Resultado<Correspondencia>> {
   await esperar()
   const bd = clonar(bdActual)
@@ -1721,8 +1727,72 @@ export async function confirmarRecepcionCorrespondencia(
     registro.recibidoPor = persona ? `${persona.nombres} ${persona.apellidos}` : 'El residente'
     registro.fechaEntrega = ahora
   }
+  if (parametros.recepcion === 'con_problema' && (parametros.nota ?? '').trim().length < 5) {
+    throw new ErrorDeNegocio('Cuenta qué encontraste: dañado, abierto o incompleto.')
+  }
   registro.confirmadoPor = parametros.personaId
   registro.confirmadoEn = ahora
+  registro.recepcion = parametros.recepcion ?? 'bien'
+  if (registro.recepcion === 'con_problema') registro.notaRecepcion = parametros.nota!.trim()
+  return persistir(bd, registro)
+}
+
+/** RN-419 — Si quedó en la unidad equivocada, solo la portería la cambia, mientras siga en la portería. */
+export async function cambiarUnidadCorrespondencia(
+  bdActual: BaseDatos,
+  parametros: { correspondenciaId: string; unidadId: string; personaId: string },
+): Promise<Resultado<Correspondencia>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const registro = bd.correspondencia.find((c) => c.id === parametros.correspondenciaId)
+  if (!registro) throw new ErrorDeNegocio('El registro no existe.')
+  if (registro.estado !== 'en_porteria') throw new ErrorDeNegocio('Ya se entregó: no se cambia la unidad.')
+  const actual = bd.unidades.find((u) => u.id === registro.unidadId)
+  const nueva = bd.unidades.find((u) => u.id === parametros.unidadId)
+  if (!nueva || nueva.copropiedadId !== actual?.copropiedadId) throw new ErrorDeNegocio('Escoge una unidad del edificio.')
+  if (nueva.id === registro.unidadId) throw new ErrorDeNegocio('Ya está en esa unidad.')
+  registro.cambiosUnidad = [...(registro.cambiosUnidad ?? []), { de: registro.unidadId, a: nueva.id, por: parametros.personaId, en: ahoraISO() }]
+  registro.unidadId = nueva.id
+  return persistir(bd, registro)
+}
+
+/**
+ * RN-420 — El paquete registrado que no aparece: la unidad y la portería dejan la novedad sobre ese mismo paquete
+ * y cada una ve lo que escribió la otra. Si la portería dijo que apareció y sigue sin aparecer, se puede volver a abrir.
+ */
+export async function dejarNovedadCorrespondencia(
+  bdActual: BaseDatos,
+  parametros: { correspondenciaId: string; personaId: string; autor: 'unidad' | 'porteria'; texto: string },
+): Promise<Resultado<Correspondencia>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const registro = bd.correspondencia.find((c) => c.id === parametros.correspondenciaId)
+  if (!registro) throw new ErrorDeNegocio('El registro no existe.')
+  if (registro.estado !== 'en_porteria') throw new ErrorDeNegocio('Ese paquete ya se entregó.')
+  if (registro.novedadEstado === 'no_aparecio') {
+    throw new ErrorDeNegocio('La portería ya dijo que no apareció: el paso siguiente es una PQRS a la administración.')
+  }
+  if (parametros.texto.trim().length < 5) throw new ErrorDeNegocio('Cuenta qué pasó.')
+  registro.novedades = [...(registro.novedades ?? []), { autor: parametros.autor, personaId: parametros.personaId, texto: parametros.texto.trim(), fecha: ahoraISO() }]
+  registro.novedadEstado = 'abierta'
+  return persistir(bd, registro)
+}
+
+/** RN-420 — La portería cierra la novedad: apareció (sigue la entrega normal) o no apareció (sigue la PQRS). */
+export async function cerrarNovedadCorrespondencia(
+  bdActual: BaseDatos,
+  parametros: { correspondenciaId: string; personaId: string; aparecio: boolean; texto?: string },
+): Promise<Resultado<Correspondencia>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const registro = bd.correspondencia.find((c) => c.id === parametros.correspondenciaId)
+  if (!registro) throw new ErrorDeNegocio('El registro no existe.')
+  if (registro.novedadEstado !== 'abierta') throw new ErrorDeNegocio('No hay una novedad abierta.')
+  registro.novedades = [
+    ...(registro.novedades ?? []),
+    { autor: 'porteria', personaId: parametros.personaId, texto: parametros.texto?.trim() || (parametros.aparecio ? 'Apareció.' : 'No apareció.'), fecha: ahoraISO() },
+  ]
+  registro.novedadEstado = parametros.aparecio ? 'aparecio' : 'no_aparecio'
   return persistir(bd, registro)
 }
 

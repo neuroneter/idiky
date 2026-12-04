@@ -775,6 +775,11 @@ export function paseSinAppUsado(bd: BaseDatos, visitanteId: string): boolean {
   return (bd.ingresos ?? []).some((i) => i.visitanteId === visitanteId && i.paseSinApp)
 }
 
+/** RN-491 — El celular de la visita: el de su persona en el directorio o el que se dio al invitarla. */
+export function celularDeVisita(bd: BaseDatos, visitante: Pick<Visitante, 'personaVisitanteId' | 'registroId'>): string {
+  return persona(bd, visitante.personaVisitanteId)?.telefono || registro(bd, visitante.registroId)?.telefono || ''
+}
+
 /** RN-491 — Cuántas veces ha entrado esta persona (por su documento) al edificio. */
 export function entradasDeDocumento(bd: BaseDatos, copropiedadId: string, documento: string): number {
   const limpio = documento.replace(/[.\s]/g, '')

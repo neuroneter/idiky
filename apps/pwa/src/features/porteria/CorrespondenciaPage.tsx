@@ -20,7 +20,7 @@ import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
 import { nombreCompleto } from '../../datos/selectores'
-import { entregarCorrespondencia, registrarCorrespondencia } from '../../datos/repositorio'
+import { cambiarUnidadCorrespondencia, cerrarNovedadCorrespondencia, entregarCorrespondencia, registrarCorrespondencia } from '../../datos/repositorio'
 import { etiquetaUnidad } from '../../dominio/reglas'
 import { capitalizar, formatearFechaHora } from '../../utilidades/formato'
 import type { TipoCorrespondencia } from '../../dominio/tipos'
@@ -34,6 +34,8 @@ export function CorrespondenciaPage() {
   const { sesion } = useSesion()
   const [creando, setCreando] = useState(false)
   const [entregando, setEntregando] = useState<string | null>(null)
+  // RN-419 — La portería corrige la unidad si el paquete quedó mal asignado.
+  const [cambiando, setCambiando] = useState<{ id: string; unidadId: string } | null>(null)
   const [recibidoPor, setRecibidoPor] = useState('')
   // RN-485 — Quién de la unidad se lo lleva; vacío es «otra persona» (nombre y documento).
   const [quienRecibe, setQuienRecibe] = useState('')
@@ -162,18 +164,53 @@ export function CorrespondenciaPage() {
                         {/* RN-103 — La otra mitad: el residente confirmó desde su app. */}
                         {registro.confirmadoEn && (
                           <div className="subtitulo">
-                            <span className="chip chip--exito">Confirmado por el residente</span>
+                            <span className={registro.recepcion === 'con_problema' ? 'chip chip--alerta' : 'chip chip--exito'}>
+                              {registro.recepcion === 'con_problema' ? 'Recibido con un problema' : 'El residente dice que llegó bien'}
+                            </span>
                           </div>
                         )}
+                        {registro.notaRecepcion && <div className="subtitulo">Nota: {registro.notaRecepcion}</div>}
+                        {(registro.cambiosUnidad ?? []).length > 0 && (
+                          <div className="subtitulo">Se cambió de unidad {registro.cambiosUnidad!.length === 1 ? 'una vez' : `${registro.cambiosUnidad!.length} veces`}</div>
+                        )}
+                        {/* RN-420 — La novedad del paquete que no aparece. */}
+                        {(registro.novedades ?? []).map((n, i) => (
+                          <div key={i} className="subtitulo">
+                            {n.autor === 'unidad' ? 'La unidad' : 'Portería'}: {n.texto}
+                          </div>
+                        ))}
+                        {registro.novedadEstado === 'abierta' && <span className="chip chip--alerta">No aparece</span>}
+                        {registro.novedadEstado === 'no_aparecio' && <span className="chip chip--error">No apareció · sigue la PQRS</span>}
                       </td>
                       <td className="tabla__accion" style={{ textAlign: 'right' }}>
-                        {registro.estado === 'en_porteria' && (
-                          <button
-                            className="boton boton--pequeno"
-                            onClick={() => setEntregando(registro.id)}
-                          >
-                            Marcar entregado
-                          </button>
+                        {registro.estado === 'en_porteria' && registro.novedadEstado === 'abierta' && (
+                          <div className="grupo-botones" style={{ justifyContent: 'flex-end' }}>
+                            <button
+                              className="boton boton--pequeno"
+                              onClick={() => void ejecutar((base) => cerrarNovedadCorrespondencia(base, { correspondenciaId: registro.id, personaId: sesion.personaId, aparecio: true }), 'Apareció: sigue la entrega normal.')}
+                            >
+                              Apareció
+                            </button>
+                            <button
+                              className="boton boton--pequeno"
+                              onClick={() => void ejecutar((base) => cerrarNovedadCorrespondencia(base, { correspondenciaId: registro.id, personaId: sesion.personaId, aparecio: false }), 'Quedó que no apareció. La unidad sigue con una PQRS.')}
+                            >
+                              No apareció
+                            </button>
+                          </div>
+                        )}
+                        {registro.estado === 'en_porteria' && registro.novedadEstado !== 'no_aparecio' && (
+                          <div className="grupo-botones" style={{ justifyContent: 'flex-end' }}>
+                            <button
+                              className="boton boton--pequeno"
+                              onClick={() => setEntregando(registro.id)}
+                            >
+                              Marcar entregado
+                            </button>
+                            <button className="boton boton--pequeno" onClick={() => setCambiando({ id: registro.id, unidadId: registro.unidadId })}>
+                              Cambiar unidad
+                            </button>
+                          </div>
                         )}
                       </td>
                     </tr>
@@ -183,6 +220,28 @@ export function CorrespondenciaPage() {
             </table>
           </div>
         </div>
+      )}
+
+      {cambiando && (
+        <Modal titulo="Cambiar la unidad" descripcion="Si quedó en la unidad equivocada. Queda el rastro del cambio." onCerrar={() => setCambiando(null)}>
+          <div className="campo">
+            <label htmlFor="nueva-unidad">Unidad correcta</label>
+            <select id="nueva-unidad" value={cambiando.unidadId} onChange={(e) => setCambiando({ ...cambiando, unidadId: e.target.value })}>
+              {unidades.map((u) => (
+                <option key={u.id} value={u.id}>{etiquetaUnidad(u)}</option>
+              ))}
+            </select>
+          </div>
+          <button
+            className="boton boton--primario boton--bloque"
+            onClick={async () => {
+              const hecho = await ejecutar((base) => cambiarUnidadCorrespondencia(base, { correspondenciaId: cambiando.id, unidadId: cambiando.unidadId, personaId: sesion.personaId }), 'Unidad cambiada.')
+              if (hecho) setCambiando(null)
+            }}
+          >
+            Cambiar
+          </button>
+        </Modal>
       )}
 
       {creando && (

@@ -50,7 +50,7 @@ app y la administración desde BLOKY**. La portería los verá en la app cuando 
 
 **Para ti:** una placa solo puede estar en una unidad del edificio. ¿Está bien, o hay casos de un carro compartido?
 
-## Daniel definió cómo se entrega un paquete y qué pasa si no aparece — ⏳ para que lo lleves a la maqueta (2026-12-02)
+## Daniel definió cómo se entrega un paquete y qué pasa si no aparece — ✅ Mary: «de acuerdo con Daniel»; ya en la maqueta (2026-12-04)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas. Toca su regla de «quién se lleva el paquete» (RN-485).
 
@@ -223,7 +223,7 @@ Daniel pidió revisar la norma para decidir qué debe poder configurar la admini
   tenga, avísale a Daniel y él carga los datos.
 - **Sigue pendiente** que le digas a Daniel con cuál de tus dos usuarios te quedas («Mary Bermudez» o «Mary»).
 
-## Daniel quiere hablar contigo del pase sin app y el celular — ✅ Mary dio el visto bueno; ⏳ falta tu tabla y la maqueta (2026-12-02)
+## Daniel quiere hablar contigo del pase sin app y el celular — ✅ cerrado: tabla y maqueta al día; sin celular no hay pase (2026-12-04)
 
 **✅ Mary (2026-12-02, se lo dijo a Daniel): de acuerdo con todo, incluida la forma de entregar el QR** (se pide el
 celular, llega por WhatsApp con un enlace, y la página pide el documento antes de mostrarlo).
