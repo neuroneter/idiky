@@ -113,6 +113,23 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-03 · Daniel + IA · Los correos de las reuniones (T-247, RN-522, RN-523)
+
+Daniel: *«Sí, los correos»*. Era lo último de las reuniones con video (T-106).
+
+- **Invitados:** al guardar la reunión se le escribe a cada invitado con correo, con su enlace personal. Sale solo.
+- **Propietarios:** en una asamblea, «Enviar la citación» (Administración o quien conduce) les escribe con el orden del día.
+  No sale solo: citar es decisión de quien convoca. BLOKY no afirma que con el correo se cumplió el plazo del reglamento.
+- **Cancelar** avisa, una vez, a quien ya tenía una invitación o una citación.
+- **«Correos»** en cada reunión programada: quién tiene el correo enviado, a quién no le salió, quién no tiene correo y a
+  quién se le escribió antes de un cambio de fecha. Se reenvía a quienes les falta o a todos.
+- **En BLOKY Dev** (`88b99e6.bloky-57d0170`). Probado con «Prueba T-247» (cancelada): la invitación a una dirección
+  inventada salió sola y quedó «no salió»; cancelada, no deja enviar.
+- **Sin probar:** un correo que llegue de verdad por este camino. El único propietario de «Pruebas IDIKY» es una persona
+  real y **no se le escribió**. Tampoco el cambio de fecha, el aviso de cancelación ni una citación a muchos.
+- **A cuidar:** la cuenta de correo está en modo de prueba; antes de citar a un edificio real hay que pedir el acceso de
+  producción (`infra/correo-ses.md`).
+
 ### 2026-12-03 · Daniel + IA · La sala de espera y la asistencia, desde Jitsi (T-246, RN-520, RN-521)
 
 Daniel: *«Reuniones con video»* y, al ver que se pensaba una sala de espera propia, *«recuerda que esto se maneja desde la
