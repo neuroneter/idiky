@@ -879,6 +879,158 @@ permiso y avisar quién entra y sale (Justo). Después, en este orden: lo que fa
 T-109 (correos: invitaciones y enlace) → CU-B-06 y CU-B-07 (unidades y propietarios) → asambleas y
 votaciones en BLOKY (con Mary) → ALICE (Justo).
 
+### Tercera parte — sala de espera, asistencia, correos y participaciones (2026-12-03; T-246, T-247 y T-248)
+
+> Daniel (2026-12-03): la sala de espera, la cámara y el micrófono y la asistencia **se manejan desde Jitsi**; las reglas de
+> quien pide la palabra **son de cada reunión** y pueden cambiar entre asambleas; quien agota sus participaciones puede pedir
+> más, y **solo el anfitrión o el secretario deciden**. Esta parte está escrita para que de aquí salgan los manuales:
+> los nombres entre «comillas» son los que se ven en pantalla.
+
+**Quién es quién en una reunión**
+
+| Papel | Quién es | Qué puede hacer de lo que sigue |
+|---|---|---|
+| **Anfitrión** | Quien se escogió al programar (por defecto, quien la programa). Si falta, el **suplente** que la abre o la asume ocupa su lugar | Admite invitados, modera micrófonos, da la palabra, da tiempo de más, concede o niega participaciones, envía correos, ve la asistencia |
+| **Secretario** | Opcional; se asigna al programar o durante la reunión | Lo mismo que el anfitrión |
+| **Administración** | Administrador y Delegado, aunque no conduzcan | Envía correos y ve la asistencia. No da la palabra ni concede participaciones si no conduce |
+| **Participante** | Quien entra por derecho propio: el propietario, su apoderado, la Administración | Entra directo al video, pide la palabra, pide más participaciones |
+| **Invitado** | Una persona de fuera, con su enlace personal | Entra al video cuando lo admiten. No pide la palabra desde su enlace ni vota |
+
+#### A. La sala de espera (RN-520)
+
+1. Toda sala de video **nace con la sala de espera encendida**. Nadie tiene que activarla.
+2. Quien entra con **«Entrar»** desde BLOKY o desde ALICE **pasa directo**: el anfitrión, los suplentes, el secretario y los
+   participantes. Jitsi muestra primero su pantalla «Entrar a la reunión», con el nombre de la persona ya puesto.
+3. El **invitado** abre su enlace personal, ve a qué reunión lo invitaron y pulsa **«Entrar a la reunión»**. En Jitsi le
+   aparece **«Pidiendo entrar a la reunión…»** y espera.
+4. A quien modera le sale, abajo a la izquierda, el aviso **«Quiere unirse a la reunión»** con el nombre del invitado y los
+   botones **«Admitir»** y **«Rechazar»**. También puede admitirlo desde la lista de participantes.
+5. Admitido, el invitado entra con su nombre. **El nombre es el de su invitación y no se puede cambiar** dentro de la sala.
+
+- Si quien modera sale un momento, la sala de espera **sigue encendida**: los invitados esperan a que vuelva.
+- Un enlace de invitado que se reenvía a otra persona entra con el nombre del invitado original: por eso es personal.
+- Sin pase no se entra: el enlace de la sala, a secas, no sirve.
+
+#### B. La cámara y el micrófono (RN-315)
+
+1. **Todos entran con el micrófono apagado.** Cada quien lo enciende cuando va a hablar.
+2. Si la mesa quiere que el micrófono se abra **solo con permiso**: quien modera abre la **lista de participantes**, pulsa
+   **«⋯»** (abajo, junto a «Silenciar a todos») y, bajo **«Permitir a los asistentes»**, desmarca **«Desmutearse a sí
+   mismos»** (y, si quiere, «Iniciar su vídeo»).
+3. Desde ahí, quien quiera hablar levanta la mano en Jitsi y quien modera le pide activar el micrófono.
+4. **«Silenciar a todos»** apaga los micrófonos de una vez.
+
+Esto es de Jitsi: BLOKY no lo enciende ni lo apaga. **Hoy el micrófono no se abre solo cuando se da la palabra** (ver «Lo que
+falta»).
+
+#### C. La asistencia al video (RN-521)
+
+1. Jitsi le avisa al middleware cada vez que alguien **entra** a la sala o **sale** de ella. No hay que hacer nada.
+2. En **Reuniones**, en la tarjeta de una reunión **en curso o terminada**, la Administración y quien conduce abren
+   **«Asistencia al video»**.
+3. Por cada persona se ve: **a qué hora entró**, **a qué hora salió** (o «sigue en la sala»), **cuánto tiempo estuvo** y, si
+   entró varias veces, cuántas. Los invitados aparecen marcados como «invitado».
+4. Con la reunión en curso, la lista se actualiza sola cada 15 segundos.
+
+- Dos conexiones a la vez de la misma persona (dos pestañas) **cuentan una sola vez** en el tiempo.
+- **Dice quién estuvo conectado, no por qué unidad ni cómo votó.** El quórum y el voto de una asamblea se llevan aparte, por
+  unidad, en el tablero (RN-429).
+- Las reuniones hechas antes del 2026-12-03 no tienen este registro.
+
+#### D. Los correos (RN-522, RN-523)
+
+1. **A los invitados se les escribe solo.** Al guardar la reunión (al programarla o al editarla), a cada invitado **que tenga
+   correo** le llega la invitación: a qué lo invitan, cuándo, quién la conduce y **su enlace personal**. A quien solo tiene
+   celular, quien conduce le copia el enlace con **«Copiar invitación»** y se lo manda.
+2. **A los propietarios los cita una persona, con un botón, y solo a una asamblea.** En la tarjeta de la reunión programada se
+   abre **«Correos»** y se pulsa **«Enviar la citación (N)»**. BLOKY pregunta «Se le va a enviar la citación por correo a N
+   personas. ¿Enviar?». Le llega a **cada propietario vigente con correo**, una vez aunque tenga varias unidades, con la clase
+   de asamblea, el tema, la fecha y la hora y **el orden del día tal como está escrito**.
+3. En **«Correos»** se ve, por cada persona, cómo va: **sin enviar**, **enviado**, **enviado antes de cambiar la fecha**,
+   **no salió** o **no tiene correo**. De su correo se muestra solo una pista (`a•••@dominio`).
+4. **Si la reunión cambia de fecha u hora**, a los invitados se les vuelve a escribir al guardar. A los propietarios hay que
+   volver a pulsar el botón: la lista muestra quiénes tienen la fecha anterior.
+5. **«Volver a enviar a todos»** repite el correo a todos los que tienen uno.
+6. **Al cancelar** la reunión, a quien ya tenía una invitación o una citación le llega un aviso con el motivo, una sola vez.
+
+- Los correos se envían **solo mientras la reunión esté programada**; abierta, terminada o cancelada, ya no.
+- Salen de a uno por segundo: una citación a un edificio grande tarda varios minutos. La pantalla dice «Se están enviando…».
+- **«Enviado» quiere decir que el correo salió, no que la persona lo leyó.**
+- **El correo no reemplaza la convocatoria que exija el reglamento.** Es un medio más; BLOKY no afirma que con él se cumplió
+  el plazo de citación.
+- Los correos salen de `no-responder@idiky.com` y nadie lee las respuestas (`infra/correo-ses.md`).
+
+#### E. Las participaciones y el tiempo de cada quien (RN-426, RN-524, RN-525)
+
+**Al programar** una reunión con agenda, en **«La palabra»**, se escogen las reglas **de esa reunión**:
+
+| Lo que se escoge | Opciones | Si no se cambia |
+|---|---|---|
+| «Cada intervención» | 1 a 5 minutos | 2 minutos |
+| «Intervenciones por punto» | 1 a 20 | 6 |
+| «Veces por persona en un punto» | 1 a 3 | 1 |
+| «Veces por persona en toda la reunión» | 1 a 20, o «Sin tope» | 5 |
+| «Cada extensión de tiempo» | 30 segundos, 1 minuto, 1 minuto y medio, 2 minutos | 30 segundos |
+| «Extensiones por intervención» | 1 a 5 | 1 |
+| «Participaciones de más que se pueden conceder a una persona» | «Ninguna: no se pueden pedir», o 1 a 5 | 2 |
+
+Se pueden corregir mientras la reunión siga programada. **Abierta, ya no cambian.**
+
+**Durante la reunión**, en el tablero (Reuniones → «Conducir la agenda» o «Ver cómo va»), en la tarjeta **«La palabra»**:
+
+1. **Antes de pedirla**, cada persona lee cuántas le quedan: *«Te quedan 1 participación en este punto y 3 en toda la
+   reunión. Cada una dura 2 min.»*
+2. Pulsa **«✋ Pedir la palabra»** y entra a la fila. El texto cambia a *«Estás en la fila: esta participación ya cuenta.
+   Después te quedan…»*. Puede salirse con **«Ya no quiero la palabra»**, y no le cuenta.
+3. Quien conduce pulsa **«Dar la palabra a …»**. A todos les aparece quién habla, una barra y **el reloj con lo que le
+   queda**. A quien habla le aparece además, en grande: *«Tienes la palabra. Te quedan 1:45 de 2:00.»*
+4. A los **5 segundos** del final suena un pitido (cada quien lo activa una vez con «🔔 Activar el pitido»). **Al acabarse el
+   tiempo se pierde la palabra sola.**
+5. **Darle más tiempo:** quien conduce pulsa **«Dar 1 minuto más (1 de 2)»**. El reloj de todos suma ese tiempo. Cuando se
+   dieron las que permite la reunión, el botón desaparece.
+6. **Cuando a alguien no le quedan participaciones**, lee *«No te quedan participaciones en este punto.»* y, si la reunión lo
+   permite, le aparece **«Pedir más participaciones»**.
+7. Al pulsarlo lee *«Pediste más participaciones. El anfitrión o el secretario deciden.»* Al anfitrión y al secretario les
+   aparece **«Piden más participaciones»**, con el nombre de la persona, cuántas ya se le concedieron y los botones
+   **«Conceder una»** y **«Negar»**.
+8. **Concedida**, a la persona le vuelve a quedar una participación (*«Te han concedido 1 de más.»*) y puede pedir la palabra.
+   **Negada**, lee quién no se la concedió y no puede volver a pedirla **en ese punto**; en otro punto sí.
+
+- Una participación de más **sube en uno** el tope de la persona en el punto en que la pidió y en toda la reunión. La fila
+  del punto sigue teniendo su máximo («Intervenciones por punto»).
+- Una solicitud que nadie resolvió **se da por negada al pasar al punto siguiente**.
+- Quien conduce puede **«Anotar a alguien del salón»** (con su nombre) o a quien presenta el punto, que **no cuenta** en los
+  máximos.
+- **Solo deciden el anfitrión y el secretario.** El suplente decide únicamente si abrió la reunión o la asumió, es decir,
+  si está haciendo de anfitrión. El Administrador que no conduce no concede.
+- A una reunión programada antes del 2026-12-03 le valen las reglas de entonces: una extensión de 30 segundos y sin
+  participaciones de más.
+- No se guarda lo que la persona dijo: solo quién habló, en qué punto, cuándo y cuánto.
+
+**Reglas de negocio de esta parte:** RN-315, RN-426 a RN-428, RN-520 a RN-525.
+
+**Estado (2026-12-03):** 🟡 en BLOKY Dev (`3c19575.bloky-8295858`) y Jitsi Dev (`513bb6a.jitsi-074a32c`). Código:
+`Bloky-Idiky/apps/bloky-api/src/reuniones/{rutas,avisos-jitsi,correos}.ts`, `apps/bloky/src/features/reuniones/{TableroAgenda,AsistenciaVideo,CorreosReunion}.tsx`
+y `Jitsi-Streaming-Idiky/infra/jitsi/{comun.env,idiky-eventos.cfg.lua}`.
+
+**Probado en «Pruebas IDIKY»:** el anfitrión pasa directo, el invitado espera y se admite, y la asistencia queda anotada
+(«Prueba T-246»); la invitación sale sola, y a una dirección que el servicio rechaza queda como «no salió» («Prueba T-247»);
+dos correos reales aceptados por el servicio hacia el correo de quien prueba, la invitación y su reenvío por cambio de hora
+(«Prueba de correo»); y pedir, dar, extender dos veces (la tercera no), agotar, pedir más, no poder pedir dos veces,
+conceder y volver a pedir («Prueba T-248»).
+
+**Sin probar:** que ALICE entre igual tras el cambio de Jitsi; rechazar a un invitado; la moderación de micrófonos con varias
+personas; una citación a muchos propietarios; el aviso de cancelación; negar una solicitud desde la pantalla; y todo lo de la
+palabra con **dos personas distintas** (se probó con una sola, que conducía y pedía).
+
+**Lo que falta:**
+- **La palabra dentro de la pantalla del video.** Hoy el video está en una pestaña (Jitsi) y el tablero en otra (BLOKY).
+  Propuesta: mostrar el video de Jitsi dentro de BLOKY, con el tablero al lado, y que al dar la palabra se le abra el
+  micrófono a esa persona y se le cierre al acabarse el tiempo. Necesita decisión de Daniel y un ADR.
+- **ALICE** (Justo): mostrar el contador, el reloj propio y «Pedir más participaciones». Contrato en `docs/avisos/justo.md`.
+- Cambiar las reglas de la palabra con la reunión ya abierta (hoy no se puede).
+- El acceso de producción del correo, antes de citar a un edificio real.
+
 ---
 
 ### CU-B-06

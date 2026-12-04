@@ -14,6 +14,25 @@
 
 
 
+## La palabra: cuántas quedan, el reloj propio y pedir más — ⏳ para construir en ALICE (2026-12-03, T-248)
+
+Daniel pidió que cada persona vea cuántas participaciones le quedan y su tiempo, y que al agotarlas pueda pedir más. Ya está
+en el middleware y en BLOKY Dev. El paso a paso, en `docs/casos-de-uso/bloky.md` (CU-B-15, tercera parte, sección E).
+
+- **`GET /api/c/:id/reuniones/:rid/agenda`** trae en `palabra`, además de lo de antes:
+  - `mias`: `{ usadasPunto, usadasTotal, quedanPunto, quedanTotal (null = sin tope), quedan, deMas }`. `quedan` es lo que la
+    persona puede usar ya. Si está en la fila o hablando, esa participación ya está descontada.
+  - `reglas` ahora trae también `extensionSegundos`, `extensiones` y `extraPorPersona` (0 = no se pueden pedir).
+  - `hablando.extensiones` y `hablando.puedeExtenderse`; `hablando.totalSeg` y `restoSeg` ya incluyen el tiempo de más.
+  - `noPuedoPedirMas`: el motivo por el que no puede pedir más (o `null` si puede).
+  - `miSolicitud`: `{ estado: 'pendiente' | 'concedida' | 'negada', por }` de lo que pidió en el punto en curso, o `null`.
+  - `solicitudes`: solo para el anfitrión y el secretario: `[{ id, nombre, pedidaEn, yaConcedidas }]`.
+- **Pedir más:** `POST …/reuniones/:rid/palabra/pedir-mas` (sin cuerpo). Pide solo el permiso de ver reuniones, como `pedir`.
+- **Decidir** (anfitrión o secretario): `POST …/palabra/conceder` o `…/palabra/negar` con `{ solicitudId }`.
+- Todas responden la vista completa de la agenda, como las demás acciones de la palabra.
+- **En ALICE:** mostrar «Te quedan N…» antes del botón de pedir; a quien habla, su reloj en grande; y el botón «Pedir más
+  participaciones» cuando `mias.quedan === 0` y `reglas.extraPorPersona > 0`.
+
 ## Jitsi: sala de espera, nombres fijos y asistencia — 🟡 desplegado; falta probar ALICE (2026-12-03, T-246)
 
 Daniel pidió que la sala de espera, la cámara y el micrófono y la asistencia se manejen **desde Jitsi**. Cambia

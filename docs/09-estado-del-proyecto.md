@@ -113,6 +113,25 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-03 · Daniel + IA · Las participaciones y el tiempo de cada quien (T-248, RN-524, RN-525)
+
+Daniel: que al pedir la palabra se le diga a la persona cuántas participaciones le quedan y cuánto tiempo tiene, que vea el
+tiempo que le resta, que el anfitrión pueda aumentarlo y que, agotadas, pueda pedir más. Después: *«las reglas… son
+configurables, pueden cambiar entre asambleas»* y *«solo el anfitrión o secretario pueden decidir»*.
+
+- **Reglas por reunión (RN-524):** a los máximos se suman cuánto dura cada extensión, cuántas por intervención y cuántas
+  participaciones de más se pueden conceder a una persona.
+- **Cada quien ve lo suyo:** cuántas le quedan en el punto y en la reunión antes de pedir; su reloj cuando habla.
+- **Pedir más (RN-525):** botón «Pedir más participaciones» al agotarlas; el anfitrión o el secretario ven la solicitud y
+  pulsan «Conceder una» o «Negar». Se hizo con botón y no por el chat de Jitsi: en el chat se pierde y no queda registro.
+- **En BLOKY Dev** (`3c19575.bloky-8295858`). Probado con «Prueba T-248» (terminada): todo el recorrido, con una sola persona.
+- **Documentación para manuales:** CU-B-15 tiene una tercera parte con el paso a paso de la sala de espera, el micrófono, la
+  asistencia, los correos y las participaciones, con los nombres que salen en pantalla. Daniel pidió documentar así cada entrega.
+- **Sin probar:** dos personas distintas, negar desde la pantalla, ALICE.
+- **Falta:** verlo dentro de la pantalla del video. Propuesta sin decidir: mostrar el video de Jitsi dentro de BLOKY.
+- **Correo:** a la dirección de Daniel salieron la invitación y su reenvío por cambio de hora («Prueba de correo», que sigue
+  programada); falta que confirme que llegaron. Otra dirección suya fue rechazada por no estar verificada.
+
 ### 2026-12-03 · Daniel + IA · Los correos de las reuniones (T-247, RN-522, RN-523)
 
 Daniel: *«Sí, los correos»*. Era lo último de las reuniones con video (T-106).
