@@ -186,7 +186,9 @@ preguntar cada pocos segundos por la consulta de respaldo, que ya existe.
 7. Quién puede ser la persona que acompaña en el salón. **Mary (2026-12-04): no toda asamblea tiene salón físico**
    (solo las presenciales o mixtas); cuando hay salón, **a la persona que acompaña la nombra la asamblea** (Mary,
    2026-12-04), no la administración.
-8. Si el arrendatario puede pedir la palabra y cuándo.
+8. Si el arrendatario puede pedir la palabra y cuándo. **Mary (2026-12-04): solo cuando tiene poder del propietario,
+   o cuando lo citan para un tema específico** (por ejemplo, un caso de convivencia en el que es parte); en ese caso,
+   solo en ese punto. Sin poder ni citación, no pide la palabra.
 
 **Para el abogado:**
 
