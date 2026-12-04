@@ -128,11 +128,13 @@ solo le dice en el pase quién es cada quien y recibe los avisos.
 - **Nombres fijos:** el nombre en la sala es el del pase; no se cambia adentro.
 - **En BLOKY Dev** (`7950e95.bloky-14e0a12`): el pase nuevo, la ruta de avisos (probada: sin token, 401; con token, 200) y
   la pantalla. El token compartido lo creó `infra/jitsi/secretos.sh` en el servidor; nadie lo vio.
-- **Sin desplegar:** Jitsi (`Jitsi-Streaming-Idiky` `develop` `251b626`) y `infra/servidor/levantar.sh`. Reiniciar Jitsi
-  corta el video: espera el sí de Daniel. **Orden obligado:** primero `bloky` (ya está), después `jitsi`; al revés, todos
-  quedarían en la sala de espera porque el pase viejo no trae la marca.
-- **Sin probar:** nada de esto con una reunión real (que el anfitrión pase, que el invitado espere, que la asistencia se
-  anote, que ALICE entre igual). La tabla nueva solo se ha probado con su migración aplicada, sin filas.
+- **Jitsi desplegado** con el sí de Daniel (`513bb6a.jitsi-074a32c`), después de `bloky`. **Orden obligado:** primero
+  `bloky`, después `jitsi`; al revés, todos quedarían en la sala de espera porque el pase viejo no trae la marca.
+- **Probado en «Pruebas IDIKY»** con «Prueba T-246» (terminada; van 7 de 55 en diciembre) y un invitado inventado: el
+  anfitrión entró directo; el invitado quedó «Pidiendo entrar a la reunión» y al anfitrión le salió «Quiere unirse a la
+  reunión · Admitir · Rechazar»; admitido, entró; la asistencia quedó con los dos, su entrada y su salida.
+- **Sin probar:** ALICE después del cambio, rechazar a un invitado, la moderación de audio y video con dos personas.
+- **Pendiente menor:** prosody avisa que `os` en `idiky-eventos.cfg.lua` está en desuso (`Lua.os`); funciona.
 - **Falta de T-106:** los correos de citación.
 
 ### 2026-12-03 · Daniel + IA · La comisión verificadora del acta (T-245, RN-448, RN-449)

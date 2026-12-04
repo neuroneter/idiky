@@ -14,7 +14,7 @@
 
 
 
-## Jitsi: sala de espera, nombres fijos y asistencia — ⏳ escrito, falta desplegar (2026-12-03, T-246)
+## Jitsi: sala de espera, nombres fijos y asistencia — 🟡 desplegado; falta probar ALICE (2026-12-03, T-246)
 
 Daniel pidió que la sala de espera, la cámara y el micrófono y la asistencia se manejen **desde Jitsi**. Cambia
 `Jitsi-Streaming-Idiky` (`develop`, `infra/jitsi/comun.env` e `idiky-eventos.cfg.lua`); nada de esto pide cambios en ALICE:
