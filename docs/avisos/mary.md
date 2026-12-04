@@ -66,7 +66,7 @@ Daniel lo definió así (RN-419 y RN-420 en `docs/05`), y ya está en el middlew
 **Para ti:** en la maqueta, la portería escoge quién de la unidad se lo lleva (RN-485). ¿Se mantiene eso además de la
 aceptación desde la app? Háblalo con Daniel.
 
-## Daniel quiere asambleas con agenda y tiempos — ⏳ para conversar (2026-12-02)
+## Daniel quiere asambleas con agenda y tiempos — ✅ respondidas tus tres preguntas (2026-12-04)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas; no cambies la maqueta todavía.
 

@@ -123,7 +123,9 @@ El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
   primeros puntos**; pregunta 7, **no toda asamblea tiene salón físico**: el salón y quien acompaña son solo para las
   presenciales o mixtas (§4.4 corregido), y cuando hay salón **a quien acompaña lo nombra la asamblea**. Al comienzo **se
   piden postulaciones** para presidente y para secretario y la asamblea elige; **el presidente cumple sus funciones
-  según la norma** (dirige la reunión y firma el acta). Sigue abierta la pregunta 8 (arrendatario y la palabra).
+  según la norma** (dirige la reunión y firma el acta). Pregunta 8: **el arrendatario pide la palabra solo
+  con poder del propietario o si lo citaron para un tema específico** (y entonces solo en ese punto). Con esto
+  quedan respondidas las tres preguntas de Mary del §6.
 
 ### M10. El pase sin app por WhatsApp: Mary dio el visto bueno — ✅ respondido y construido en BLOKY Dev (2026-12-02)
 
