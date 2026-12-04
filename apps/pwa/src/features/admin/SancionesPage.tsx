@@ -21,17 +21,20 @@ import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
-import { darFirmezaSancion, imponerSancion, resolverSancion } from '../../datos/repositorio'
+import { configurarOrganoSancionador, darFirmezaSancion, imponerSancion, resolverSancion } from '../../datos/repositorio'
 import {
   conceptosActivos,
   etiquetaUnidad,
+  motivoOrganoSancionadorInvalido,
+  NOMBRE_ORGANO_SANCIONADOR,
+  organoSancionador,
   puedeQuedarEnFirme,
   multaAplicable,
   sancionEnCurso,
   vecesSancionada,
 } from '../../dominio/reglas'
 import { formatearDinero } from '../../utilidades/formato'
-import type { Sancion } from '../../dominio/tipos'
+import type { OrganoSancionador, Sancion } from '../../dominio/tipos'
 import {
   CabeceraSancion,
   EstadoSancionChip,
@@ -48,8 +51,11 @@ export function SancionesPage() {
   const { sesion } = useSesion()
   const [imponiendo, setImponiendo] = useState(false)
   const [viendo, setViendo] = useState<string | null>(null)
+  const [cambiandoOrgano, setCambiandoOrgano] = useState(false)
 
   if (!sesion) return null
+  // RN-495 — Quién decide las sanciones en este edificio.
+  const organo = organoSancionador(sel.copropiedad(bd, sesion.copropiedadId))
 
   const unidades = sel.unidadesDe(bd, sesion.copropiedadId)
   const sanciones = bd.sanciones.filter((s) => s.copropiedadId === sesion.copropiedadId)
@@ -72,6 +78,38 @@ export function SancionesPage() {
           Abrir proceso
         </button>
       </div>
+
+      {/* RN-495 — La administración abre el proceso y notifica; decide el consejo o la asamblea. */}
+      <div className="tarjeta tarjeta--plana">
+        <div className="fila">
+          <div className="columna">
+            <strong>Decide: {NOMBRE_ORGANO_SANCIONADOR[organo.organo].toLowerCase()}</strong>
+            <span className="subtitulo">
+              {organo.respaldo
+                ? `Lo autoriza: ${organo.respaldo}.`
+                : 'Falta decir qué norma o qué acta le da esta facultad.'}{' '}
+              La administración abre el proceso, notifica y registra la decisión, pero no sanciona sola (Ley 675, art. 60).
+            </span>
+          </div>
+          <button className="boton boton--pequeno" onClick={() => setCambiandoOrgano(true)}>
+            Cambiar
+          </button>
+        </div>
+      </div>
+
+      {cambiandoOrgano && (
+        <FormularioOrgano
+          actual={organo}
+          alCerrar={() => setCambiandoOrgano(false)}
+          alGuardar={async (datos) => {
+            const hecho = await ejecutar(
+              (base) => configurarOrganoSancionador(base, { copropiedadId: sesion.copropiedadId, personaId: sesion.personaId, ...datos }),
+              'Quedó guardado quién decide las sanciones.',
+            )
+            if (hecho) setCambiandoOrgano(false)
+          }}
+        />
+      )}
 
       {sanciones.length === 0 ? (
         <EstadoVacio
@@ -141,7 +179,8 @@ export function SancionesPage() {
           sancion={enDetalle}
           unidad={sel.unidad(bd, enDetalle.unidadId)}
           alCerrar={() => setViendo(null)}
-          alResolver={async (sanciona, motivo) => {
+          organo={organo.organo}
+          alResolver={async (sanciona, motivo, acta) => {
             if (motivo.trim().length < 10) {
               mostrarAviso(
                 'Escribe la motivación: sin ella la decisión no se puede controvertir.',
@@ -156,6 +195,7 @@ export function SancionesPage() {
                   personaId: sesion.personaId,
                   sanciona,
                   motivo,
+                  acta,
                 }),
               sanciona
                 ? 'Decisión registrada. El copropietario puede impugnar.'
@@ -221,7 +261,7 @@ function ListaSanciones({
                       <PlazoSancion sancion={sancion} />
                     </div>
                   </td>
-                  <td className="numerico">{formatearDinero(sancion.valor)}</td>
+                  <td className="numerico">{sancion.llamadoAtencion ? 'Llamado de atención' : formatearDinero(sancion.valor)}</td>
                   <td>
                     <button className="boton boton--pequeno" onClick={() => alAbrir(sancion.id)}>
                       Abrir
@@ -326,7 +366,7 @@ function FormularioSancion({
               lo que los hace comprobables (RN-38, RN-49). */}
           {concepto && aplicable && (
             <span className="ayuda-campo">
-              {formatearDinero(aplicable.valor)} · {concepto.descripcion}
+              {aplicable.llamadoAtencion ? 'La primera vez: solo llamado de atención, sin multa' : formatearDinero(aplicable.valor)} · {concepto.descripcion}
               {/* La norma, antes de imponer: el administrador aplica lo que
                   aprobó la asamblea o ya dice el reglamento, y tiene que verlo
                   para saber qué está aplicando (Mary, 2026-09-09). */}
@@ -391,17 +431,20 @@ function FormularioSancion({
 function DetalleSancion({
   sancion,
   unidad,
+  organo,
   alResolver,
   alDarFirmeza,
   alCerrar,
 }: {
   sancion: Sancion
   unidad?: ReturnType<typeof sel.unidad>
-  alResolver: (sanciona: boolean, motivo: string) => Promise<void>
+  organo: OrganoSancionador['organo']
+  alResolver: (sanciona: boolean, motivo: string, acta: string) => Promise<void>
   alDarFirmeza: (motivo: string) => Promise<void>
   alCerrar: () => void
 }) {
   const [motivo, setMotivo] = useState('')
+  const [acta, setActa] = useState('')
   const porResolver = sancion.estado === 'notificada' || sancion.estado === 'en_estudio'
   const enFirmeza = puedeQuedarEnFirme(sancion)
 
@@ -439,6 +482,15 @@ function DetalleSancion({
               Queda en el expediente y es lo que el copropietario puede controvertir.
             </span>
           </div>
+          {porResolver && (
+            <div className="campo">
+              <label htmlFor="acta-decision">{organo === 'consejo' ? 'Acta del consejo que lo decidió' : 'Acta de la asamblea que lo decidió'}</label>
+              <input id="acta-decision" value={acta} onChange={(e) => setActa(e.target.value)} placeholder="Acta 12 del 4 de diciembre de 2026" />
+              <span className="ayuda-campo">
+                Decide {organo === 'consejo' ? 'el consejo' : 'la asamblea'}; aquí se registra lo que decidió.
+              </span>
+            </div>
+          )}
         </>
       )}
 
@@ -454,10 +506,10 @@ function DetalleSancion({
 
       {porResolver && (
         <div className="grupo-botones">
-          <button className="boton boton--primario" onClick={() => void alResolver(true, motivo)}>
-            Sancionar
+          <button className="boton boton--primario" onClick={() => void alResolver(true, motivo, acta)}>
+            {sancion.llamadoAtencion ? 'Hacer el llamado de atención' : 'Sancionar'}
           </button>
-          <button className="boton" onClick={() => void alResolver(false, motivo)}>
+          <button className="boton" onClick={() => void alResolver(false, motivo, acta)}>
             Archivar
           </button>
         </div>
@@ -469,7 +521,7 @@ function DetalleSancion({
           onClick={() => void alDarFirmeza(motivo)}
         >
           <Icono nombre="cartera" tamano={16} />
-          Dar firmeza y cargar a la cartera
+          {sancion.llamadoAtencion ? 'Dar firmeza (sin cobro)' : 'Dar firmeza y cargar a la cartera'}
         </button>
       )}
 
@@ -478,6 +530,54 @@ function DetalleSancion({
           Hay que esperar a que venza el plazo de impugnación antes de cargarla a la cartera.
         </p>
       )}
+    </Modal>
+  )
+}
+
+// ---------------------------------------------------------------------------
+
+/** RN-495 — Quién decide las sanciones y qué se lo autoriza. */
+function FormularioOrgano({
+  actual,
+  alGuardar,
+  alCerrar,
+}: {
+  actual: OrganoSancionador
+  alGuardar: (datos: { organo: OrganoSancionador['organo']; respaldo: string }) => Promise<void>
+  alCerrar: () => void
+}) {
+  const [organo, setOrgano] = useState(actual.organo)
+  const [respaldo, setRespaldo] = useState(actual.respaldo)
+  const [error, setError] = useState<string | null>(null)
+  return (
+    <Modal titulo="¿Quién decide las sanciones?" descripcion="Lo dice el reglamento o lo decidió la asamblea (Ley 675, art. 60)." onCerrar={alCerrar}>
+      <form
+        onSubmit={(evento) => {
+          evento.preventDefault()
+          const motivo = motivoOrganoSancionadorInvalido({ organo, respaldo })
+          if (motivo) return setError(motivo)
+          void alGuardar({ organo, respaldo })
+        }}
+      >
+        <div className="campo">
+          <label htmlFor="organo">Decide</label>
+          <select id="organo" value={organo} onChange={(e) => setOrgano(e.target.value as OrganoSancionador['organo'])}>
+            <option value="consejo">El consejo de administración</option>
+            <option value="asamblea">La asamblea de propietarios</option>
+          </select>
+        </div>
+        <div className="campo">
+          <label htmlFor="respaldo-organo">{organo === 'consejo' ? '¿Qué le da al consejo esta facultad?' : 'Respaldo (opcional)'}</label>
+          <input id="respaldo-organo" value={respaldo} onChange={(e) => setRespaldo(e.target.value)} placeholder="Reglamento, artículo 62 · o · Asamblea del 26 de marzo de 2024, acta 2402" />
+          <span className="ayuda-campo">
+            {organo === 'consejo'
+              ? 'El consejo solo sanciona si el reglamento o la asamblea se lo permiten: di dónde.'
+              : 'Si el reglamento no le da la facultad al consejo, la decide la asamblea.'}
+          </span>
+        </div>
+        {error && <p className="acceso__error">{error}</p>}
+        <button className="boton boton--primario boton--bloque" type="submit">Guardar</button>
+      </form>
     </Modal>
   )
 }

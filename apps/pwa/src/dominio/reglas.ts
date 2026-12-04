@@ -36,6 +36,7 @@ import type {
   CondicionRegistro,
   TipoIdentificacion,
   ConceptoSancion,
+  OrganoSancionador,
   EstadoSancion,
   OrigenRespaldo,
   Sancion,
@@ -2240,8 +2241,14 @@ export function vecesSancionada(
 export function multaAplicable(
   concepto: ConceptoSancion,
   vecesPrevias: number,
-): { valor: number; respaldo: string; reincidencia: boolean } {
-  if (vecesPrevias > 0 && concepto.reincidencia) {
+): { valor: number; respaldo: string; reincidencia: boolean; llamadoAtencion?: boolean } {
+  // RN-496 — Si el reglamento dice que la primera vez solo hay llamado de atención, la primera vez no hay multa.
+  if (vecesPrevias === 0 && concepto.primeraVez === 'llamado_atencion') {
+    return { valor: 0, respaldo: textoRespaldo(concepto), reincidencia: false, llamadoAtencion: true }
+  }
+  // Con llamado la primera vez, la «segunda» es la multa base; el agravado, desde la tercera.
+  const previasParaAgravar = concepto.primeraVez === 'llamado_atencion' ? vecesPrevias - 1 : vecesPrevias
+  if (previasParaAgravar > 0 && concepto.reincidencia) {
     return {
       valor: concepto.reincidencia.valor,
       respaldo: textoRespaldo(concepto.reincidencia),
@@ -2249,6 +2256,35 @@ export function multaAplicable(
     }
   }
   return { valor: concepto.valor, respaldo: textoRespaldo(concepto), reincidencia: false }
+}
+
+/**
+ * RN-495 — **Quién decide las sanciones** (Mary, 2026-12-04). La Ley 675 (art. 60) se las da a la asamblea, o al
+ * consejo **si la asamblea o el reglamento le dieron esa facultad**. Lo normal es el consejo; algunos edificios lo
+ * dejan en la asamblea. Sin dato, el consejo.
+ */
+export const NOMBRE_ORGANO_SANCIONADOR = { consejo: 'El consejo de administración', asamblea: 'La asamblea de propietarios' } as const
+
+export function organoSancionador(copropiedad?: { decideSanciones?: OrganoSancionador }): OrganoSancionador {
+  return copropiedad?.decideSanciones ?? { organo: 'consejo', respaldo: '' }
+}
+
+/** RN-495 — Si al consejo le falta decir qué norma o qué acta le dio la facultad de sancionar. */
+export function motivoOrganoSancionadorInvalido(config: Pick<OrganoSancionador, 'organo' | 'respaldo'>): string | null {
+  if (config.organo === 'consejo' && config.respaldo.trim().length < 5) {
+    return 'Di qué le da al consejo la facultad de sancionar: el artículo del reglamento o el acta de la asamblea (Ley 675, art. 60).'
+  }
+  return null
+}
+
+/** RN-495 — La decisión de sancionar o archivar la toma el órgano, y queda con su acta. */
+export function motivoDecisionSinActa(acta: string, organo: OrganoSancionador['organo']): string | null {
+  if (acta.trim().length < 3) {
+    return organo === 'consejo'
+      ? 'Escribe el acta del consejo en la que se tomó la decisión.'
+      : 'Escribe el acta de la asamblea en la que se tomó la decisión.'
+  }
+  return null
 }
 
 /** RN-40 — Los que se pueden imponer hoy. Los inactivos siguen existiendo. */

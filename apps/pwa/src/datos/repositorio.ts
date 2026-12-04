@@ -44,6 +44,8 @@ import type {
   TipoAsamblea,
   OrigenRespaldo,
   Reincidencia,
+  OrganoSancionador,
+  PrimeraVezSancion,
   CategoriaRegistro,
   CondicionRegistro,
   TipoIdentificacion,
@@ -95,6 +97,9 @@ import {
   puedeQuedarEnFirme,
   puedeVotar,
   multaAplicable,
+  motivoDecisionSinActa,
+  motivoOrganoSancionadorInvalido,
+  organoSancionador,
   actaCongelada,
   actaDeAsamblea,
   admiteAsistencia,
@@ -2372,6 +2377,8 @@ export async function crearConceptoSancion(
     referencia: string
     documento?: string
     reincidencia?: Reincidencia
+    /** RN-496 — La primera vez: multa, o solo llamado de atención. */
+    primeraVez?: PrimeraVezSancion
   },
 ): Promise<Resultado<ConceptoSancion>> {
   await esperar()
@@ -2431,6 +2438,7 @@ export async function crearConceptoSancion(
           documento: reincidencia.documento?.trim() || undefined,
         }
       : undefined,
+    ...(parametros.primeraVez === 'llamado_atencion' ? { primeraVez: 'llamado_atencion' as const } : { primeraVez: undefined }),
     activo: true,
     creadoEn: ahoraISO(),
   }
@@ -2539,6 +2547,7 @@ export async function imponerSancion(
     valor: aplicable.valor,
     respaldo: aplicable.respaldo,
     ...(aplicable.reincidencia ? { reincidencia: true } : {}),
+    ...(aplicable.llamadoAtencion ? { llamadoAtencion: true as const } : {}),
     hechos: parametros.hechos.trim(),
     estado: 'notificada',
     radicado: `SAN-${new Date().getFullYear()}-${String(consecutivo).padStart(4, '0')}`,
@@ -2553,13 +2562,39 @@ export async function imponerSancion(
     sancion,
     'administracion',
     'Se notificó la apertura del proceso',
-    aplicable.reincidencia
+    aplicable.llamadoAtencion
+      ? `Se le comunicaron los hechos, la norma (${aplicable.respaldo}) y el plazo para presentar descargos. Es la primera vez: según el reglamento, solo hay llamado de atención, sin multa.`
+      : aplicable.reincidencia
       ? `Se le comunicaron los hechos y el plazo para presentar descargos. Es la vez ${vecesPrevias + 1} que se sanciona esta conducta en la unidad dentro del término de reincidencia, así que aplica el valor agravado que fija ${aplicable.respaldo}.`
       : `Se le comunicaron los hechos, la norma que los sanciona (${aplicable.respaldo}) y el plazo para presentar descargos.`,
     parametros.impuestaPor,
   )
   bd.sanciones.unshift(sancion)
   return persistir(bd, sancion)
+}
+
+/**
+ * RN-495 — La administración dice qué órgano decide las sanciones en su edificio y qué se lo autoriza. Lo
+ * normal es el consejo (con el artículo del reglamento o el acta que le dio la facultad); si no, la asamblea.
+ */
+export async function configurarOrganoSancionador(
+  bdActual: BaseDatos,
+  parametros: { copropiedadId: string; personaId: string; organo: OrganoSancionador['organo']; respaldo: string },
+): Promise<Resultado<OrganoSancionador>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const copropiedad = bd.copropiedades.find((c) => c.id === parametros.copropiedadId)
+  if (!copropiedad) throw new ErrorDeNegocio('Ese edificio no existe.')
+  const motivo = motivoOrganoSancionadorInvalido(parametros)
+  if (motivo) throw new ErrorDeNegocio(motivo)
+  const config: OrganoSancionador = {
+    organo: parametros.organo,
+    respaldo: parametros.respaldo.trim(),
+    cambiadoPor: parametros.personaId,
+    cambiadoEn: ahoraISO(),
+  }
+  copropiedad.decideSanciones = config
+  return persistir(bd, config)
 }
 
 /** RN-69 — El copropietario es oido. Es el nucleo del debido proceso. */
@@ -2597,6 +2632,8 @@ export async function resolverSancion(
     personaId: string
     sanciona: boolean
     motivo: string
+    /** RN-495 — El acta del consejo o de la asamblea en que se tomó la decisión. */
+    acta: string
   },
 ): Promise<Resultado<Sancion>> {
   await esperar()
@@ -2613,11 +2650,17 @@ export async function resolverSancion(
   }
 
   const copropiedad = bd.copropiedades.find((c) => c.id === sancion.copropiedadId)
+  // RN-495 — Decide el consejo o la asamblea; la administración registra la decisión con su acta.
+  const organo = organoSancionador(copropiedad)
+  const sinActa = motivoDecisionSinActa(parametros.acta, organo.organo)
+  if (sinActa) throw new ErrorDeNegocio(sinActa)
+  const quien = organo.organo === 'consejo' ? 'el consejo de administración' : 'la asamblea de propietarios'
+  sancion.decision = { organo: organo.organo, acta: parametros.acta.trim() }
   sancion.motivo = parametros.motivo.trim()
 
   if (!parametros.sanciona) {
     sancion.estado = 'archivada'
-    anotar(sancion, 'administracion', 'Se archivó el proceso', sancion.motivo, parametros.personaId)
+    anotar(sancion, 'administracion', 'Se archivó el proceso', `Lo decidió ${quien} (${sancion.decision.acta}). ${sancion.motivo}`, parametros.personaId)
     return persistir(bd, sancion)
   }
 
@@ -2626,8 +2669,8 @@ export async function resolverSancion(
   anotar(
     sancion,
     'administracion',
-    'Se decidió sancionar',
-    `${sancion.motivo} Puede impugnar hasta el ${sancion.limiteImpugnacion}.`,
+    sancion.llamadoAtencion ? 'Se decidió el llamado de atención' : 'Se decidió sancionar',
+    `Lo decidió ${quien} (${sancion.decision.acta}). ${sancion.motivo} Puede impugnar hasta el ${sancion.limiteImpugnacion}.`,
     parametros.personaId,
   )
   return persistir(bd, sancion)
@@ -2689,6 +2732,13 @@ export async function darFirmezaSancion(
       'Venció el plazo para impugnar sin que se presentara recurso.',
       parametros.personaId,
     )
+  }
+
+  // RN-496 — El llamado de atención queda en firme (cuenta para la reincidencia), pero no es plata.
+  if (sancion.llamadoAtencion) {
+    sancion.estado = 'firme'
+    anotar(sancion, 'administracion', 'Quedó en firme el llamado de atención', 'No genera cobro. Si la conducta se repite, aplica la multa.', parametros.personaId)
+    return persistir(bd, sancion)
   }
 
   const cuota: Cuota = {

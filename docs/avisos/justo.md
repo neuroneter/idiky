@@ -9,6 +9,15 @@
 
 ---
 
+## Los procesos de multa en ALICE: «llamado de atención» y quién decidió — ⏳ para cuando lleguen las multas (2026-12-04)
+
+Mary definió dos reglas nuevas (RN-495 y RN-496, en `docs/05`): un proceso puede ser **solo un llamado de
+atención** (sin valor y sin cobro) y el expediente dice **quién decidió** (el consejo o la asamblea) y en qué
+acta. Cuando ALICE muestre los procesos de multa de la unidad (solo al propietario, decisión 29), muestra
+«Llamado de atención» en lugar de un valor en pesos, y la línea «Decidió: el consejo · acta …». En la maqueta:
+`apps/pwa/src/features/residente/ProcesosPage.tsx` y `componentes/Expediente.tsx`.
+
+
 
 
 
