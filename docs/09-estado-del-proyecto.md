@@ -113,6 +113,18 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-03 · Daniel + IA · El video dentro de BLOKY, con la palabra al lado (T-249, RN-526, ADR-0038)
+
+Daniel: *«Sí, hazlo»*, a la propuesta de mostrar el video de Jitsi dentro de BLOKY en vez de cambiar Jitsi por dentro.
+
+- **Qué hace:** con la reunión abierta, el tablero tiene «Video» → «Entrar al video aquí». El video queda a la izquierda; el
+  punto en curso y la palabra, a la derecha. El micrófono se abre al recibir la palabra y se cierra al terminar.
+- **Cómo:** la API de incrustación que sirve nuestro propio Jitsi; no es una dependencia nueva (ADR-0038).
+- **En BLOKY Dev** (`bdfde6e.bloky-2c2bdfa`). Probado con «Prueba T-249» (terminada): el video carga dentro del tablero.
+- **Sin probar: el micrófono.** El navegador tenía el permiso de cámara y micrófono de BLOKY en «preguntar»; aceptarlo es de
+  la persona. Hasta que Daniel lo pruebe, no se sabe si se abre y se cierra bien.
+- **Falta:** ALICE (Justo).
+
 ### 2026-12-03 · Daniel + IA · Las participaciones y el tiempo de cada quien (T-248, RN-524, RN-525)
 
 Daniel: que al pedir la palabra se le diga a la persona cuántas participaciones le quedan y cuánto tiempo tiene, que vea el

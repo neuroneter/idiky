@@ -1007,9 +1007,29 @@ Se pueden corregir mientras la reunión siga programada. **Abierta, ya no cambia
   participaciones de más.
 - No se guarda lo que la persona dijo: solo quién habló, en qué punto, cuándo y cuánto.
 
-**Reglas de negocio de esta parte:** RN-315, RN-426 a RN-428, RN-520 a RN-525.
+#### F. El video y el tablero en la misma pantalla (RN-526, ADR-0038)
 
-**Estado (2026-12-03):** 🟡 en BLOKY Dev (`3c19575.bloky-8295858`) y Jitsi Dev (`513bb6a.jitsi-074a32c`). Código:
+1. Con la reunión **abierta**, quien conduce entra por **Reuniones → «Conducir la agenda»**; los demás, por **«Ver cómo va»**.
+2. Arriba a la izquierda está la tarjeta **«Video»**. Se pulsa **«Entrar al video aquí»**.
+3. **La primera vez, el navegador pregunta si BLOKY puede usar la cámara y el micrófono.** Hay que aceptar: sin eso se ve y se
+   oye a los demás, pero no se puede hablar. (El permiso que ya se le había dado a Jitsi en otra pestaña no sirve aquí.)
+4. El video queda a la izquierda. A la derecha siguen el **punto en curso** con su reloj y **«La palabra»**: quién habla, la
+   fila, cuántas participaciones le quedan a quien mira y, cuando habla, *«Tienes la palabra. Te quedan 0:53 de 1:00.»*
+5. Sobre el video dice **«Tu micrófono está apagado»** o **«encendido»**.
+6. **Al recibir la palabra, el micrófono se abre solo** (*«Tienes la palabra: se abrió tu micrófono.»*). **Al terminar, o al
+   acabarse el tiempo, se cierra solo** (*«Terminó tu intervención: se cerró tu micrófono.»*). A quien conduce no se le cierra.
+7. **«Salir del video»** cierra el video y deja el tablero.
+
+- Si la persona ya estaba en el video en otro aparato o en otra pestaña, BLOKY pregunta: **«Traer la reunión aquí»** o
+  **«Dejarla donde está»** (una persona, un dispositivo).
+- **«Entrar»**, en la lista de Reuniones, sigue abriendo el video en otra pestaña, sin tablero. Sirve si el video no carga aquí.
+- Las reuniones **sin agenda** no tienen tablero: se entra con «Entrar».
+- El micrófono lo mueve el navegador de cada quien, y la persona puede volver a tocarlo. **Quien de verdad silencia es quien
+  modera, desde Jitsi** (sección B). El invitado, que entra por su enlace, no tiene tablero.
+
+**Reglas de negocio de esta parte:** RN-315, RN-426 a RN-428, RN-520 a RN-526.
+
+**Estado (2026-12-03):** 🟡 en BLOKY Dev (`bdfde6e.bloky-2c2bdfa`) y Jitsi Dev (`513bb6a.jitsi-074a32c`). Código:
 `Bloky-Idiky/apps/bloky-api/src/reuniones/{rutas,avisos-jitsi,correos}.ts`, `apps/bloky/src/features/reuniones/{TableroAgenda,AsistenciaVideo,CorreosReunion}.tsx`
 y `Jitsi-Streaming-Idiky/infra/jitsi/{comun.env,idiky-eventos.cfg.lua}`.
 
@@ -1024,9 +1044,8 @@ personas; una citación a muchos propietarios; el aviso de cancelación; negar u
 palabra con **dos personas distintas** (se probó con una sola, que conducía y pedía).
 
 **Lo que falta:**
-- **La palabra dentro de la pantalla del video.** Hoy el video está en una pestaña (Jitsi) y el tablero en otra (BLOKY).
-  Propuesta: mostrar el video de Jitsi dentro de BLOKY, con el tablero al lado, y que al dar la palabra se le abra el
-  micrófono a esa persona y se le cierre al acabarse el tiempo. Necesita decisión de Daniel y un ADR.
+- **Probar que el micrófono se abre y se cierra con la palabra** (sección F). El video dentro de BLOKY ya carga, pero en la
+  prueba el navegador no tenía el permiso de micrófono para BLOKY y ese permiso lo da una persona.
 - **ALICE** (Justo): mostrar el contador, el reloj propio y «Pedir más participaciones». Contrato en `docs/avisos/justo.md`.
 - Cambiar las reglas de la palabra con la reunión ya abierta (hoy no se puede).
 - El acceso de producción del correo, antes de citar a un edificio real.
