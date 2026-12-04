@@ -136,6 +136,12 @@ export interface Copropiedad {
    */
   decideSanciones?: OrganoSancionador
   /**
+   * RN-500 — **El paso antes de decidir, si el reglamento o el manual lo piden** (Mary, 2026-12-04: «los casos de
+   * convivencia se deben regir por lo que está escrito en el reglamento, el manual de convivencia o la norma»).
+   * Sin dato: ninguno.
+   */
+  pasoPrevioSancion?: { paso: PasoPrevioSancion; respaldo: string }
+  /**
    * Coeficiente que hay que **superar** para que la asamblea sesione, en
    * porcentaje (Ley 675, art. 45: «mas de la mitad»).
    *
@@ -442,6 +448,9 @@ export type OrigenRespaldo = 'reglamento' | 'manual' | 'asamblea' | 'otro'
  * heredara la cita el expediente diria que el aumento sale de un articulo que no
  * lo menciona.
  */
+/** RN-500 — Lo que el reglamento o el manual piden antes de decidir: nada, el comité de convivencia o una conciliación. */
+export type PasoPrevioSancion = 'ninguno' | 'comite_convivencia' | 'conciliacion'
+
 /** RN-495 — El órgano que impone las sanciones y la norma o el acta que le da esa facultad. */
 export interface OrganoSancionador {
   organo: 'consejo' | 'asamblea'
@@ -597,6 +606,8 @@ export interface Sancion {
   pruebas?: PruebaSancion[]
   /** RN-499 — El propietario pidió que quien lleva el caso no siga (es testigo, afectado o parte). */
   recusacion?: RecusacionSancion
+  /** RN-500 — El paso previo hecho (comité o conciliación), con su acta y si hubo acuerdo. */
+  pasoPrevio?: { paso: Exclude<PasoPrevioSancion, 'ninguno'>; acta: string; acuerdo: boolean; texto: string; fecha: FechaHoraISO }
   /** RN-495 — Quién decidió (consejo o asamblea) y en qué acta. La administración solo lo registra. */
   decision?: { organo: 'consejo' | 'asamblea'; acta: string }
   /** Que paso, cuando y donde. Es lo que se le notifica. */

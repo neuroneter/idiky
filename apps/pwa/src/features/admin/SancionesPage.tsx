@@ -21,11 +21,14 @@ import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
-import { agregarPruebaSancion, configurarOrganoSancionador, darFirmezaSancion, imponerSancion, resolverRecusacion, resolverSancion } from '../../datos/repositorio'
+import { agregarPruebaSancion, configurarOrganoSancionador, configurarPasoPrevioSancion, registrarPasoPrevioSancion, darFirmezaSancion, imponerSancion, resolverRecusacion, resolverSancion } from '../../datos/repositorio'
 import {
   conceptosActivos,
   etiquetaUnidad,
   motivoOrganoSancionadorInvalido,
+  motivoPasoPrevioInvalido,
+  faltaPasoPrevio,
+  NOMBRE_PASO_PREVIO,
   MAXIMO_ARCHIVO_DOCUMENTO_KB,
   hoyISO,
   puedeAgregarPrueba,
@@ -39,7 +42,7 @@ import {
   vecesSancionada,
 } from '../../dominio/reglas'
 import { formatearDinero } from '../../utilidades/formato'
-import type { OrganoSancionador, PruebaSancion, Sancion } from '../../dominio/tipos'
+import type { OrganoSancionador, PasoPrevioSancion, PruebaSancion, Sancion } from '../../dominio/tipos'
 import {
   CabeceraSancion,
   EstadoSancionChip,
@@ -59,10 +62,13 @@ export function SancionesPage() {
   const [imponiendo, setImponiendo] = useState(false)
   const [viendo, setViendo] = useState<string | null>(null)
   const [cambiandoOrgano, setCambiandoOrgano] = useState(false)
+  const [cambiandoPaso, setCambiandoPaso] = useState(false)
 
   if (!sesion) return null
   // RN-495 — Quién decide las sanciones en este edificio.
   const organo = organoSancionador(sel.copropiedad(bd, sesion.copropiedadId))
+  // RN-500 — El paso previo que piden el reglamento o el manual (sin dato: ninguno).
+  const pasoPrevio = sel.copropiedad(bd, sesion.copropiedadId)?.pasoPrevioSancion ?? { paso: 'ninguno' as const, respaldo: '' }
 
   const unidades = sel.unidadesDe(bd, sesion.copropiedadId)
   const sanciones = bd.sanciones.filter((s) => s.copropiedadId === sesion.copropiedadId)
@@ -102,7 +108,35 @@ export function SancionesPage() {
             Cambiar
           </button>
         </div>
+        <div className="separador" />
+        <div className="fila">
+          <div className="columna">
+            <strong>Antes de decidir: {NOMBRE_PASO_PREVIO[pasoPrevio.paso].toLowerCase()}</strong>
+            <span className="subtitulo">
+              {pasoPrevio.paso === 'ninguno'
+                ? 'Como lo dicen el reglamento, el manual de convivencia o la norma de este edificio.'
+                : `Lo pide: ${pasoPrevio.respaldo}.`}
+            </span>
+          </div>
+          <button className="boton boton--pequeno" onClick={() => setCambiandoPaso(true)}>
+            Cambiar
+          </button>
+        </div>
       </div>
+
+      {cambiandoPaso && (
+        <FormularioPasoPrevio
+          actual={pasoPrevio}
+          alCerrar={() => setCambiandoPaso(false)}
+          alGuardar={async (datos) => {
+            const hecho = await ejecutar(
+              (base) => configurarPasoPrevioSancion(base, { copropiedadId: sesion.copropiedadId, ...datos }),
+              'Quedó guardado el paso antes de decidir.',
+            )
+            if (hecho) setCambiandoPaso(false)
+          }}
+        />
+      )}
 
       {cambiandoOrgano && (
         <FormularioOrgano
@@ -187,6 +221,14 @@ export function SancionesPage() {
           unidad={sel.unidad(bd, enDetalle.unidadId)}
           alCerrar={() => setViendo(null)}
           organo={organo.organo}
+          faltaPaso={faltaPasoPrevio(pasoPrevio, enDetalle)}
+          pasoPrevio={pasoPrevio.paso}
+          alRegistrarPaso={async (datos) => {
+            await ejecutar(
+              (base) => registrarPasoPrevioSancion(base, { sancionId: enDetalle.id, personaId: sesion.personaId, ...datos }),
+              datos.acuerdo ? 'Hubo acuerdo: el proceso se archivó.' : 'Quedó registrado. Ahora se puede decidir.',
+            )
+          }}
           alAgregarPrueba={async (prueba) => {
             await ejecutar(
               (base) => agregarPruebaSancion(base, { sancionId: enDetalle.id, personaId: sesion.personaId, ...prueba }),
@@ -464,6 +506,9 @@ function DetalleSancion({
   sancion,
   unidad,
   organo,
+  faltaPaso,
+  pasoPrevio,
+  alRegistrarPaso,
   alAgregarPrueba,
   alResolverRecusacion,
   alFallarDescarga,
@@ -474,6 +519,9 @@ function DetalleSancion({
   sancion: Sancion
   unidad?: ReturnType<typeof sel.unidad>
   organo: OrganoSancionador['organo']
+  faltaPaso: string | null
+  pasoPrevio: PasoPrevioSancion
+  alRegistrarPaso: (datos: { acta: string; acuerdo: boolean; texto: string }) => Promise<void>
   alAgregarPrueba: (prueba: NuevaPruebaDatos) => Promise<void>
   alResolverRecusacion: (datos: { acepta: boolean; motivo: string; acta: string; quienLleva?: string }) => Promise<void>
   alFallarDescarga: () => void
@@ -484,7 +532,7 @@ function DetalleSancion({
   const [motivo, setMotivo] = useState('')
   const [acta, setActa] = useState('')
   const pendienteRecusacion = recusacionPendiente(sancion)
-  const porResolver = (sancion.estado === 'notificada' || sancion.estado === 'en_estudio') && !pendienteRecusacion
+  const porResolver = (sancion.estado === 'notificada' || sancion.estado === 'en_estudio') && !pendienteRecusacion && !faltaPaso
   const enFirmeza = puedeQuedarEnFirme(sancion)
 
   return (
@@ -508,6 +556,15 @@ function DetalleSancion({
           <div className="separador" />
           <RecusacionDeSancion sancion={sancion} />
           {pendienteRecusacion && <DecidirRecusacion organo={organo} alDecidir={alResolverRecusacion} />}
+        </>
+      )}
+
+      {/* RN-500 — El paso que piden el reglamento o el manual, antes de decidir. */}
+      {faltaPaso && (sancion.estado === 'notificada' || sancion.estado === 'en_estudio') && (
+        <>
+          <div className="separador" />
+          <p className="acceso__nota">{faltaPaso}</p>
+          <PasoPrevio paso={pasoPrevio} alRegistrar={alRegistrarPaso} />
         </>
       )}
 
@@ -732,6 +789,80 @@ function DecidirRecusacion({
       <div className="grupo-botones">
         <button className="boton boton--primario" onClick={() => void alDecidir({ acepta: true, motivo, acta, quienLleva })}>Aceptar</button>
         <button className="boton" onClick={() => void alDecidir({ acepta: false, motivo, acta })}>Negar</button>
+      </div>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+
+/** RN-500 — El paso que piden el reglamento o el manual antes de decidir, y qué artículo lo pide. */
+function FormularioPasoPrevio({
+  actual,
+  alGuardar,
+  alCerrar,
+}: {
+  actual: { paso: PasoPrevioSancion; respaldo: string }
+  alGuardar: (datos: { paso: PasoPrevioSancion; respaldo: string }) => Promise<void>
+  alCerrar: () => void
+}) {
+  const [paso, setPaso] = useState(actual.paso)
+  const [respaldo, setRespaldo] = useState(actual.respaldo)
+  const [error, setError] = useState<string | null>(null)
+  return (
+    <Modal titulo="¿Qué se hace antes de decidir?" descripcion="Lo que digan el reglamento, el manual de convivencia o la norma de este edificio." onCerrar={alCerrar}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          const motivo = motivoPasoPrevioInvalido({ paso, respaldo })
+          if (motivo) return setError(motivo)
+          void alGuardar({ paso, respaldo })
+        }}
+      >
+        <div className="campo">
+          <label htmlFor="paso-previo">Antes de decidir</label>
+          <select id="paso-previo" value={paso} onChange={(e) => setPaso(e.target.value as PasoPrevioSancion)}>
+            {(Object.keys(NOMBRE_PASO_PREVIO) as PasoPrevioSancion[]).map((p) => (
+              <option key={p} value={p}>{NOMBRE_PASO_PREVIO[p]}</option>
+            ))}
+          </select>
+        </div>
+        {paso !== 'ninguno' && (
+          <div className="campo">
+            <label htmlFor="respaldo-paso">¿Qué artículo lo pide?</label>
+            <input id="respaldo-paso" value={respaldo} onChange={(e) => setRespaldo(e.target.value)} placeholder="Manual de convivencia, capítulo IX, artículo 2" />
+          </div>
+        )}
+        {error && <p className="acceso__error">{error}</p>}
+        <button className="boton boton--primario boton--bloque" type="submit">Guardar</button>
+      </form>
+    </Modal>
+  )
+}
+
+/** RN-500 — Registrar el comité de convivencia o la conciliación, con su acta. Con acuerdo, se archiva. */
+function PasoPrevio({
+  paso,
+  alRegistrar,
+}: {
+  paso: PasoPrevioSancion
+  alRegistrar: (datos: { acta: string; acuerdo: boolean; texto: string }) => Promise<void>
+}) {
+  const [acta, setActa] = useState('')
+  const [texto, setTexto] = useState('')
+  return (
+    <div className="tarjeta tarjeta--plana">
+      <div className="campo">
+        <label htmlFor="texto-paso">{paso === 'comite_convivencia' ? 'Qué se habló en el comité' : 'Qué se habló en la conciliación'}</label>
+        <textarea id="texto-paso" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Se reunieron las partes y acordaron…" />
+      </div>
+      <div className="campo">
+        <label htmlFor="acta-paso">Acta</label>
+        <input id="acta-paso" value={acta} onChange={(e) => setActa(e.target.value)} placeholder="Acta del comité 2 del 3 de diciembre de 2026" />
+      </div>
+      <div className="grupo-botones">
+        <button className="boton boton--primario" onClick={() => void alRegistrar({ acta, acuerdo: true, texto })}>Hubo acuerdo (se archiva)</button>
+        <button className="boton" onClick={() => void alRegistrar({ acta, acuerdo: false, texto })}>No hubo acuerdo</button>
       </div>
     </div>
   )

@@ -113,6 +113,17 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-04 · Mary + IA · Caso de convivencia, grupo 3: el paso antes de decidir (RN-500) y el arrendatario en la asamblea
+
+- **Qué se hizo:** Mary: *«los casos de convivencia se deben regir por lo que está escrito en el reglamento, el manual
+  de convivencia o la norma»*. Cada edificio dice si antes de decidir hay comité de convivencia o conciliación (y qué
+  artículo lo pide); si lo pide, no se decide sin ese paso con acta, y con acuerdo se archiva. También quedó la
+  pregunta 8 de `docs/26`: con poder, el arrendatario tiene voz y voto; sin poder, voz en los puntos que lo afecten
+  (C-318 de 2002). Principio de Mary: todo lo de asambleas se rige por la norma, porque si no pueden impugnar el acta.
+- **Dónde:** `apps/pwa/src/datos/repositorio.ts` (`configurarPasoPrevioSancion`, `registrarPasoPrevioSancion`),
+  `features/admin/SancionesPage.tsx`. Prueba en `pruebas/navegador/quien-sanciona.spec.ts` (181 pasan).
+- **Qué sigue:** grupo 4 (peticiones con plazo legal y canal de notificación).
+
 ### 2026-12-04 · Mary + IA · Pase sin app por WhatsApp, paquetes como Daniel y respuestas de asambleas (RN-491, RN-418, RN-419, RN-420)
 
 - **Pase sin app:** Mary está de acuerdo en que **sin el celular de la visita no hay pase sin app**. La maqueta ya
