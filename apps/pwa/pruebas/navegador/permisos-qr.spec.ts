@@ -267,9 +267,14 @@ test('la visita ocasional entra con un pase sin app de un día y una entrada; de
   await page.reload()
   await page.goto('/#/app/visitantes')
   await page.locator('.tarjeta', { hasText: 'Laura De Visita' }).getByRole('button', { name: 'Ver' }).click()
-  await expect(page.getByRole('dialog').locator('svg[data-qr]')).toBeVisible()
-  await expect(page.getByRole('dialog').getByText(/para una sola entrada/)).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Compartir el pase' })).toBeVisible()
+  // RN-418 — Le llega por WhatsApp; la página pide el documento antes de mostrar el QR, y a las 5 equivocadas se bloquea.
+  const dialogo = page.getByRole('dialog')
+  await expect(dialogo.getByText(/IDIKY le envió un WhatsApp al 300 ••• 2233/)).toBeVisible()
+  await dialogo.getByRole('button', { name: 'Ver lo que recibe la visita' }).click()
+  await expect(dialogo.locator('svg[data-qr]')).toHaveCount(0)
+  await dialogo.getByLabel('Tu número de documento').fill('52.525.252')
+  await dialogo.getByRole('button', { name: 'Ver mi pase' }).click()
+  await expect(dialogo.locator('svg[data-qr]')).toBeVisible()
 
   // La portería: el pase sin app sirve una sola vez; y con 9 entradas previas, ya no entra sin app.
   const res = await page.evaluate(async (visitanteId) => {
@@ -300,5 +305,14 @@ test('la visita ocasional entra con un pase sin app de un día y una entrada; de
   await page.goto('/#/app/visitantes')
   await page.locator('.tarjeta', { hasText: 'Laura De Visita' }).getByRole('button', { name: 'Ver' }).click()
   await expect(page.getByRole('dialog').getByText('Ya no se le genera el pase sin app')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Compartir el pase' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Ver lo que recibe la visita' })).toHaveCount(0)
+})
+
+test('la página del pase se bloquea a los 5 documentos equivocados (RN-491, RN-418)', async ({ page }) => {
+  await page.goto('/')
+  const r = await page.evaluate(async () => {
+    const reglas = await import('/src/dominio/reglas.ts')
+    return { igual: reglas.documentoCoincide('52.525 252', '52525252'), distinto: reglas.documentoCoincide('1234', '52525252'), vacio: reglas.documentoCoincide('', ''), intentos: reglas.INTENTOS_PASE_WEB, oculto: reglas.celularOculto('3001112233') }
+  })
+  expect(r).toEqual({ igual: true, distinto: false, vacio: false, intentos: 5, oculto: '300 ••• 2233' })
 })

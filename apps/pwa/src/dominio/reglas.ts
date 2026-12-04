@@ -5600,6 +5600,25 @@ export function diaDelPaseSinApp(visitante: { vigenciaDesde: FechaISO }, hoy: Fe
   return visitante.vigenciaDesde > hoy ? visitante.vigenciaDesde : hoy
 }
 
+/**
+ * RN-491 · RN-418 de BLOKY — **El pase sin app llega por WhatsApp** (Mary, 2026-12-04, con Daniel). Sin el
+ * celular de la visita no hay pase sin app. La página del enlace pide el documento antes de mostrar el QR, y a
+ * los 5 documentos equivocados se bloquea.
+ */
+export const INTENTOS_PASE_WEB = 5
+
+/** RN-491 — El documento que escribe la visita es el de la invitación, sin puntos, espacios ni guiones. */
+export function documentoCoincide(escrito: string, invitado: string): boolean {
+  const limpio = (t: string) => t.replace(/[.\s-]/g, '').toUpperCase()
+  return limpio(escrito).length > 0 && limpio(escrito) === limpio(invitado)
+}
+
+/** RN-491 — El celular, mostrado sin todos sus números. */
+export function celularOculto(celular: string): string {
+  const d = celular.replace(/\D/g, '')
+  return d.length < 7 ? celular : `${d.slice(0, 3)} ••• ${d.slice(-4)}`
+}
+
 /** RN-491 — Desde la entrada número 10, la visita entra con su cuenta de ALICE. */
 export const ENTRADAS_SIN_APP = 10
 

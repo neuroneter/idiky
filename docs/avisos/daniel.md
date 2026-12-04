@@ -113,6 +113,13 @@ El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
 
 ---
 
+### M11. Pase sin app y entrega de paquetes — ✅ respondido por Mary (2026-12-04)
+
+- **Pase sin app (RN-418):** Mary está de acuerdo: **si quien invita no tiene el celular de la visita, no hay pase
+  sin app**. Su tabla (decisión 22) y la maqueta (RN-491) ya dicen que el pase llega por WhatsApp, que la página
+  pide el documento y que se bloquea a los 5 equivocados.
+- **Entrega de paquetes (RN-419, RN-420):** Mary: *«de acuerdo con Daniel»*. La maqueta se pone al día.
+
 ### M10. El pase sin app por WhatsApp: Mary dio el visto bueno — ✅ respondido y construido en BLOKY Dev (2026-12-02)
 
 Daniel, 2026-12-02: *«Mary me dio el ok en todo lo preguntado, incluyendo la manera del manejo del QR»*. Queda
