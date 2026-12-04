@@ -14,8 +14,9 @@
  * impugnar.
  */
 
-import { ETAPAS_SANCION, diasDePlazo } from '../dominio/reglas'
+import { ETAPAS_SANCION, TIPOS_PRUEBA, diasDePlazo, recusacionPendiente } from '../dominio/reglas'
 import { formatearDinero, formatearFecha, formatearFechaHora } from '../utilidades/formato'
+import { descargarArchivo } from '../utilidades/descarga'
 import type { Sancion } from '../dominio/tipos'
 
 /** El estado y de quién es el turno, que es lo primero que hay que saber. */
@@ -113,8 +114,64 @@ export function CabeceraSancion({ sancion }: { sancion: Sancion }) {
 export function HechosSancion({ sancion }: { sancion: Sancion }) {
   return (
     <div className="columna" style={{ gap: 'var(--e1)' }}>
-      <span className="titulo-seccion">Los hechos</span>
+      <span className="titulo-seccion">Los hechos{sancion.fechaHechos ? ` · ${formatearFecha(sancion.fechaHechos)}` : ''}</span>
       <p className="mensaje">{sancion.hechos}</p>
+    </div>
+  )
+}
+
+/**
+ * RN-497 — Las pruebas, que **los dos lados ven igual** desde que se agregan: el propietario no se entera de ellas
+ * el día de la decisión.
+ */
+export function PruebasSancion({ sancion, alFallarDescarga }: { sancion: Sancion; alFallarDescarga?: () => void }) {
+  const pruebas = sancion.pruebas ?? []
+  return (
+    <div className="columna" style={{ gap: 'var(--e1)' }}>
+      <span className="titulo-seccion">Las pruebas ({pruebas.length})</span>
+      {pruebas.length === 0 ? (
+        <p className="subtitulo">Todavía no hay pruebas en el expediente.</p>
+      ) : (
+        pruebas.map((p) => (
+          <div key={p.id} className="tarjeta tarjeta--plana columna" style={{ gap: 'var(--e1)' }}>
+            <strong>{TIPOS_PRUEBA[p.tipo]}</strong>
+            <span className="subtitulo">{p.descripcion}</span>
+            <span className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>Agregada el {formatearFechaHora(p.agregadaEn)}</span>
+            {p.archivo && (
+              <button
+                className="boton boton--pequeno"
+                style={{ alignSelf: 'flex-start' }}
+                onClick={async () => {
+                  const r = await descargarArchivo(p.archivo!.nombre, p.archivo!.datos)
+                  if (r === 'no_disponible') alFallarDescarga?.()
+                }}
+              >
+                Descargar
+              </button>
+            )}
+          </div>
+        ))
+      )}
+    </div>
+  )
+}
+
+/** RN-499 — La solicitud de que quien lleva el caso no siga, y lo que se decidió. */
+export function RecusacionDeSancion({ sancion }: { sancion: Sancion }) {
+  const r = sancion.recusacion
+  if (!r) return null
+  return (
+    <div className={`tarjeta tarjeta--plana columna${recusacionPendiente(sancion) ? ' tarjeta--alerta' : ''}`} style={{ gap: 'var(--e1)' }}>
+      <strong>El propietario pidió que quien lleva el caso no siga</strong>
+      <span className="subtitulo">{r.texto}</span>
+      {r.decision ? (
+        <span className="subtitulo">
+          <strong>{r.decision.acepta ? 'Se aceptó' : 'Se negó'}</strong>
+          {r.decision.quienLleva ? `: desde ahora lo lleva ${r.decision.quienLleva}` : ''}. {r.decision.motivo} ({r.decision.acta})
+        </span>
+      ) : (
+        <span className="subtitulo">Sin decidir. Mientras tanto, el proceso no se puede resolver.</span>
+      )}
     </div>
   )
 }

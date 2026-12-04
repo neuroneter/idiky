@@ -113,6 +113,18 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-04 · Mary + IA · Caso de convivencia, grupo 2: pruebas en el expediente, lo decidido no se reabre y la recusación (RN-497 a RN-499)
+
+- **Qué se hizo:** las **pruebas** (foto, video, documento, testimonio, con archivo) van en el expediente y el
+  propietario las ve desde que se agregan, con nuevo plazo de descargos; todo proceso lleva **la fecha de los
+  hechos** y lo **archivado o en firme no se reabre** por los mismos hechos; el propietario puede **pedir que quien
+  lleva el caso no siga**, y el proceso no se resuelve hasta que el órgano lo decida con acta. Mary también aclaró
+  que un edificio puede cobrar la multa desde la primera vez (es la opción por defecto del catálogo).
+- **Dónde:** `apps/pwa/src/datos/repositorio.ts` (`agregarPruebaSancion`, `recusarSancion`, `resolverRecusacion`),
+  `componentes/Expediente.tsx` (`PruebasSancion`, `RecusacionDeSancion`), `features/admin/SancionesPage.tsx`,
+  `features/residente/ProcesosPage.tsx`. Prueba en `pruebas/navegador/quien-sanciona.spec.ts`.
+- **Qué sigue:** grupo 3 (conducto regular) y grupo 4 (peticiones con plazo y canal de notificación).
+
 ### 2026-12-04 · Mary + IA · Las lecciones de un caso de convivencia: quién decide las sanciones y el llamado de atención (RN-495, RN-496)
 
 - **Qué se hizo:** Mary trajo un caso real (una tutela contra un edificio cliente por un proceso de convivencia) y

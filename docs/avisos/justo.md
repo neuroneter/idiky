@@ -15,7 +15,9 @@ Mary definió dos reglas nuevas (RN-495 y RN-496, en `docs/05`): un proceso pued
 atención** (sin valor y sin cobro) y el expediente dice **quién decidió** (el consejo o la asamblea) y en qué
 acta. Cuando ALICE muestre los procesos de multa de la unidad (solo al propietario, decisión 29), muestra
 «Llamado de atención» en lugar de un valor en pesos, y la línea «Decidió: el consejo · acta …». En la maqueta:
-`apps/pwa/src/features/residente/ProcesosPage.tsx` y `componentes/Expediente.tsx`.
+`apps/pwa/src/features/residente/ProcesosPage.tsx` y `componentes/Expediente.tsx`. **Y además (RN-497 a RN-499):** el
+expediente muestra **las pruebas** (con descarga del archivo) y la fecha de los hechos, y el propietario puede
+**pedir que quien lleva el caso no siga**, con sus razones.
 
 
 

@@ -135,8 +135,12 @@ sin nombres. Las dos primeras ya están en la maqueta:
   solo llamado de atención; con llamado, el primer proceso queda en firme **sin cobro** y cuenta para la
   reincidencia.
 
-Siguen en la maqueta (Mary ya dijo que sí): las pruebas en el expediente, no reabrir lo archivado, el impedimento,
-el conducto regular y las peticiones con plazo legal. **Para BLOKY:** encaja con RN-416 (las multas del edificio).
+**Grupo 2, también ya en la maqueta (2026-12-04):** **RN-497** las pruebas van en el expediente y el propietario
+las ve desde que se agregan (con nuevo plazo para pronunciarse); **RN-498** todo proceso lleva la fecha de los hechos
+y lo archivado o en firme no se reabre por los mismos hechos; **RN-499** el propietario puede pedir que quien lleva
+el caso no siga (recusación), y el proceso no se resuelve hasta que el consejo o la asamblea lo decida con acta.
+
+Siguen en la maqueta: el conducto regular y las peticiones con plazo legal. **Para BLOKY:** encaja con RN-416 (las multas del edificio).
 
 ### M9. Las multas: quién las ve y dónde van — ✅ respondido (2026-12-02)
 

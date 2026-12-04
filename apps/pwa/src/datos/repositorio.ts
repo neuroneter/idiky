@@ -44,6 +44,7 @@ import type {
   TipoAsamblea,
   OrigenRespaldo,
   Reincidencia,
+  PruebaSancion,
   OrganoSancionador,
   PrimeraVezSancion,
   CategoriaRegistro,
@@ -98,6 +99,10 @@ import {
   puedeVotar,
   multaAplicable,
   motivoDecisionSinActa,
+  procesoYaDecidido,
+  puedeAgregarPrueba,
+  recusacionPendiente,
+  TIPOS_PRUEBA,
   motivoOrganoSancionadorInvalido,
   organoSancionador,
   actaCongelada,
@@ -1234,6 +1239,8 @@ async function abrirProcesoPorReservaEn(
     conceptoId: zona.multaNoCancelar!.conceptoId,
     hechos: hechosDeLaReserva(reserva, zona),
     impuestaPor,
+    // RN-498 — Los hechos son del día de la reserva.
+    fechaHechos: reserva.fecha < hoyISO() ? reserva.fecha : hoyISO(),
   })
   const enLaNueva = resultado.bd.reservas.find((r) => r.id === reservaId)!
   enLaNueva.sancionId = resultado.datos.id
@@ -2503,6 +2510,8 @@ export async function imponerSancion(
     conceptoId: string
     hechos: string
     impuestaPor: string
+    /** RN-498 — Cuándo ocurrieron los hechos. */
+    fechaHechos: FechaISO
   },
 ): Promise<Resultado<Sancion>> {
   await esperar()
@@ -2518,6 +2527,17 @@ export async function imponerSancion(
   if (parametros.hechos.trim().length < 20) {
     throw new ErrorDeNegocio(
       'Describe los hechos: qué pasó, cuándo y dónde. Es lo que se le notifica y lo que puede controvertir.',
+    )
+  }
+
+  // RN-498: los hechos tienen fecha, no futura, y lo ya decidido no se vuelve a abrir.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(parametros.fechaHechos ?? '') || parametros.fechaHechos > hoyISO()) {
+    throw new ErrorDeNegocio('Escribe la fecha en que ocurrieron los hechos.')
+  }
+  const decidido = procesoYaDecidido(bd.sanciones, parametros)
+  if (decidido) {
+    throw new ErrorDeNegocio(
+      `Esos hechos ya se decidieron en el proceso ${decidido.radicado} (${decidido.estado === 'archivada' ? 'archivado' : 'en firme'}): no se vuelven a abrir. Si hay hechos nuevos, ábrelo con su fecha.`,
     )
   }
 
@@ -2549,6 +2569,8 @@ export async function imponerSancion(
     ...(aplicable.reincidencia ? { reincidencia: true } : {}),
     ...(aplicable.llamadoAtencion ? { llamadoAtencion: true as const } : {}),
     hechos: parametros.hechos.trim(),
+    fechaHechos: parametros.fechaHechos,
+    pruebas: [],
     estado: 'notificada',
     radicado: `SAN-${new Date().getFullYear()}-${String(consecutivo).padStart(4, '0')}`,
     impuestaPor: parametros.impuestaPor,
@@ -2595,6 +2617,115 @@ export async function configurarOrganoSancionador(
   }
   copropiedad.decideSanciones = config
   return persistir(bd, config)
+}
+
+/**
+ * RN-497 — Se agrega una prueba al expediente y **se le traslada al propietario**: la ve en ALICE y, si su plazo
+ * ya iba a vencer, se le da de nuevo el término de descargos para pronunciarse sobre ella. Nada de mostrar
+ * pruebas nuevas el día de la decisión.
+ */
+export async function agregarPruebaSancion(
+  bdActual: BaseDatos,
+  parametros: {
+    sancionId: string
+    personaId: string
+    tipo: PruebaSancion['tipo']
+    descripcion: string
+    archivo?: PruebaSancion['archivo']
+  },
+): Promise<Resultado<Sancion>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const sancion = bd.sanciones.find((s) => s.id === parametros.sancionId)
+  if (!sancion) throw new ErrorDeNegocio('Ese proceso no existe.')
+  if (!puedeAgregarPrueba(sancion)) throw new ErrorDeNegocio('El proceso ya se decidió: no se agregan pruebas.')
+  if (parametros.descripcion.trim().length < 10) {
+    throw new ErrorDeNegocio('Describe la prueba: qué muestra, de cuándo es y de dónde sale.')
+  }
+  if (parametros.archivo && parametros.archivo.datos.length * 0.75 > MAXIMO_ARCHIVO_DOCUMENTO_KB * 1024) {
+    throw new ErrorDeNegocio(`En el demo el archivo puede pesar hasta ${MAXIMO_ARCHIVO_DOCUMENTO_KB} KB.`)
+  }
+  const copropiedad = bd.copropiedades.find((c) => c.id === sancion.copropiedadId)
+  sancion.pruebas = [
+    ...(sancion.pruebas ?? []),
+    {
+      id: nuevoId('pru'),
+      tipo: parametros.tipo,
+      descripcion: parametros.descripcion.trim(),
+      ...(parametros.archivo ? { archivo: parametros.archivo } : {}),
+      agregadaEn: ahoraISO(),
+      agregadaPor: parametros.personaId,
+    },
+  ]
+  // El propietario tiene, por lo menos, el término de descargos completo para pronunciarse sobre la prueba.
+  const nuevoLimite = sumarDias(hoyISO(), copropiedad?.diasDescargos ?? 10)
+  if (nuevoLimite > sancion.limiteDescargos) sancion.limiteDescargos = nuevoLimite
+  sancion.estado = 'notificada'
+  anotar(
+    sancion,
+    'administracion',
+    'Se agregó una prueba y se le trasladó',
+    `${TIPOS_PRUEBA[parametros.tipo]}: ${parametros.descripcion.trim()}. Puede pronunciarse hasta el ${sancion.limiteDescargos}.`,
+    parametros.personaId,
+  )
+  return persistir(bd, sancion)
+}
+
+/**
+ * RN-499 — El propietario pide que quien lleva el caso no siga, porque es testigo, afectado o parte. Mientras no
+ * se decida, el proceso no se resuelve.
+ */
+export async function recusarSancion(
+  bdActual: BaseDatos,
+  parametros: { sancionId: string; personaId: string; texto: string },
+): Promise<Resultado<Sancion>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const sancion = bd.sanciones.find((s) => s.id === parametros.sancionId)
+  if (!sancion) throw new ErrorDeNegocio('Ese proceso no existe.')
+  if (!puedeAgregarPrueba(sancion)) throw new ErrorDeNegocio('El proceso ya se decidió.')
+  if (recusacionPendiente(sancion)) throw new ErrorDeNegocio('Ya hay una solicitud sin decidir.')
+  if (parametros.texto.trim().length < 15) {
+    throw new ErrorDeNegocio('Explica por qué esa persona no debe seguir con el caso.')
+  }
+  sancion.recusacion = { texto: parametros.texto.trim(), personaId: parametros.personaId, fecha: ahoraISO() }
+  anotar(sancion, 'copropietario', 'Pidió que quien lleva el caso no siga', parametros.texto.trim(), parametros.personaId)
+  return persistir(bd, sancion)
+}
+
+/** RN-499 — El órgano que decide las sanciones resuelve la recusación, con su acta. */
+export async function resolverRecusacion(
+  bdActual: BaseDatos,
+  parametros: { sancionId: string; personaId: string; acepta: boolean; motivo: string; acta: string; quienLleva?: string },
+): Promise<Resultado<Sancion>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const sancion = bd.sanciones.find((s) => s.id === parametros.sancionId)
+  if (!sancion) throw new ErrorDeNegocio('Ese proceso no existe.')
+  if (!recusacionPendiente(sancion)) throw new ErrorDeNegocio('No hay una solicitud por decidir.')
+  const copropiedad = bd.copropiedades.find((c) => c.id === sancion.copropiedadId)
+  const organo = organoSancionador(copropiedad)
+  const sinActa = motivoDecisionSinActa(parametros.acta, organo.organo)
+  if (sinActa) throw new ErrorDeNegocio(sinActa)
+  if (parametros.motivo.trim().length < 10) throw new ErrorDeNegocio('Escribe por qué se acepta o se niega.')
+  if (parametros.acepta && (parametros.quienLleva ?? '').trim().length < 3) {
+    throw new ErrorDeNegocio('Di quién lleva el caso desde ahora.')
+  }
+  sancion.recusacion!.decision = {
+    acepta: parametros.acepta,
+    motivo: parametros.motivo.trim(),
+    acta: parametros.acta.trim(),
+    fecha: ahoraISO(),
+    ...(parametros.acepta ? { quienLleva: parametros.quienLleva!.trim() } : {}),
+  }
+  anotar(
+    sancion,
+    'administracion',
+    parametros.acepta ? 'Se aceptó la solicitud: el caso lo lleva otra persona' : 'Se negó la solicitud',
+    `${parametros.acepta ? `Desde ahora lo lleva ${parametros.quienLleva!.trim()}. ` : ''}${parametros.motivo.trim()} (${parametros.acta.trim()})`,
+    parametros.personaId,
+  )
+  return persistir(bd, sancion)
 }
 
 /** RN-69 — El copropietario es oido. Es el nucleo del debido proceso. */
@@ -2654,6 +2785,10 @@ export async function resolverSancion(
   const organo = organoSancionador(copropiedad)
   const sinActa = motivoDecisionSinActa(parametros.acta, organo.organo)
   if (sinActa) throw new ErrorDeNegocio(sinActa)
+  // RN-499 — Con una recusación sin decidir, no se resuelve el proceso.
+  if (recusacionPendiente(sancion)) {
+    throw new ErrorDeNegocio('El propietario pidió que quien lleva el caso no siga: primero hay que decidir esa solicitud.')
+  }
   const quien = organo.organo === 'consejo' ? 'el consejo de administración' : 'la asamblea de propietarios'
   sancion.decision = { organo: organo.organo, acta: parametros.acta.trim() }
   sancion.motivo = parametros.motivo.trim()
