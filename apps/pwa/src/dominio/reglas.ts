@@ -37,6 +37,7 @@ import type {
   TipoIdentificacion,
   ConceptoSancion,
   OrganoSancionador,
+  PasoPrevioSancion,
   EstadoSancion,
   OrigenRespaldo,
   Sancion,
@@ -2283,6 +2284,35 @@ export function motivoDecisionSinActa(acta: string, organo: OrganoSancionador['o
     return organo === 'consejo'
       ? 'Escribe el acta del consejo en la que se tomó la decisión.'
       : 'Escribe el acta de la asamblea en la que se tomó la decisión.'
+  }
+  return null
+}
+
+/** RN-500 — Los pasos previos, como se dicen en pantalla. */
+export const NOMBRE_PASO_PREVIO = {
+  ninguno: 'Ninguno: se decide directamente',
+  comite_convivencia: 'Pasar por el comité de convivencia',
+  conciliacion: 'Una conciliación con las partes',
+} as const
+
+/**
+ * RN-500 — Si el reglamento o el manual piden un paso antes de decidir y todavía no se hizo, el motivo; si no,
+ * `null`. El demo no impone pasos: aplica los que diga el edificio, con el artículo que los pide.
+ */
+export function faltaPasoPrevio(
+  config: { paso: PasoPrevioSancion; respaldo: string } | undefined,
+  sancion: Pick<Sancion, 'pasoPrevio'>,
+): string | null {
+  if (!config || config.paso === 'ninguno' || sancion.pasoPrevio) return null
+  return config.paso === 'comite_convivencia'
+    ? `Antes de decidir hay que pasar por el comité de convivencia (${config.respaldo}).`
+    : `Antes de decidir hay que intentar una conciliación con las partes (${config.respaldo}).`
+}
+
+/** RN-500 — Si el edificio dice que pide un paso, tiene que decir qué artículo lo pide. */
+export function motivoPasoPrevioInvalido(config: { paso: PasoPrevioSancion; respaldo: string }): string | null {
+  if (config.paso !== 'ninguno' && config.respaldo.trim().length < 5) {
+    return 'Di qué artículo del reglamento o del manual pide este paso.'
   }
   return null
 }

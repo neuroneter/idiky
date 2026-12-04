@@ -155,7 +155,11 @@ las ve desde que se agregan (con nuevo plazo para pronunciarse); **RN-498** todo
 y lo archivado o en firme no se reabre por los mismos hechos; **RN-499** el propietario puede pedir que quien lleva
 el caso no siga (recusación), y el proceso no se resuelve hasta que el consejo o la asamblea lo decida con acta.
 
-Siguen en la maqueta: el conducto regular y las peticiones con plazo legal. **Para BLOKY:** encaja con RN-416 (las multas del edificio).
+**Grupo 3 (2026-12-04): RN-500**, el paso antes de decidir: cada edificio dice si su reglamento o su manual
+piden comité de convivencia o conciliación (y qué artículo); si lo piden, no se decide sin ese paso con acta, y con
+acuerdo se archiva. **Principio de Mary: los casos de convivencia se rigen por el reglamento, el manual o la norma.**
+
+Sigue en la maqueta: las peticiones con plazo legal y el canal de notificación. **Para BLOKY:** encaja con RN-416 (las multas del edificio).
 
 ### M9. Las multas: quién las ve y dónde van — ✅ respondido (2026-12-02)
 

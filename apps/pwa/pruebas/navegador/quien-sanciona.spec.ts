@@ -75,3 +75,25 @@ test('las pruebas se trasladan, lo decidido no se reabre y la recusación se dec
   expect(r.bloqueada).toMatch(/primero hay que decidir/)
   expect(r.reabrir).toMatch(/ya se decidieron/)
 })
+
+test('si el reglamento pide comité de convivencia, no se decide sin él; con acuerdo, se archiva (RN-500)', async ({ page }) => {
+  await page.goto('/')
+  const r = await page.evaluate(async () => {
+    const repo = await import('/src/datos/repositorio.ts')
+    let bd = await repo.cargar()
+    const intento = (f: () => Promise<unknown>) => f().then(() => 'ok', (e) => e.message as string)
+    const sinArticulo = await intento(() => repo.configurarPasoPrevioSancion(bd, { copropiedadId: 'cop-1', paso: 'comite_convivencia', respaldo: '' }))
+    bd = (await repo.configurarPasoPrevioSancion(bd, { copropiedadId: 'cop-1', paso: 'comite_convivencia', respaldo: 'Manual de convivencia, cap. IX, art. 2' })).bd
+    const abrir = (fecha: string) => repo.imponerSancion(bd, { copropiedadId: 'cop-1', unidadId: 'uni-torre1-301', conceptoId: 'cs-1', hechos: 'Música a alto volumen en el apartamento 301 a la 1:00 a. m.', impuestaPor: 'per-admin', fechaHechos: fecha })
+    const uno = await abrir('2026-10-02'); bd = uno.bd
+    const sinComite = await intento(() => repo.resolverSancion(bd, { sancionId: uno.datos.id, personaId: 'per-admin', sanciona: true, motivo: 'Se probó con los vecinos.', acta: 'Acta 6' }))
+    bd = (await repo.registrarPasoPrevioSancion(bd, { sancionId: uno.datos.id, personaId: 'per-admin', acta: 'Comité 1', acuerdo: false, texto: 'Se reunieron y no hubo acuerdo sobre el horario.' })).bd
+    const conComite = await intento(() => repo.resolverSancion(bd, { sancionId: uno.datos.id, personaId: 'per-admin', sanciona: true, motivo: 'Se probó con los vecinos.', acta: 'Acta 6' }))
+    const dos = await abrir('2026-10-04'); bd = dos.bd
+    bd = (await repo.registrarPasoPrevioSancion(bd, { sancionId: dos.datos.id, personaId: 'per-admin', acta: 'Comité 2', acuerdo: true, texto: 'Acordaron bajar el volumen después de las 10.' })).bd
+    return { sinArticulo, sinComite, conComite, archivada: bd.sanciones.find((s) => s.id === dos.datos.id)!.estado }
+  })
+  expect(r.sinArticulo).toMatch(/artículo/)
+  expect(r.sinComite).toMatch(/comité de convivencia/)
+  expect(r).toMatchObject({ conComite: 'ok', archivada: 'archivada' })
+})

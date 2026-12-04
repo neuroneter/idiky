@@ -15,7 +15,7 @@
 | 4 | Pruebas que se iban a mostrar el día de la reunión | El expediente lleva **las pruebas** y el propietario las ve desde que lo notifican | ✅ Maqueta, **RN-497** |
 | 5 | Hechos ya archivados que se volvían a abrir | Un proceso **archivado no se reabre** por los mismos hechos | ✅ Maqueta, **RN-498** |
 | 6 | Quien instruía el caso era también testigo y ofendida | El propietario puede pedir que **quien es testigo u ofendido no siga**; se decide con acta antes de resolver | ✅ Maqueta, **RN-499** |
-| 7 | No existía comité de convivencia | **Conducto regular**: si el reglamento lo pide, conciliación o comité antes de sancionar | ⏳ Grupo 3 |
+| 7 | No existía comité de convivencia | **Conducto regular**: si el reglamento o el manual lo piden, comité de convivencia o conciliación con acta antes de decidir; con acuerdo, se archiva. **Principio de Mary: los casos de convivencia se rigen por el reglamento, el manual o la norma** | ✅ Maqueta, **RN-500** |
 | 8 | Una petición sin respuesta por más de un mes | Las **peticiones** llevan el plazo legal (15 días hábiles) y avisan al consejo | ⏳ Grupo 4 |
 | 9 | Mensajes en el grupo general y correos sin copia oculta | Lo de una unidad va **solo a ella**, por el **canal** que pida (por ejemplo, su apoderado); nunca se exponen datos de otros | ⏳ Grupo 4 |
 | 10 | «Multa en verificación» en el estado de cuenta | Un proceso abierto **no es deuda** ni se publica; la multa impuesta la ve solo el propietario | ✅ Ya existía: RN-39, RN-494 |

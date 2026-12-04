@@ -45,6 +45,7 @@ import type {
   OrigenRespaldo,
   Reincidencia,
   PruebaSancion,
+  PasoPrevioSancion,
   OrganoSancionador,
   PrimeraVezSancion,
   CategoriaRegistro,
@@ -100,6 +101,8 @@ import {
   multaAplicable,
   motivoDecisionSinActa,
   procesoYaDecidido,
+  faltaPasoPrevio,
+  motivoPasoPrevioInvalido,
   puedeAgregarPrueba,
   recusacionPendiente,
   TIPOS_PRUEBA,
@@ -2798,6 +2801,52 @@ export async function resolverRecusacion(
   return persistir(bd, sancion)
 }
 
+/** RN-500 — El edificio dice qué paso piden su reglamento o su manual antes de decidir, y qué artículo lo pide. */
+export async function configurarPasoPrevioSancion(
+  bdActual: BaseDatos,
+  parametros: { copropiedadId: string; paso: PasoPrevioSancion; respaldo: string },
+): Promise<Resultado<{ paso: PasoPrevioSancion; respaldo: string }>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const copropiedad = bd.copropiedades.find((c) => c.id === parametros.copropiedadId)
+  if (!copropiedad) throw new ErrorDeNegocio('Ese edificio no existe.')
+  const motivo = motivoPasoPrevioInvalido(parametros)
+  if (motivo) throw new ErrorDeNegocio(motivo)
+  copropiedad.pasoPrevioSancion = { paso: parametros.paso, respaldo: parametros.paso === 'ninguno' ? '' : parametros.respaldo.trim() }
+  return persistir(bd, copropiedad.pasoPrevioSancion)
+}
+
+/**
+ * RN-500 — Se registra el paso previo (comité de convivencia o conciliación) con su acta. **Si hubo acuerdo, el
+ * proceso se archiva**: el conflicto se resolvió sin sancionar. Si no, sigue para que el órgano decida.
+ */
+export async function registrarPasoPrevioSancion(
+  bdActual: BaseDatos,
+  parametros: { sancionId: string; personaId: string; acta: string; acuerdo: boolean; texto: string },
+): Promise<Resultado<Sancion>> {
+  await esperar()
+  const bd = clonar(bdActual)
+  const sancion = bd.sanciones.find((s) => s.id === parametros.sancionId)
+  if (!sancion) throw new ErrorDeNegocio('Ese proceso no existe.')
+  if (!puedeAgregarPrueba(sancion)) throw new ErrorDeNegocio('El proceso ya se decidió.')
+  const copropiedad = bd.copropiedades.find((c) => c.id === sancion.copropiedadId)
+  const config = copropiedad?.pasoPrevioSancion
+  if (!config || config.paso === 'ninguno') throw new ErrorDeNegocio('El reglamento de este edificio no pide un paso previo.')
+  if (sancion.pasoPrevio) throw new ErrorDeNegocio('El paso previo ya se registró.')
+  if (parametros.acta.trim().length < 3) throw new ErrorDeNegocio('Escribe el acta de la reunión.')
+  if (parametros.texto.trim().length < 10) throw new ErrorDeNegocio('Cuenta qué se habló y en qué quedaron.')
+  sancion.pasoPrevio = { paso: config.paso, acta: parametros.acta.trim(), acuerdo: parametros.acuerdo, texto: parametros.texto.trim(), fecha: ahoraISO() }
+  const nombre = config.paso === 'comite_convivencia' ? 'el comité de convivencia' : 'la conciliación'
+  if (parametros.acuerdo) {
+    sancion.estado = 'archivada'
+    sancion.motivo = `Hubo acuerdo en ${nombre}. ${parametros.texto.trim()}`
+    anotar(sancion, 'administracion', `Hubo acuerdo en ${nombre}: se archivó`, `${parametros.texto.trim()} (${parametros.acta.trim()})`, parametros.personaId)
+  } else {
+    anotar(sancion, 'administracion', `Se hizo ${nombre}, sin acuerdo`, `${parametros.texto.trim()} (${parametros.acta.trim()})`, parametros.personaId)
+  }
+  return persistir(bd, sancion)
+}
+
 /** RN-69 — El copropietario es oido. Es el nucleo del debido proceso. */
 export async function presentarDescargos(
   bdActual: BaseDatos,
@@ -2855,6 +2904,9 @@ export async function resolverSancion(
   const organo = organoSancionador(copropiedad)
   const sinActa = motivoDecisionSinActa(parametros.acta, organo.organo)
   if (sinActa) throw new ErrorDeNegocio(sinActa)
+  // RN-500 — Si el reglamento o el manual piden un paso previo, se hace antes de decidir.
+  const falta = faltaPasoPrevio(copropiedad?.pasoPrevioSancion, sancion)
+  if (falta) throw new ErrorDeNegocio(falta)
   // RN-499 — Con una recusación sin decidir, no se resuelve el proceso.
   if (recusacionPendiente(sancion)) {
     throw new ErrorDeNegocio('El propietario pidió que quien lleva el caso no siga: primero hay que decidir esa solicitud.')
