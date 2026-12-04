@@ -21,11 +21,16 @@ import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
-import { configurarOrganoSancionador, darFirmezaSancion, imponerSancion, resolverSancion } from '../../datos/repositorio'
+import { agregarPruebaSancion, configurarOrganoSancionador, darFirmezaSancion, imponerSancion, resolverRecusacion, resolverSancion } from '../../datos/repositorio'
 import {
   conceptosActivos,
   etiquetaUnidad,
   motivoOrganoSancionadorInvalido,
+  MAXIMO_ARCHIVO_DOCUMENTO_KB,
+  hoyISO,
+  puedeAgregarPrueba,
+  recusacionPendiente,
+  TIPOS_PRUEBA,
   NOMBRE_ORGANO_SANCIONADOR,
   organoSancionador,
   puedeQuedarEnFirme,
@@ -34,13 +39,15 @@ import {
   vecesSancionada,
 } from '../../dominio/reglas'
 import { formatearDinero } from '../../utilidades/formato'
-import type { OrganoSancionador, Sancion } from '../../dominio/tipos'
+import type { OrganoSancionador, PruebaSancion, Sancion } from '../../dominio/tipos'
 import {
   CabeceraSancion,
   EstadoSancionChip,
   HechosSancion,
   LineaDeTiempo,
   PlazoSancion,
+  PruebasSancion,
+  RecusacionDeSancion,
 } from '../../componentes/Expediente'
 import { Modal } from '../../componentes/Modal'
 import { Icono } from '../../componentes/Icono'
@@ -59,8 +66,8 @@ export function SancionesPage() {
 
   const unidades = sel.unidadesDe(bd, sesion.copropiedadId)
   const sanciones = bd.sanciones.filter((s) => s.copropiedadId === sesion.copropiedadId)
-  const mias = sanciones.filter((s) => s.estado === 'en_estudio' || s.estado === 'impugnada')
-  const esperando = sanciones.filter((s) => s.estado === 'notificada' || s.estado === 'resuelta')
+  const mias = sanciones.filter((s) => s.estado === 'en_estudio' || s.estado === 'impugnada' || recusacionPendiente(s))
+  const esperando = sanciones.filter((s) => (s.estado === 'notificada' || s.estado === 'resuelta') && !recusacionPendiente(s))
   const cerradas = sanciones.filter((s) => !sancionEnCurso(s))
   const enDetalle = sanciones.find((s) => s.id === viendo)
 
@@ -180,6 +187,19 @@ export function SancionesPage() {
           unidad={sel.unidad(bd, enDetalle.unidadId)}
           alCerrar={() => setViendo(null)}
           organo={organo.organo}
+          alAgregarPrueba={async (prueba) => {
+            await ejecutar(
+              (base) => agregarPruebaSancion(base, { sancionId: enDetalle.id, personaId: sesion.personaId, ...prueba }),
+              'Prueba agregada. El propietario ya la ve y tiene plazo para pronunciarse.',
+            )
+          }}
+          alResolverRecusacion={async (datos) => {
+            await ejecutar(
+              (base) => resolverRecusacion(base, { sancionId: enDetalle.id, personaId: sesion.personaId, ...datos }),
+              'Quedó decidida la solicitud.',
+            )
+          }}
+          alFallarDescarga={() => mostrarAviso('Este archivo no se puede descargar desde aquí.', 'error')}
           alResolver={async (sanciona, motivo, acta) => {
             if (motivo.trim().length < 10) {
               mostrarAviso(
@@ -291,12 +311,13 @@ function FormularioSancion({
   conceptos: ReturnType<typeof conceptosActivos>
   sanciones: Sancion[]
   mesesReincidencia: number
-  alImponer: (datos: { unidadId: string; conceptoId: string; hechos: string }) => Promise<void>
+  alImponer: (datos: { unidadId: string; conceptoId: string; hechos: string; fechaHechos: string }) => Promise<void>
   alCerrar: () => void
 }) {
   const [unidadId, setUnidadId] = useState(unidades[0]?.id ?? '')
   const [conceptoId, setConceptoId] = useState(conceptos[0]?.id ?? '')
   const [hechos, setHechos] = useState('')
+  const [fechaHechos, setFechaHechos] = useState('')
   const [error, setError] = useState<string | null>(null)
 
   const concepto = conceptos.find((c) => c.id === conceptoId)
@@ -339,7 +360,11 @@ function FormularioSancion({
             )
             return
           }
-          void alImponer({ unidadId, conceptoId, hechos: hechos.trim() })
+          if (!fechaHechos) {
+            setError('Escribe la fecha en que ocurrieron los hechos.')
+            return
+          }
+          void alImponer({ unidadId, conceptoId, hechos: hechos.trim(), fechaHechos })
         }}
       >
         <div className="campo">
@@ -401,6 +426,12 @@ function FormularioSancion({
           </p>
         )}
 
+        {/* RN-498 — Con la fecha, lo que ya se decidió no se vuelve a abrir. */}
+        <div className="campo">
+          <label htmlFor="fecha-hechos">¿Cuándo ocurrió?</label>
+          <input id="fecha-hechos" type="date" max={hoyISO()} value={fechaHechos} onChange={(e) => setFechaHechos(e.target.value)} />
+        </div>
+
         <div className="campo">
           <label htmlFor="hechos">¿Qué pasó?</label>
           <textarea
@@ -412,7 +443,8 @@ function FormularioSancion({
           />
           <span className="ayuda-campo">
             Qué, cuándo y dónde. Es lo que se le notifica y lo único que puede controvertir: unos
-            hechos vagos hacen que la multa se caiga.
+            hechos vagos hacen que la multa se caiga. Las pruebas se agregan en el expediente, y el
+            propietario las ve desde ese momento.
           </span>
         </div>
 
@@ -432,6 +464,9 @@ function DetalleSancion({
   sancion,
   unidad,
   organo,
+  alAgregarPrueba,
+  alResolverRecusacion,
+  alFallarDescarga,
   alResolver,
   alDarFirmeza,
   alCerrar,
@@ -439,13 +474,17 @@ function DetalleSancion({
   sancion: Sancion
   unidad?: ReturnType<typeof sel.unidad>
   organo: OrganoSancionador['organo']
+  alAgregarPrueba: (prueba: NuevaPruebaDatos) => Promise<void>
+  alResolverRecusacion: (datos: { acepta: boolean; motivo: string; acta: string; quienLleva?: string }) => Promise<void>
+  alFallarDescarga: () => void
   alResolver: (sanciona: boolean, motivo: string, acta: string) => Promise<void>
   alDarFirmeza: (motivo: string) => Promise<void>
   alCerrar: () => void
 }) {
   const [motivo, setMotivo] = useState('')
   const [acta, setActa] = useState('')
-  const porResolver = sancion.estado === 'notificada' || sancion.estado === 'en_estudio'
+  const pendienteRecusacion = recusacionPendiente(sancion)
+  const porResolver = (sancion.estado === 'notificada' || sancion.estado === 'en_estudio') && !pendienteRecusacion
   const enFirmeza = puedeQuedarEnFirme(sancion)
 
   return (
@@ -459,6 +498,18 @@ function DetalleSancion({
 
       <div className="separador" />
       <HechosSancion sancion={sancion} />
+
+      <div className="separador" />
+      <PruebasSancion sancion={sancion} alFallarDescarga={alFallarDescarga} />
+      {puedeAgregarPrueba(sancion) && <NuevaPrueba alAgregar={alAgregarPrueba} />}
+
+      {sancion.recusacion && (
+        <>
+          <div className="separador" />
+          <RecusacionDeSancion sancion={sancion} />
+          {pendienteRecusacion && <DecidirRecusacion organo={organo} alDecidir={alResolverRecusacion} />}
+        </>
+      )}
 
       <div className="separador" />
       <LineaDeTiempo sancion={sancion} />
@@ -579,5 +630,109 @@ function FormularioOrgano({
         <button className="boton boton--primario boton--bloque" type="submit">Guardar</button>
       </form>
     </Modal>
+  )
+}
+
+// ---------------------------------------------------------------------------
+
+type NuevaPruebaDatos = Pick<PruebaSancion, 'tipo' | 'descripcion' | 'archivo'>
+
+/** RN-497 — Agregar una prueba: se le traslada al propietario de inmediato. */
+function NuevaPrueba({ alAgregar }: { alAgregar: (prueba: NuevaPruebaDatos) => Promise<void> }) {
+  const [abierta, setAbierta] = useState(false)
+  const [tipo, setTipo] = useState<PruebaSancion['tipo']>('foto')
+  const [descripcion, setDescripcion] = useState('')
+  const [archivo, setArchivo] = useState<PruebaSancion['archivo']>()
+  const [error, setError] = useState<string | null>(null)
+  if (!abierta) {
+    return (
+      <button className="boton boton--pequeno" style={{ alignSelf: 'flex-start', marginTop: 'var(--e2)' }} onClick={() => setAbierta(true)}>
+        Agregar una prueba
+      </button>
+    )
+  }
+  return (
+    <div className="tarjeta tarjeta--plana" style={{ marginTop: 'var(--e2)' }}>
+      <div className="campo">
+        <label htmlFor="tipo-prueba">Tipo de prueba</label>
+        <select id="tipo-prueba" value={tipo} onChange={(e) => setTipo(e.target.value as PruebaSancion['tipo'])}>
+          {(Object.keys(TIPOS_PRUEBA) as PruebaSancion['tipo'][]).map((t) => (
+            <option key={t} value={t}>{TIPOS_PRUEBA[t]}</option>
+          ))}
+        </select>
+      </div>
+      <div className="campo">
+        <label htmlFor="descripcion-prueba">Qué muestra</label>
+        <textarea id="descripcion-prueba" value={descripcion} onChange={(e) => setDescripcion(e.target.value)} placeholder="Video de la cámara del pasillo del piso 3, lunes 5 de octubre a las 6:10 p. m." />
+      </div>
+      <div className="campo">
+        <label htmlFor="archivo-prueba">Archivo (opcional)</label>
+        <input
+          id="archivo-prueba"
+          type="file"
+          accept="application/pdf,image/*,text/plain"
+          onChange={(e) => {
+            const f = e.target.files?.[0]
+            if (!f) return setArchivo(undefined)
+            if (f.size > MAXIMO_ARCHIVO_DOCUMENTO_KB * 1024) {
+              setError(`En el demo el archivo puede pesar hasta ${MAXIMO_ARCHIVO_DOCUMENTO_KB} KB.`)
+              e.target.value = ''
+              return
+            }
+            const lector = new FileReader()
+            lector.onload = () => setArchivo({ nombre: f.name, tipo: f.type, datos: String(lector.result) })
+            lector.readAsDataURL(f)
+          }}
+        />
+        <span className="ayuda-campo">El propietario la ve en su app desde que la agregas, y tiene el plazo de descargos para pronunciarse.</span>
+      </div>
+      {error && <p className="acceso__error">{error}</p>}
+      <button
+        className="boton boton--primario boton--bloque"
+        onClick={async () => {
+          if (descripcion.trim().length < 10) return setError('Describe la prueba: qué muestra, de cuándo es y de dónde sale.')
+          await alAgregar({ tipo, descripcion: descripcion.trim(), archivo })
+          setAbierta(false)
+          setDescripcion('')
+          setArchivo(undefined)
+        }}
+      >
+        Agregar y trasladar al propietario
+      </button>
+    </div>
+  )
+}
+
+/** RN-499 — El órgano que decide las sanciones resuelve la solicitud, con su acta. */
+function DecidirRecusacion({
+  organo,
+  alDecidir,
+}: {
+  organo: OrganoSancionador['organo']
+  alDecidir: (datos: { acepta: boolean; motivo: string; acta: string; quienLleva?: string }) => Promise<void>
+}) {
+  const [motivo, setMotivo] = useState('')
+  const [acta, setActa] = useState('')
+  const [quienLleva, setQuienLleva] = useState('')
+  return (
+    <div className="tarjeta tarjeta--plana" style={{ marginTop: 'var(--e2)' }}>
+      <span className="subtitulo">La decide {organo === 'consejo' ? 'el consejo' : 'la asamblea'}, antes de resolver el proceso.</span>
+      <div className="campo">
+        <label htmlFor="motivo-recusacion">Por qué se acepta o se niega</label>
+        <textarea id="motivo-recusacion" value={motivo} onChange={(e) => setMotivo(e.target.value)} />
+      </div>
+      <div className="campo">
+        <label htmlFor="acta-recusacion">Acta</label>
+        <input id="acta-recusacion" value={acta} onChange={(e) => setActa(e.target.value)} placeholder="Acta 13 del 6 de diciembre de 2026" />
+      </div>
+      <div className="campo">
+        <label htmlFor="quien-lleva">Si se acepta: quién lleva el caso desde ahora</label>
+        <input id="quien-lleva" value={quienLleva} onChange={(e) => setQuienLleva(e.target.value)} placeholder="Un miembro del consejo" />
+      </div>
+      <div className="grupo-botones">
+        <button className="boton boton--primario" onClick={() => void alDecidir({ acepta: true, motivo, acta, quienLleva })}>Aceptar</button>
+        <button className="boton" onClick={() => void alDecidir({ acepta: false, motivo, acta })}>Negar</button>
+      </div>
+    </div>
   )
 }

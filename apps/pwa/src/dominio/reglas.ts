@@ -2287,6 +2287,37 @@ export function motivoDecisionSinActa(acta: string, organo: OrganoSancionador['o
   return null
 }
 
+/** RN-497 — Los tipos de prueba, como se dicen en pantalla. */
+export const TIPOS_PRUEBA = { foto: 'Foto', video: 'Video', documento: 'Documento', testimonio: 'Testimonio' } as const
+
+/** RN-497 — Una prueba se puede agregar mientras el proceso no se haya decidido. */
+export function puedeAgregarPrueba(sancion: Pick<Sancion, 'estado'>): boolean {
+  return sancion.estado === 'notificada' || sancion.estado === 'en_estudio'
+}
+
+/**
+ * RN-498 — **Lo decidido no se vuelve a abrir** (Mary, 2026-12-04). Si ya hay un proceso **archivado o en firme**
+ * para la misma unidad, la misma conducta y los mismos hechos (la misma fecha), no se abre otro: sería volver a
+ * juzgar lo mismo. Hechos nuevos, sí.
+ */
+export function procesoYaDecidido(
+  sanciones: Sancion[],
+  datos: { unidadId: string; conceptoId: string; fechaHechos: FechaISO },
+): Sancion | undefined {
+  return sanciones.find(
+    (s) =>
+      s.unidadId === datos.unidadId &&
+      s.conceptoId === datos.conceptoId &&
+      s.fechaHechos === datos.fechaHechos &&
+      (s.estado === 'archivada' || s.estado === 'firme'),
+  )
+}
+
+/** RN-499 — Hay una recusación sin decidir: el proceso no se puede resolver hasta que se decida. */
+export function recusacionPendiente(sancion: Pick<Sancion, 'recusacion'>): boolean {
+  return !!sancion.recusacion && !sancion.recusacion.decision
+}
+
 /** RN-40 — Los que se pueden imponer hoy. Los inactivos siguen existiendo. */
 export function conceptosActivos(conceptos: ConceptoSancion[]): ConceptoSancion[] {
   return conceptos.filter((concepto) => concepto.activo)

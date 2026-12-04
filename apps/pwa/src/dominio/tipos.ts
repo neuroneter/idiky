@@ -519,6 +519,26 @@ export type EstadoSancion =
   | 'firme'
   | 'archivada'
 
+/** RN-497 — Una prueba del expediente: lo que se le traslada al propietario antes de decidir. */
+export interface PruebaSancion {
+  id: string
+  tipo: 'foto' | 'video' | 'documento' | 'testimonio'
+  descripcion: string
+  /** En el demo, hasta el tamaño de los documentos; en el producto, el archivo va al servidor. */
+  archivo?: { nombre: string; tipo: string; datos: string }
+  agregadaEn: FechaHoraISO
+  agregadaPor: string
+}
+
+/** RN-499 — La recusación: quién lleva el caso es testigo, afectado o parte, y el propietario pide que no siga. */
+export interface RecusacionSancion {
+  texto: string
+  personaId: string
+  fecha: FechaHoraISO
+  /** La decide el órgano que decide las sanciones (RN-495), con su acta, antes de resolver el proceso. */
+  decision?: { acepta: boolean; motivo: string; acta: string; fecha: FechaHoraISO; quienLleva?: string }
+}
+
 /** Quien actua en el expediente. */
 export type AutorActuacion = 'administracion' | 'copropietario'
 
@@ -571,6 +591,12 @@ export interface Sancion {
   reincidencia?: boolean
   /** RN-496 — Es la primera vez y el reglamento solo pide llamado de atención: no hay multa (valor 0). */
   llamadoAtencion?: true
+  /** RN-498 — Cuándo ocurrieron los hechos. Con la unidad y la conducta, identifica lo que ya se decidió. */
+  fechaHechos?: FechaISO
+  /** RN-497 — Las pruebas: el propietario las ve desde que se le notifican. */
+  pruebas?: PruebaSancion[]
+  /** RN-499 — El propietario pidió que quien lleva el caso no siga (es testigo, afectado o parte). */
+  recusacion?: RecusacionSancion
   /** RN-495 — Quién decidió (consejo o asamblea) y en qué acta. La administración solo lo registra. */
   decision?: { organo: 'consejo' | 'asamblea'; acta: string }
   /** Que paso, cuando y donde. Es lo que se le notifica. */

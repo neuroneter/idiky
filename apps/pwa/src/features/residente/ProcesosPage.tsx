@@ -22,7 +22,7 @@ import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
-import { impugnarSancion, presentarDescargos } from '../../datos/repositorio'
+import { impugnarSancion, presentarDescargos, recusarSancion } from '../../datos/repositorio'
 import {
   etiquetaUnidad,
   puedeImpugnar,
@@ -35,6 +35,8 @@ import {
   CabeceraSancion,
   EstadoSancionChip,
   HechosSancion,
+  PruebasSancion,
+  RecusacionDeSancion,
   LineaDeTiempo,
   PlazoSancion,
 } from '../../componentes/Expediente'
@@ -44,7 +46,7 @@ import { Modal } from '../../componentes/Modal'
 import { Icono } from '../../componentes/Icono'
 
 export function ProcesosPage() {
-  const { bd, ejecutar } = useDatos()
+  const { bd, ejecutar, mostrarAviso } = useDatos()
   const { sesion } = useSesion()
   const [viendo, setViendo] = useState<string | null>(null)
 
@@ -129,6 +131,13 @@ export function ProcesosPage() {
           sancion={enDetalle}
           unidad={unidad ? etiquetaUnidad(unidad) : undefined}
           alCerrar={() => setViendo(null)}
+          alFallarDescarga={() => mostrarAviso('Este archivo no se puede descargar desde aquí. Pídelo a la administración.', 'error')}
+          alRecusar={async (texto) => {
+            await ejecutar(
+              (base) => recusarSancion(base, { sancionId: enDetalle.id, personaId: sesion.personaId, texto }),
+              'Solicitud radicada. Hay que decidirla antes de resolver el proceso.',
+            )
+          }}
           alResponder={async (texto) => {
             const impugna = puedeImpugnar(enDetalle)
             const hecho = await ejecutar(
@@ -198,11 +207,15 @@ function DetalleProceso({
   sancion,
   unidad,
   alResponder,
+  alRecusar,
+  alFallarDescarga,
   alCerrar,
 }: {
   sancion: Sancion
   unidad?: string
   alResponder: (texto: string) => Promise<void>
+  alRecusar: (texto: string) => Promise<void>
+  alFallarDescarga: () => void
   alCerrar: () => void
 }) {
   const [texto, setTexto] = useState('')
@@ -221,6 +234,20 @@ function DetalleProceso({
 
       <div className="separador" />
       <HechosSancion sancion={sancion} />
+
+      {/* RN-497 — Las pruebas, desde que se agregan: puede controvertirlas en sus descargos. */}
+      <div className="separador" />
+      <PruebasSancion sancion={sancion} alFallarDescarga={alFallarDescarga} />
+
+      {/* RN-499 — Si quien lleva el caso es testigo, afectado o parte, puede pedir que no siga. */}
+      {sancion.recusacion ? (
+        <>
+          <div className="separador" />
+          <RecusacionDeSancion sancion={sancion} />
+        </>
+      ) : (
+        (sancion.estado === 'notificada' || sancion.estado === 'en_estudio') && <PedirQueNoSiga alPedir={alRecusar} />
+      )}
 
       <div className="separador" />
       <LineaDeTiempo sancion={sancion} />
@@ -284,7 +311,9 @@ function DetalleProceso({
 
       {sancion.estado === 'firme' && (
         <p className="subtitulo" style={{ marginTop: 'var(--e3)' }}>
-          La sanción quedó en firme y se cargó a tu estado de cuenta.
+          {sancion.llamadoAtencion
+            ? 'Quedó en firme el llamado de atención. No se cobró nada; si la conducta se repite, aplica la multa.'
+            : 'La sanción quedó en firme y se cargó a tu estado de cuenta.'}
         </p>
       )}
 
@@ -294,5 +323,28 @@ function DetalleProceso({
         </p>
       )}
     </Modal>
+  )
+}
+
+/** RN-499 — Pedir que quien lleva el caso no siga, porque es testigo, afectado o parte. */
+function PedirQueNoSiga({ alPedir }: { alPedir: (texto: string) => Promise<void> }) {
+  const [abierta, setAbierta] = useState(false)
+  const [texto, setTexto] = useState('')
+  if (!abierta) {
+    return (
+      <button className="boton boton--pequeno" style={{ alignSelf: 'flex-start', marginTop: 'var(--e2)' }} onClick={() => setAbierta(true)}>
+        Pedir que otra persona lleve el caso
+      </button>
+    )
+  }
+  return (
+    <div className="campo" style={{ marginTop: 'var(--e2)' }}>
+      <label htmlFor="recusacion">¿Por qué quien lleva el caso no debe seguir?</label>
+      <textarea id="recusacion" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Es testigo de los hechos y además fue quien presentó la queja." />
+      <span className="ayuda-campo">Se tiene que decidir antes de resolver el proceso.</span>
+      <button className="boton boton--primario boton--bloque" style={{ marginTop: 'var(--e2)' }} onClick={() => void alPedir(texto.trim())}>
+        Enviar la solicitud
+      </button>
+    </div>
   )
 }
