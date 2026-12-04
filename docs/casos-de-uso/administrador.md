@@ -711,6 +711,8 @@ corrección muestra por qué no se puede hasta cerrarla (A2).
 ### CU-A-22
 ## CU-A-22 — Administrar el catálogo de multas
 
+> **2026-12-04 (RN-496):** cada multa dice qué pasa **la primera vez**: multa, o solo llamado de atención y la multa si se repite.
+
 - **Actor principal:** Administrador
 - **Precondiciones:** Las conductas sancionables ya están definidas — en el **reglamento de
   propiedad horizontal**, en el **manual de convivencia**, en un **acta de asamblea** o en
@@ -803,8 +805,12 @@ al imponerse (RN-37).
 ### CU-A-23
 ## CU-A-23 — Imponer una multa y llevar el proceso
 
-- **Actor principal:** Administrador — **el mismo de principio a fin**. Él impone y él
-  resuelve los descargos (Mary, 2026-09-09). No está decidiendo sobre la norma: la aprobó la
+- **Actor principal:** Administrador, que abre el proceso, notifica y **registra** la decisión.
+  > **Cambió el 2026-12-04 (Mary, RN-495):** la decisión de sancionar o archivar **la toma el
+  > consejo** (lo normal, si el reglamento o la asamblea le dieron la facultad) **o la asamblea**
+  > (Ley 675, art. 60), y queda con su acta. La primera vez puede ser solo **llamado de atención**,
+  > sin multa, si así lo dice el reglamento (RN-496). Antes decía: «Él impone y él
+  resuelve los descargos (Mary, 2026-09-09).» No está decidiendo sobre la norma: la aprobó la
   asamblea o ya está en el reglamento o el manual (RN-38); lo que él resuelve es si los hechos
   ocurrieron.
 - **Precondiciones:** El catálogo tiene al menos una multa habilitada (CU-A-22), y la

@@ -122,6 +122,22 @@ expresa:** qué pasa si quien invita no tiene el celular (se anotó «sin celula
 usuarios de Mary se conserva; cómo quiere el calendario con avisos; y Cocora sigue sin unidades. **Construido el mismo día (RN-418, T-180).** **Falta:** las
 pantallas de ALICE (Justo), y que Mary ponga al día su tabla (decisión 22) y la maqueta (RN-491).
 
+### M10. Quién decide las sanciones y el llamado de atención la primera vez — ⏳ para BLOKY (2026-12-04)
+
+Mary revisó un caso real de convivencia en un edificio cliente (una tutela) y pidió llevar sus lecciones a IDIKY.
+Están en [`recursos/lecciones-de-un-caso-de-convivencia.md`](../recursos/lecciones-de-un-caso-de-convivencia.md),
+sin nombres. Las dos primeras ya están en la maqueta:
+
+- **RN-495 — Quién decide las sanciones.** Cada edificio dice si decide **el consejo** (lo normal; hay que decir
+  qué le da la facultad: el artículo del reglamento o el acta) o **la asamblea** (Ley 675, art. 60). La
+  administración abre el proceso y registra la decisión **con el acta**; no sanciona sola.
+- **RN-496 — La primera vez, llamado de atención.** Cada multa del catálogo dice si la primera vez hay multa o
+  solo llamado de atención; con llamado, el primer proceso queda en firme **sin cobro** y cuenta para la
+  reincidencia.
+
+Siguen en la maqueta (Mary ya dijo que sí): las pruebas en el expediente, no reabrir lo archivado, el impedimento,
+el conducto regular y las peticiones con plazo legal. **Para BLOKY:** encaja con RN-416 (las multas del edificio).
+
 ### M9. Las multas: quién las ve y dónde van — ✅ respondido (2026-12-02)
 
 Mary, sobre RN-416 (decisión 29 de su tabla): *«las multas las ve quien las tiene»*. **La lista del reglamento** la

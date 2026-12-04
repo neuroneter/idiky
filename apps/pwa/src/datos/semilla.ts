@@ -76,7 +76,7 @@ import { hoyISO, numeroRecibo, sumarDias, vencimientoDelPeriodo } from '../domin
 // 36 — vehículos y mascotas de las unidades (CU-R-15, RN-230, RN-231).
 // 37 — el directorio de teléfonos útiles y el consejo de administración (CU-R-17, RN-232, RN-233).
 // 38 — portería: turnos, ingresos y novedades; un turno de ayer cerrado con su entrega (RN-234 a RN-237).
-export const VERSION_ESQUEMA = 58
+export const VERSION_ESQUEMA = 59
 
 const COPROPIEDAD_ID = 'cop-1'
 
@@ -1487,6 +1487,8 @@ const conceptosSancion: ConceptoSancion[] = [
     valor: 120000,
     origen: 'manual',
     referencia: 'Artículo 21',
+    // RN-496 — El ejemplo de gradualidad: la primera vez, solo llamado de atención; la multa, al repetirse.
+    primeraVez: 'llamado_atencion',
     activo: true,
     creadoEn: fechaHoraRelativa(-320, '09:20'),
   },
@@ -1681,6 +1683,8 @@ export function crearSemilla(): BaseDatos {
         // Un ano, tomado del reglamento de esta copropiedad. Como los plazos:
         // no es una constante de la app (RN-72).
         mesesReincidencia: 12,
+        // RN-495 — Lo normal: decide el consejo, porque el reglamento se lo da (Mary, 2026-12-04).
+        decideSanciones: { organo: 'consejo', respaldo: 'Reglamento de propiedad horizontal, artículo 62' },
         // Ley 675 art. 45: «mas de la mitad». Es el piso legal — el reglamento
         // puede exigir mas, nunca menos (RN-28).
         // RN-233 — Andrés es del consejo: ve a los proveedores en el directorio.

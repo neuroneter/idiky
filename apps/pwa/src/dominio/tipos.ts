@@ -129,6 +129,13 @@ export interface Copropiedad {
    */
   mesesReincidencia: number
   /**
+   * RN-495 — **Quién decide las sanciones en este edificio** (Mary, 2026-12-04, del caso de un edificio real).
+   * Lo normal es el **consejo**, cuando el reglamento o la asamblea le dieron esa facultad; si no, la **asamblea**
+   * (Ley 675, art. 60). La administración abre el proceso, notifica y registra lo que decide ese órgano, pero no
+   * sanciona sola. Sin dato: el consejo, sin respaldo escrito todavía.
+   */
+  decideSanciones?: OrganoSancionador
+  /**
    * Coeficiente que hay que **superar** para que la asamblea sesione, en
    * porcentaje (Ley 675, art. 45: «mas de la mitad»).
    *
@@ -435,6 +442,21 @@ export type OrigenRespaldo = 'reglamento' | 'manual' | 'asamblea' | 'otro'
  * heredara la cita el expediente diria que el aumento sale de un articulo que no
  * lo menciona.
  */
+/** RN-495 — El órgano que impone las sanciones y la norma o el acta que le da esa facultad. */
+export interface OrganoSancionador {
+  organo: 'consejo' | 'asamblea'
+  /** «Reglamento, artículo 51» o «Asamblea del 26 de marzo de 2024, acta 2402». Obligatorio si es el consejo. */
+  respaldo: string
+  cambiadoPor?: string
+  cambiadoEn?: FechaHoraISO
+}
+
+/**
+ * RN-496 — Qué pasa **la primera vez** que una unidad incurre en la conducta. Muchos reglamentos dicen que la
+ * primera vez solo hay **llamado de atención** (o publicación) y que la multa es para quien reincide.
+ */
+export type PrimeraVezSancion = 'multa' | 'llamado_atencion'
+
 export interface Reincidencia {
   /** Valor a partir de la segunda vez, tal como lo fija el documento. */
   valor: Dinero
@@ -462,6 +484,8 @@ export interface ConceptoSancion {
   actaId?: string
   /** Lo que pasa si la conducta se repite. Sin esto, no pasa nada (RN-72). */
   reincidencia?: Reincidencia
+  /** RN-496 — La primera vez: multa (lo de siempre) o solo llamado de atención; la multa, desde la segunda. */
+  primeraVez?: PrimeraVezSancion
   activo: boolean
   creadoEn: FechaHoraISO
   /** Cuando se dio de baja. El concepto queda, deja de ofrecerse (RN-40). */
@@ -545,6 +569,10 @@ export interface Sancion {
    * cuando se impuso — no la quinta.
    */
   reincidencia?: boolean
+  /** RN-496 — Es la primera vez y el reglamento solo pide llamado de atención: no hay multa (valor 0). */
+  llamadoAtencion?: true
+  /** RN-495 — Quién decidió (consejo o asamblea) y en qué acta. La administración solo lo registra. */
+  decision?: { organo: 'consejo' | 'asamblea'; acta: string }
   /** Que paso, cuando y donde. Es lo que se le notifica. */
   hechos: string
   estado: EstadoSancion

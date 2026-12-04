@@ -32,7 +32,7 @@ import * as sel from '../../datos/selectores'
 import { cambiarEstadoConceptoSancion, crearConceptoSancion } from '../../datos/repositorio'
 import { ORIGENES_RESPALDO, respaldoCompleto, textoRespaldo } from '../../dominio/reglas'
 import { formatearDinero, formatearFecha } from '../../utilidades/formato'
-import type { OrigenRespaldo, Reincidencia } from '../../dominio/tipos'
+import type { OrigenRespaldo, Reincidencia, PrimeraVezSancion } from '../../dominio/tipos'
 import { Modal } from '../../componentes/Modal'
 import { Icono } from '../../componentes/Icono'
 import { EstadoVacio } from '../../componentes/EstadoVacio'
@@ -172,6 +172,7 @@ function TablaConceptos({
                   )}
                 </td>
                 <td className="numerico">
+                  {concepto.primeraVez === 'llamado_atencion' && <div className="subtitulo">1.ª vez: llamado de atención</div>}
                   <strong>{formatearDinero(concepto.valor)}</strong>
                   {/* La reincidencia va pegada al valor, que es lo que cambia.
                       Y solo aparece si alguien la parametrizó: la ausencia
@@ -213,6 +214,8 @@ interface DatosConcepto {
   referencia: string
   documento?: string
   reincidencia?: Reincidencia
+  /** RN-496 — La primera vez: multa, o solo llamado de atención. */
+  primeraVez?: PrimeraVezSancion
 }
 
 function FormularioConcepto({
@@ -231,6 +234,8 @@ function FormularioConcepto({
   // La reincidencia es opcional y arranca apagada: encenderla es una decision,
   // y la mayoria de las multas del manual no la tienen (RN-72).
   const [agrava, setAgrava] = useState(false)
+  // RN-496 — Muchos reglamentos piden solo llamado de atención la primera vez.
+  const [primeraVez, setPrimeraVez] = useState<PrimeraVezSancion>('multa')
   const [valorReincidencia, setValorReincidencia] = useState('')
   const [origenReincidencia, setOrigenReincidencia] = useState<OrigenRespaldo>('manual')
   const [referenciaReincidencia, setReferenciaReincidencia] = useState('')
@@ -307,6 +312,7 @@ function FormularioConcepto({
       referencia: referencia.trim(),
       documento: origen === 'otro' ? documento.trim() : undefined,
       reincidencia,
+      primeraVez,
     })
   }
 
@@ -392,6 +398,16 @@ function FormularioConcepto({
             onChange={(evento) => setValor(evento.target.value)}
             placeholder="180000"
           />
+        </div>
+
+        {/* RN-496 — La gradualidad que pide el reglamento: la primera vez puede ser solo llamado de atención. */}
+        <div className="campo">
+          <label htmlFor="primera-vez">La primera vez</label>
+          <select id="primera-vez" value={primeraVez} onChange={(e) => setPrimeraVez(e.target.value as PrimeraVezSancion)}>
+            <option value="multa">Multa</option>
+            <option value="llamado_atencion">Solo llamado de atención; la multa, si se repite</option>
+          </select>
+          <span className="ayuda-campo">Como lo diga el reglamento o el manual de convivencia.</span>
         </div>
 
         <div className="separador" />

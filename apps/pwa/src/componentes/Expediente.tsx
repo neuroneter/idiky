@@ -90,8 +90,17 @@ export function CabeceraSancion({ sancion }: { sancion: Sancion }) {
       )}
       <div className="fila">
         <span className="subtitulo">Valor</span>
-        <strong>{formatearDinero(sancion.valor)}</strong>
+        <strong>{sancion.llamadoAtencion ? 'Llamado de atención, sin multa' : formatearDinero(sancion.valor)}</strong>
       </div>
+      {/* RN-495 — Quién decidió, con su acta: la administración no sanciona sola. */}
+      {sancion.decision && (
+        <div className="fila fila-inicio">
+          <span className="subtitulo">Decidió</span>
+          <strong style={{ textAlign: 'right' }}>
+            {sancion.decision.organo === 'consejo' ? 'El consejo' : 'La asamblea'} · {sancion.decision.acta}
+          </strong>
+        </div>
+      )}
       <div className="fila">
         <span className="subtitulo">Estado</span>
         <EstadoSancionChip sancion={sancion} />

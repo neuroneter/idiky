@@ -184,7 +184,7 @@ function TarjetaProceso({
           <PlazoSancion sancion={sancion} />
         </div>
         <div className="columna" style={{ alignItems: 'flex-end', gap: 'var(--e1)' }}>
-          <strong className="numerico">{formatearDinero(sancion.valor)}</strong>
+          <strong className="numerico">{sancion.llamadoAtencion ? 'Llamado de atención' : formatearDinero(sancion.valor)}</strong>
           <Icono nombre="chevron" tamano={16} className="tenue" />
         </div>
       </div>

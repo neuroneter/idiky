@@ -113,6 +113,20 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-04 · Mary + IA · Las lecciones de un caso de convivencia: quién decide las sanciones y el llamado de atención (RN-495, RN-496)
+
+- **Qué se hizo:** Mary trajo un caso real (una tutela contra un edificio cliente por un proceso de convivencia) y
+  pidió fortalecer IDIKY. Las lecciones, sin nombres, en `docs/recursos/lecciones-de-un-caso-de-convivencia.md`.
+  En la maqueta, el primer grupo: **quién decide las sanciones** (el consejo, lo normal, con la norma o el acta que
+  le da la facultad; o la asamblea), la decisión con su **acta**, y **la primera vez solo llamado de atención** si el
+  reglamento lo dice. Mary: *«en la normalidad las multas están definidas o el que puede colocar las multas es el
+  consejo»*.
+- **Dónde:** `apps/pwa/src/dominio/reglas.ts`, `datos/repositorio.ts` (`configurarOrganoSancionador`,
+  `resolverSancion` con acta), `features/admin/{SancionesPage,CatalogoMultasPage}.tsx`, `componentes/Expediente.tsx`.
+  Semilla versión 59. Prueba nueva: `pruebas/navegador/quien-sanciona.spec.ts`.
+- **Qué sigue:** los grupos 2 (pruebas, no reabrir lo archivado, impedimento), 3 (conducto regular) y 4
+  (peticiones con plazo y canal de notificación). Avisos a Daniel (M10) y a Justo.
+
 ### 2026-12-03 · Daniel + IA · El video dentro de BLOKY, con la palabra al lado (T-249, RN-526, ADR-0038)
 
 Daniel: *«Sí, hazlo»*, a la propuesta de mostrar el video de Jitsi dentro de BLOKY en vez de cambiar Jitsi por dentro.
