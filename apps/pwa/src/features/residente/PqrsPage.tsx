@@ -214,7 +214,7 @@ export function PqrsPage() {
       {creando && (
         <Modal
           titulo="Nueva solicitud"
-          descripcion="La administración tiene 15 días calendario para responder."
+          descripcion="La administración tiene 15 días hábiles para responder (Ley 1755 de 2015, art. 14)."
           onCerrar={() => setCreando(false)}
         >
           <div className="campo">

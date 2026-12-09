@@ -8,7 +8,7 @@
 import { Link } from 'react-router-dom'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
-import { alertasPendientes, objetoPendiente, pqrsPorVencer, preguntasAsambleaSinResponder, preguntasPorResponder } from '../../dominio/reglas'
+import { alertasPendientes, objetoPendiente, pqrsFueraDeSla, pqrsPorVencer, preguntasAsambleaSinResponder, preguntasPorResponder } from '../../dominio/reglas'
 
 export function TeEsperan() {
   const { bd } = useDatos()
@@ -20,6 +20,8 @@ export function TeEsperan() {
   const filas: Array<{ cuantos: number; uno: string; varios: string; a: string; urgente?: boolean }> = [
     { cuantos: alertasPendientes(bd.alertasAyuda ?? [], c).length, uno: 'pedido de ayuda sin atender', varios: 'pedidos de ayuda sin atender', a: '/admin/edificio', urgente: true },
     // RN-471 — Las PQRS que vencen en pocos días: se responden antes del plazo.
+    // RN-501 — La que ya venció sin respuesta es una petición incumplida (Ley 1755, art. 14): primero en la lista.
+    { cuantos: delEdificio(bd.pqrs).filter((p) => pqrsFueraDeSla(p)).length, uno: 'PQRS venció el plazo legal sin respuesta', varios: 'PQRS vencieron el plazo legal sin respuesta', a: '/admin/pqrs', urgente: true },
     { cuantos: delEdificio(bd.pqrs).filter((p) => pqrsPorVencer(p)).length, uno: 'PQRS vence en 3 días o menos', varios: 'PQRS vencen en 3 días o menos', a: '/admin/pqrs', urgente: true },
     // RN-478 — Lo que preparó el auxiliar espera la aprobación del administrador.
     { cuantos: delEdificio(bd.documentos).filter((d) => d.estado === 'por_aprobar').length, uno: 'paz y salvo por aprobar', varios: 'paz y salvos por aprobar', a: '/admin/cartera/paz-y-salvo' },

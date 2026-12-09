@@ -101,6 +101,7 @@ import {
   multaAplicable,
   motivoDecisionSinActa,
   procesoYaDecidido,
+  datoPersonalEnTexto,
   faltaPasoPrevio,
   motivoPasoPrevioInvalido,
   puedeAgregarPrueba,
@@ -1363,6 +1364,13 @@ export async function publicarComunicado(
 ): Promise<Resultado<Comunicado>> {
   await esperar()
   const bd = clonar(bdActual)
+  // RN-503 — Un comunicado lo ven todos: no lleva correos, celulares ni documentos de personas.
+  const dato = datoPersonalEnTexto(`${parametros.titulo} ${parametros.cuerpo}`)
+  if (dato) {
+    throw new ErrorDeNegocio(
+      `El comunicado lo ve todo el edificio: quita el ${dato === 'correo' ? 'correo' : dato === 'celular' ? 'celular' : 'número de documento'}. Lo de una persona se le dice solo a ella.`,
+    )
+  }
   if (parametros.destino) {
     const deLaTorre = bd.unidades.filter((u) => u.copropiedadId === parametros.copropiedadId && u.torre === parametros.destino!.torre)
     if (deLaTorre.length === 0) throw new ErrorDeNegocio('Escoge una torre del edificio.')
@@ -5071,6 +5079,17 @@ function avisarAPersona(
   if (aviso.cuotaId) mensaje.cuotaId = aviso.cuotaId
   if (aviso.pagoId) mensaje.pagoId = aviso.pagoId
   bd.mensajes.unshift(mensaje)
+  // RN-502 — Si pidió que le avisen también a su apoderado, se le manda la misma copia.
+  const apoderado = persona?.preferenciasAvisos?.apoderado
+  if (apoderado && (apoderado.celular || apoderado.correo)) {
+    bd.mensajes.unshift({
+      ...mensaje,
+      id: nuevoId('msj'),
+      destino: apoderado.celular || apoderado.correo!,
+      canal: apoderado.celular ? 'whatsapp' : 'correo',
+      texto: `Para ${apoderado.nombre}, apoderado de ${persona ? `${persona.nombres} ${persona.apellidos}` : 'la persona'}: ${mensaje.texto}`,
+    })
+  }
   return true
 }
 
@@ -6895,7 +6914,13 @@ export async function calificarAtencion(
 /** CU-R-48 · RN-465 — La persona elige por dónde le avisamos y qué temas quiere. */
 export async function configurarAvisos(
   bdActual: BaseDatos,
-  parametros: { personaId: string; canal: CanalAviso; temas: Partial<Record<TemaAviso, boolean>> },
+  parametros: {
+    personaId: string
+    canal: CanalAviso
+    temas: Partial<Record<TemaAviso, boolean>>
+    /** RN-502 — Su apoderado, que recibe también los avisos. */
+    apoderado?: { nombre: string; celular?: string; correo?: string }
+  },
 ): Promise<Resultado<Persona>> {
   await esperar()
   const bd = clonar(bdActual)
@@ -6907,7 +6932,21 @@ export async function configurarAvisos(
   if ((parametros.canal === 'whatsapp' || parametros.canal === 'sms') && !persona.telefono?.trim()) {
     throw new ErrorDeNegocio('No tenemos tu celular. Pídele a la administración que lo registre, o elige otro canal.')
   }
-  persona.preferenciasAvisos = { canal: parametros.canal, temas: { ...parametros.temas }, cambiadoEn: ahoraISO() }
+  const apoderado = parametros.apoderado
+  if (apoderado) {
+    if (apoderado.nombre.trim().length < 3) throw new ErrorDeNegocio('Escribe el nombre de tu apoderado.')
+    if (!apoderado.celular?.trim() && !apoderado.correo?.trim()) {
+      throw new ErrorDeNegocio('Escribe el celular o el correo de tu apoderado: por ahí le llegan los avisos.')
+    }
+  }
+  persona.preferenciasAvisos = {
+    canal: parametros.canal,
+    temas: { ...parametros.temas },
+    ...(apoderado
+      ? { apoderado: { nombre: apoderado.nombre.trim(), ...(apoderado.celular?.trim() ? { celular: apoderado.celular.trim() } : {}), ...(apoderado.correo?.trim() ? { correo: apoderado.correo.trim() } : {}) } }
+      : {}),
+    cambiadoEn: ahoraISO(),
+  }
   return persistir(bd, persona)
 }
 

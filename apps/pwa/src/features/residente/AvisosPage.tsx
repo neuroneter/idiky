@@ -23,6 +23,10 @@ export function AvisosPage() {
   const persona = sesion ? sel.persona(bd, sesion.personaId) : undefined
   const [canal, setCanal] = useState<CanalAviso>(persona?.preferenciasAvisos?.canal ?? 'whatsapp')
   const [temas, setTemas] = useState<Partial<Record<TemaAviso, boolean>>>(persona?.preferenciasAvisos?.temas ?? {})
+  // RN-502 — Si tiene apoderado, los avisos le llegan también a él.
+  const previo = persona?.preferenciasAvisos?.apoderado
+  const [conApoderado, setConApoderado] = useState(!!previo)
+  const [apoderado, setApoderado] = useState({ nombre: previo?.nombre ?? '', celular: previo?.celular ?? '', correo: previo?.correo ?? '' })
   if (!sesion || !persona) return null
 
   const dato = (c: CanalAviso) =>
@@ -76,11 +80,43 @@ export function AvisosPage() {
         </p>
       </div>
 
+      {/* RN-502 — El canal que pide: su apoderado también recibe los avisos. */}
+      <div className="tarjeta columna" style={{ gap: 'var(--e2)' }}>
+        <label className="opcion-huella" style={{ margin: 0 }}>
+          <input type="checkbox" checked={conApoderado} onChange={(e) => setConApoderado(e.target.checked)} />
+          <span>
+            <strong>Avisarle también a mi apoderado</strong>
+            <span className="subtitulo">Si alguien te representa ante el edificio, le llega una copia de cada aviso.</span>
+          </span>
+        </label>
+        {conApoderado && (
+          <>
+            <div className="campo" style={{ marginBottom: 0 }}>
+              <label htmlFor="nombre-apoderado">Nombre</label>
+              <input id="nombre-apoderado" value={apoderado.nombre} onChange={(e) => setApoderado({ ...apoderado, nombre: e.target.value })} />
+            </div>
+            <div className="fila-campos">
+              <div className="campo" style={{ marginBottom: 0 }}>
+                <label htmlFor="celular-apoderado">Celular</label>
+                <input id="celular-apoderado" inputMode="tel" value={apoderado.celular} onChange={(e) => setApoderado({ ...apoderado, celular: e.target.value })} />
+              </div>
+              <div className="campo" style={{ marginBottom: 0 }}>
+                <label htmlFor="correo-apoderado">Correo</label>
+                <input id="correo-apoderado" type="email" value={apoderado.correo} onChange={(e) => setApoderado({ ...apoderado, correo: e.target.value })} />
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+
       <button
         className="boton boton--primario boton--bloque"
         disabled={cargando}
         onClick={() =>
-          void ejecutar((base) => configurarAvisos(base, { personaId: persona.id, canal, temas }), 'Listo. Así te avisaremos.')
+          void ejecutar(
+            (base) => configurarAvisos(base, { personaId: persona.id, canal, temas, ...(conApoderado ? { apoderado } : {}) }),
+            'Listo. Así te avisaremos.',
+          )
         }
       >
         Guardar
