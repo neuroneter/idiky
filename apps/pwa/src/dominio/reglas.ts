@@ -1255,6 +1255,24 @@ export function hayQuorum(
   return resumen.coeficiente > quorumMinimo
 }
 
+/**
+ * RN-504 — **En vivienda, lo que no es de plata tiene quórum por unidades** (Mary, 2026-12-09; Corte
+ * Constitucional, C-738 de 2002, fundamento 14). Para votar una decisión **no económica** en un edificio de
+ * vivienda, deben estar presentes o representadas **más de la mitad de las unidades**, no de los coeficientes
+ * (la mayoría ya se cuenta por unidades: RN-211). En segunda convocatoria basta el número plural (art. 41).
+ * Devuelve el motivo si falta; si no, `null`.
+ */
+export function faltaQuorumPorUnidades(
+  asamblea: Pick<Asamblea, 'numeroConvocatoria'>,
+  resumen: { unidades: number },
+  unidadesEdificio: number,
+): string | null {
+  if (asamblea.numeroConvocatoria === 2 || unidadesEdificio === 0) return null
+  if (resumen.unidades * 2 > unidadesEdificio) return null
+  const necesarias = Math.floor(unidadesEdificio / 2) + 1
+  return `Esta decisión no es de plata: en vivienda el quórum se cuenta por unidades (Corte Constitucional, C-738 de 2002). Hay ${resumen.unidades} de ${unidadesEdificio}; se necesitan al menos ${necesarias}.`
+}
+
 /** Lo que le falta al quorum, en coeficiente. `0` si ya lo hay. */
 export function faltaParaQuorum(
   asamblea: Asamblea,

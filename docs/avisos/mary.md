@@ -163,7 +163,7 @@ ofrece un campo de texto libre para anotar cómo lo determinó (sin nombres ni d
 **Lo que cambia para tu regla del voto (RN-211):** en vivienda, el voto por unidad en lo no económico deja de ser fijo.
 Sigue siendo lo sugerido y lo que trae un edificio nuevo, pero el edificio lo puede cambiar y anotar cómo lo determinó.
 
-## El quórum de las decisiones no económicas: la Corte dice que es por unidades — ⏳ para que revises RN-28 y RN-211 (2026-12-02)
+## El quórum de las decisiones no económicas: la Corte dice que es por unidades — ✅ Mary: «sí, como la Corte»; en la maqueta, RN-504 (2026-12-09)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas; no cambies la maqueta hasta que ella y Daniel lo decidan.
 
@@ -196,7 +196,7 @@ Al verificar el texto de la ley para [`docs/24`](../24-coeficientes-modulos-y-vo
 Además, Daniel definió que **toda configuración con respaldo legal lleva un ícono de información** que cita la norma
 (`docs/08` §6; catálogo en `docs/24` §9). Vale también para la maqueta.
 
-## Coeficientes, módulos de contribución y voto: Daniel quiere definirlo contigo — ⏳ para conversar (2026-12-02)
+## Coeficientes, módulos de contribución y voto: Daniel quiere definirlo contigo — ✅ respondidas las dos preguntas (2026-12-09)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas; no cambies la maqueta todavía.
 
