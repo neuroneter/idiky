@@ -218,13 +218,15 @@ y anotar cómo lo determinó. El detalle está en el §11.
 
 ## 5. Lo que hay que decidir
 
+> **Mary, 2026-12-09:** el quórum de lo no económico en vivienda va **por unidades**, como dice la Corte (C-738 de 2002; RN-504 en la maqueta). Los **módulos de contribución** se configuran **como diga el reglamento** (sectores y módulo de cada unidad, con el artículo), y solo en edificios comerciales o mixtos. Todo en el marco de la ley.
+
 | # | Pregunta | Quién |
 |---|---|---|
 | 1 | ¿El tipo de edificio legal (vivienda, comercial, mixto) es el mismo «negocio» que BLOKY ya guarda, o es un dato aparte? | Daniel |
 | 2 | En **mixto**, ¿qué opciones se le ofrecen a la administración para las decisiones no económicas? | Mary + abogado — **Mary (2026-12-02): «de acuerdo a la norma»**: se hace la distinción al votar que pide la C-522, no es elección libre; el cómo, el abogado |
 | 3 | ¿Los gastos de un sector los **votan** solo sus propietarios, o toda la asamblea? | Abogado |
 | 4 | ¿Los sectores y módulos se cargan a mano, o BLOKY los propone al leer el reglamento, como hace con los coeficientes? | Daniel |
-| 5 | La exención del ascensor: ¿la marca la administración unidad por unidad, o BLOKY la propone para el primer piso? | Daniel + Mary |
+| 5 | La exención del ascensor: ¿la marca la administración unidad por unidad, o BLOKY la propone para el primer piso? | Daniel + Mary — **Mary (2026-12-09): IDIKY propone las del primer piso y la administración confirma unidad por unidad** (depende de si usan el ascensor para llegar a su parqueadero o depósito; Ley 675, art. 29, par. 3) |
 | 6 | ¿Qué se construye primero: la configuración (tipo, coeficientes, sectores) o las asambleas con el voto? | Daniel |
 | 7 | Las cuentas separadas por sector en la contable | Jeimy |
 

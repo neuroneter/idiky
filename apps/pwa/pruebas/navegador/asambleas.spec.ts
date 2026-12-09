@@ -151,6 +151,9 @@ test('preparar, abrir, cerrar y anular una votación (CU-A-18, RN-212, RN-213, R
     const v = (await intento(() => repo.prepararVotacion(bd, { ...base, contenidoEconomico: false }))) as { id: string; estado: string }
     out.preparada = v.estado
     out.otraEnElMismoPunto = await intento(() => repo.prepararVotacion(bd, { ...base, contenidoEconomico: true }))
+    // RN-504 — Es no económica en vivienda: el quórum va por unidades. Con 6 de 12 no alcanza; llega la 402 y sí.
+    out.sinQuorumUnidades = await intento(() => repo.abrirVotacion(bd, { votacionId: v.id, personaId: 'per-admin' }))
+    await intento(() => repo.marcarAsistencia(bd, { asambleaId: 'asa-extra-cubierta', unidadId: 'uni-torre1-402', personaId: 'per-1', forma: 'virtual' }))
     out.abierta = ((await intento(() => repo.abrirVotacion(bd, { votacionId: v.id, personaId: 'per-admin' }))) as { estado: string }).estado
     out.cerrarAsambleaConAbierta = await intento(() => repo.cambiarEstadoAsamblea(bd, { asambleaId: 'asa-extra-cubierta', estado: 'cerrada' }))
     out.cerrada = ((await intento(() => repo.cerrarVotacion(bd, { votacionId: v.id, personaId: 'per-admin' }))) as { estado: string }).estado
@@ -169,6 +172,7 @@ test('preparar, abrir, cerrar y anular una votación (CU-A-18, RN-212, RN-213, R
   expect(r.laPropietaria).toMatch(/administración/)
   expect(r.preparada).toBe('preparada')
   expect(r.otraEnElMismoPunto).toMatch(/ya tiene una votación/)
+  expect(r.sinQuorumUnidades).toMatch(/quórum se cuenta por unidades/)
   expect(r.abierta).toBe('abierta')
   expect(r.cerrarAsambleaConAbierta).toMatch(/votaciones abiertas/)
   expect(r.cerrada).toBe('cerrada')
@@ -216,6 +220,12 @@ test('la asistencia del día da el quórum, y sin quórum no se instala (RN-215)
 
 test('la administradora anula y vuelve a preparar la votación desde la consola (CU-A-18)', async ({ page }) => {
   await entrarComo(page, /Olga Lucia Henao/)
+  // RN-504 — Para volver a abrir la de mascotas (no económica) hace falta más de la mitad de las unidades: llega la 402.
+  await page.evaluate(async () => {
+    const repo = await import('/src/datos/repositorio.ts')
+    await repo.marcarAsistencia(await repo.cargar(), { asambleaId: 'asa-extra-cubierta', unidadId: 'uni-torre1-402', personaId: 'per-1', forma: 'virtual' })
+  })
+  await page.reload()
   await page.goto('/#/admin/asambleas')
   await page.locator('tr', { hasText: 'obras de la cubierta' }).getByRole('button', { name: 'Abrir' }).click()
   const punto = page.locator('li', { has: page.locator('strong', { hasText: /^Mascotas en las zonas comunes$/ }) })

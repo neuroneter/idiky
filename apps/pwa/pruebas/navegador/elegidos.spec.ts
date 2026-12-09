@@ -65,6 +65,8 @@ test('al cerrar la elección quedan los elegidos, el consejo anterior termina y 
       bd = res.bd
       return res.datos
     }
+    // RN-504 — La elección no es de plata: hace falta más de la mitad de las unidades; llega la 402.
+    await paso(() => repo.marcarAsistencia(bd, { asambleaId: 'asa-extra-cubierta', unidadId: 'uni-torre1-402', personaId: 'per-1', forma: 'virtual' }))
     await paso(() => repo.postularACargo(bd, { asambleaId: 'asa-extra-cubierta', puntoId: 'pun-ex-consejo', personaId: 'per-1', unidadId: 'uni-torre1-402', presentacion: 'Quiero ayudar con las obras.' }))
     await paso(() => repo.postularACargo(bd, { asambleaId: 'asa-extra-cubierta', puntoId: 'pun-ex-consejo', personaId: 'per-admin', nombre: 'Luz Marina Ortiz', presentacion: 'Se postuló en la sala.' }))
     const votacion = await paso(() =>

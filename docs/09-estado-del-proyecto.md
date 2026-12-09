@@ -113,6 +113,17 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-09 · Mary + IA · Reglas del voto: quórum por unidades en lo no económico (RN-504), ascensor y módulos
+
+- **Qué se decidió** (Mary): el quórum de lo no económico en vivienda va **por unidades**, como la Corte (C-738 de
+  2002); la exención del ascensor del primer piso la **propone IDIKY y la confirma la administración**; los módulos de
+  contribución, **como diga el reglamento** (solo comerciales y mixtos).
+- **En la maqueta:** RN-504, no se abre una votación no económica sin más de la mitad de las unidades presentes. La
+  asamblea en curso del demo tiene 6 de 12: al marcar su asistencia una unidad más (la 402 o la 901), ya se puede
+  votar lo de mascotas. En `apps/pwa/src/dominio/reglas.ts` (`faltaQuorumPorUnidades`) y `datos/repositorio.ts`
+  (`abrirVotacion`). Pruebas en `pruebas/navegador/asambleas.spec.ts`.
+- **Para BLOKY** (aviso M12 a Daniel): el quórum de cada votación, la exención del ascensor y los módulos.
+
 ### 2026-12-09 · Mary + IA · Caso de convivencia, grupo 4: peticiones en días hábiles, el apoderado y los datos personales (RN-501 a RN-503)
 
 - **Qué se hizo:** las PQRS se responden en **15 días hábiles** (Ley 1755, art. 14; antes eran calendario) y la

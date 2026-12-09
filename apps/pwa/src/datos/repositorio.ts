@@ -101,6 +101,7 @@ import {
   multaAplicable,
   motivoDecisionSinActa,
   procesoYaDecidido,
+  faltaQuorumPorUnidades,
   datoPersonalEnTexto,
   faltaPasoPrevio,
   motivoPasoPrevioInvalido,
@@ -3399,6 +3400,13 @@ export async function abrirVotacion(
   const punto = asamblea.ordenDelDia.find((p) => p.id === votacion.puntoId) ?? {}
   const motivo = motivoNoAbreVotacion({ asamblea, votacion, punto })
   if (motivo) throw new ErrorDeNegocio(motivo)
+  // RN-504 — Una decisión no económica en vivienda exige quórum por unidades (C-738 de 2002).
+  const copropiedad = bd.copropiedades.find((c) => c.id === asamblea.copropiedadId)
+  if (votacion.contenidoEconomico === false && baseDeVoto(copropiedad, votacion) === 'unidad') {
+    const unidadesEdificio = bd.unidades.filter((u) => u.copropiedadId === asamblea.copropiedadId).length
+    const falta = faltaQuorumPorUnidades(asamblea, resumenAsistencia(bd.asistencias, asamblea.id), unidadesEdificio)
+    if (falta) throw new ErrorDeNegocio(falta)
+  }
   votacion.estado = 'abierta'
   votacion.abiertaEn = ahoraISO()
   return persistir(bd, votacion)

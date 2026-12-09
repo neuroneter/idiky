@@ -113,6 +113,18 @@ El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
 
 ---
 
+### M12. Quórum por unidades, ascensor y módulos — ✅ respondido por Mary (2026-12-09)
+
+- **Quórum (C-738 de 2002):** *«sí, como la Corte»*. En vivienda, lo no económico necesita **más de la mitad de las
+  unidades** presentes para votarse (además de la mayoría por unidades que ya existía). En la maqueta es **RN-504**:
+  no se abre una votación no económica sin ese quórum. **Para BLOKY:** al abrir cada votación, revisar el quórum que
+  le toca (coeficiente o unidades).
+- **Ascensor del primer piso** (`docs/24` §5, pregunta 5): **IDIKY propone las unidades del primer piso y la
+  administración confirma unidad por unidad** (Ley 675, art. 29, par. 3).
+- **Módulos de contribución:** **como diga el reglamento**, solo en comerciales y mixtos, con el artículo que los
+  respalda.
+- Principio de Mary para todo esto: **en el marco de la ley**.
+
 ### M11. Pase sin app y entrega de paquetes — ✅ respondido por Mary (2026-12-04)
 
 - **Pase sin app (RN-418):** Mary está de acuerdo: **si quien invita no tiene el celular de la visita, no hay pase
