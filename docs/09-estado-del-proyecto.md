@@ -113,6 +113,16 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-09 · Mary + IA · Caso de convivencia, grupo 4: peticiones en días hábiles, el apoderado y los datos personales (RN-501 a RN-503)
+
+- **Qué se hizo:** las PQRS se responden en **15 días hábiles** (Ley 1755, art. 14; antes eran calendario) y la
+  vencida sale primera en la consola; el propietario puede pedir que sus avisos le lleguen **también a su
+  apoderado**; un comunicado **no se publica con correos, celulares ni documentos** (Ley 1581). Con esto quedan los
+  cuatro grupos del caso en la maqueta. Mary: *«todo debe estar en el marco de la ley»*.
+- **Dónde:** `apps/pwa/src/dominio/reglas.ts`, `datos/repositorio.ts` (`configurarAvisos`, `avisarAPersona`,
+  `publicarComunicado`), `features/residente/{AvisosPage,PqrsPage}.tsx`, `features/admin/{TeEsperan,PqrsAdminPage}.tsx`.
+  Prueba: `pruebas/navegador/peticiones-y-datos.spec.ts` (182 pasan).
+
 ### 2026-12-04 · Mary + IA · Caso de convivencia, grupo 3: el paso antes de decidir (RN-500) y el arrendatario en la asamblea
 
 - **Qué se hizo:** Mary: *«los casos de convivencia se deben regir por lo que está escrito en el reglamento, el manual

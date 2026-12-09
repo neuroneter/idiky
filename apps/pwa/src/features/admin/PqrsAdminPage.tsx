@@ -165,7 +165,7 @@ export function PqrsAdminPage() {
                         {!pqrsAbierta(solicitud) ? (
                           <span className="suave">—</span>
                         ) : vencida ? (
-                          <span className="chip chip--error">Vencida</span>
+                          <span className="chip chip--error">Venció el plazo legal</span>
                         ) : (
                           <span className={`chip${dias <= 3 ? ' chip--alerta' : ''}`}>
                             {dias} dias

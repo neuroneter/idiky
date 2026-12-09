@@ -2505,6 +2505,11 @@ export type TemaAviso = 'pagos' | 'obras' | 'reservas' | 'asambleas'
 
 export interface PreferenciasAvisos {
   canal: CanalAviso
+  /**
+   * RN-502 — **El canal que pide el propietario: su apoderado** (Mary, 2026-12-04, del caso de un edificio real).
+   * Si lo da, cada aviso se le manda **también** a él, por su celular o su correo.
+   */
+  apoderado?: { nombre: string; celular?: string; correo?: string }
   /** `false` = no quiere ese tema. Lo que falta, se envía. */
   temas: Partial<Record<TemaAviso, boolean>>
   cambiadoEn?: FechaHoraISO

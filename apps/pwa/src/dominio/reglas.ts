@@ -105,7 +105,11 @@ export interface ResultadoValidacion {
   motivo?: string
 }
 
-/** SLA de respuesta a una PQRS en dias calendario (RN-13). */
+/**
+ * Plazo de respuesta a una PQRS (RN-13). **Desde el 2026-12-04 son 15 días hábiles** (RN-501, Mary, del caso de un
+ * edificio real): es el término del derecho de petición (Ley 1755 de 2015, art. 14), y la Corte lo aplica a la
+ * administración y al consejo de una copropiedad. Antes eran 15 días calendario.
+ */
 export const SLA_PQRS_DIAS = 15
 
 /** Dia del mes en que vencen las cuotas por defecto (RN-23). */
@@ -766,7 +770,7 @@ export function sePuedeCancelar(
 
 /** RN-13 — Fecha limite de respuesta segun el SLA. */
 export function calcularFechaLimite(fechaRadicacion: FechaISO): FechaISO {
-  return sumarDias(fechaRadicacion.slice(0, 10), SLA_PQRS_DIAS)
+  return sumarDiasHabiles(fechaRadicacion.slice(0, 10), SLA_PQRS_DIAS)
 }
 
 export function pqrsAbierta(pqrs: Pqrs): boolean {
@@ -2314,6 +2318,18 @@ export function motivoPasoPrevioInvalido(config: { paso: PasoPrevioSancion; resp
   if (config.paso !== 'ninguno' && config.respaldo.trim().length < 5) {
     return 'Di qué artículo del reglamento o del manual pide este paso.'
   }
+  return null
+}
+
+/**
+ * RN-503 — **Lo que ven todos no lleva datos personales** (Mary, 2026-12-04, del caso de un edificio real: un
+ * mensaje en el grupo de todos y un correo sin copia oculta). Si el texto de un comunicado trae un correo, un
+ * celular o un número de documento, se dice cuál; si no, `null`.
+ */
+export function datoPersonalEnTexto(texto: string): 'correo' | 'celular' | 'documento' | null {
+  if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(texto)) return 'correo'
+  if (/(^|\D)3\d{2}[\s.-]?\d{3}[\s.-]?\d{4}(\D|$)/.test(texto)) return 'celular'
+  if (/(^|\D)\d{1,3}(\.\d{3}){2,3}(\D|$)|(^|\D)\d{7,10}(\D|$)/.test(texto)) return 'documento'
   return null
 }
 

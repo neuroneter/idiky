@@ -159,7 +159,11 @@ el caso no siga (recusación), y el proceso no se resuelve hasta que el consejo 
 piden comité de convivencia o conciliación (y qué artículo); si lo piden, no se decide sin ese paso con acta, y con
 acuerdo se archiva. **Principio de Mary: los casos de convivencia se rigen por el reglamento, el manual o la norma.**
 
-Sigue en la maqueta: las peticiones con plazo legal y el canal de notificación. **Para BLOKY:** encaja con RN-416 (las multas del edificio).
+**Grupo 4 (2026-12-04), con lo que la maqueta queda completa:** **RN-501** las PQRS se responden en **15 días
+hábiles** (Ley 1755, art. 14; cambia RN-13, que eran calendario); **RN-502** el propietario puede pedir que sus
+avisos le lleguen también a su apoderado; **RN-503** un comunicado no se publica con correos, celulares o
+documentos (Ley 1581). **Para BLOKY y el middleware:** el plazo de PQRS en días hábiles, la copia al apoderado y
+que ningún correo masivo exponga los correos de los demás. **Principio de Mary: todo en el marco de la ley.** **Para BLOKY:** encaja con RN-416 (las multas del edificio).
 
 ### M9. Las multas: quién las ve y dónde van — ✅ respondido (2026-12-02)
 
