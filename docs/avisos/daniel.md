@@ -113,6 +113,14 @@ El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
 
 ---
 
+### M13. Los íconos de información ya están en la maqueta — ⏳ para que los compares con BLOKY (2026-12-10)
+
+Mary pidió llevar tu regla de los íconos de información a la maqueta (*«me gusta»*). El catálogo está en
+`apps/pwa/src/dominio/normas.ts`: once entradas con su explicación, sus citas (norma, cita corta, enlace) y la fecha de
+verificación, todas tomadas de `docs/24` §1 y §7 o de `docs/26` §6; ninguna cita sin verificar. El ícono «i» está en
+sanciones, multas, votos, quórum, mora, poderes, interés de mora, coeficientes, PQRS y comunicados. Las que no tienen
+enlace verificado (Ley 1755 y Ley 1581) se muestran sin enlace. Sirve de base para el catálogo del middleware.
+
 ### M12. Quórum por unidades, ascensor y módulos — ✅ respondido por Mary (2026-12-09)
 
 - **Quórum (C-738 de 2002):** *«sí, como la Corte»*. En vivienda, lo no económico necesita **más de la mitad de las

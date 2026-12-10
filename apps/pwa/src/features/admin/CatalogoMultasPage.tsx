@@ -25,6 +25,7 @@
  * que ya no existe es una multa que nadie puede explicar.
  */
 
+import { InfoNorma } from '../../componentes/InfoNorma'
 import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
@@ -56,6 +57,7 @@ export function CatalogoMultasPage() {
             Aquí se traslada al sistema lo que ya dicen el reglamento, el manual de convivencia o
             un acta. La administración parametriza; las multas las define la asamblea o esos
             documentos.
+            <InfoNorma clave="multas" />
           </span>
         </div>
         <button className="boton boton--primario" onClick={() => setCreando(true)}>

@@ -3,6 +3,7 @@
  * Doc: docs/casos-de-uso/administrador.md#cu-a-07
  */
 
+import { InfoNorma } from '../../componentes/InfoNorma'
 import { FotoDano } from '../../componentes/FotoDano'
 import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
@@ -103,6 +104,11 @@ export function PqrsAdminPage() {
       >
         Descargar a Excel
       </button>
+
+      <p className="subtitulo">
+        Cada PQRS se responde en 15 días hábiles.
+        <InfoNorma clave="peticiones" />
+      </p>
 
       <div className="filtros">
         {(

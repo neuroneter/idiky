@@ -8,6 +8,7 @@
  * unidad. Lo ya votado no cambia: el voto guarda el coeficiente del momento.
  */
 
+import { InfoNorma } from '../../componentes/InfoNorma'
 import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
@@ -82,6 +83,7 @@ export function CorregirCoeficientes({ alCerrar }: { alCerrar: () => void }) {
 
       <div className="campo">
         <label htmlFor="motivo-coeficientes">¿Qué error se corrige?</label>
+        <InfoNorma clave="coeficientes" />
         <textarea
           id="motivo-coeficientes"
           value={motivo}

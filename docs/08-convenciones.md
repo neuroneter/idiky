@@ -242,6 +242,8 @@ fondo de imprevistos…), cada opción tiene un ícono que abre una ventana con:
 norma, concepto o sentencia** que la respalda, con artículo, cita corta y enlace; y la fecha en que se verificó. Los
 textos viven en un solo catálogo, no en cada pantalla, y **una cita sin verificar no se muestra**. El catálogo y la
 **revisión de normas, al menos dos veces por semestre**, están en
+[`docs/24`](./24-coeficientes-modulos-y-voto.md) §9 y §10. En la maqueta: `dominio/normas.ts` (catálogo) y
+`componentes/InfoNorma.tsx` (el ícono), desde el 2026-12-10. Antes, solo
 [`docs/24`](./24-coeficientes-modulos-y-voto.md) §9 y §10.
 
 ## 7. Definición de "terminado"

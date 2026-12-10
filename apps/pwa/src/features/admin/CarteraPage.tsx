@@ -10,6 +10,7 @@
  * entra es el otro modulo (`PagosPage`), para no mezclar la consulta con la caja.
  */
 
+import { InfoNorma } from '../../componentes/InfoNorma'
 import { descargarCsv } from '../../utilidades/descarga'
 import { DiaVencimientoTarjeta } from './DiaVencimientoTarjeta'
 import { PagosProgramadosAdmin } from './PagosProgramadosAdmin'
@@ -556,7 +557,7 @@ function InteresMora() {
   const cambio = copropiedad?.cambioInteresMora
   return (
     <div className="tarjeta">
-      <strong>Interés de mora</strong>
+      <strong>Interés de mora<InfoNorma clave="interes_mora" /></strong>
       <p className="subtitulo">
         La tasa la fija la ley: 1,5 veces el interés bancario corriente que certifica la
         Superintendencia Financiera (Ley 675, art. 30). Aquí se escoge si este edificio lo cobra.
