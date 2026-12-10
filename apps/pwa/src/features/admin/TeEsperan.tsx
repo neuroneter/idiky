@@ -8,7 +8,7 @@
 import { Link } from 'react-router-dom'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
-import { alertasPendientes, objetoPendiente, pqrsFueraDeSla, pqrsPorVencer, preguntasAsambleaSinResponder, preguntasPorResponder } from '../../dominio/reglas'
+import { alertasPendientes, faltaAlPoder, objetoPendiente, recusacionPendiente, pqrsFueraDeSla, pqrsPorVencer, preguntasAsambleaSinResponder, preguntasPorResponder } from '../../dominio/reglas'
 
 export function TeEsperan() {
   const { bd } = useDatos()
@@ -32,6 +32,17 @@ export function TeEsperan() {
     // RN-473 — Lo que preguntan antes de la asamblea se responde antes de la reunión.
     { cuantos: delEdificio(bd.asambleas).reduce((s, a) => s + preguntasAsambleaSinResponder(a).length, 0), uno: 'pregunta para la asamblea sin responder', varios: 'preguntas para la asamblea sin responder', a: '/admin/asambleas' },
     { cuantos: delEdificio(bd.objetosEncontrados).filter((o) => objetoPendiente(o) && o.reclamos.length > 0).length, uno: 'objeto perdido que alguien reclamó', varios: 'objetos perdidos que alguien reclamó', a: '/admin/edificio' },
+    // Mary, 2026-12-10 (pruebas entre perfiles): lo que el propietario dejó en un proceso de multa espera respuesta.
+    // RN-499 — La recusación se decide antes de resolver el proceso.
+    { cuantos: delEdificio(bd.sanciones).filter((s) => recusacionPendiente(s) && (s.estado === 'notificada' || s.estado === 'en_estudio')).length, uno: 'solicitud de cambio de quien lleva un proceso de multa', varios: 'solicitudes de cambio de quien lleva un proceso de multa', a: '/admin/sanciones', urgente: true },
+    { cuantos: delEdificio(bd.sanciones).filter((s) => s.estado === 'en_estudio').length, uno: 'proceso de multa con descargos por revisar', varios: 'procesos de multa con descargos por revisar', a: '/admin/sanciones' },
+    { cuantos: delEdificio(bd.sanciones).filter((s) => s.estado === 'impugnada').length, uno: 'impugnación de multa por resolver', varios: 'impugnaciones de multa por resolver', a: '/admin/sanciones' },
+    // Los poderes que el propietario dio desde la app (o envió en foto) esperan que la administración los reciba.
+    { cuantos: bd.poderes.filter((p) => {
+        const a = bd.asambleas.find((x) => x.id === p.asambleaId)
+        const f = faltaAlPoder(p)
+        return a?.copropiedadId === c && (a.estado === 'convocada' || a.estado === 'instalada') && !p.revocadoEn && (f === 'recepcion' || f === 'validacion')
+      }).length, uno: 'poder por recibir para la asamblea', varios: 'poderes por recibir para la asamblea', a: '/admin/asambleas' },
     { cuantos: delEdificio(bd.trasteos).filter((t) => t.deposito?.recibido && !t.deposito.cierre && t.realizado).length, uno: 'depósito de trasteo por devolver', varios: 'depósitos de trasteo por devolver', a: '/admin/edificio' },
   ].filter((f) => f.cuantos > 0)
 
