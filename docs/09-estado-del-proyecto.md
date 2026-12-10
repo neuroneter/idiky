@@ -113,6 +113,18 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-10 · Mary + IA · Pruebas entre perfiles: nada se rompe, y «Te esperan» avisa tres cosas más
+
+- **Qué se probó** (Mary: *«identifica si se revienta algo o está inconcluso alguna cadena entre perfiles»*): con
+  los 20 perfiles del demo se abrieron ~430 pantallas (ningún error, pantalla vacía ni texto roto) y se siguieron 15
+  cadenas (PQRS, visitante, paquete, proceso de multa, reserva, ayuda, trasteo, objeto perdido, comunicado por torre,
+  acuerdo de pago, encuesta, arriendo, paz y salvo, poder y registro): en todas, lo que hace un perfil le llega al
+  siguiente, y quien no debe verlo no lo ve.
+- **Lo inconcluso, ya corregido:** «Te esperan» de la administración no avisaba de los **descargos por revisar**, las
+  **solicitudes de cambio de quien lleva un proceso** (recusación), las **impugnaciones por resolver** ni los **poderes
+  por recibir** para la asamblea. Ahora sí. En `apps/pwa/src/features/admin/TeEsperan.tsx`; prueba en
+  `pruebas/navegador/entre-perfiles.spec.ts` (184 pasan).
+
 ### 2026-12-10 · Mary + IA · Los íconos de información con la norma de cada configuración
 
 - **Qué se hizo:** la regla de Daniel (`docs/08` §6 bis, `docs/24` §9) llegó a la maqueta. Un solo catálogo,

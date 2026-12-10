@@ -85,3 +85,32 @@ test('al familiar no se le muestra lo que decide el propietario o el arrendatari
   await page.goto('/#/app/cuenta/pagos')
   await expect(page.getByRole('button', { name: 'Generar el certificado' })).toHaveCount(0)
 })
+
+test('Te esperan avisa los descargos, la recusación, la impugnación y los poderes por recibir (pruebas entre perfiles, 2026-12-10)', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(async () => {
+    const repo = await import('/src/datos/repositorio.ts')
+    let bd = await repo.cargar()
+    const abrir = async (unidadId: string, fecha: string) => {
+      const r = await repo.imponerSancion(bd, { copropiedadId: 'cop-1', unidadId, conceptoId: 'cs-1', hechos: 'Música a alto volumen después de la medianoche, según dos vecinos.', impuestaPor: 'per-admin', fechaHechos: fecha })
+      bd = r.bd
+      return r.datos.id
+    }
+    const conRecusacion = await abrir('uni-torre1-301', '2026-10-01')
+    bd = (await repo.recusarSancion(bd, { sancionId: conRecusacion, personaId: 'per-5', texto: 'Quien lleva el caso es testigo de los hechos.' })).bd
+    const impugnada = await abrir('uni-torre1-202', '2026-10-02')
+    bd = (await repo.resolverSancion(bd, { sancionId: impugnada, personaId: 'per-admin', sanciona: true, motivo: 'Lo confirman los vecinos.', acta: 'Acta 7' })).bd
+    bd = (await repo.impugnarSancion(bd, { sancionId: impugnada, personaId: 'per-4', texto: 'No estaba en el edificio esa noche.' })).bd
+    const a = bd.asambleas.find((x) => x.copropiedadId === 'cop-1' && x.estado === 'convocada')!
+    const jorge = bd.personas.find((p) => p.id === 'per-4')!
+    const poder = await repo.otorgarPoder(bd, { asambleaId: a.id, unidadId: 'uni-torre1-402', otorgadoPor: 'per-1', nombresApoderado: jorge.nombres, apellidosApoderado: jorge.apellidos, documentoApoderado: jorge.documento })
+    await repo.aceptarPoder(poder.bd, { poderId: poder.datos.id, personaId: 'per-4' })
+  })
+  await entrarComo(page, /Olga Lucia Henao/)
+  await page.reload()
+  const te = page.locator('.tarjeta', { hasText: 'Te esperan' })
+  await expect(te).toContainText('solicitud de cambio de quien lleva un proceso de multa')
+  await expect(te).toContainText(/procesos? de multa con descargos por revisar/)
+  await expect(te).toContainText('impugnación de multa por resolver')
+  await expect(te).toContainText('poder por recibir para la asamblea')
+})
