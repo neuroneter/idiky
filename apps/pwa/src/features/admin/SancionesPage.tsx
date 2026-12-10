@@ -17,6 +17,7 @@
  * al resolver. Es lo que separa una sanción de un cobro.
  */
 
+import { InfoNorma } from '../../componentes/InfoNorma'
 import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
@@ -96,7 +97,7 @@ export function SancionesPage() {
       <div className="tarjeta tarjeta--plana">
         <div className="fila">
           <div className="columna">
-            <strong>Decide: {NOMBRE_ORGANO_SANCIONADOR[organo.organo].toLowerCase()}</strong>
+            <strong>Decide: {NOMBRE_ORGANO_SANCIONADOR[organo.organo].toLowerCase()}<InfoNorma clave="quien_sanciona" /></strong>
             <span className="subtitulo">
               {organo.respaldo
                 ? `Lo autoriza: ${organo.respaldo}.`
@@ -111,7 +112,7 @@ export function SancionesPage() {
         <div className="separador" />
         <div className="fila">
           <div className="columna">
-            <strong>Antes de decidir: {NOMBRE_PASO_PREVIO[pasoPrevio.paso].toLowerCase()}</strong>
+            <strong>Antes de decidir: {NOMBRE_PASO_PREVIO[pasoPrevio.paso].toLowerCase()}<InfoNorma clave="paso_previo" /></strong>
             <span className="subtitulo">
               {pasoPrevio.paso === 'ninguno'
                 ? 'Como lo dicen el reglamento, el manual de convivencia o la norma de este edificio.'

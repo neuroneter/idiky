@@ -937,3 +937,43 @@ textarea {
     padding-right: 1rem;
   }
 }
+
+/* El ícono de información de una configuración con respaldo legal (docs/08 §6 bis; Mary, 2026-12-10). */
+.info-norma {
+  display: inline;
+}
+.info-norma__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: var(--e1);
+  border-radius: 50%;
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
+  color: inherit;
+  font: italic 700 13px/1 Georgia, serif;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.info-norma__ventana {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e1);
+  margin-top: var(--e2);
+  padding: var(--e3);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  background: var(--color-superficie);
+  font-weight: 400;
+  font-size: var(--texto-sm);
+  text-align: left;
+}
+.info-norma__cita {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: var(--e2);
+  border-left: 3px solid var(--color-borde);
+}

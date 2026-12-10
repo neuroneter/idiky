@@ -124,7 +124,9 @@ test('la administradora ve que en vivienda no se puede cambiar (RN-211)', async 
   await expect(tarjeta).toContainText('un voto por unidad')
   await expect(tarjeta).toContainText('C-522 de 2002')
   await expect(tarjeta).toContainText('no se puede cambiar')
-  await expect(tarjeta.getByRole('button')).toHaveCount(0)
+  // Nada para cambiar: el único botón es el ícono que explica la norma.
+  await expect(tarjeta.getByRole('button')).toHaveCount(1)
+  await expect(tarjeta.getByRole('button', { name: /Qué dice la norma/ })).toBeVisible()
 })
 
 // ---------------------------------------------------------------------------

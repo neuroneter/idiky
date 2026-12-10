@@ -3,6 +3,7 @@
  * Doc: docs/casos-de-uso/administrador.md#cu-a-08
  */
 
+import { InfoNorma } from '../../componentes/InfoNorma'
 import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
@@ -84,6 +85,7 @@ export function ComunicadosAdminPage() {
       <div className="fila">
         <span className="subtitulo">
           Los comunicados se ven de inmediato en la cartelera de las {unidades} unidades.
+          <InfoNorma clave="datos_personales" />
         </span>
         <button className="boton boton--primario" onClick={() => setCreando(true)}>
           <Icono nombre="mas" tamano={15} />

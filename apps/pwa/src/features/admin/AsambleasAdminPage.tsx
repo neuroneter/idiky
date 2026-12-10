@@ -18,6 +18,7 @@
  * lo dice **citando el artículo**, que es lo que permite comprobarlo.
  */
 
+import { InfoNorma } from '../../componentes/InfoNorma'
 import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
@@ -161,7 +162,7 @@ export function AsambleasAdminPage() {
           decide el resultado de cada votación, y el administrador tiene que
           saberlo antes de convocar. */}
       <div className="tarjeta">
-        <strong>Cómo se cuentan los votos</strong>
+        <strong>Cómo se cuentan los votos<InfoNorma clave="voto" /></strong>
         <ul className="especificaciones" style={{ marginTop: 'var(--e2)' }}>
           <li>
             <strong>Decisiones económicas</strong> (presupuesto, cuotas, obras, estados financieros):
@@ -228,7 +229,7 @@ export function AsambleasAdminPage() {
       {/* RN-221 — Si las unidades en mora votan. Por defecto sí (art. 37); se
           restringe solo si el reglamento lo dice (T-633 de 2003). */}
       <div className="tarjeta">
-        <strong>Unidades en mora</strong>
+        <strong>Unidades en mora<InfoNorma clave="mora_voto" /></strong>
         <p className="subtitulo">
           Por ley, el propietario en mora <strong>vota</strong> (Ley 675, art. 37). Solo se le puede
           quitar el voto si el <strong>reglamento</strong> del edificio lo dice (Corte
@@ -683,7 +684,7 @@ function DetalleAsamblea({
         <>
           <div className="separador" />
           <div className="fila">
-            <span className="titulo-seccion">Poderes ({vigentes.length})</span>
+            <span className="titulo-seccion">Poderes ({vigentes.length})<InfoNorma clave="poderes" /></span>
             <button className="boton boton--pequeno" onClick={() => alRegistrarPoder(asamblea.id)}>
               <Icono nombre="mas" tamano={14} />
               Registrar poder
@@ -890,7 +891,7 @@ function DetalleAsamblea({
             style={{ margin: 'var(--e3) 0' }}
           >
             <div className="fila">
-              <strong>{quorum ? 'Hay quórum' : 'No hay quórum'}</strong>
+              <strong>{quorum ? 'Hay quórum' : 'No hay quórum'}<InfoNorma clave="quorum" /></strong>
               <span className={quorum ? 'chip chip--exito' : 'chip chip--alerta'}>
                 {asamblea.numeroConvocatoria === 2
                   ? 'Segunda convocatoria'

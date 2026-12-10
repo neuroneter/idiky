@@ -113,6 +113,14 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-10 · Mary + IA · Los íconos de información con la norma de cada configuración
+
+- **Qué se hizo:** la regla de Daniel (`docs/08` §6 bis, `docs/24` §9) llegó a la maqueta. Un solo catálogo,
+  `apps/pwa/src/dominio/normas.ts`, con once entradas verificadas, y el ícono «i» (`componentes/InfoNorma.tsx`) que
+  muestra qué hace la configuración, la norma con su cita y su enlace, y la fecha de verificación. Está en sanciones,
+  multas, votos, quórum, mora, poderes, interés de mora, coeficientes, PQRS y comunicados.
+- Prueba: `pruebas/navegador/info-norma.spec.ts` (183 pasan). Aviso M13 a Daniel.
+
 ### 2026-12-09 · Mary + IA · Reglas del voto: quórum por unidades en lo no económico (RN-504), ascensor y módulos
 
 - **Qué se decidió** (Mary): el quórum de lo no económico en vivienda va **por unidades**, como la Corte (C-738 de

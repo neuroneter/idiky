@@ -306,6 +306,11 @@ sentencias»*.
    lista de citas (norma, artículo, cita, enlace) y fecha de verificación.
 5. **Si una cita no está verificada, no se muestra.** Mejor un ícono sin cita que una cita equivocada.
 
+**En la maqueta (Mary, 2026-12-10, «me gusta»):** el catálogo está en `apps/pwa/src/dominio/normas.ts` y el ícono en
+`componentes/InfoNorma.tsx`. Está en: quién decide las sanciones, el paso antes de decidir, el catálogo de multas, cómo
+se cuentan los votos, el quórum, las unidades en mora, los poderes, el interés de mora, corregir coeficientes, el plazo
+de las PQRS y los datos personales en los comunicados.
+
 **El catálogo inicial** (lo que ya se puede citar):
 
 | Configuración | Qué explica el ícono | Citas |
