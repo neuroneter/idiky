@@ -113,6 +113,19 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-11 · Mary + IA · El demo listo para clientes: tildes, porcentajes y guion de presentación
+
+- **Qué se hizo** (Mary: *«¿podemos presentar este demo a nuestros clientes?»*):
+  - **Tildes:** el revisor de ortografía (`apps/pwa/herramientas/revisar-ortografia.py`) se saltaba el texto seguido de
+    un dato («Próximo vencimiento: {fecha}»); ya no. Se corrigieron 15 textos visibles (Próximo, más, Previsualización,
+    Título, Categoría, Al día, aprobación, Todavía, ningún, anulación y los de la semilla) y se agregaron palabras al
+    diccionario.
+  - **Porcentajes a la colombiana:** `formatearPorcentaje` (coma decimal y espacio: «8,2 %») en coeficientes, quórum,
+    votos, recaudo y actas.
+  - **Guion de presentación:** `docs/recursos/guion-de-presentacion-del-demo.md`.
+- Se revisó también con la fecha real (no solo con el reloj fijo de las pruebas): las fechas del demo se acomodan al día.
+  184 pruebas pasan.
+
 ### 2026-12-10 · Mary + IA · Pruebas entre perfiles: nada se rompe, y «Te esperan» avisa tres cosas más
 
 - **Qué se probó** (Mary: *«identifica si se revienta algo o está inconcluso alguna cadena entre perfiles»*): con

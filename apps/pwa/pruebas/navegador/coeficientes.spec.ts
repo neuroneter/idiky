@@ -63,7 +63,7 @@ test('la administradora corrige coeficientes desde Unidades (CU-A-21)', async ({
   const va = Number(await a.inputValue())
   const vb = Number(await b.inputValue())
   await a.fill(String(Number((va + 0.5).toFixed(4))))
-  await expect(page.getByText(/sobra 0.5 %/)).toBeVisible()
+  await expect(page.getByText(/sobra 0,5 %/)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Guardar la corrección' })).toBeDisabled()
   await b.fill(String(Number((vb - 0.5).toFixed(4))))
   await expect(page.getByText(/Suman 100 %\. Cambias 2/)).toBeVisible()

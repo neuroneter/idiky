@@ -29,7 +29,7 @@ import type {
   Postulacion,
   Voto,
 } from '../dominio/tipos'
-import { formatearFecha, formatearFechaHora } from '../utilidades/formato'
+import { formatearFecha, formatearFechaHora, formatearPorcentaje } from '../utilidades/formato'
 import { nombreCompleto } from '../datos/selectores'
 import {
   actaTieneComision,
@@ -53,7 +53,7 @@ import {
 } from '../dominio/reglas'
 
 function porcentaje(valor: number): string {
-  return `${valor.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')} %`
+  return formatearPorcentaje(valor)
 }
 
 export function HojaActa({

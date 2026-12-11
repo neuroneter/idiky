@@ -45,6 +45,17 @@ PALABRAS = {
     'sancion': 'sanción', 'reunion': 'reunión', 'notificacion': 'notificación',
     'validacion': 'validación', 'conexion': 'conexión', 'opcion': 'opción',
     'impermeabilizacion': 'impermeabilización', 'observacion': 'observación',
+    # Agregadas el 2026-12-11, al revisar el demo antes de presentarlo a clientes
+    'aprobacion': 'aprobación', 'anulacion': 'anulación', 'iluminacion': 'iluminación',
+    'presentacion': 'presentación', 'comprension': 'comprensión', 'todavia': 'todavía',
+    'ningun': 'ningún', 'titulo': 'título', 'futbol': 'fútbol', 'estara': 'estará',
+    'estaran': 'estarán', 'podra': 'podrá', 'podran': 'podrán', 'tendra': 'tendrá',
+    'sera': 'será', 'seran': 'serán', 'habra': 'habrá', 'unico': 'único', 'unica': 'única',
+    'telefonos': 'teléfonos', 'vehiculo': 'vehículo', 'vehiculos': 'vehículos', 'categoria': 'categoría',
+    'electronico': 'electrónico', 'electronica': 'electrónica', 'rapido': 'rápido', 'tecnico': 'técnico',
+    'economico': 'económico', 'economica': 'económica',
+    'credito': 'crédito', 'debito': 'débito', 'garantia': 'garantía', 'alcaldia': 'alcaldía',
+    'compania': 'compañía',
     # tiempo y numeros
     'proximo': 'próximo', 'proxima': 'próxima', 'sabado': 'sábado', 'dias': 'días',
     'ultimo': 'último', 'ultima': 'última', 'manana': 'mañana', 'anos': 'años',
@@ -109,12 +120,23 @@ def frases_visibles(linea: str):
     for cadena in re.findall(r"""['"]([^'"]{6,})['"]""", linea):
         if not (' ' in cadena.strip() and re.search(r'[a-zñ]{3}', cadena)):
             continue
+        # Lo que queda entre la comilla de un atributo y la de una cadena de
+        # JSX (`"hasta">{categoria === '`) es codigo, no prosa.
+        if re.search(r'[{}<>]', cadena):
+            continue
         # Entre DOS cadenas vacias seguidas —`{ titulo: '', descripcion: '' }`—
         # lo que queda entre comillas no es prosa, es el codigo de en medio. Sin
         # esto el revisor pedia tildar el nombre de un campo (2026-09-10).
         if ENTRE_CADENAS_VACIAS.match(cadena):
             continue
         trozos.append(cadena)
+
+    # Texto de JSX que empieza la linea y sigue con una expresion: «Proximo
+    # vencimiento: {fecha}». Se escapaba porque la linea lleva llaves (Mary,
+    # 2026-12-11, al revisar el demo antes de presentarlo a clientes).
+    antes_de_llave = re.match(r'^\s*([A-ZÁÉÍÓÚÑ¿¡][^<>{}()=;\[\]`\'"]*?)\s*\{', linea)
+    if antes_de_llave and ' ' in antes_de_llave.group(1).strip():
+        trozos.append(antes_de_llave.group(1))
 
     # Texto de JSX que ocupa su propia linea, sin etiquetas alrededor. Es el caso
     # que se escapo en la primera revision a mano ("Generar codigo de acceso").

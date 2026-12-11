@@ -51,7 +51,7 @@ test('la administradora ve el dúplex y manda un aviso a un piso con la casilla 
   await expect(page.getByText('Dúplex · también piso 6')).toBeVisible()
   await page.goto('/#/admin/comunicados')
   await page.getByRole('button', { name: 'Nuevo comunicado' }).click()
-  await page.getByLabel('Titulo').fill('Fumigación del pasillo del piso 6')
+  await page.getByLabel('Título').fill('Fumigación del pasillo del piso 6')
   await page.getByLabel('Contenido').fill('El viernes se fumiga el pasillo del piso 6 de la Torre 2. Cierren las puertas.')
   await page.getByLabel('Para quién').selectOption('piso')
   await page.getByLabel('Torre').selectOption('Torre 2')

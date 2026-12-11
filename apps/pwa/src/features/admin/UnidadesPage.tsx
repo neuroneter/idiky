@@ -22,7 +22,7 @@ import {
   sumaCoeficientes,
   textoDuplex,
 } from '../../dominio/reglas'
-import { capitalizar, formatearDinero, formatearFecha } from '../../utilidades/formato'
+import { capitalizar, formatearDinero, formatearFecha, formatearPorcentaje } from '../../utilidades/formato'
 import type { MotivoCierreVinculo, Residencia } from '../../dominio/tipos'
 import { Modal } from '../../componentes/Modal'
 import { Icono } from '../../componentes/Icono'
@@ -104,7 +104,7 @@ export function UnidadesPage() {
           />
         </div>
         <span className="subtitulo">
-          {unidades.length} unidades · coeficiente total {coeficienteTotal}%
+          {unidades.length} unidades · coeficiente total {formatearPorcentaje(coeficienteTotal)}
         </span>
         {/* CU-A-21, RN-222 — Corregir un error al cargarlos; no cambiarlos. */}
         <button className="boton" onClick={() => setCorrigiendo(true)}>
@@ -150,7 +150,7 @@ export function UnidadesPage() {
                     </td>
                     <td className="suave">{capitalizar(unidad.tipo)}</td>
                     <td className="numerico suave">{unidad.area} m²</td>
-                    <td className="numerico suave">{unidad.coeficiente}%</td>
+                    <td className="numerico suave">{formatearPorcentaje(unidad.coeficiente)}</td>
                     <td className="suave">
                       {residentes.length === 0
                         ? 'Sin registrar'
@@ -164,7 +164,7 @@ export function UnidadesPage() {
                           {diasDeMora(cuotas)} dias de mora
                         </span>
                       ) : (
-                        <span className="chip chip--exito">Al dia</span>
+                        <span className="chip chip--exito">Al día</span>
                       )}
                     </td>
                   </tr>
@@ -196,7 +196,7 @@ export function UnidadesPage() {
       {unidadDetalle && !cambiando && (
         <Modal
           titulo={etiquetaUnidad(unidadDetalle)}
-          descripcion={`${capitalizar(unidadDetalle.tipo)} de ${unidadDetalle.area} m² · coeficiente ${unidadDetalle.coeficiente}%`}
+          descripcion={`${capitalizar(unidadDetalle.tipo)} de ${unidadDetalle.area} m² · coeficiente ${formatearPorcentaje(unidadDetalle.coeficiente)}`}
           onCerrar={() => {
             setDetalle(null)
             setCerrando(null)
@@ -211,7 +211,7 @@ export function UnidadesPage() {
                 <span className="titulo-seccion">Correcciones del coeficiente</span>
                 {unidadDetalle.correccionesCoeficiente!.map((c) => (
                   <p key={c.en} className="subtitulo" style={{ marginTop: 'var(--e1)' }}>
-                    {formatearFecha(c.en.slice(0, 10))}: de {c.antes}% a {c.despues}% —{' '}
+                    {formatearFecha(c.en.slice(0, 10))}: de {formatearPorcentaje(c.antes)} a {formatearPorcentaje(c.despues)} —{' '}
                     {nombreCompleto(sel.persona(bd, c.por))}: «{c.motivo}»
                   </p>
                 ))}

@@ -22,7 +22,7 @@ import {
   estadoProyecto,
   ultimoAvance,
 } from '../../dominio/reglas'
-import { formatearDinero, formatearFecha, formatearFechaCorta } from '../../utilidades/formato'
+import { formatearDinero, formatearFecha, formatearFechaCorta, formatearPorcentaje } from '../../utilidades/formato'
 import { Icono } from '../../componentes/Icono'
 import { ChipComunicado, ChipReserva } from '../../componentes/Etiquetas'
 import { BarraAvance, ChipProyecto } from '../../componentes/TableroProyecto'
@@ -99,7 +99,7 @@ export function InicioPage() {
           </span>
         ) : proximaCuota ? (
           <span className="cartera-inicio__etiqueta">
-            Proximo vencimiento: {formatearFecha(proximaCuota.fechaVencimiento)}
+            Próximo vencimiento: {formatearFecha(proximaCuota.fechaVencimiento)}
           </span>
         ) : (
           <span className="cartera-inicio__etiqueta">No tienes cuotas pendientes</span>
@@ -292,7 +292,7 @@ export function InicioPage() {
                 <div className="columna">
                   <strong>{etiquetaUnidad(unidad)}</strong>
                   <span className="subtitulo">
-                    Coeficiente {unidad.coeficiente} % · {unidad.area} m²
+                    Coeficiente {formatearPorcentaje(unidad.coeficiente)} · {unidad.area} m²
                   </span>
                 </div>
               </div>
@@ -390,7 +390,7 @@ export function InicioPage() {
                     {correspondenciaPendiente.length === 1 ? 'envio' : 'envios'} sin recoger
                   </strong>
                   <span className="subtitulo">
-                    El mas reciente: {correspondenciaPendiente[0].remitente}
+                    El más reciente: {correspondenciaPendiente[0].remitente}
                   </span>
                 </div>
               </div>

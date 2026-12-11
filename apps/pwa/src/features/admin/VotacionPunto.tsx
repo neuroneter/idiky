@@ -17,6 +17,7 @@
  *   votar de nuevo.
  */
 
+import { formatearPorcentaje } from '../../utilidades/formato'
 import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
@@ -42,7 +43,7 @@ import type { Asamblea, PuntoOrdenDelDia } from '../../dominio/tipos'
 import { VotoEnSala } from './VotoEnSala'
 
 function porcentaje(valor: number): string {
-  return `${valor.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')} %`
+  return formatearPorcentaje(valor)
 }
 
 const OPCIONES_POR_DEFECTO = ['A favor', 'En contra', 'Me abstengo']

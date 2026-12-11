@@ -84,7 +84,7 @@ import {
   motivoNoSeInstala,
   quorumDeLaSesion,
 } from '../../dominio/reglas'
-import { formatearFecha, formatearFechaHora } from '../../utilidades/formato'
+import { formatearFecha, formatearFechaHora, formatearPorcentaje } from '../../utilidades/formato'
 import type { Asamblea, MayoriaExigida, ModalidadAsamblea, TipoAsamblea } from '../../dominio/tipos'
 import { Modal } from '../../componentes/Modal'
 import { Icono } from '../../componentes/Icono'
@@ -107,7 +107,7 @@ import { SegundaConvocatoria } from './SegundaConvocatoria'
 import { CitacionAsamblea } from './CitacionAsamblea'
 
 function formatearCoeficiente(coeficiente: number): string {
-  return `${coeficiente.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')} %`
+  return formatearPorcentaje(coeficiente)
 }
 
 export function AsambleasAdminPage() {

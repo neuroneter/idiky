@@ -56,7 +56,7 @@ import {
   yaVoto,
   quorumDeLaSesion,
 } from '../../dominio/reglas'
-import { formatearFechaHora } from '../../utilidades/formato'
+import { formatearFechaHora, formatearPorcentaje } from '../../utilidades/formato'
 import { BotonVolver } from '../../componentes/BotonVolver'
 import { EstadoVacio } from '../../componentes/EstadoVacio'
 import { Icono } from '../../componentes/Icono'
@@ -74,7 +74,7 @@ import { MiCodigoDeEntrada } from '../../componentes/EntradaConQr'
 import { motivoFueraDePlazoPoder, textoPlazoPoderes } from '../../dominio/reglas'
 
 function formatearCoeficiente(coeficiente: number): string {
-  return `${coeficiente.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')} %`
+  return formatearPorcentaje(coeficiente)
 }
 
 export function AsambleaDetallePage() {

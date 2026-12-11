@@ -21,7 +21,7 @@ import {
   HORAS_ALERTA_SOLICITUD,
   DIAS_SIN_AVANCE_ALERTA,
 } from '../../dominio/reglas'
-import { formatearDinero, formatearFecha, formatearPeriodo } from '../../utilidades/formato'
+import { formatearDinero, formatearFecha, formatearPeriodo, formatearPorcentaje } from '../../utilidades/formato'
 import { ChipPqrs, ChipReserva } from '../../componentes/Etiquetas'
 import { EstadoVacio } from '../../componentes/EstadoVacio'
 import { TableroDelCargo } from './TableroDelCargo'
@@ -160,7 +160,7 @@ export function TableroPage() {
       <div className="rejilla-indicadores">
         <Indicador
           etiqueta={`Recaudo ${formatearPeriodo(periodo)}`}
-          valor={`${recaudo}%`}
+          valor={formatearPorcentaje(recaudo)}
           detalle={`${formatearDinero(recaudadoPeriodo)} de ${formatearDinero(facturadoPeriodo)}`}
           destino="/admin/cartera"
         />
@@ -193,7 +193,7 @@ export function TableroPage() {
       <div className="tarjeta">
         <div className="fila" style={{ marginBottom: 'var(--e2)' }}>
           <span className="titulo-seccion">Recaudo del periodo</span>
-          <strong className="numerico">{recaudo}%</strong>
+          <strong className="numerico">{formatearPorcentaje(recaudo)}</strong>
         </div>
         <div className="barra-progreso">
           <div style={{ width: `${recaudo}%` }} />
