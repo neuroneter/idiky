@@ -1305,13 +1305,15 @@ export function faltaParaQuorum(
  * siguen siendo un voto (RN-29).
  */
 export function baseDeVoto(
-  copropiedad: Pick<Copropiedad, 'tipo' | 'votoNoEconomicoMixto'> | undefined,
-  votacion: Pick<Votacion, 'contenidoEconomico'>,
+  copropiedad: Pick<Copropiedad, 'tipo'> | undefined,
+  votacion: Pick<Votacion, 'contenidoEconomico' | 'alcanceMixto'>,
 ): BaseDeVoto {
   if (votacion.contenidoEconomico) return 'coeficiente'
   if (!copropiedad || copropiedad.tipo === 'residencial') return 'unidad'
   if (copropiedad.tipo === 'comercial') return 'coeficiente'
-  return copropiedad.votoNoEconomicoMixto ?? 'unidad'
+  // RN-505 — Mixto: la distinción se hace al votar, decisión por decisión (C-522 de 2002). Lo que toca la vivienda,
+  // un voto por unidad; lo que toca solo lo comercial, por coeficiente. Sin decirlo, se protege a la vivienda.
+  return votacion.alcanceMixto === 'comercial' ? 'coeficiente' : 'unidad'
 }
 
 /**
@@ -1340,7 +1342,18 @@ export function definicionMayoria(mayoria: MayoriaExigida) {
 
 /** Si en este edificio la administración escoge la base de las no económicas (solo el mixto). */
 export function baseNoEconomicaEditable(copropiedad: Pick<Copropiedad, 'tipo'> | undefined): boolean {
-  return copropiedad?.tipo === 'mixto'
+  // RN-505 — Ya ningún edificio escoge una forma para todo: en el mixto, la distinción se hace al votar.
+  void copropiedad
+  return false
+}
+
+/** RN-505 — En un mixto, una decisión no económica tiene que decir a qué toca. */
+export function faltaAlcanceMixto(
+  copropiedad: Pick<Copropiedad, 'tipo'> | undefined,
+  votacion: { contenidoEconomico?: boolean; alcanceMixto?: Votacion['alcanceMixto'] },
+): string | null {
+  if (copropiedad?.tipo !== 'mixto' || votacion.contenidoEconomico !== false || votacion.alcanceMixto) return null
+  return 'El edificio es mixto: di si la decisión toca la vivienda o solo lo comercial. Es la distinción al votar que pide la Corte (C-522 de 2002).'
 }
 
 /**

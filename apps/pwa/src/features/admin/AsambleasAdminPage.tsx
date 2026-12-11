@@ -40,7 +40,6 @@ import {
   recibirPoder,
   recibirApoderadoPermanente,
   rechazarPoder,
-  configurarVotoNoEconomico,
   configurarTopePoderes,
   configurarVotoMorosos,
 } from '../../datos/repositorio'
@@ -79,7 +78,6 @@ import {
   poderEsperandoRecepcion,
   faltaAlPoder,
   resumenAsistencia,
-  baseDeVoto,
   admiteAsistencia,
   motivoNoSeInstala,
   quorumDeLaSesion,
@@ -177,36 +175,9 @@ export function AsambleasAdminPage() {
               </>
             ) : copropiedad?.tipo === 'mixto' ? (
               <>
-                el edificio es mixto: escoge lo que diga su reglamento.{' '}
-                <span className="segmentos" style={{ display: 'inline-flex', verticalAlign: 'middle' }}>
-                  {(
-                    [
-                      ['unidad', 'Un voto por unidad'],
-                      ['coeficiente', 'Por coeficiente'],
-                    ] as const
-                  ).map(([valor, texto]) => (
-                    <button
-                      key={valor}
-                      type="button"
-                      className="segmento"
-                      disabled={cargando}
-                      aria-current={baseDeVoto(copropiedad, { contenidoEconomico: false }) === valor ? 'page' : undefined}
-                      onClick={() =>
-                        void ejecutar(
-                          (base) =>
-                            configurarVotoNoEconomico(base, {
-                              copropiedadId: sesion.copropiedadId,
-                              personaId: sesion.personaId,
-                              base: valor,
-                            }),
-                          'Guardado.',
-                        )
-                      }
-                    >
-                      {texto}
-                    </button>
-                  ))}
-                </span>
+                el edificio es mixto: se hace <strong>la distinción al votar</strong>. Al preparar cada votación
+                se dice si la decisión toca la vivienda (un voto por unidad) o solo lo comercial (por
+                coeficiente), como pide la Corte Constitucional (sentencia C-522 de 2002).
               </>
             ) : (
               <>

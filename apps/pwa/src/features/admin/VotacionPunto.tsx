@@ -63,6 +63,8 @@ export function VotacionPunto({ asamblea, punto }: { asamblea: Asamblea; punto: 
   )
   // RN-211 — Si se definió al citar, la votación lo trae marcado.
   const [economica, setEconomica] = useState<boolean | undefined>(punto.contenidoEconomico)
+  // RN-505 — En un mixto, la distinción al votar: a qué toca la decisión no económica.
+  const [alcance, setAlcance] = useState<'vivienda' | 'comercial' | undefined>(undefined)
   const [anulando, setAnulando] = useState(false)
   const [motivo, setMotivo] = useState('')
   if (!sesion || !punto.seVota) return null
@@ -70,6 +72,7 @@ export function VotacionPunto({ asamblea, punto }: { asamblea: Asamblea; punto: 
   const votacion = sel.votacionDePunto(bd, punto.id)
   const anuladas = sel.votacionesAnuladasDePunto(bd, punto.id)
   const copropiedad = sel.copropiedad(bd, asamblea.copropiedadId)
+  const esMixto = copropiedad?.tipo === 'mixto'
   const unidades = sel.unidadesDe(bd, asamblea.copropiedadId)
   const resumen = resumenAsistencia(bd.asistencias, asamblea.id)
   const quorum = quorumDeLaSesion(asamblea, resumen, copropiedad?.quorumMinimo ?? 50)
@@ -143,10 +146,22 @@ export function VotacionPunto({ asamblea, punto }: { asamblea: Asamblea; punto: 
               No es económica
             </button>
           </div>
+          {esMixto && economica === false && (
+            <div className="segmentos" style={{ marginTop: 'var(--e2)' }}>
+              <button type="button" className="segmento" aria-current={alcance === 'vivienda' ? 'page' : undefined} onClick={() => setAlcance('vivienda')}>
+                Toca la vivienda
+              </button>
+              <button type="button" className="segmento" aria-current={alcance === 'comercial' ? 'page' : undefined} onClick={() => setAlcance('comercial')}>
+                Solo lo comercial
+              </button>
+            </div>
+          )}
           <span className="ayuda-campo">
             {economica === undefined
               ? 'Escógelo: de eso depende cómo se cuentan los votos.'
-              : baseDeVoto(copropiedad, { contenidoEconomico: economica }) === 'unidad'
+              : esMixto && economica === false && !alcance
+                ? 'El edificio es mixto: di a qué toca la decisión (Corte Constitucional, C-522 de 2002).'
+              : baseDeVoto(copropiedad, { contenidoEconomico: economica, alcanceMixto: alcance }) === 'unidad'
                 ? 'Se contará una unidad, un voto (Corte Constitucional, C-522 de 2002).'
                 : 'Se contará por coeficiente (Ley 675 de 2001, art. 37).'}
           </span>
@@ -157,7 +172,7 @@ export function VotacionPunto({ asamblea, punto }: { asamblea: Asamblea; punto: 
         <div className="grupo-botones">
           <button
             className="boton boton--primario"
-            disabled={cargando || economica === undefined}
+            disabled={cargando || economica === undefined || (esMixto && economica === false && !alcance)}
             onClick={() =>
               void ejecutar(
                 (base) =>
@@ -168,6 +183,7 @@ export function VotacionPunto({ asamblea, punto }: { asamblea: Asamblea; punto: 
                     pregunta,
                     opciones,
                     contenidoEconomico: economica,
+                    ...(esMixto && economica === false && alcance ? { alcanceMixto: alcance } : {}),
                   }),
                 'Votación preparada. Ábrela cuando el punto entre a discusión.',
               ).then((hecha) => hecha && setPreparando(false))
@@ -209,7 +225,8 @@ export function VotacionPunto({ asamblea, punto }: { asamblea: Asamblea; punto: 
         </span>
       </div>
       <span className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>
-        {votacion.contenidoEconomico ? 'Económica' : 'No económica'} · se cuenta{' '}
+        {votacion.contenidoEconomico ? 'Económica' : 'No económica'}
+        {votacion.alcanceMixto ? (votacion.alcanceMixto === 'vivienda' ? ' (toca la vivienda)' : ' (solo lo comercial)') : ''} · se cuenta{' '}
         {porUnidad ? 'una unidad, un voto' : 'por coeficiente'} · mayoría{' '}
         {definicionMayoria(mayoria).corto} · opciones: {votacion.opciones.map((o) => o.texto).join(', ')}
       </span>

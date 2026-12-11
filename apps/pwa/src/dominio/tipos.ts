@@ -1852,6 +1852,12 @@ export interface Votacion {
    * escoge siempre al crear la votación (Mary, 2026-10-02).
    */
   contenidoEconomico: boolean
+  /**
+   * RN-505 — En un edificio **mixto**, a qué toca una decisión no económica: a la **vivienda** (un voto por unidad) o
+   * **solo a lo comercial** (por coeficiente). Es la distinción al votar que pide la Corte (C-522 de 2002); no es una
+   * elección del edificio (Mary, 2026-12-11: «en mixto se vota de acuerdo a la norma»).
+   */
+  alcanceMixto?: 'vivienda' | 'comercial'
   opciones: OpcionVotacion[]
   estado: EstadoVotacion
   /** Quién la preparó y cuándo (CU-A-18). Las de la semilla no lo tienen. */
