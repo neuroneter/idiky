@@ -4,7 +4,7 @@
  *
  * En un conjunto de vivienda, las decisiones económicas se cuentan por
  * coeficiente y las demás, un voto por unidad. En el comercial, todo por
- * coeficiente; en el mixto, lo escoge la administración.
+ * coeficiente; en el mixto, se hace la distinción al votar (RN-505).
  */
 import { entrarComo, expect, test } from './base'
 
@@ -21,8 +21,8 @@ test('la base del voto depende de la decisión y del tipo de edificio (RN-211)',
       noEconomicaResidencial: baseDeVoto({ tipo: 'residencial' }, noEconomica),
       noEconomicaComercial: baseDeVoto({ tipo: 'comercial' }, noEconomica),
       noEconomicaMixtoSinEscoger: baseDeVoto({ tipo: 'mixto' }, noEconomica),
-      noEconomicaMixtoCoeficiente: baseDeVoto({ tipo: 'mixto', votoNoEconomicoMixto: 'coeficiente' }, noEconomica),
-      economicaMixto: baseDeVoto({ tipo: 'mixto', votoNoEconomicoMixto: 'unidad' }, economica),
+      noEconomicaMixtoCoeficiente: baseDeVoto({ tipo: 'mixto' }, { contenidoEconomico: false, alcanceMixto: 'comercial' }),
+      economicaMixto: baseDeVoto({ tipo: 'mixto' }, economica),
     }
   })
   expect(r).toEqual({
@@ -71,21 +71,25 @@ test('la misma votación se aprueba o no según se cuente por coeficiente o por 
   })
 })
 
-test('solo el edificio mixto escoge cómo se votan las no económicas (RN-211)', async ({ page }) => {
+test('en el mixto la distinción se hace al votar, no para todo el edificio (RN-505)', async ({ page }) => {
   await page.goto('/')
   const r = await page.evaluate(async () => {
     const repo = await import('/src/datos/repositorio.ts')
     const { baseDeVoto } = await import('/src/dominio/reglas.ts')
     let bd = await repo.cargar()
     const out: Record<string, unknown> = {}
-    try { await repo.configurarVotoNoEconomico(bd, { copropiedadId: 'cop-1', personaId: 'per-admin', base: 'coeficiente' }); out.residencial = 'permitido' } catch { out.residencial = 'bloqueado' }
     bd = { ...bd, copropiedades: bd.copropiedades.map((c) => ({ ...c, tipo: 'mixto' as const })) }
-    try { await repo.configurarVotoNoEconomico(bd, { copropiedadId: 'cop-1', personaId: 'per-1', base: 'coeficiente' }); out.propietaria = 'permitido' } catch { out.propietaria = 'bloqueado' }
-    const res = await repo.configurarVotoNoEconomico(bd, { copropiedadId: 'cop-1', personaId: 'per-admin', base: 'coeficiente' })
-    out.mixto = baseDeVoto(res.datos, { contenidoEconomico: false })
+    try { await repo.configurarVotoNoEconomico(bd, { copropiedadId: 'cop-1', personaId: 'per-admin', base: 'coeficiente' }); out.paraTodo = 'permitido' } catch (e) { out.paraTodo = (e as Error).message }
+    bd = { ...bd, asambleas: bd.asambleas.map((a) => a.id === 'asa-extra-cubierta' ? { ...a, ordenDelDia: a.ordenDelDia.map((p) => p.id === 'pun-ex-1' ? { ...p, seVota: true } : p) } : a) }
+    const base = { asambleaId: 'asa-extra-cubierta', puntoId: 'pun-ex-1', personaId: 'per-admin', pregunta: '¿Aprueba el horario del local?', opciones: ['A favor', 'En contra'], contenidoEconomico: false }
+    try { await repo.prepararVotacion(bd, base); out.sinAlcance = 'permitido' } catch (e) { out.sinAlcance = (e as Error).message }
+    const v = await repo.prepararVotacion(bd, { ...base, alcanceMixto: 'comercial' })
+    out.comercial = baseDeVoto({ tipo: 'mixto' }, v.datos)
     return out
   })
-  expect(r).toEqual({ residencial: 'bloqueado', propietaria: 'bloqueado', mixto: 'coeficiente' })
+  expect(r.paraTodo).toMatch(/distinción se hace al preparar cada votación/)
+  expect(r.sinAlcance).toMatch(/toca la vivienda o solo lo comercial/)
+  expect(r.comercial).toBe('coeficiente')
 })
 
 test('la propietaria ve cómo se cuenta cada punto y los votos por unidad (RN-211)', async ({ page }) => {

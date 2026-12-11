@@ -113,6 +113,14 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-11 · Mary + IA · Avisos viejos respondidos y el voto en el edificio mixto (RN-505)
+
+- **Avisos:** los avisos 1 a 6 de `avisos/mary.md` (y dos más) quedaron marcados «respondido por Mary; lo cierra Daniel»,
+  con una nota de revisión cada uno; la lista para Daniel, en su M14.
+- **Mixto** (Mary: *«en mixto se vota de acuerdo a la norma»*): se quitó la elección del edificio en la consola; al
+  preparar cada votación no económica se dice si toca la vivienda (por unidad) o solo lo comercial (por coeficiente),
+  como pide la C-522 de 2002. RN-505, en `apps/pwa/src/features/admin/VotacionPunto.tsx`. Pruebas en `asambleas.spec.ts`.
+
 ### 2026-12-11 · Mary + IA · El demo listo para clientes: tildes, porcentajes y guion de presentación
 
 - **Qué se hizo** (Mary: *«¿podemos presentar este demo a nuestros clientes?»*):

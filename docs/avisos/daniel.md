@@ -131,6 +131,12 @@ cierra Daniel» en `avisos/mary.md`, con una nota de revisión en cada uno:
 escoger** el voto del edificio mixto y muestra lo que dice la norma. Mary decidió (M8) que en mixto se vota **de acuerdo a
 la norma**, sin elección libre. ¿Se queda la elección con la norma a la vista, o se quita?
 
+**✅ Mary, 2026-12-11: «en mixto se vota de acuerdo a la norma».** No se ofrece como elección libre del edificio:
+**hay que quitar la elección** de la pantalla de BLOKY. La Corte (C-522 de 2002) pide **hacer la distinción al momento de
+votar**; cómo se aplica a vivienda y comercio en un mismo edificio sigue siendo para el abogado. **En la maqueta (RN-505):**
+se quitó la elección del edificio y, al preparar cada votación no económica en un mixto, se dice si la decisión toca
+**la vivienda** (un voto por unidad) o **solo lo comercial** (por coeficiente). Propuesta para BLOKY igual.
+
 ### M13. Los íconos de información ya están en la maqueta — ⏳ para que los compares con BLOKY (2026-12-10)
 
 Mary pidió llevar tu regla de los íconos de información a la maqueta (*«me gusta»*). El catálogo está en

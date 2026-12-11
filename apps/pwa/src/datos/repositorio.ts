@@ -218,6 +218,7 @@ import {
   requiereAprobacionPropietario,
   aprobacionPropietarioActiva,
   baseNoEconomicaEditable,
+  faltaAlcanceMixto,
   esperaAlPropietario,
   soloUnDia,
   soportesCompletos,
@@ -3350,6 +3351,8 @@ export async function prepararVotacion(
     pregunta: string
     opciones: string[]
     contenidoEconomico: boolean | undefined
+    /** RN-505 — En un mixto, a qué toca la decisión no económica. */
+    alcanceMixto?: 'vivienda' | 'comercial'
   },
 ): Promise<Resultado<Votacion>> {
   await esperar()
@@ -3371,12 +3374,16 @@ export async function prepararVotacion(
     votacionVigenteDelPunto: !!votacionVigente(bd.votaciones, parametros.puntoId),
   })
   if (falta) throw new ErrorDeNegocio(falta)
+  const copropiedadMixta = bd.copropiedades.find((c) => c.id === asamblea.copropiedadId)
+  const sinAlcance = faltaAlcanceMixto(copropiedadMixta, parametros)
+  if (sinAlcance) throw new ErrorDeNegocio(sinAlcance)
   const votacion: Votacion = {
     id: nuevoId('vta'),
     asambleaId: asamblea.id,
     puntoId: parametros.puntoId,
     pregunta: parametros.pregunta.trim(),
     contenidoEconomico: parametros.contenidoEconomico!,
+    ...(copropiedadMixta?.tipo === 'mixto' && parametros.contenidoEconomico === false && parametros.alcanceMixto ? { alcanceMixto: parametros.alcanceMixto } : {}),
     opciones: parametros.opciones
       .map((texto) => texto.trim())
       .filter(Boolean)
@@ -5577,7 +5584,9 @@ export async function configurarVotoNoEconomico(
     throw new ErrorDeNegocio(
       copropiedad.tipo === 'residencial'
         ? 'En un conjunto de vivienda las decisiones no económicas se votan una unidad, un voto: lo fija la Corte Constitucional (C-522 de 2002).'
-        : 'En un edificio comercial se vota por coeficiente (Ley 675, art. 37).',
+        : copropiedad.tipo === 'mixto'
+          ? 'En un edificio mixto no se escoge una forma para todo: la distinción se hace al preparar cada votación (Corte Constitucional, C-522 de 2002).'
+          : 'En un edificio comercial se vota por coeficiente (Ley 675, art. 37).',
     )
   }
   copropiedad.votoNoEconomicoMixto = parametros.base
