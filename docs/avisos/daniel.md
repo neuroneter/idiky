@@ -113,6 +113,24 @@ El detalle de cada una está en `docs/05-modelo-de-datos.md` y en la bitácora.
 
 ---
 
+### M14. Avisos de Mary ya respondidos, para que los cierres — ⏳ (2026-12-11)
+
+Mary pidió revisar sus avisos viejos. Como **los avisos los cierras tú**, quedaron marcados «🟢 respondido por Mary; lo
+cierra Daniel» en `avisos/mary.md`, con una nota de revisión en cada uno:
+
+- **1. La mudanza a AWS:** Mary dijo «de acuerdo»; solo falta que le pases la dirección nueva de la PWA por un canal privado.
+- **2. Reuniones con video** (RN-309, RN-316): respondidas el 2026-11-10; las asambleas ya están en BLOKY Dev.
+- **3. Quién crea a quién y quién vota:** respondido (el propietario, decisión 27; los roles de la unidad, RN-366).
+- **4. Quién vota y con qué peso:** respondidos los cuatro puntos según la norma (RN-211, RN-504, decisión 27, `docs/26` §6
+  pregunta 8); lo de los menores queda en tu T-143.
+- **5. Roles de BOB y varios propietarios:** respondido (decisión 28; pase sin app, decisión 22 y RN-418).
+- **Tu regla del voto (RN-211):** respondido el punto 1; el 2 era informativo.
+- **6. Lo que cambió en BLOKY** y **Otras tres cosas de la portería:** informativos; Mary los leyó.
+
+**Una cosa para que la aclares con Mary:** en «Otras tres cosas de la portería» dices que la pantalla de BLOKY **deja
+escoger** el voto del edificio mixto y muestra lo que dice la norma. Mary decidió (M8) que en mixto se vota **de acuerdo a
+la norma**, sin elección libre. ¿Se queda la elección con la norma a la vista, o se quita?
+
 ### M13. Los íconos de información ya están en la maqueta — ⏳ para que los compares con BLOKY (2026-12-10)
 
 Mary pidió llevar tu regla de los íconos de información a la maqueta (*«me gusta»*). El catálogo está en

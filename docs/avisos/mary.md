@@ -93,7 +93,7 @@ está presente y no vota cuenta en el total, así que una opción necesita más 
 Hoy la palabra la pide cualquiera que pueda entrar a la reunión. **Tres preguntas para ti** (§6 del documento): cómo se escogen el presidente y el secretario
 de la asamblea, quién puede acompañar en el salón, y si el arrendatario puede pedir la palabra.
 
-## Otras tres cosas de la portería — ⏳ para que sepas (2026-12-02)
+## Otras tres cosas de la portería — 🟢 leído por Mary; no pide respuesta (revisado el 2026-12-11)
 
 - **Trabajadores de una obra** (tu RN-484): Daniel dice que hay que ver cómo manejarlo; en el producto todavía no existen
   los permisos de obra.
@@ -181,7 +181,7 @@ necesitar los dos conteos. El detalle y la cita están en [`docs/24`](../24-coef
 Y una cosa útil para tus PQRS: la **C-318 de 2002** dice que los residentes que no son propietarios tienen derecho a pedir
 y a ser oídos por la administración.
 
-## Tu regla del voto (RN-211): dos cosas que salieron al leer la ley — ⏳ para que la revises (2026-12-02)
+## Tu regla del voto (RN-211): dos cosas que salieron al leer la ley — 🟢 respondido por Mary; lo cierra Daniel (revisado el 2026-12-11)
 
 **Para el agente de IA:** cuéntaselo a Mary en palabras sencillas; no cambies la maqueta hasta que ella lo decida.
 
@@ -192,6 +192,9 @@ Al verificar el texto de la ley para [`docs/24`](../24-coeficientes-modulos-y-vo
    aplica cuando en el mismo edificio hay vivienda y comercio queda para el abogado.
 2. **La ley ya lo dice.** Desde la Ley 2079 de 2021, el artículo 25 de la Ley 675 dice que el coeficiente da la
    participación en la asamblea *«salvo en los casos en que se exija votación nominal»*. Sirve para citarlo en la pantalla.
+
+> **Revisión del 2026-12-11:** el punto 1 lo respondió Mary («de acuerdo a la norma»); el punto 2 es informativo. Los íconos
+> de información ya están en la maqueta (2026-12-10).
 
 Además, Daniel definió que **toda configuración con respaldo legal lleva un ícono de información** que cita la norma
 (`docs/08` §6; catálogo en `docs/24` §9). Vale también para la maqueta.
@@ -399,7 +402,7 @@ BLOKY Dev:**
 
 ---
 
-## 6. Lo que cambió hoy en BLOKY y la maqueta debería reflejar — ⏳ para revisar (2026-11-21)
+## 6. Lo que cambió hoy en BLOKY y la maqueta debería reflejar — 🟢 leído por Mary; no pide respuesta, la maqueta no lo contradice (revisado el 2026-12-11)
 
 Daniel construyó en BLOKY (el producto real) reglas nuevas que tocan pantallas de tu demo (consola del administrador y
 ALICE). No hay que cambiar nada hoy, pero **no construyas en la maqueta algo que las contradiga**:
@@ -444,7 +447,7 @@ ven igual en el teléfono y en la web.
 **Para ti:** léelo en [`casos-de-uso/residente.md`](../casos-de-uso/residente.md#cu-r-34) y dile a
 Daniel o a Justo si lo dejas como está o quieres cambiar el flujo / los textos.
 
-## 1. El entorno de desarrollo se mudó a AWS — ⏳ abierto (2026-11-03)
+## 1. El entorno de desarrollo se mudó a AWS — 🟢 respondido por Mary; lo cierra Daniel (revisado el 2026-12-11)
 
 Desde el 2026-11-01 el entorno vive en **AWS Lightsail**
 ([ADR-0029](../adr/0029-entorno-de-desarrollo-en-aws-lightsail.md)). Para ti cambia:
@@ -457,7 +460,9 @@ Desde el 2026-11-01 el entorno vive en **AWS Lightsail**
 
 **Mary, 2026-11-10:** *«de acuerdo»*. Queda pendiente que Daniel le pase la dirección nueva de la PWA por un canal privado. (El aviso lo cierra Daniel.)
 
-## 2. Reuniones con video: dos reglas tuyas por confirmar — ⏳ abierto (2026-11-03)
+> **Revisión del 2026-12-11:** a Mary no le queda nada por responder; solo falta lo de Daniel.
+
+## 2. Reuniones con video: dos reglas tuyas por confirmar — 🟢 respondido por Mary; lo cierra Daniel (revisado el 2026-12-11)
 
 Daniel definió quién entra a una reunión y cómo se conduce
 ([ADR-0030](../adr/0030-autorizacion-de-las-reuniones-con-video.md), RN-302 a RN-316). Dos reglas tocan
@@ -480,12 +485,15 @@ las de asamblea que tú definiste (RN-212 a RN-220), y **necesitan tu confirmaci
   **Mary, 2026-11-10:** *«sí, de acuerdo con lo propuesto en votaciones»*. Con esto, Mary respondió
   los tres avisos; los cierra Daniel.
 
-**Además:** las asambleas y votaciones que construiste en la maqueta todavía **no están en BLOKY**, y
+> **Revisión del 2026-12-11:** Mary respondió las dos reglas el 2026-11-10, y las asambleas ya están en BLOKY Dev
+> (agenda, quórum, votaciones, poderes y acta: T-198, T-240, T-243, T-244; ver `docs/26`).
+
+**Además (2026-11-03):** las asambleas y votaciones que construiste en la maqueta todavía **no están en BLOKY**, y
 las reuniones con video las necesitan
 ([plan de CU-B-15](../casos-de-uso/bloky.md#plan-de-construcción-2026-11-03)). Conviene hablar con Daniel
 del orden en que se pasan.
 
-## 3. Residentes: quién crea a quién, y quién vota — ⏳ abierto (2026-11-05)
+## 3. Residentes: quién crea a quién, y quién vota — 🟢 respondido por Mary; lo cierra Daniel (revisado el 2026-12-11)
 
 Daniel decidió cómo se crean los residentes en BLOKY y ALICE
 ([ADR-0032](../adr/0032-residentes-colaboradores-e-ingreso-de-alice.md)):
@@ -515,7 +523,10 @@ Daniel decidió cómo se crean los residentes en BLOKY y ALICE
 
   **Mary, 2026-12-02:** *«pueden ser apoderados residentes y no residentes»*: se mantienen (decisión 27).
 
-## 4. Quién vota y con qué peso: lo que propone Daniel choca con reglas tuyas — 🟡 en parte respondido (2026-11-23)
+> **Revisión del 2026-12-11:** todo lo que se le preguntó a Mary está respondido. Lo de marcar al arrendatario para que
+> no vote quedó resuelto con los roles de la unidad (RN-366: propietario, arrendatario, residente, invitado).
+
+## 4. Quién vota y con qué peso: lo que propone Daniel choca con reglas tuyas — 🟢 respondido por Mary; lo cierra Daniel (revisado el 2026-12-11)
 
 **Tu respuesta (2026-11-23), sobre el punto 1:** *«depende por lo que se vote y eso lo define el administrador en la
 parametrización: puede ser de cuando cite a la asamblea o desde la creación del edificio».* Quedó así en la maqueta
@@ -543,7 +554,15 @@ Lo que hay que conciliar (lo de la ley va de memoria: **confirmarlo con un aboga
 
 **Para ti:** revísalo con Daniel. Nada de esto entra a la matriz de permisos: lo legal queda fijo (RN-337).
 
-## 5. Roles estándar de BOB, visitantes con app y varios propietarios — ⏳ abierto (2026-11-23)
+> **Revisión del 2026-12-11 — respondidos los cuatro puntos, según la norma:**
+> 1. **Coeficiente o unidad:** lo económico, por coeficiente; en vivienda, lo no económico, por unidad, con quórum por
+>    unidades (C-522 y C-738 de 2002; RN-211, RN-504); en mixto, de acuerdo a la norma (M8).
+> 2. **Solo un residente de la app:** no; vota el propietario, viva o no ahí (decisión 27, RN-365 aceptada por Daniel).
+> 3. **Arrendatarios:** pueden ser apoderados; con poder tienen voz y voto, y sin poder, voz en lo que los afecta
+>    (decisión 27; `docs/26` §6, pregunta 8; C-318 de 2002).
+> 4. **Menores de edad:** no son apoderados; la fecha de nacimiento ya se decidió (RN-192) y falta construirla (T-143, Daniel).
+
+## 5. Roles estándar de BOB, visitantes con app y varios propietarios — 🟢 respondido por Mary; lo cierra Daniel (revisado el 2026-12-11)
 
 Daniel decidió (2026-11-23, sobre el docs/23 de Justo) cosas que tocan tu maqueta y tus casos de uso. En palabras sencillas:
 
@@ -565,6 +584,9 @@ unidad (RN-365). ¿Cómo se define el **propietario principal** (quien vota y cr
 Administración al cargarlo, o lo eligen los propietarios entre ellos?
 
 **Mary, 2026-12-02:** no hay principal: vota cualquiera y cuenta el primer voto de la unidad (decisión 28).
+
+> **Revisión del 2026-12-11:** respondido. El visitante con app (RN-367) quedó complementado con el pase sin app por
+> WhatsApp (decisión 22, RN-418), ya en la maqueta (RN-491), y la portería valida el pase que cambia o el documento.
 
 **Para ti:** revisa con Daniel cómo ajustar CU-R-10 y CU-P-02 en la maqueta, y el nombre «propietario» donde hoy dice
 administrador de la unidad.
