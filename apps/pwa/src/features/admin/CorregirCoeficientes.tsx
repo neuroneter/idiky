@@ -8,6 +8,7 @@
  * unidad. Lo ya votado no cambia: el voto guarda el coeficiente del momento.
  */
 
+import { formatearPorcentaje } from '../../utilidades/formato'
 import { InfoNorma } from '../../componentes/InfoNorma'
 import { useState } from 'react'
 import { useDatos } from '../../estado/DatosContext'
@@ -78,7 +79,7 @@ export function CorregirCoeficientes({ alCerrar }: { alCerrar: () => void }) {
           ? 'Hay un coeficiente vacío o en cero.'
           : diferencia === 0
             ? `Suman 100 %. ${cambios.length === 0 ? 'No has cambiado ninguno.' : `Cambias ${cambios.length}.`}`
-            : `Suman ${Number((100 + diferencia).toFixed(4))} %: ${diferencia > 0 ? 'sobra' : 'falta'} ${Math.abs(diferencia)} %.`}
+            : `Suman ${formatearPorcentaje(Number((100 + diferencia).toFixed(4)))}: ${diferencia > 0 ? 'sobra' : 'falta'} ${formatearPorcentaje(Math.abs(diferencia))}.`}
       </p>
 
       <div className="campo">

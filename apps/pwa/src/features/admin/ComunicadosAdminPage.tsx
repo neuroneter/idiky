@@ -46,7 +46,7 @@ export function ComunicadosAdminPage() {
 
   async function publicar() {
     if (titulo.trim().length < 5 || cuerpo.trim().length < 15) {
-      mostrarAviso('El comunicado necesita un titulo y un cuerpo con contenido.', 'error')
+      mostrarAviso('El comunicado necesita un título y un cuerpo con contenido.', 'error')
       return
     }
     const creado = await ejecutar(
@@ -126,7 +126,7 @@ export function ComunicadosAdminPage() {
           onCerrar={() => setCreando(false)}
         >
           <div className="campo">
-            <label htmlFor="titulo-comunicado">Titulo</label>
+            <label htmlFor="titulo-comunicado">Título</label>
             <input
               id="titulo-comunicado"
               value={titulo}
@@ -187,7 +187,7 @@ export function ComunicadosAdminPage() {
           )}
           <div className="fila-campos">
             <div className="campo">
-              <label htmlFor="categoria-comunicado">Categoria</label>
+              <label htmlFor="categoria-comunicado">Categoría</label>
               <select
                 id="categoria-comunicado"
                 value={categoria}

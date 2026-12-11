@@ -13,7 +13,7 @@ import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
 import { pesoDelVoto, puedeVotar } from '../../dominio/reglas'
-import { formatearFechaHora } from '../../utilidades/formato'
+import { formatearFechaHora, formatearPorcentaje } from '../../utilidades/formato'
 import { Icono } from '../../componentes/Icono'
 import { EstadoVacio } from '../../componentes/EstadoVacio'
 import { ChipAsamblea } from '../../componentes/Etiquetas'
@@ -21,7 +21,7 @@ import type { Asamblea } from '../../dominio/tipos'
 
 /** El coeficiente se muestra con cuatro decimales (docs/05, RN-19). */
 function formatearCoeficiente(coeficiente: number): string {
-  return `${coeficiente.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')} %`
+  return formatearPorcentaje(coeficiente)
 }
 
 const MODALIDAD: Record<Asamblea['modalidad'], string> = {

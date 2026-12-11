@@ -211,7 +211,7 @@ export function ReservasPage() {
                   <span className="tenue" style={{ fontSize: 'var(--texto-xs)' }}>
                     {textoHorarioSemanal(zona)} ·{' '}
                     {zonaCompartida(zona) ? `compartida, hasta ${zona.aforo} personas por turno` : `aforo ${zona.aforo}`} ·{' '}
-                    {zona.requiereAprobacion ? 'requiere aprobacion' : 'confirmación inmediata'}
+                    {zona.requiereAprobacion ? 'requiere aprobación' : 'confirmación inmediata'}
                     {zona.fotos && zona.fotos.length > 1 ? ` · ${zona.fotos.length} fotos` : ''}
                   </span>
                   {/* RN-109, RN-110 — Lo que cuesta, a la vista antes de abrirla. */}
@@ -231,7 +231,7 @@ export function ReservasPage() {
         <span className="titulo-seccion">Mis reservas</span>
         {misReservas.length === 0 ? (
           <EstadoVacio
-            titulo="Todavia no has reservado"
+            titulo="Todavía no has reservado"
             detalle="Elige una zona común arriba para hacer tu primera reserva."
           />
         ) : (

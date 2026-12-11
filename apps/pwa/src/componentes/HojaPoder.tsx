@@ -19,7 +19,7 @@
  */
 
 import type { Asamblea, Copropiedad, Documento, Persona, Poder, Unidad } from '../dominio/tipos'
-import { diaEnLetras, formatearFecha, formatearFechaHora } from '../utilidades/formato'
+import { diaEnLetras, formatearFecha, formatearFechaHora, formatearPorcentaje } from '../utilidades/formato'
 import { nombreCompleto } from '../datos/selectores'
 import { etiquetaUnidad } from '../dominio/reglas'
 
@@ -73,7 +73,7 @@ export function HojaPoder({
       <p>
         La representación comprende la asistencia, la deliberación y el voto de la unidad, cuyo
         coeficiente de copropiedad es{' '}
-        <strong>{unidad ? `${unidad.coeficiente} %` : 'el que le corresponda'}</strong>, en todos
+        <strong>{unidad ? formatearPorcentaje(unidad.coeficiente) : 'el que le corresponda'}</strong>, en todos
         los puntos del orden del día.
       </p>
 

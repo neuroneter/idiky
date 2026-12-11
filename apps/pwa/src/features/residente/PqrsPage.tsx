@@ -236,7 +236,7 @@ export function PqrsPage() {
           </div>
 
           <div className="campo">
-            <label htmlFor="categoria-pqrs">Categoria</label>
+            <label htmlFor="categoria-pqrs">Categoría</label>
             <select
               id="categoria-pqrs"
               value={categoria}

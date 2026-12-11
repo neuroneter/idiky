@@ -12,7 +12,7 @@ import { useDatos } from '../../estado/DatosContext'
 import { useSesion } from '../../estado/SesionContext'
 import * as sel from '../../datos/selectores'
 import { etiquetaUnidad, pesoDelVoto, periodoActual, sumaCoeficientes, textoDuplex } from '../../dominio/reglas'
-import { capitalizar, formatearDinero, formatearPeriodo } from '../../utilidades/formato'
+import { capitalizar, formatearDinero, formatearPeriodo, formatearPorcentaje } from '../../utilidades/formato'
 import { Icono } from '../../componentes/Icono'
 import { BotonVolver } from '../../componentes/BotonVolver'
 import { EstadoVacio } from '../../componentes/EstadoVacio'
@@ -21,7 +21,7 @@ import { InmobiliariaUnidad } from './InmobiliariaUnidad'
 
 /** El coeficiente se expresa en porcentaje con cuatro decimales (docs/05, RN-19). */
 function formatearCoeficiente(coeficiente: number): string {
-  return `${coeficiente.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')} %`
+  return formatearPorcentaje(coeficiente)
 }
 
 export function MiUnidadPage() {

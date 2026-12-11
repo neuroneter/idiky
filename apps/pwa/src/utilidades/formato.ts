@@ -143,3 +143,11 @@ export function finDePeriodo(periodo: string): string {
   const ultimo = new Date(anio, mes, 0).getDate()
   return `${anio}-${String(mes).padStart(2, '0')}-${String(ultimo).padStart(2, '0')}`
 }
+
+/**
+ * Un porcentaje como se escribe en Colombia: coma decimal y un espacio antes del signo («8,2 %», «51,8 %»).
+ * Sin ceros sobrantes: 8,2 y no 8,2000 (Mary, 2026-12-11, al revisar el demo antes de presentarlo a clientes).
+ */
+export function formatearPorcentaje(valor: number, decimales = 4): string {
+  return `${valor.toLocaleString('es-CO', { maximumFractionDigits: decimales })} %`
+}

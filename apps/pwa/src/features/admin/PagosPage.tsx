@@ -406,7 +406,7 @@ export function PagosPage() {
               </tbody>
             </table>
           </div>
-          {recibos.length === 0 && <EstadoVacio titulo="Todavia no se ha emitido ningun recibo" />}
+          {recibos.length === 0 && <EstadoVacio titulo="Todavía no se ha emitido ningún recibo" />}
         </div>
       )}
 
@@ -600,7 +600,7 @@ export function PagosPage() {
             <>
               <div className="separador" />
               <div className="campo">
-                <label htmlFor="motivo-anulacion">Motivo de anulacion</label>
+                <label htmlFor="motivo-anulacion">Motivo de anulación</label>
                 <input
                   id="motivo-anulacion"
                   value={motivoAnulacion}

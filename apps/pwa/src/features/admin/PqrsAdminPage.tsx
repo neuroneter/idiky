@@ -142,7 +142,7 @@ export function PqrsAdminPage() {
                   <th>Asunto</th>
                   <th>Unidad</th>
                   <th>Tipo</th>
-                  <th>Categoria</th>
+                  <th>Categoría</th>
                   <th>Plazo</th>
                   <th>Estado</th>
                 </tr>

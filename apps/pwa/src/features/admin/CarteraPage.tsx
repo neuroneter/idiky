@@ -503,7 +503,7 @@ export function CarteraPage() {
           )}
 
           <div className="separador" />
-          <span className="titulo-seccion">Previsualizacion</span>
+          <span className="titulo-seccion">Previsualización</span>
           <div className="contenedor-tabla" style={{ maxHeight: 220, overflowY: 'auto' }}>
             <table className="tabla">
               <tbody>
