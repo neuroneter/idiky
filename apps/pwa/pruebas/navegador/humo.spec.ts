@@ -30,3 +30,10 @@ test('la administradora entra a la consola (CU-R-01)', async ({ page }) => {
   await entrarComo(page, /Olga Lucia Henao/)
   await expect(page).toHaveURL(/#\/admin/)
 })
+
+test('reiniciar los datos del demo lo confirma en la pantalla de entrada (Mary, 2026-12-15)', async ({ page }) => {
+  await page.goto('/#/acceso')
+  await page.getByText('¿Estás viendo el demo?').click()
+  await page.getByRole('button', { name: 'Reiniciar los datos del demo' }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'Listo: el demo quedó como nuevo.' })).toBeVisible()
+})

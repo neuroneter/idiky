@@ -423,7 +423,10 @@ function VersionAlPie() {
  * la pantalla de acceso.
  */
 function AtajoDemo({ alSeleccionar }: { alSeleccionar: (personaId: string) => void }) {
-  const { bd, reiniciarDemo } = useDatos()
+  const { bd, reiniciarDemo, cargando } = useDatos()
+  // Mary, 2026-12-15: «al dar clic en reiniciar no hace nada». Sí reiniciaba, pero esta pantalla no mostraba
+  // ningún aviso. Ahora lo confirma aquí mismo.
+  const [reiniciado, setReiniciado] = useState(false)
 
   return (
     <details className="acceso__demo">
@@ -451,11 +454,21 @@ function AtajoDemo({ alSeleccionar }: { alSeleccionar: (personaId: string) => vo
       <button
         className="boton boton--fantasma boton--bloque"
         style={{ marginTop: 'var(--e3)' }}
-        onClick={reiniciarDemo}
+        disabled={cargando}
+        onClick={async () => {
+          setReiniciado(false)
+          await reiniciarDemo()
+          setReiniciado(true)
+        }}
       >
         <Icono nombre="reiniciar" tamano={15} />
-        Reiniciar los datos del demo
+        {cargando ? 'Reiniciando…' : 'Reiniciar los datos del demo'}
       </button>
+      {reiniciado && (
+        <p className="subtitulo" role="status" style={{ marginTop: 'var(--e2)', textAlign: 'center' }}>
+          Listo: el demo quedó como nuevo.
+        </p>
+      )}
     </details>
   )
 }

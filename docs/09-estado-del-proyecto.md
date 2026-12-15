@@ -113,6 +113,12 @@ coeficiente y un acta que resista revisión.
 
 > Formato: fecha · quién · qué se hizo · qué sigue. **Las entradas nuevas van arriba.**
 
+### 2026-12-15 · Mary + IA · «Reiniciar los datos del demo» confirma en la pantalla de entrada
+
+- Mary: *«al dar clic en el botón reiniciar los datos del demo no hace nada»*. Sí reiniciaba, pero la pantalla de entrada
+  no muestra avisos. Ahora dice «Reiniciando…» y luego «Listo: el demo quedó como nuevo.» En
+  `apps/pwa/src/features/auth/AccesoPage.tsx`; prueba en `pruebas/navegador/humo.spec.ts`.
+
 ### 2026-12-11 · Mary + IA · Avisos viejos respondidos y el voto en el edificio mixto (RN-505)
 
 - **Avisos:** los avisos 1 a 6 de `avisos/mary.md` (y dos más) quedaron marcados «respondido por Mary; lo cierra Daniel»,
